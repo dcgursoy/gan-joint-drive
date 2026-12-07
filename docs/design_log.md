@@ -1883,3 +1883,23 @@ Still open:
 | M7 | Remaining critical signals: clocks, encoder SPI, the ADC and comparator analog paths, resets | Routed and checked |
 | M8 | Digital nets: Situs on the `DIGITAL` class (reviewer), then my cleanup | No unrouted nets |
 | M9 | Stitching vias, then the full batch DRC to 0 (waivers logged, e.g. Q-014), a clean routing-angle check, figures | Phase 5 review |
+
+### M1: GND planes (2026-12-07)
+
+- **Planes:** `GND_L2` on L2 and `GND_L4` on L4.
+  - Each is a solid pour on a 72-point circle at r = 36.45 mm, 0.05 mm inside the 0.5 mm
+    edge rule.
+  - The pours stop at both EtherCAT inner-layer voids and at the mounting-hole keep-outs on
+    their own, because those are keep-out regions on L2-L6.
+  - After a reload and a repour, each plane is one piece of copper with no islands or
+    slivers (`get_pour_report`).
+  - Figure: `docs/figures/p5_m1_gnd_plane_L2.png`.
+- **New rule `GJD_Poly_GNDThru`:** GND vias and plated GND holes connect directly to the
+  pours.
+  - The default relief (four 0.25 mm spokes) would have put the 14 AWG ground wire pad,
+    J602, on spokes to both planes. That pad carries the full return current.
+  - The power-loop vias of M2 need solid joints too.
+- **L5 moves to M2.** How L5 is split between VBUS, the phase copper and the supplies follows
+  the power-stage copper, so it is drawn together with it.
+- **Check:** after a reload, `check_objects_drc` over the whole board, pour copper included,
+  finds 0 violations. `check_rules.py`: 71 generated, 71 on the board, 0 differences.

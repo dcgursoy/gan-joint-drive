@@ -257,6 +257,11 @@ RULES = [
     # polygon connect
     ("GJD_Poly_Power", "polyconnect", "InNetClass('POWER_HC')", "All", {"style": "direct"},
      "Direct connect on the current paths"),
+    # GND vias and plated GND holes (the 14 AWG ground wire pad) join the pours solidly: the
+    # power-loop and return-current paths must not pass through four 0.25 mm relief spokes
+    # (Phase 5, M1)
+    ("GJD_Poly_GNDThru", "polyconnect", "(IsVia Or (IsPad And (HoleSize > 0))) And InNet('GND')", "All",
+     {"style": "direct"}, "GND vias and plated GND holes: direct connect"),
     # differential pairs
     ("GJD_DP_Kelvin", "diffpair", "InDifferentialPairClass('KELVIN')", "",
      {"layers": {l: (0.15, 0.20, 0.30, 0.15, 0.20, 0.30) for l in LAYERS}, "uncoupled": 3.0},

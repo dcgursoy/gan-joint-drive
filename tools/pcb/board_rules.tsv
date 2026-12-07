@@ -1,3 +1,4 @@
+GJD_Poly_GNDThru	1	(IsVia Or (IsPad And (HoleSize > 0))) And InNet('GND')	All	1
 GJD_Clr_MH_self	1	IsKeepOut	IsPad And (AsMM(HoleSize) > 2.6)	1
 GJD_Clr_J301_self	2	InComponent('J301') And IsKeepOut	InComponent('J301') And IsPad	1
 GJD_Clr_KeepoutOverlap	3	IsKeepOut	IsKeepOut	1
@@ -62,7 +63,7 @@ GJD_Match_PA_TX	12	InNet('TXPA') Or InNet('TXNA')	All	1
 GJD_Height_Bottom	1	IsComponent And OnLayer('L6_BOT')	All	1
 GJD_Layers_ECAT	2	InNetClass('ECAT_PHY')	All	1
 GJD_DP_Kelvin	2	InDifferentialPairClass('KELVIN')	All	1
-GJD_Poly_Power	1	InNetClass('POWER_HC')	All	1
+GJD_Poly_Power	2	InNetClass('POWER_HC')	All	1
 GJD_AnnularRing	2	All	All	1
 GJD_Via_Power	1	InNetClass('POWER_HC') Or InNet('GND')	All	1
 GJD_W_Power	1	InNetClass('POWER_HC')	All	1
