@@ -268,6 +268,12 @@ RULES = [
     ("GJD_Clr_drive_pins", "clearance", "InNetClass('GATE')",
      "IsPad And (InComponent('U101') Or InComponent('U121') Or InComponent('U141'))", {"gap": 0.2},
      "Gate-class copper to the LMG1210's own pads: 0.2 mm (M3)"),
+    # the Bob-Smith caps' non-plated slots are unnamed pads, so the 2 mm barrier rule above would
+    # hold every BS track 2 mm from them and no track could reach the caps' BS pads, 0.5 mm away
+    # (found in M6, D-045). A slot is a hole, not a conductor: the hole clearance applies.
+    ("GJD_Clr_ISO_slots", "clearance", f"InNetClass('ECAT_ISO') And {NONPAD}",
+     "(InComponent('C426') Or InComponent('C428')) And IsPad And (HoleSize > 0)", {"gap": 0.25},
+     "Bob-Smith caps' slots: hole clearance, not the barrier (D-045)"),
     # width
     ("GJD_W_Supply", "width", "InNetClass('SUPPLY')", "", {"all": (0.30, 0.50, 5.0)}, "Supply rails"),
     ("GJD_W_Gate", "width", "InNetClass('GATE')", "", {"all": (0.30, 0.40, 2.0)}, "Gate-drive loops"),
@@ -337,6 +343,13 @@ RULES = [
      {"off": ["L2", "L4", "L5"]}, "Pairs on L3 (ECAT-4), L1 breakouts, L6 for the pull-up stubs (D-043)"),
     ("GJD_Layers_ECAT_ISO", "layers", "InNetClass('ECAT_ISO')", "",
      {"off": ["L2", "L3", "L4", "L5", "L6"]}, "Cable side on L1 only, inner layers voided (D-022)"),
+    # the Bob-Smith nets (centre taps and the BS node) may also use L6 inside the zones (Q-025 (a),
+    # D-045): every transmit or receive path is an unbroken wall on L1, and each port's Bob-Smith
+    # parts sit on both sides of one. L6 is opened for them through narrow channels in the zone's
+    # keep-out; L2-L5 only around their vias. The differential pairs stay on L1.
+    ("GJD_Layers_BobSmith", "layers",
+     "InNet('TXA_CT2') Or InNet('RXA_CT2') Or InNet('BS_A') Or InNet('TXB_CT2') Or InNet('RXB_CT2') Or InNet('BS_B')", "",
+     {"off": ["L2", "L3", "L4", "L5"]}, "Bob-Smith nets: L1, and L6 through the zone channels (Q-025, D-045)"),
     # board edge
     ("GJD_Outline", "outline", "All", "", {"gap": 0.5}, "Copper to board edge 0.5 mm (fab 0.2 mm)"),
     # bottom-side height (MEC-5)
