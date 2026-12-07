@@ -240,11 +240,24 @@ RULES = [
     # ring (board_features.pas). Only these pads have holes over 2.6 mm (the wire pads are 2.3).
     ("GJD_Clr_MH_self", "clearance", "IsKeepOut", "IsPad And (AsMM(HoleSize) > 2.6)",
      {"gap": 0.0}, "Mounting hole inside its own keep-out (D-027, Q-013)"),
+    # gate-drive tracks leaving the LMG1210's 0.25 mm pins at 0.5 mm pitch: a 0.3 mm gate-class
+    # track keeps 0.225 mm to the neighbouring pin (HB beside the unconnected pin 11, BST beside
+    # FAULT_N), under the 0.25 mm HV-copper rule meant for long runs. Gate-class copper to the
+    # driver's own pads: 0.2 mm (still above the 0.15 mm the driver's pads keep from each other;
+    # Phase 5, M3).
+    ("GJD_Clr_drive_pins", "clearance", "InNetClass('GATE')",
+     "IsPad And (InComponent('U101') Or InComponent('U121') Or InComponent('U141'))", {"gap": 0.2},
+     "Gate-class copper to the LMG1210's own pads: 0.2 mm (M3)"),
     # width
     ("GJD_W_Supply", "width", "InNetClass('SUPPLY')", "", {"all": (0.30, 0.50, 5.0)}, "Supply rails"),
     ("GJD_W_Gate", "width", "InNetClass('GATE')", "", {"all": (0.30, 0.40, 2.0)}, "Gate-drive loops"),
     ("GJD_W_Power", "width", "InNetClass('POWER_HC')", "", {"all": (0.50, 6.0, 30.0)},
      "Phase and bus paths: 6 mm preferred (C-009); pours preferred"),
+    # the switch nodes' power path is all pour (M2, D-032), and pours are not held to track
+    # widths; the only SW tracks are the gate-drive returns (driver HS pins, Kelvin via), which
+    # carry the gate-charge pulses and must land on 0.35 mm pins at 0.5 mm pitch (Phase 5, M3)
+    ("GJD_W_SWDrive", "width", "InNet('SW_U') Or InNet('SW_V') Or InNet('SW_W')", "",
+     {"all": (0.25, 0.40, 30.0)}, "Switch-node tracks are gate-drive returns only (M3)"),
     # vias
     ("GJD_Via_Power", "via", "InNetClass('POWER_HC') Or InNet('GND')", "",
      {"hole": (0.30, 0.30, 0.40), "dia": (0.55, 0.60, 0.80)},

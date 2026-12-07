@@ -251,6 +251,12 @@ MANUAL.update({
     # phase-U test pad inside its own output channel, on the phase copper (M2): next to the
     # wire pad for probing, and no track through the crowded area below the amplifier
     "TP101": (-11.55, -23.5, 0, "top"),
+    # phase-U bootstrap diode above its driver (M3): MH2's keep-out takes the driver's left side
+    # and the board edge its lower left; above y = -14 the keep-out ends. HB pad faces C101.
+    "D101": (-25.6, -13.2, 180, "top"),
+    # its bootstrap cap centred between the driver's HB (12) and SW (13) pins, so each pin fans
+    # out to its own pad (the 0402's 0.85 mm pad pitch against the 0.5 mm pin pitch)
+    "C101": (-23.95, -15.2, 0, "top"),
     "J121": (8.03, -26.6, 0, "top"),
     "J141": (20.5, -27.0, 0, "top"),
     # encoder on the shaft axis, motor side (MEC-3, MEC-5)
