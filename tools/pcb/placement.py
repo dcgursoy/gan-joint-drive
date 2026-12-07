@@ -36,6 +36,7 @@ R_BOARD = 37.0
 R_LIMIT = 36.4            # courtyard corners stay inside: 0.5 mm copper rule + margin
 GRID = 0.05               # mm, placement grid
 MIL = 1 / 0.0254
+BASELINE = HERE / "placement_baseline.json"   # placement before the current change (incremental mode)
 
 # mounting holes (D-024 footprint, 6 mm keep-out), 120 deg apart at r = 34 (Q-013)
 HOLES = [(0.0, 34.0), (-29.445, -17.0), (29.445, -17.0)]     # r = 34 mm, 120 deg apart
@@ -241,7 +242,7 @@ def phase_cell(ph, X, first_cap, amp_xy):
         MANUAL[f"C1{n}{4 + k}"] = (first_cap + 3.32 * k, -8.5, 270, "top")
 
 
-AMP = {"U": (-14.4, -24.67, 0, "top"), "V": (3.6, -24.68, 0, "top"), "W": (13.0, -25.0, 0, "top")}
+AMP = {"U": (-14.4, -24.67, 0, "top"), "V": (3.6, -24.68, 0, "top"), "W": (13.0, -25.65, 0, "top")}
 phase_cell("U", -18.0, -28.22, AMP)    # 18 caps at 3.32 mm pitch, centred: x_k = (k - 8.5) * 3.32
 phase_cell("V", 0.0, -8.30, AMP)
 phase_cell("W", 18.0, 11.62, AMP)
@@ -258,14 +259,9 @@ MANUAL.update({
     # out to its own pad (the 0402's 0.85 mm pad pitch against the 0.5 mm pin pitch)
     "C101": (-23.95, -15.2, 0, "top"),
     # V and W gate-driver support parts on one template (M3): bootstrap cap centred over the
-    # driver's HB/SW pins, bootstrap diode above the driver (BST runs on L3 from pin 17), VDD caps
-    # under the VDD pins (0402 HF centred, 0603 bulk beside it), DLH resistor right of the driver
+    # driver's HB/SW pins, bootstrap diode above the driver (BST runs on L3 from pin 17)
     "C121": (-5.95, -15.2, 0, "top"), "D121": (-7.6, -13.2, 180, "top"),
-    "C123": (-6.2, -21.75, 0, "top"), "C122": (-3.98, -21.95, 0, "top"),
-    "R122": (-3.55, -17.05, 90, "top"), "R121": (-5.15, -23.4, 0, "top"),
     "C141": (12.05, -15.2, 0, "top"), "D141": (10.4, -13.2, 180, "top"),
-    "C143": (11.8, -21.75, 0, "top"), "C142": (14.02, -21.95, 0, "top"),
-    "R142": (14.45, -17.05, 90, "top"),
     # parts already routed (M2, M3) stay where their copper is: the gate resistors beside each
     # FET's gate pad, the phase and VBUS test pads, the bus divider top resistor
     "R103": (-21.150, -14.100, 90, "top"),
@@ -354,6 +350,21 @@ MANUAL.update({
     # 90 degrees; it sat under the V-phase driver, where that driver's VDD caps belong (M3)
     "Q603": (3.375, -28.63, 90, "top"),
 })
+# the parts under each gate driver, one template for all three phases (M3, D-033), x from the
+# FET column X. Fan-out order along the driver's bottom-right corner: VDD (pins 2 and 4, tied
+# under GND pin 3, which joins the exposed pad), DHL (pin 5), DLH (pin 6). So the VDD caps sit
+# left (HF 0402 over the 0603 bulk, +5V pads in one column), the DHL resistor in the middle and
+# the DLH resistor right, each fanned out without a crossing; GND goes down a via to L2.
+# Two rows below the driver's courtyard (y = -21.1, its pin-1 dot) and above phase W's
+# amplifier U203 (moved down 0.65 mm to y = -25.65 for this); copper right of x = X - 7.95
+# (0.25 mm from the left neighbour's phase copper).
+for _n, _X in ((0, -18.0), (2, 0.0), (4, 18.0)):
+    MANUAL.update({
+        f"C1{_n}3": (_X - 6.75, -21.70, 0, "top"),     # 100 nF HF, VDD
+        f"C1{_n}2": (_X - 6.75, -23.05, 0, "top"),     # 1 uF bulk, VDD
+        f"R1{_n}1": (_X - 4.80, -22.20, 90, "top"),    # DHL
+        f"R1{_n}2": (_X - 3.60, -21.40, 90, "top"),    # DLH
+    })
 
 
 # motor-side parts (MEC-5: only inside the encoder pocket): the sensor and its decoupling.
@@ -410,6 +421,13 @@ POWER_KEEPOUTS = [
     (-12.3, -24.3, -8.2, -19.2), (-20.6, -27.6, -16.9, -22.95),     # U: output, GND field
     (5.7, -24.3, 9.8, -19.2), (-2.6, -25.5, 1.1, -22.95),           # V
     (20.3, -24.65, 24.9, -19.2), (15.35, -27.6, 18.1, -22.95),      # W
+    # gate-drive copper of each phase (M3): HO/LO between the driver and the gate resistors,
+    # and the VDD/DHL/DLH fan-out under the driver
+    *[(X - 4.25, -18.1, X - 2.15, -15.1) for X in (-18.0, 0.0, 18.0)],
+    *[(X - 8.2, -23.9, X - 2.15, -20.4) for X in (-18.0, 0.0, 18.0)],
+    # and the corridor left of each driver, where PWM and FAULT_N leave its left pins (M7)
+    # (it ends at the FAULT_N test pad TP205, 0.5 mm from phase V's shunt pad)
+    *[(X - 9.65, -19.2, X - 8.15, -16.1) for X in (-18.0, 0.0, 18.0)],
 ]
 
 
@@ -502,6 +520,24 @@ def main():
             problems.append(f"MANUAL {ref} does not fit at ({x}, {y}) rot {rot}")
         placed[ref] = (x, y, rot, side)
         boxes.append((box, side))
+    # incremental placement (Phase 5, D-033): once routing has started, every other part keeps
+    # its spot from the baseline (the placement committed before this change) while that spot
+    # still fits; only parts that no longer fit, and parts not in the baseline, are placed anew.
+    # Without this, freeing one spot lets the placer reshuffle unrelated, already approved parts.
+    left_baseline = []
+    if BASELINE.exists():
+        for p in json.loads(BASELINE.read_text(encoding="utf-8")):
+            ref = p["designator"]
+            if ref in placed or ref not in fmap:
+                continue
+            fp = fps[fmap[ref][0]]
+            spot = (p["x"] / MIL, p["y"] / MIL, p["rotation"], p["layer"])
+            box = placed_box(fp, *spot)
+            if fits(box, boxes, spot[3], round_radius(fp), iso_ok=iso_only(ref, pins)):
+                placed[ref] = spot
+                boxes.append((box, spot[3]))
+            else:
+                left_baseline.append(ref)
     # parts whose distance to one pin matters most go first, in this order
     PRIORITY = ["Y301", "Y401", "C311", "C312",
                 "D101", "D121", "D141", "C101", "C121", "C141",
@@ -590,6 +626,8 @@ def main():
     (HERE / "placement.json").write_text(json.dumps(out, indent=0), encoding="utf-8")
     for p in problems:
         print(p)
+    if BASELINE.exists():
+        print(f"left their baseline spot (no longer fit): {left_baseline}")
     print(f"{len(placed)} placed ({len(MANUAL)} manual), {len(unplaced)} unplaced: {unplaced[:40]}")
     figure(fps, fmap, placed)
 

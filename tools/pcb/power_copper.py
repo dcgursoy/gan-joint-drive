@@ -101,10 +101,20 @@ PH_VIAS = {"U": ([-10.7, -9.8, -8.9], [-19.9, -20.8, -21.7, -22.6, -23.5]),
            "W": ([20.75, 21.65, 22.55, 23.45, 24.35], [-21.7, -22.6, -23.5])}
 
 
+# Phase W's field ends at x = 18.1 (its wire pad J141 below the FETs on the right), left of
+# the FET's right source bar (pad 4). Under the bars the band to y = -23.0 is all clearance
+# around the SW pads (3 and 5): the pour broke there and left pad 4 without GND (found in M3,
+# D-033). So W's band goes down to y = -24.0 (J141's exposed-pad clearance, 0.6 mm, starts
+# below that) as far right as the FETs, with two vias under the right half.
+BAND_BOTTOM = {"U": -23.0, "V": -23.0, "W": -24.0}
+EXTRA_VIAS = {"W": [(18.65, -23.4), (19.55, -23.4)]}
+
+
 def gnd_ls(ph):
     X = PHASES[ph]
     fx0, fy0, fx1, fy1 = FIELD[ph]
-    return [(X - 2.0, -22.3), (X + 2.0, -22.3), (X + 2.0, -23.0), (fx1, -23.0), (fx1, fy0),
+    b = BAND_BOTTOM[ph]
+    return [(X - 2.0, -22.3), (X + 2.0, -22.3), (X + 2.0, b), (fx1, b), (fx1, fy0),
             (fx0, fy0), (fx0, -23.0), (X - 2.0, -23.0)]
 
 
@@ -141,7 +151,7 @@ def main():
         data["pours"].append({"name": f"SW_{ph}", "net": f"SW_{ph}", "layer": "L1_TOP", "outline": mil(sw_strip(ph))})
         data["pours"].append({"name": f"PH_{ph}", "net": f"PH_{ph}", "layer": "L1_TOP", "outline": mil(ph_path(ph))})
         data["pours"].append({"name": f"GND_LS_{ph}", "net": "GND", "layer": "L1_TOP", "outline": mil(gnd_ls(ph))})
-        data["vias"][f"field_{ph}"] = mil(field_vias(ph))
+        data["vias"][f"field_{ph}"] = mil(field_vias(ph) + EXTRA_VIAS.get(ph, []))
         data["pours"].append({"name": f"PH_{ph}_L6", "net": f"PH_{ph}", "layer": "L6_BOT", "outline": mil(ph_l6(ph))})
         xs, ys = PH_VIAS[ph]
         data["ph_vias"] = data.get("ph_vias", {})
