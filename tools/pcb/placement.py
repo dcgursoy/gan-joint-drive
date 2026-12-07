@@ -241,7 +241,7 @@ def phase_cell(ph, X, first_cap, amp_xy):
         MANUAL[f"C1{n}{4 + k}"] = (first_cap + 3.32 * k, -8.5, 270, "top")
 
 
-AMP = {"U": (-14.4, -24.67, 0, "top"), "V": (3.6, -24.68, 0, "top"), "W": (16.0, -25.0, 0, "top")}
+AMP = {"U": (-14.4, -24.67, 0, "top"), "V": (3.6, -24.68, 0, "top"), "W": (13.0, -25.0, 0, "top")}
 phase_cell("U", -18.0, -28.22, AMP)    # 18 caps at 3.32 mm pitch, centred: x_k = (k - 8.5) * 3.32
 phase_cell("V", 0.0, -8.30, AMP)
 phase_cell("W", 18.0, 11.62, AMP)
@@ -368,9 +368,20 @@ def round_radius(fp):
     return None
 
 
-def fits(box, boxes, side, round_r=None, iso_ok=True, gap=GAP):
+# Copper that must stay free of small parts (Phase 5, M2; D-031): each phase's output channel
+# from the shunt's phase pad to its wire pad, and a GND via field under each low-side FET's
+# source bars (C-011 asks about one 0.3 mm via per amp). Hand-placed parts are not held to
+# these (the wire pads and amplifiers border them by design).
+POWER_KEEPOUTS = [
+    (-12.3, -24.3, -8.2, -19.2), (-20.6, -27.6, -16.9, -22.95),     # U: output, GND field
+    (5.7, -24.3, 9.8, -19.2), (-2.6, -25.5, 1.1, -22.95),           # V
+    (20.3, -24.65, 24.9, -19.2), (15.35, -27.6, 18.1, -22.95),      # W
+]
+
+
+def fits(box, boxes, side, round_r=None, iso_ok=True, gap=GAP, manual=False):
     x0, y0, x1, y1 = box
-    for kx0, ky0, kx1, ky1 in PLUG_KEEPOUTS:
+    for kx0, ky0, kx1, ky1 in PLUG_KEEPOUTS + ([] if manual or side != "top" else POWER_KEEPOUTS):
         if x0 < kx1 and x1 > kx0 and y0 < ky1 and y1 > ky0:
             return False
     if iso_ok == "inside":                # cable-side-only part: well inside a zone
@@ -453,7 +464,7 @@ def main():
         fp = fps[fmap[ref][0]]
         box = placed_box(fp, x, y, rot, side)
         # hand-placed parts may touch exactly (the hot loop is laid out courtyard to courtyard)
-        if not fits(box, boxes, side, round_radius(fp), gap=-1e-6):
+        if not fits(box, boxes, side, round_radius(fp), gap=-1e-6, manual=True):
             problems.append(f"MANUAL {ref} does not fit at ({x}, {y}) rot {rot}")
         placed[ref] = (x, y, rot, side)
         boxes.append((box, side))

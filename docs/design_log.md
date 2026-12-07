@@ -1934,3 +1934,25 @@ Still open:
   - Touching courtyards guarantee only 0.5 mm between pads.
   - The placer now keeps 0.1 mm more around the wire pads (`EXTRA` in `placement.py`).
 - **Result:** on the reloaded board, component clearance 0 of 831 close pairs, heights 0, copper on all pads and both GND planes 0 violations; decoupling unchanged (median 2.72 mm, 27 caps over 3 mm, Q-015). Floorplan after the move: `docs/figures/p5_floorplan.png`.
+
+### D-031: copper channels and GND via fields kept free of small parts (2026-12-07)
+
+- **Found while mapping phase U for the M2 copper:**
+  - The placement script had put small low-voltage parts in the path from the shunt's phase
+    pad to the wire pad: the INA241's +3V3A caps C617 and C201, test pad TP607, and the
+    V-phase driver's C122 and D121. Copper carrying the full phase current would have had to
+    squeeze around them.
+  - Nothing reserved room for the low-side source GND vias, which C-011 sizes at about one
+    0.3 mm via per amp.
+- **Fix:** `POWER_KEEPOUTS` in `placement.py` keeps these regions free of auto-placed parts:
+  - **Output channel**, one per phase, from the shunt's phase pad to the wire pad: 4.1 to
+    4.6 mm wide on L1. L6 runs in parallel under it, for the C-009 cross-section.
+  - **GND via field**, one per phase, under the low-side source bars: U 3.7 × 4.65 mm,
+    V 3.7 × 2.55 mm, W 2.75 × 4.65 mm.
+  - To make room for W's field, W's amplifier U203 moved 3 mm left. Its Kelvin pair from
+    the shunt gets longer and is routed as a pair (M3).
+- **Result:**
+  - 51 small parts placed again.
+  - On the reloaded board: component clearance 0 of 834 close pairs; heights 0; copper on
+    all pads and both GND planes 0 violations.
+  - Decoupling unchanged (median 2.72 mm).
