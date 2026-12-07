@@ -154,9 +154,9 @@ begin
 end;
 // ---- 4. L603 (Murata DFE201610E): no copper under the coil between its pads (Murata). The
 // inductor sits at (31.05, 7.2) mm, rotated 90: pads y 6.0..6.8 and 7.6..8.4, x 30.15..31.95.
-// Keep-out between them, 0.15 mm from each pad. Move it with the part.
+// Keep-out between them, 0.17 mm from each pad (0.15 exactly rounds under the rule). Move it with the part.
 C := PCBServer.PCBContourFactory;
-Pt(30.15, 6.95); Pt(31.95, 6.95); Pt(31.95, 7.45); Pt(30.15, 7.45);
+Pt(30.15, 6.97); Pt(31.95, 6.97); Pt(31.95, 7.43); Pt(30.15, 7.43);
 Rg := PCBServer.PCBObjectFactory(eRegionObject, eNoDimension, eCreate_Default);
 Rg.Layer := eTopLayer;
 Rg.IsKeepout := True;
