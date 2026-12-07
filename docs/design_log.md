@@ -2625,6 +2625,34 @@ viewer. I did not see its layout-example figure. The list asks for:
 - **Left:** U601's low-voltage nets (EN_UV, OV_SNS, INP_TPS, PWR_FLT_GD, PWR_FLT_N, ISCP, TMR)
   for the M8 Situs pass; R607's +3V3 pull-up for M7.
 
+### D-043 (M6, in progress): EtherCAT (started 2026-12-07)
+
+Layout basis: Microchip's LAN9252 routing checklist (RC614955 Rev A), read from the PDF saved in
+Phase 2. The pair rules come from Phase 3: 100 Ω stripline on L3 (ECAT-4), L1 for breakout only,
+0.5 mm intra-pair skew (ECAT-5), and the cable side on L1 only (D-022).
+
+- **(1/n) Exposed-pad vias:** the checklist's 36 vias in a 6 × 6 grid at 1.0 mm pitch under
+  U401's 6.1 mm pad. They are 0.55 mm across with 0.3 mm holes, and are filled and capped, so
+  the 3 × 3 paste windows may sit over them (JLCPCB fills and caps via-in-pad by default on six
+  layers; same as D-032).
+  - The L5 +3V3 plane under the chip is now perforated, with 0.15 mm webs between the holes.
+    It stays one region; the VDDIO pins reach it through vias at the package edge.
+  - Copper DRC over the pad: no violations after the repour.
+- **Found while planning the pairs:**
+  - **Port A needs a P/N crossing.** On port A (TX-A to T401, RX-A to T402) the PHY pins put P
+    west of N. Every approach to the transformer's left-edge pads needs P on the other side,
+    so each port-A pair crosses once, inside its L3 section; port B needs none.
+    - Swapping P and N in the schematic is not used. The LAN9252 datasheet lists automatic
+      polarity correction, but its register map ties it to 10BASE-T (p.1, p.167), so a
+      100BASE-TX swap would rest on an unverified claim.
+  - **The strip is full.** Between the pad row's tips (y = 18.375) and the cable-side zone
+    (y = 19.8) there is 1.4 mm. In that strip Phase 4 left R410 (LINK1 strap), R401 (RBIAS) and
+    R409 (LINK0 strap), directly over the pair pins.
+    - A fit search with the keep-outs honoured found no free 0402 spot within 5 mm of the
+      LINK pins, beside the LED resistors R411/R412, or within 12 mm of (12, 18).
+    - The strip is therefore laid out around them, with the vias it needs in the inner-layer
+      column between the two zones (x = -2.6 to 2.6).
+
 ### Open questions from M5
 
 | ID | Question | Recommendation |
