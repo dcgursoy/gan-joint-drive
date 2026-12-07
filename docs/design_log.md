@@ -1330,3 +1330,106 @@ Still open:
 - **Q-007 closed (2026-12-06, at the start of Phase 4):** the Altium 365 workspace receives every
   phase. Project saves in Altium may sync on their own, and the local Phase 3 commits were pushed
   so the workspace matches. A GitHub mirror was not requested.
+
+## Phase 4: footprints and placement (started 2026-12-06)
+
+### How the footprints are produced (method)
+
+- **Land patterns are data.** Six research passes read the manufacturers' own documents. Each
+  wrote one file in `docs/part_verification/phase4/`, a JSON list of land patterns plus a report:
+
+  | File | Parts |
+  |---|---|
+  | `A_power_stage` | EPC2367, LMG1210, BAT46WJ, WSK1216, PDS5100 |
+  | `B_analog_supply_ics` | INA241, TLV9024, TPS48000, LM5163, TPS62821, UCC27517A |
+  | `C_digital_timing` | STM32G474, LAN9252, 24LC32A, AS5047U, SiT1602, NX2016SA |
+  | `D_magnetics_connectors` | SM453229, SRF2012A, JST GH, TC2030, 14 AWG wire pad |
+  | `E_power_input` | ISC022N10NM6, SMDJ60CA, WCAP-HSG5, WE-HCC, SPM7054VC, DFE201610E |
+  | `F_chip_passives` | R, C, LED, ferrite bead, NTC, array |
+
+  Each record gives the document, revision, page and figure, the pad table (top view, mm, pad
+  names = the symbol's pin numbers), body size and height, pin 1, and every UNVERIFIED item.
+  The rendered drawing pages are kept with the working files.
+- **I checked the critical part myself:** the EPC2367 pads against EPC's copper drawing (p.9:
+  0.992 x 1.28 gate pad, 0.180 mm to the Kelvin source pad, 0.208 mm column gaps) and the pin
+  map against the transparent view (p.8: 1 G, 2 S Kelvin, 3 D, 4 S, 5 D).
+- **`tools/pcb/footprints.py`** turns the records into `GaN_Joint_Drive.PcbLib`: 45 footprints,
+  rebuilt from scratch each time (`clear_footprints.pas`, then `create_footprints_batch`, then
+  `set_heights.pas`). It adds the same things to every footprint:
+  - silkscreen: the body outline, clipped 0.3 mm from all copper (keeps the 0.15 mm
+    silk-to-mask rule);
+  - a pin-1 dot on polarised parts;
+  - the body outline on Mechanical 13 and the courtyard (pads and body + 0.25 mm) on
+    Mechanical 15;
+  - the maximum height, for the height rules;
+  - manufacturer stencil apertures as paste regions;
+  - solder-mask-defined openings where the maker asks for them (EPC2367, Infineon TSON-8,
+    LM5163 exposed pad), built as copper pads with no opening plus explicit openings.
+- **`tools/pcb/footprint_map.py`** maps every part: by part number for the named parts, and by
+  symbol and size code for the generic passives. It checks that each symbol pin has a pad and
+  each pad a pin, then writes `assign_footprints.pas`. Result: 313 parts on 43 footprints,
+  0 mismatches.
+
+### D-024: footprint decisions not taken from a datasheet
+
+| Footprint | Decision | Basis |
+|---|---|---|
+| `WIRE_PAD_14AWG_PTH_H2.30_D4.00` | 2.30 mm hole, 4.00 mm pad (0.85 mm ring) | Alpha Wire 3079: 14 AWG conductor 1.88 mm; MIL-STD-275E hole and land rules. MEC-4's "about 2.2 mm" could finish at 2.12 mm with the fab's -0.08 mm tolerance, under the lead + 0.25 mm minimum, so 2.30 mm. DERIVED (UNVERIFIED source) |
+| `AMS_TSSOP-14...IPC7351B` | IPC-7351B nominal pattern | ams gives no land pattern. DERIVED (UNVERIFIED source) |
+| `TP_SMD_1R0` | 1.0 mm round SMD pad | TST-1 probe target |
+| `MH_M2R5_NPTH` | 2.7 mm non-plated hole, 6 mm copper keep-out on all layers | M2.5 medium clearance; the size study's 6 mm keep-out (A-007). The housing bolt pattern is not specified (Q-013) |
+| `C1206_2KV_SLOT` (C426, C428) | Murata 1206 pattern plus a 1.0 x 2.2 mm non-plated slot under the body | KEMET's high-voltage MLCC guidance asks for a 1 mm slit under 1206 and larger parts rated >= 1500 V. This keeps the D-022 barrier intact across the Bob-Smith caps |
+| LAN9252 exposed pad | 3 x 3 paste windows of 1.5 mm at 2.0 mm pitch (54 %) | Microchip gives no stencil for the 6.1 mm pad. Full paste would float the part |
+| `TAGCONNECT_TC2030...` | No paste; keep-out between the contacts | Tag-Connect notes |
+| `MURATA_DFE201610E_2016` | Top-copper cutout between the pads | Murata: no copper under the coil |
+| C1210 | One pattern between Samsung's and TDK's recommendations | Their ranges do not overlap. The midpoint is within 0.14 mm of each, and both terminations land |
+| `RA0804_YC124` | Pads numbered as the symbol (1-8, 2-7, 3-6, 4-5) | Yageo numbers pin 1 opposite pin 5. All four resistors are equal, so the wiring is correct either way |
+
+### Netlist import (2026-12-06)
+
+- **How the update runs:** the ECO is executed in Altium by hand (Design > Import Changes);
+  no script can press Execute Changes.
+- **Before the import:** the preview showed the update would also delete the six rule net
+  classes, because they exist only on the PCB. The comparator now ignores "Extra Net Classes"
+  and "Extra Differential Pair Classes", so no later update removes them.
+- **Result:** 313 components, 189 nets.
+- **Found at the import:** 26 nets joined only by drawn wires had no net label, so Altium
+  named them `NetQ101_1` and so on.
+  - The rule classes list nets by name (GH_x, GL_x, SW5, BRAKE_SW, VBUS_IN, ...). So the HV
+    and GATE rules silently missed 16 of their nets, including the high-side gate nets and
+    the buck and brake switch nodes.
+  - **The fix:**
+    - The generator now labels every wire-only net (`core.Sheet.name_wired_nets`).
+    - `wired_labels.py` added the 26 labels to the sheets without a redraw, which would have
+      changed every component id.
+    - The board's nets were renamed to match.
+  - **The check:** every class member now exists on the board (HV 42/42, GATE 23/23,
+    POWER_HC 12/12, SUPPLY 10/10, ECAT_ISO 22/22, ECAT_PHY 8/8), and the update preview
+    shows no differences.
+
+### D-026: board diameter 74 mm (supersedes D-007's 68 mm)
+
+- **Why it changed:** with the real footprints, the parts' courtyards total 2,752 mm². The
+  usable area of a 68 mm disc (inside the 0.5 mm edge rule, outside three mounting-hole
+  keep-outs) is about 3,420 mm², so that is 80 % fill before any routing space.
+  - The Phase 1 study (C-004) estimated 2,938 mm² *including* its routing allowance. Its
+    per-part areas were too small: for example the bulk capacitor's courtyard is 13.6 x 11 mm,
+    the input inductor's 12 x 11 mm, and the LQFP48 and QFN64 are about 10 x 10 mm each.
+- **Options weighed:**
+
+  | Diameter | Usable area | Courtyard fill |
+  |---|---|---|
+  | 68 mm | 3,420 mm² | 80 % |
+  | 72 mm | 3,852 mm² | 71 % |
+  | 74 mm | 4,077 mm² | 67 % |
+  | 76 mm | 4,309 mm² | 64 % |
+
+  - The two-sided 68 mm concept (needs a ~32 mm housing pocket) was also offered.
+  - My target was about 65-70 % fill on 6 layers with via-in-pad, leaving room for the power
+    copper (C-009) and the D-022 barrier voids. That target is engineering judgement, not a
+    cited figure.
+- **Decision (reviewer, 2026-12-06):** 74 mm.
+  - MEC-1 is updated.
+  - `tools/pcb/board_shape.pas` now sets the outline and the DRC board region from one radius
+    (37 mm). The outline method from Phase 3 is recovered into the script.
+  - 74 mm still fits behind an 80-100 mm outrunner.

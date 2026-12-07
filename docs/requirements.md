@@ -114,7 +114,7 @@ your spec (derivation in the design log), **A** = my assumption, waiting for you
 | THM-1 | Cooling path | Board's motor-side face to the aluminum housing through an insulating gap pad | Mechanical | U (D-002) |
 | THM-2 | Junction temperature, worst continuous case | ≤ 115 °C at PWR-4 (stall) with the housing at 60 °C | Calculation (§5), NTC + thermal camera | D, A |
 | THM-3 | Bottom-side keep-out | Under the power stage the bottom is flat, solder-masked copper with no parts, for the gap pad | Layout check | D |
-| MEC-1 | Outline | Round. You asked for about 60 mm. The size study (§7) shows 60 mm only works two-sided, with a 32 mm housing pocket; **68 mm is proposed for Rev A** (Q-002) | Layout | U, D |
+| MEC-1 | Outline | Round, **74 mm** (Rev A). You asked for about 60 mm; the Phase 1 size study (§7) set 68 mm. At Phase 4 the real footprints' courtyards filled 80 % of 68 mm before routing, so the board grew to 74 mm (67 %), approved 2026-12-06 (D-026) | Layout | U, D |
 | MEC-2 | Build | 6 layers, 1.6 mm, 2 oz outer copper | Fab order | U |
 | MEC-3 | Encoder position | Sensor centred on the board (and shaft) axis, within the magnet displacement tolerance of the sensor datasheet | Layout, mechanical | U |
 | MEC-4 | Motor phase and power connections | Plated holes for soldering AWG 14 wire directly (about 2.2 mm hole, 4.0 mm pad) for the 48 V input and the three phases. XT60 is rated only 80 V (D-013, Q-005) | Layout | A |
