@@ -2625,7 +2625,7 @@ viewer. I did not see its layout-example figure. The list asks for:
 - **Left:** U601's low-voltage nets (EN_UV, OV_SNS, INP_TPS, PWR_FLT_GD, PWR_FLT_N, ISCP, TMR)
   for the M8 Situs pass; R607's +3V3 pull-up for M7.
 
-### D-043 (M6, in progress): EtherCAT (started 2026-12-07)
+### D-043 (M6): EtherCAT (2026-12-07)
 
 Layout basis: Microchip's LAN9252 routing checklist (RC614955 Rev A), read from the PDF saved in
 Phase 2. The pair rules come from Phase 3: 100 Ω stripline on L3 (ECAT-4), L1 for breakout only,
@@ -3106,6 +3106,26 @@ Phase 2. The pair rules come from Phase 3: 100 Ω stripline on L3 (ECAT-4), L1 f
     OUT_RX 4.088 / 4.080. Largest difference 0.327 mm (TXB), within 0.5 mm.
   - **Not yet checked:** the diff-pair rule's 3 mm maximum uncoupled length. Near the pins and
     the meanders the pairs run apart by design; the batch DRC in M9 will report it.
+- Figure: `docs/figures/p5_m6_cable_side.png`.
+
+### M6 summary (2026-12-07)
+
+- **Done:** the LAN9252's exposed pad, strip and supplies (D-043 (1/n)-(9/n)), the four PHY pairs
+  and their pull-up stubs, and both ports' cable sides with the Bob-Smith network (D-044,
+  D-045). All twelve pairs meet the 0.5 mm match (worst 0.33 mm, TX-B cable side).
+- **Commits:** a6d03ad, 0b42dd5, b57e84a, 18b79e4, 77afed4, 320878a, ea28416, 58fd6e6,
+  3520155, 95062ed (D-044), 28f6beb (rules), 1b9c76a (D-045).
+- **Tools:** `tools/pcb/m6_strip/` (offline planner, task files, dumps; `README.md` there) and
+  `tools/pcb/zone_keepouts.py` (the cable-side keep-outs).
+- **Carried to M7** (signals, not EtherCAT copper):
+  - LINK0 → R411 and LINK1 → R412, the link-LED branches (R411 is re-placed first: it sits
+    north-east, its LED south-east);
+  - LAN_GP3 from its escape via (6.47, 15.65) to RN401-4; ECAT_CS_N from (7.15, 15.65) to the
+    MCU and TP307; OSC_OE from Y401-1's via to R402;
+  - the GND pads of R405, R406 and C423.
+- **For M9:** the diff-pair rule's 3 mm maximum uncoupled length (pull-up stubs and the
+  cable side's pin escapes and meanders run uncoupled by design), and the un-routed-net check
+  for the six nets whose Altium ratsnest went stale in (9/n).
 - Figure: `docs/figures/p5_m6_cable_side.png`.
 
 ### Found while routing the EtherCAT pairs (2026-12-07)

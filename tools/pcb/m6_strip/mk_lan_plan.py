@@ -1,7 +1,11 @@
-"""Make lan_plan.py (the M6 supply model) from stub_plan.py: reads lan_area.csv, adds L5, adds the HV bus
+"""Make lan_plan.py (the M6 planner model) from stub_plan.py:  python mk_lan_plan.py [dump.csv]
+reads the board dump (default lan_area.csv), adds L5, adds the HV bus
 pours from bus_copper.json as obstacles, vias span L1/L3/L5/L6."""
 t = open("stub_plan.py", encoding="utf-8").read()
-t = t.replace("edge_area.csv", "lan_area.csv")
+import re as _re, sys as _sys
+DUMP = _sys.argv[1] if len(_sys.argv) > 1 else "lan_area.csv"   # board dump next to stub_plan.py
+t = _re.sub(r"board_dump_edges_2026-12-07\.csv|edge_area\.csv", DUMP, t)
+assert DUMP in t
 t = t.replace('''    elif r["kind"] == "track" and r["layer"] in ("Top Layer", "Mid Layer 2", "Bottom Layer"):
         L = {"Top Layer": "L1", "Mid Layer 2": "L3", "Bottom Layer": "L6"}[r["layer"]]''',
 '''    elif r["kind"] == "track" and r["layer"] in ("Top Layer", "Mid Layer 2", "Bottom Layer", "Mid Layer 4"):
