@@ -2404,6 +2404,32 @@ Still open:
 - **Checks:** copper DRC clean over the whole top half, every pour one region; all LM5163
   nets and VBUS_FILT closed; connections 467 down to 440.
 
+### D-039 (M5): the +5V trunk (2026-12-07)
+
+- **Source:** C610, the LM5163's output cap. The load is the three gate drivers' VDD, the
+  3.3 V buck's input, the brake driver, R622 (PG5 pull-up), TP605 and the power LED. The LM5163
+  gives at most 0.5 A, so the SUPPLY class's 0.3-0.4 mm is enough.
+- **To U603:** a via in L602's +5V pad, then L3 at y = -1.2 under the crystal, between the
+  VBUS_FILT run (D-038) and U603's GND vias, into a via in C612's +5V pad.
+- **Down through the power stage:**
+  - A via in C610's +5V pad drops to L3. The run goes down x = 24.07, crossing the DC-link
+    row midway between two VBUS vias (0.33 mm from each via's 0.25 mm HV clearance).
+  - Branches go off to R622 and TP605.
+  - At y = -15.55 it changes to L5, 0.3 mm inside the gap between the VBUS L5/L6 pours'
+    edge and R145's PH_W pad.
+- **Along the drivers:**
+  - L5 is free below the VBUS strip, so the bus runs west at y = -16.48. It passes between
+    each phase's switch-node vias (X - 2.35, -15.7) and the driver's SW vias
+    (X - 6.65 / X - 5.75, -17.25), 0.075 mm inside the HV clearance on both sides.
+  - At each driver it drops on the far side of the exposed pad's GND vias. It comes up in a
+    via beside the M3 VDD tie and joins it on L1.
+  - L2 and L4 shield the bus from the switch nodes above it.
+- **Left:**
+  - the brake driver U604 and its caps (M5 brake step);
+  - R626, the power LED's resistor at the top-left rim. It will get a thin run with the
+    LED and signal routing (M7). Any +5V path there now would cross the LAN9252's fan-out.
+- **Checks:** copper DRC clean over the whole lower half; connections 440 down to 434.
+
 ### Open questions from M5
 
 | ID | Question | Recommendation |
