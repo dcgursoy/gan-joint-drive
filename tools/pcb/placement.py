@@ -355,6 +355,9 @@ MANUAL.update({
     # the MCU's pin-36 cap turned round so its +3V3 pad sits over VDD pin 36 and its GND pad
     # over VSS pin 35: the shortest possible loop (M4)
     "C302": (10.8, 11.75, 180, "top"),
+    # R420 kept where Phase 4 put it: its baseline test fails by a hair at every run and the
+    # placer then took any spot that freed up (M5)
+    "R420": (18.6, 29.9, 0, "top"),
 })
 # the parts under each gate driver, one template for all three phases (M3, D-033), x from the
 # FET column X. Fan-out order along the driver's bottom-right corner: VDD (pins 2 and 4, tied
