@@ -2343,6 +2343,26 @@ Still open:
   - connections: 490 down to 476.
 - **Figure:** `docs/figures/p5_floorplan.png` (placement after D-036).
 
+### D-037 (M5): the 3.3 V buck's power loops (2026-12-07)
+
+- TPS62821 datasheet §11.1: input cap close to VIN and PGND, short SW node, VOUT loop closed
+  at COUT. D-029 placed C612 at VIN and L603 at SW. Here they are routed:
+  - **VIN:** 0.3 mm from pin 7 north to C612's +5V pad, through the 0.62 mm between the pin
+    column and C612's GND pad (0.16 mm clearance each side).
+  - **SW:** 0.3 mm from pin 6 east, then diagonally into L603's SW pad, about 1.4 mm. It
+    passes 0.25 mm below C612's GND pad.
+  - **Input loop return:** the SW node lies between C612's GND pad and PGND (pin 5), so the
+    return goes through L2. There is a via in C612's GND pad (filled and capped, D-032) and a
+    via 0.6 mm below pin 5, clear of L603's SW pad (0.25 mm) and C310 (0.22 mm). L2 lies
+    0.092 mm under the VIN path, the same pattern as the LM5163's first input cap (D-029).
+  - **AGND, NC and PGND** are tied on L1 under the body, along the bottom pin row.
+  - **Output:** L603's output pad, C613 and C614 are joined by a 0.6 mm link, which also
+    holds the VOUT sense via (D-036). C613's and C614's GND pads drop into the GND_CAPS band
+    with 0.6 mm stubs. The output loop closes through that band and the band's vias to L2.
+- Still open around U603: the +5V feed to C612 (M5 trunks); EN (PG5), PG (PG3) and C310's
+  NRST (M7).
+- Checks: copper DRC 0 around the buck; SW3 closed; connections 476 down to 467.
+
 ### Open questions from M5
 
 | ID | Question | Recommendation |
