@@ -299,7 +299,45 @@ class Sheet:
         for net, x, y, d in self.labels:
             ops += self.terminate(net, x, y, d)
         ops += [{"op": "add_text", "x": x, "y": y, "text": t} for x, y, t in self.texts]
-        return ops + self.extra_ops
+        ops += self.extra_ops
+        return ops + self.name_wired_nets(ops)
+
+    def name_wired_nets(self, ops):
+        """Net labels for nets joined only by drawn wires ('~NET' on every pin, no label,
+        port or power port on the sheet). Without one Altium auto-names the net
+        (NetQ101_1) and the board's net classes miss it (found at the Phase 4 netlist
+        import: GH_x, GL_x, SW5, BRAKE_SW, ...). The label sits on the longest drawn wire
+        that touches one of the net's pins, at its middle snapped to the 100 mil grid."""
+        named = {n for n, *_ in self.labels}
+        wired = {}
+        for pt in self.parts:
+            for key, net in pt.nets.items():
+                if not net:
+                    continue
+                if net.startswith("~"):
+                    for _, x, y, _ in pt.pin_ends(key):
+                        wired.setdefault(net[1:], set()).add((x, y))
+                else:
+                    named.add(net.lstrip("="))
+        wires = [tuple(map(tuple, o["points"])) for o in ops if o["op"] == "add_wire"]
+        out = []
+        for net, ends in sorted(wired.items()):
+            if net in named:
+                continue
+            segs = [(a, b) for a, b in wires if a in ends or b in ends]
+            if not segs:
+                continue
+            a, b = max(segs, key=lambda s: abs(s[0][0] - s[1][0]) + abs(s[0][1] - s[1][1]))
+            horiz = a[1] == b[1]
+            if horiz:
+                lo, hi = sorted((a[0], b[0]))
+                x, y = min(max(round((lo + hi) / 2 / GRID) * GRID, lo), hi), a[1]
+            else:
+                lo, hi = sorted((a[1], b[1]))
+                x, y = a[0], min(max(round((lo + hi) / 2 / GRID) * GRID, lo), hi)
+            out.append({"op": "add_net_label", "x": x, "y": y, "text": net,
+                        "orientation": 0 if horiz else 1, "justification": 0})
+        return out
 
     def power_group(self, net, d, ends):
         """One power port for pins of the same net side by side on one part.
