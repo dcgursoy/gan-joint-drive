@@ -2751,6 +2751,28 @@ Phase 2. The pair rules come from Phase 3: 100 Ω stripline on L3 (ECAT-4), L1 f
     since a stub's P and N go to different resistors. They are termination branches, not the
     signal path, so expect waivers there.
 
+- **(4/n) VDDCR, the LAN9252's 1.2 V core** (Microchip RC614955: VDDCR pins 6, 24 and 38 go,
+  with heavy traces and multiple vias, to their caps and into a solid plane):
+  - **Plane:** `VDDCR_L3`, a solid pour on L3 under the chip and its caps (x = -6.6 to 6.9,
+    y = 6.7 to 17.3). It sits between the L2 and L4 GND planes, stops 0.5 mm short of the PHY
+    pairs' L3 lanes, and pours as one region around the 36 exposed-pad vias.
+  - **Pins to caps on L1** (0.3 mm):
+    - pin 6 to C407 (470 pF): 1.2 mm;
+    - pin 24 to C414 (10 nF): 0.8 mm;
+    - pin 38 to C415 (10 nF): 2.0 mm.
+  - **Vias:** each cap's VDDCR pad has a filled via into the plane, and so do FB404's input
+    (the bead to VDD12TX) and C406. Each cap's GND pad has a 0.55 mm GND via in the pad.
+  - **C406** (1 µF bulk) had waited in the lower-left pocket since Phase 4. It now sits beside
+    U401's bottom-left corner at (-5.2, 7.45), on the plane, 0.05 mm from C410's courtyard. The
+    placer moved nothing else.
+  - **Routing:** the same rule-aware router and offline checker (`tools/pcb/m6_strip/lan_route.py`).
+    It models the VBUS_FILT bus pours on L5/L6 west of the chip as obstacles, so no LAN copper
+    cuts them.
+  - **Checks:**
+    - Copper DRC over the chip and its caps: no violations.
+    - VDDCR is fully connected.
+    - Connections went from 343 to 332.
+
 ### Found while routing the EtherCAT pairs (2026-12-07)
 
 - **The 49.9 Ω PHY pull-ups sit far from the pairs** (Phase 4 auto-placement; no spot was free

@@ -315,7 +315,9 @@ MANUAL.update({
     "D401": (33.55, -8.15, 0, "top"),
     "D402": (33.95, -6.7, 0, "top"),
     "RN402": (-24.9, -3.0, 0, "top"),
-    "C406": (-21.8, 6.4, 0, "top"),
+    # C406 (VDDCR 1 uF bulk) re-placed in M6 (D-043): beside U401's bottom-left corner, on the
+    # L3 VDDCR plane under the chip; 0.05 mm to C410's courtyard
+    "C406": (-5.2, 7.45, 0, "top"),
     # 3.3 V buck feedback network beside U603's FB pin (D-036, TPS62821 layout guidelines): a
     # column R2 / R1 / Cff west of EN-FB-AGND, every FB3 pad facing the pin; R624's ground ties to
     # C209's GND pad and via. The two parts it displaces swap into the network's old spots below
