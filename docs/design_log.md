@@ -2012,3 +2012,126 @@ Still open:
   - connections: 733 down to 660, with the power loops and phase paths now closed.
 - **Left for later milestones:** each driver's switch-node pins (M3); the VBUS feed from L601,
   the L5 VBUS copper and the brake diode (M5).
+
+### D-033 (M3): gate drive, dead-time and VDD fan-out, Kelvin sense, low-side GND vias (2026-12-07)
+
+- **Phase U first, by hand** (`route_path`, every route checked against the rules as it was
+  added). Then V and W were copied from it at +18 / +36 mm, nets renamed, and checked again.
+- **Gate loops** (EPC2367 gate loop, LMG1210 layout section):
+  - HO → R1x3 → GH → high-side gate pad, and LO → R1x4 → GL → low-side gate pad: 0.3 mm
+    tracks from the driver, 0.4 mm after the gate resistor.
+  - Each FET's Kelvin source (pad 2) returns through its own via just left of the FET, on a
+    0.4 mm track.
+    - High side: down to an L2 switch-node region (`SW_x`, 5.3 × 4.65 mm, a copper region
+      inside the L2 GND pour) under the whole high-side gate loop, then up through two vias
+      into the driver's exposed switch-node pad.
+    - Low side: down to the L2 GND plane, then up through the driver's two exposed-pad GND
+      vias.
+  - So neither gate loop shares copper with the power loop. The gate loops run east-west
+    beside the FETs; the power loop runs north-south through them and closes on L2 under
+    them.
+  - A polygon cutout for the L2 region blocked every pour on L2 in that area, the region's
+    own included. It is a plain copper region instead (M1 note: a cutout keeps all pours out).
+- **Bootstrap:** C1x1 sits centred over HB/SW (pins 12/13), so each pin fans out to its own
+  pad. D1x1 sits above the driver. Its BST side runs on L3, from a via beside pin 17 past
+  switch-node pin 16.
+- **Two rules from phase U** (generated in `rules.py`):
+  - `GJD_W_SWDrive`: switch-node tracks 0.25 / 0.40 mm. They carry only gate-drive return
+    current, and POWER_HC's 0.5 mm minimum does not fit between the driver pins.
+  - `GJD_Clr_drive_pins`: gate-class copper keeps 0.2 mm from the driver's own pads.
+- **Parts under the driver, one template for all three phases** (`placement.py`):
+  - Order of the pins along the driver's bottom-right corner: VDD (pins 2 and 4, with GND
+    pin 3 between them), then DHL (pin 5), then DLH (pin 6). So the template puts the VDD caps
+    left, the DHL resistor in the middle and the DLH resistor right, and nothing crosses:
+    - the two VDD pins are tied by a 0.3 mm track under pin 3, which itself goes up into the
+      exposed pad;
+    - the 100 nF cap sits under the tie, the 4.7 µF under it, with their +5V pads in one
+      column;
+    - both caps' GND goes down one via in the 4.7 µF's GND pad, and both resistors' GND
+      (34.8 kΩ each) down one via between them.
+  - **Why the DLH resistor moved:** it sat between HO and LO, right of the driver, inside the
+    L2 switch-node region. Its GND end could not reach L2 there, and on L1 it was boxed in
+    by HO, LO and the switch-node copper.
+  - **Phase W's amplifier U203** moved 0.65 mm down to make room for the two rows; its
+    decoupling cap C203 follows it.
+- **Incremental placement:** freeing four spots let the placer move 18 unrelated, approved
+  parts.
+  - `placement.py` now keeps every part at its committed spot (`placement_baseline.json`)
+    while that spot still fits. Only the 14 parts moved on purpose change.
+  - New keep-outs cover the gate-drive copper of each phase, and an escape corridor left of
+    each driver for PWM and FAULT_N (M7).
+- **Defect found and fixed (from M2):** phase W's low-side source pad 4 had no GND
+  connection.
+  - W's via field ends left of that pad, at the wire pad J141. The 0.7 mm GND band under the
+    source bars was cut through by the clearance around switch-node pad 3.
+  - Fix: W's band goes down to y = -24.0, under all of W's FET pads.
+  - Found with a connectivity listing, not the clearance check: the pour was legal, just in
+    two pieces.
+- **Kelvin sense pairs:**
+  - The order of the pins is inverted for U and V. The shunt's P pad (switch-node side) is
+    on the left, but the INA241's IN+ (pin 8) is on the right. So the two lines must cross
+    once, on two layers:
+    - N runs on L1, above C616 (U) or R202 (V), down to pin 1;
+    - P drops through a via next to its pad and runs on L3, under N's vertical run, up to
+      pin 8.
+  - Phase W's amplifier sits 9 mm west of its shunt. Both sense pads sit in the output
+    channel, so both lines leave by vias.
+    - They run west on L3 as a pair 0.4 mm apart (N north, P south).
+    - P drops to pin 8 first; N continues past it to pin 1. No crossing is needed.
+  - The sense nets are in their phase's HV domain: 0.15 mm to their own phase copper, and
+    0.25 mm to anything else.
+  - The rule `GJD_DP_Kelvin` (3 mm maximum uncoupled length) fails on all three pairs:
+    U 7.2 mm, V 6.6 mm, W 13.1 mm. **Open question Q-016** below.
+- **Low-side GND vias (C-011):**
+
+  | Phase | M2 | Now |
+  |---|---|---|
+  | U | 15 | 26 |
+  | V | 9 | 22 |
+  | W | 10 | 21 |
+
+  - `power_copper.py` packs them at 0.8 mm (0.5 mm between holes) over the band under the
+    FETs and the field, nearest the source bars' bottom ends first. Each via keeps:
+    - 0.25 mm from the switch-node pads;
+    - a 0.1 mm mask web from the GND pads;
+    - 0.6 mm from the wire pads. The first run put one W via 0.44 mm from J141, and the
+      check caught it.
+  - Phase V's field grew into the free area left of it, down to 0.27 mm from D603's VBUS
+    pad.
+  - Target met: at least 20 per phase. UNVERIFIED as before: the locked-rotor heat run
+    (PWR-4) is the real test.
+- **Smaller fixes:**
+  - The switch-node fan-out track from driver pin 14 sat exactly 0.25 mm from the unused
+    pin 15. That is legal but has no margin, and the copy to V and W fell 0.0002 mm short.
+    It moved 0.025 mm in all three phases.
+  - `power_copper.json` wrote via sizes to 2 decimals in mil: 11.81 mil is 0.29997 mm, under
+    the 0.30 mm minimum of `GJD_Via_Power`. Altium's online DRC flagged 87 vias.
+    - Fixed on the board, and the generator now keeps 3 decimals.
+    - Rule check per via (`ActualCheck`): 176 vias, 0 failures.
+  - `route_path` leaves 0.003 mm jogs where a pad centre is off the waypoint grid. One of
+    them made a 135° (acute) corner. All four jogs between straight tracks are folded into
+    clean corners.
+- **Checks** (all on the reloaded, repoured board):
+  - copper over the whole board (clearance, short circuit, width, hole):
+    - lower half: 735 objects, 0 violations;
+    - upper half: 644 objects, 0 violations;
+  - component clearance: 810 close pairs, 0 violations; rules: 74 generated, 74 on the
+    board, 0 differences;
+  - routing angles: 0 off-angle, 0 acute; 16 right-angle corners, all on low-current
+    gate-drive, bootstrap, VDD and sense routes;
+  - connections: 639 down to 573. Every gate-drive, dead-time, VDD, bootstrap and phase
+    sense net is closed. What remains in the phase cells:
+    - FAULT_N and PWM (M7);
+    - the +5V feed between the drivers and the bus sense pair (M5);
+    - the amplifiers' supply and GND fan-out (M4);
+  - decoupling: median 2.80 mm, 26 caps over 3 mm (M4, Q-015).
+  - Online DRC, other findings: 501 silkscreen overlaps (Phase 6). There are also 44 stale
+    via-style markers left from before the via fix; the per-via rule check above is clean.
+- **Figure:** `docs/figures/p5_m3_gate_drive_and_sense.png` (L1 red, L3 blue, around phase
+  V). The hatched sense tracks are the open Q-016 markers.
+
+### Open question from M3
+
+| ID | Question | Recommendation |
+|---|---|---|
+| Q-016 | **Kelvin pairs against `GJD_DP_Kelvin` (3 mm uncoupled, Phase 3).** The shunt's sense pads are 2.1 mm apart, the INA241's inputs 2.6 mm. For U and V their order is inverted, so the lines cross; W's amplifier is 9 mm away. Each pair spends about 2 mm just fanning in and out, so 3 mm uncoupled cannot be met. Options: (a) keep the routes and raise the limit to 15 mm, keeping width and gap; (b) swap IN+/IN− at the U and V amplifiers (the sign is fixed in firmware), so their pairs no longer cross and can run coupled on L1; (c) move C616 and R202 out of the corridor and route U and V as one crossing (a figure-8, which cancels uniform-field pickup) | (a) for Rev A. The phase current through the shunts changes slowly (motor inductance), and the fast hot-loop current closes on L2, 0.092 mm under L1. Each loop is 5-10 mm². (b) is the cleaner layout, but it changes the approved schematic, so it is your call |

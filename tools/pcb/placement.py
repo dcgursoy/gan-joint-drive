@@ -353,7 +353,7 @@ MANUAL.update({
 # the parts under each gate driver, one template for all three phases (M3, D-033), x from the
 # FET column X. Fan-out order along the driver's bottom-right corner: VDD (pins 2 and 4, tied
 # under GND pin 3, which joins the exposed pad), DHL (pin 5), DLH (pin 6). So the VDD caps sit
-# left (HF 0402 over the 0603 bulk, +5V pads in one column), the DHL resistor in the middle and
+# left (100 nF 0402 over the 4.7 uF 0603, +5V pads in one column), the DHL resistor in the middle and
 # the DLH resistor right, each fanned out without a crossing; GND goes down a via to L2.
 # Two rows below the driver's courtyard (y = -21.1, its pin-1 dot) and above phase W's
 # amplifier U203 (moved down 0.65 mm to y = -25.65 for this); copper right of x = X - 7.95
@@ -361,7 +361,7 @@ MANUAL.update({
 for _n, _X in ((0, -18.0), (2, 0.0), (4, 18.0)):
     MANUAL.update({
         f"C1{_n}3": (_X - 6.75, -21.70, 0, "top"),     # 100 nF HF, VDD
-        f"C1{_n}2": (_X - 6.75, -23.05, 0, "top"),     # 1 uF bulk, VDD
+        f"C1{_n}2": (_X - 6.75, -23.05, 0, "top"),     # 4.7 uF bulk, VDD
         f"R1{_n}1": (_X - 4.80, -22.20, 90, "top"),    # DHL
         f"R1{_n}2": (_X - 3.60, -21.40, 90, "top"),    # DLH
     })
@@ -419,7 +419,8 @@ POWER_KEEPOUTS = [
     # gate-drive zones above each driver: bootstrap diode and the HB/BST routes (M3)
     (-27.5, -15.8, -21.7, -12.2), (-9.5, -15.8, -3.7, -12.2), (8.5, -15.8, 14.3, -12.2),
     (-12.3, -24.3, -8.2, -19.2), (-20.6, -27.6, -16.9, -22.95),     # U: output, GND field
-    (5.7, -24.3, 9.8, -19.2), (-2.6, -25.5, 1.1, -22.95),           # V
+    (5.7, -24.3, 9.8, -19.2), (-2.6, -25.8, 1.1, -22.95),           # V
+    (-4.6, -25.8, -2.6, -23.9),                                     # V's field, left lobe (M3)
     (20.3, -24.65, 24.9, -19.2), (15.35, -27.6, 18.1, -22.95),      # W
     # gate-drive copper of each phase (M3): HO/LO between the driver and the gate resistors,
     # and the VDD/DHL/DLH fan-out under the driver
