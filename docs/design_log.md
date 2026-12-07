@@ -3018,6 +3018,31 @@ Phase 2. The pair rules come from Phase 3: 100 Ω stripline on L3 (ECAT-4), L1 f
 |---|---|---|
 | Q-023 | **The PHY pull-up stubs.** (a) Route them as placed on L3, outside the cable-side zones, with each pair's P and N stubs matched. At 100BASE-TX edge rates (3-5 ns rise, **UNVERIFIED**: my recollection of the IEEE 802.3 TP-PMD figure, not checked) a 24 mm stub is about 0.17 ns long, so it acts as a small lumped load. Check link stability and the transmit waveform at bring-up. (b) Re-place the eight resistors beside the PHY or the transformers first. No 0402 spot is free there today, so other parts would have to move. (c) As (b), but each port's four resistors become one 4-resistor array. This is a schematic and BOM change and still needs a spot | **Answered 2026-12-07: (a)**. Done in D-043 (3/n) |
 
+### Found while planning the cable side (2026-12-07)
+
+- **The cable side cannot be routed as the schematic stands.**
+  - Inside the zones only L1 has copper: L2-L6 are voided, and `GJD_Layers_ECAT_ISO` allows
+    the ISO nets on L1 only. So no two cable-side traces can cross.
+  - Two crossings are forced.
+- **P and N swap at every common-mode choke.**
+  - Each SM453229 transformer has CN above CP on its cable-side edge (pins 7 and 6).
+  - Each SRF2012A choke, as the schematic wires it, has CP on pin 1 above CN on pin 4, on the
+    side that takes the transformer.
+  - Every single-layer path from one to the other arrives with P and N swapped: round the
+    choke's north side, round its south side, or with the choke turned 180°.
+  - The PHYs correct pair polarity only at 10BASE-T (D-043 (2/n)), so the swap must not
+    reach the copper.
+- **TX and RX must cross at J401** (port A).
+  - D-016 fixes the order 1 TX+, 2 TX-, 3 RX+, 4 RX- on both connectors.
+  - J402 (port B) matches its chokes: the TX choke L403 is on the east side, and so are its
+    TX pins.
+  - J401 does not. Its TX choke L401 sits west and its RX choke L402 east, but its TX pins are
+    at the east end, so the TX and RX pairs must cross.
+
+| ID | Question | Recommendation |
+|---|---|---|
+| Q-024 | **The cable side's two crossings.** (a) Two schematic edits, and no copper crossings. First, swap the windings each choke carries: the P line on pins 4-3, the N line on pins 1-2. Both lines still enter on the transformer side, and a choke's two windings are identical, so nothing changes electrically (the SRF2012A winding diagram is to be re-checked: **UNVERIFIED**). Second, give J401 (EtherCAT IN) the mirror pinout of J402: 1 RX+, 2 RX-, 3 TX+, 4 TX-. A straight 1:1 cable from one board's OUT to the next board's IN then joins TX to RX without relying on Auto-MDIX. All eight cable-side pairs then route on L1, as the checklist asks. (b) Keep the schematic. Allow the ISO nets on L6 inside the zones, and cross through vias: four P/N crossings plus one TX/RX crossing for port A, about 12 vias in the voided zones, against the checklist's "component side" rule. (c) Re-place port A's chokes and transformers. The PHY pairs (D-043 (2/n)) are already routed to T401 (TX) and T402 (RX), so this undoes M6's pair routing | (a) |
+
 ### Open questions from M5
 
 | ID | Question | Recommendation |
