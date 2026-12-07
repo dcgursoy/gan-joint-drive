@@ -1008,3 +1008,17 @@ Checked against the compiled netlist:
 | Q-010 | **Input fuse.** No fuse is on the board (68 mm; the 2 s overload draws about 42 A from the bus). OK to require a fuse or breaker in the supply harness, plus a current-limited supply for bring-up (R-1)? | Yes: harness fuse sized by the robot's supply design |
 | Q-004 | (still open) Motor parameters: pole pairs, R, L, Kt, maximum speed | Needed for CTL-2 and dead-time tuning |
 | Q-007 | (still open) Where to push commits: Altium 365 workspace remote, and/or a GitHub mirror for the portfolio? | Phase 2 is committed locally only, as in Phase 1 |
+
+### Phase 2 review outcome (2026-12-06)
+
+The reviewer **approved Phase 2 as proposed**:
+- The schematics, D-017 to D-019 and C-008 stand as drawn. That includes the brake-chopper
+  change to an EPC2367 with a UCC27517A, and the R631/R632 pull-downs.
+- **Q-009 closed:** Rev A has SWD + NRST + UART and no SWO; CTL-3 is amended.
+- **Q-010 closed:** no fuse on the board; a fuse or breaker in the supply harness and a
+  current-limited supply for bring-up (new requirement PRT-8).
+
+Still open:
+- **Q-008:** the maximum supply voltage, which sets the overvoltage trip. If it changes, the fix
+  is one resistor (R214), so it does not block Phase 3.
+- Q-004 (motor parameters) and Q-007 (where commits are pushed).

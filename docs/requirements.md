@@ -64,6 +64,7 @@ your spec (derivation in the design log), **A** = my assumption, waiting for you
 | PRT-4 | Reverse polarity | −60 V on the input indefinitely, no damage, no current | Reversed current-limited supply | U |
 | PRT-5 | Input surge / hot-plug | Hot-plugging a 58 V supply through 1 m of cable keeps the bus peak below 75 V | Hot-plug test, scope on bus | D |
 | PRT-6 | Undervoltage | Bridge disabled below 20 V bus (firmware), plus the gate driver's own UVLO | Supply ramp | A |
+| PRT-8 | Input fuse | No fuse on the board. The supply harness carries a fuse or breaker, and bring-up uses a current-limited supply, because power-up into a shorted DC link holds the input FET in linear mode for about 1.4 ms (risk R-1; added at the Phase 2 review, Q-010) | Harness drawing, bring-up procedure | A |
 | PRT-7 | Overtemperature | Firmware derates from the NTC and shuts down before the GaN devices pass their maximum junction temperature (thresholds set in §5) | Heat run | U |
 
 ### 2.4 Control and timing (CTL)
@@ -72,7 +73,7 @@ your spec (derivation in the design log), **A** = my assumption, waiting for you
 |---|---|---|---|---|
 | CTL-1 | Current loop rate | 20 to 50 kHz (every 5 to 2 PWM periods), CPU load ≤ 60 % at 50 kHz | GPIO timing on scope | U |
 | CTL-2 | Current loop bandwidth | ≥ 2 kHz closed loop (−3 dB) at a 20 kHz loop rate; stretch ≥ 4 kHz at 50 kHz. Motor dependent (see Q-002) | Locked-rotor frequency response | A |
-| CTL-3 | Debug | SWD with SWO and NRST on a footprint-only connector, plus a UART | Programming test | U |
+| CTL-3 | Debug | SWD and NRST on a footprint-only connector (TC2030), plus a UART. No SWO: PB3 is the encoder SCK, the only SPI3 clock pin on the LQFP48 (D-015; amended at the Phase 2 review, Q-009) | Programming test | U |
 | CTL-4 | Status LEDs | Power, MCU status, fault (red), plus EtherCAT RUN and ERR | Visual | U |
 | CTL-5 | Clock | External crystal on the MCU | Schematic | U |
 
