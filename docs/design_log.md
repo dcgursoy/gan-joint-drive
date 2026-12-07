@@ -1903,3 +1903,34 @@ Still open:
   the power-stage copper, so it is drawn together with it.
 - **Check:** after a reload, `check_objects_drc` over the whole board, pour copper included,
   finds 0 violations. `check_rules.py`: 71 generated, 71 on the board, 0 differences.
+
+### D-030: a switch-node strip between the GaN FETs (Phase 4 placement corrected, 2026-12-07)
+
+- **Found while drawing the M2 copper.** EPC2367 Fig. 13 (p10) shows how the pads carry
+  current:
+  - drain current enters the drain bars (pads 3 and 5) at their top ends;
+  - source current leaves the source bars (pads 2 and 4) at their bottom ends.
+  - On L1 that makes a comb. VBUS copper reaches the high-side drain bars from above; the
+    switch-node copper takes the high-side source bars from below and feeds the low-side drain
+    bars from above; GND takes the low-side source bars from below. The loop closes on L2.
+- **The defect:** Phase 4 placed the two FETs courtyard to courtyard, leaving 0.6 mm between
+  the high side's bar ends and the low side's.
+  - The switch-node copper there must keep 0.25 mm (the hot-loop rule) from the VBUS bar ends
+    above it and from the GND bar ends below it.
+  - That leaves at most 0.1 mm for a node that carries the full phase current. The Phase 4
+    check could not see it: placement rules see courtyards, not current paths.
+- **Fix:** each low-side FET (Q102, Q122, Q142) moves 0.55 mm down to y = -20.75 mm.
+  - That gives 1.15 mm between the bar ends and a switch-node strip about 0.65 mm tall,
+    across the full device width, continuing right into the shunt.
+  - Cost: the power loop grows by 0.55 mm in height; it still closes on L2, 0.092 mm under L1.
+- **Knock-on moves:**
+  - each driver and shunt follows the FETs' midpoint (0.275 mm);
+  - the INA241s U201 and U202 move 0.47 mm and 0.28 mm down;
+  - the brake FET Q603 moves 0.28 mm down and 0.13 mm right;
+  - the wire pads J101 and J121 move 0.03 mm;
+  - the script places the small parts again.
+- **A second finding, from the check after the move:** C616 landed 0.558 mm from the phase-U
+  wire pad, under the 0.6 mm exposed-pad rule (D-021).
+  - Touching courtyards guarantee only 0.5 mm between pads.
+  - The placer now keeps 0.1 mm more around the wire pads (`EXTRA` in `placement.py`).
+- **Result:** on the reloaded board, component clearance 0 of 831 close pairs, heights 0, copper on all pads and both GND planes 0 violations; decoupling unchanged (median 2.72 mm, 27 caps over 3 mm, Q-015). Floorplan after the move: `docs/figures/p5_floorplan.png`.

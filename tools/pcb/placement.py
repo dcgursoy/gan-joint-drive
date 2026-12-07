@@ -169,9 +169,18 @@ def homes(fmap, pins):
     return out
 
 
+# Unmasked wire pads need 0.6 mm to any other pad (GJD_Clr_ExposedPads, D-021); two touching
+# courtyards guarantee only 0.25 + 0.25 mm, so the placer keeps 0.1 mm more around them
+# (found 2026-12-07: C616 landed 0.558 mm from J101).
+EXTRA = {"WIRE_PAD_14AWG_PTH_H2.30_D4.00": 0.1}
+
+
 def courtyard(fp):
-    # the footprint's own courtyard (pads, body, pin-1 dot, regions), as drawn on Mechanical 15
-    return F.courtyard_box(fp)
+    # the footprint's own courtyard (pads, body, pin-1 dot, regions), as drawn on Mechanical 15,
+    # plus any extra spacing the placer must keep around that footprint
+    x0, y0, x1, y1 = F.courtyard_box(fp)
+    e = EXTRA.get(fp["footprint"], 0.0)
+    return (x0 - e, y0 - e, x1 + e, y1 + e)
 
 
 def rot_pt(x, y, rot, side="top"):
@@ -212,7 +221,9 @@ def phase_cell(ph, X, first_cap, amp_xy):
     leaving to the right into the shunt; the phase wire pad at the rim."""
     n = {"U": 0, "V": 2, "W": 4}[ph]
     q_h, q_l = f"Q1{n}1", f"Q1{n}2"
-    yh, yl = -15.75, -20.2
+    # 1.2 mm between the FETs: EPC Fig. 13 needs a switch-node strip there (HS source bars
+    # leave at their bottom ends, LS drain bars enter at their top ends; D-030)
+    yh, yl = -15.75, -20.75
     MANUAL[q_h] = (X, yh, 0, "top")
     MANUAL[q_l] = (X, yl, 0, "top")
     # HF loop caps right above the high-side drain, VBUS pad down (rot 270)
@@ -230,14 +241,14 @@ def phase_cell(ph, X, first_cap, amp_xy):
         MANUAL[f"C1{n}{4 + k}"] = (first_cap + 3.32 * k, -8.5, 270, "top")
 
 
-AMP = {"U": (-14.4, -24.2, 0, "top"), "V": (3.6, -24.4, 0, "top"), "W": (16.0, -25.0, 0, "top")}
+AMP = {"U": (-14.4, -24.67, 0, "top"), "V": (3.6, -24.68, 0, "top"), "W": (16.0, -25.0, 0, "top")}
 phase_cell("U", -18.0, -28.22, AMP)    # 18 caps at 3.32 mm pitch, centred: x_k = (k - 8.5) * 3.32
 phase_cell("V", 0.0, -8.30, AMP)
 phase_cell("W", 18.0, 11.62, AMP)
 MANUAL.update({
     # phase wire pads at the rim, under each shunt
-    "J101": (-10.0, -26.6, 0, "top"),
-    "J121": (8.0, -26.6, 0, "top"),
+    "J101": (-9.97, -26.6, 0, "top"),
+    "J121": (8.03, -26.6, 0, "top"),
     "J141": (20.5, -27.0, 0, "top"),
     # encoder on the shaft axis, motor side (MEC-3, MEC-5)
     "U501": (0.0, 0.0, 0, "bottom"),
@@ -309,7 +320,7 @@ MANUAL.update({
     "J604": (-4.5, -32.8, 0, "top"),
     "J605": (1.5, -33.6, 0, "top"),
     "D603": (-3.095, -27.8, 0, "top"),
-    "Q603": (-5.155, -23.02, 0, "top"),
+    "Q603": (-5.025, -23.3, 0, "top"),
 })
 
 
