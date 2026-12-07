@@ -1327,3 +1327,6 @@ Still open:
 - **Q-007:** where commits go, now including the Altium 365 auto-push.
 - **Q-008:** the maximum supply voltage (one resistor, R214).
 - **Q-004:** motor parameters.
+- **Q-007 closed (2026-12-06, at the start of Phase 4):** the Altium 365 workspace receives every
+  phase. Project saves in Altium may sync on their own, and the local Phase 3 commits were pushed
+  so the workspace matches. A GitHub mirror was not requested.
