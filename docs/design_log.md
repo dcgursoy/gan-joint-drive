@@ -3002,6 +3002,34 @@ Phase 2. The pair rules come from Phase 3: 100 Ω stripline on L3 (ECAT-4), L1 f
       annular ring 141, board edge 45, all M9 items) before reaching that rule.
     - Connection count: 249, but it excludes the six nets' open legs.
 
+### D-044 (M6): cable-side pin order, schematic change (Q-024 (a), 2026-12-07)
+
+- **Why:** the cable side has copper on L1 only, and as drawn it needed two crossings there
+  (Q-024).
+- **Choke windings swapped on all four SRF2012A chokes** (L401-L404):
+  - The P line now runs on pins 4-3 and the N line on pins 1-2.
+  - The datasheet (REV. 06/24, p.1, recorded in
+    `docs/part_verification/phase2/SRF2012A-801Y_pins.csv`) shows line 1 as pins 1-2 and line 2
+    as pins 4-3. The polarity dots are on pins 1 and 4, both on the transformer side.
+  - Both lines still enter at a dotted pin on the transformer side, and the two windings are
+    identical, so the choke's common-mode and differential behaviour does not change. This
+    closes Q-024's UNVERIFIED point.
+- **J401 (EtherCAT IN) now has the mirror of J402's pinout:** 1 RX+, 2 RX-, 3 TX+, 4 TX-.
+  This replaces D-016's single order for the IN connector; J402 (OUT) keeps 1 TX+, 2 TX-,
+  3 RX+, 4 RX-.
+  - A straight 1:1 cable from one board's OUT to the next board's IN now joins TX to RX
+    without relying on HP Auto-MDIX.
+  - A cable to a master or test PC needs the matching order (documentation for bring-up).
+- **How it was made:**
+  - In place on `04_EtherCAT.SchDoc`: 20 net labels renamed in one undo step, and J401's
+    description updated. The generator was not re-run (see the Phase 2 caveat on unique IDs).
+  - `tools/schgen/sheet_04_ethercat.py` was updated to match.
+  - The same 20 pad nets were set on the board. The cable side had no copper yet.
+- **Checks:**
+  - ERC: 0 errors (64 warnings, none on these nets).
+  - `preview_eco` before the board edit listed exactly those 20 pin-net changes. Afterwards it
+    lists no differences of the kinds compared.
+
 ### Found while routing the EtherCAT pairs (2026-12-07)
 
 - **The 49.9 Ω PHY pull-ups sit far from the pairs** (Phase 4 auto-placement; no spot was free
@@ -3041,7 +3069,7 @@ Phase 2. The pair rules come from Phase 3: 100 Ω stripline on L3 (ECAT-4), L1 f
 
 | ID | Question | Recommendation |
 |---|---|---|
-| Q-024 | **The cable side's two crossings.** (a) Two schematic edits, and no copper crossings. First, swap the windings each choke carries: the P line on pins 4-3, the N line on pins 1-2. Both lines still enter on the transformer side, and a choke's two windings are identical, so nothing changes electrically (the SRF2012A winding diagram is to be re-checked: **UNVERIFIED**). Second, give J401 (EtherCAT IN) the mirror pinout of J402: 1 RX+, 2 RX-, 3 TX+, 4 TX-. A straight 1:1 cable from one board's OUT to the next board's IN then joins TX to RX without relying on Auto-MDIX. All eight cable-side pairs then route on L1, as the checklist asks. (b) Keep the schematic. Allow the ISO nets on L6 inside the zones, and cross through vias: four P/N crossings plus one TX/RX crossing for port A, about 12 vias in the voided zones, against the checklist's "component side" rule. (c) Re-place port A's chokes and transformers. The PHY pairs (D-043 (2/n)) are already routed to T401 (TX) and T402 (RX), so this undoes M6's pair routing | (a) |
+| Q-024 | **The cable side's two crossings.** (a) Two schematic edits, and no copper crossings. First, swap the windings each choke carries: the P line on pins 4-3, the N line on pins 1-2. Both lines still enter on the transformer side, and a choke's two windings are identical, so nothing changes electrically (the SRF2012A winding diagram is to be re-checked: **UNVERIFIED**). Second, give J401 (EtherCAT IN) the mirror pinout of J402: 1 RX+, 2 RX-, 3 TX+, 4 TX-. A straight 1:1 cable from one board's OUT to the next board's IN then joins TX to RX without relying on Auto-MDIX. All eight cable-side pairs then route on L1, as the checklist asks. (b) Keep the schematic. Allow the ISO nets on L6 inside the zones, and cross through vias: four P/N crossings plus one TX/RX crossing for port A, about 12 vias in the voided zones, against the checklist's "component side" rule. (c) Re-place port A's chokes and transformers. The PHY pairs (D-043 (2/n)) are already routed to T401 (TX) and T402 (RX), so this undoes M6's pair routing | **Answered 2026-12-07: (a)**. Done in D-044 |
 
 ### Open questions from M5
 

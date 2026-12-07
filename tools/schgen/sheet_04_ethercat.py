@@ -165,18 +165,27 @@ def build():
             s.add(Part(f"L{401 + 2 * k + j}", CMC, 17300, yt + 100, 0, "SRF2012A-801Y",
                        {"Manufacturer": "Bourns", "Manufacturer Part Number": "SRF2012A-801Y",
                         "Description": f"Common-mode choke, port {port} {tx}"},
-                       {"1": f"{tx}{port}_CP", "2": f"ECAT_{name}_{tx}+", "4": f"{tx}{port}_CN",
-                        "3": f"ECAT_{name}_{tx}-"}, stub=100))
+                       # P on line 2 (pins 4-3), N on line 1 (pins 1-2): both still enter at a dotted pin
+                       # on the transformer side; this order lets the cable side route on L1 (Q-024, D-044)
+                       {"4": f"{tx}{port}_CP", "3": f"ECAT_{name}_{tx}+", "1": f"{tx}{port}_CN",
+                        "2": f"ECAT_{name}_{tx}-"}, stub=100))
             s.add(vres(f"R{b + 4 + j}", 16400, yt - 700, "75", "RES 75R 1% 0603 (Bob-Smith)",
                        f"{tx}{port}_CT2", f"BS_{port}"))
         s.add(vcap(f"C{425 + 2 * k}", 14500, y0 - 1600, "22nF", "CAP 22nF 50V X7R 0402 (RX centre tap)", rail))
         s.add(vcap(f"C{426 + 2 * k}", 17300, y0 - 3700, "1nF 2kV", "CAP 1nF 2kV X7R 1206 (Bob-Smith)",
                    f"BS_{port}", "CHASSIS"))
+        # IN (J401) is the mirror of OUT (J402), so a straight 1:1 cable joins one board's TX to the next one's RX
+        # without relying on Auto-MDIX, and port A's cable side routes on L1 (Q-024, D-044)
+        if port == "A":
+            pins = {"1": f"ECAT_{name}_RX+", "2": f"ECAT_{name}_RX-", "3": f"ECAT_{name}_TX+", "4": f"ECAT_{name}_TX-"}
+            desc = f"EtherCAT {name}: 1 RX+, 2 RX-, 3 TX+, 4 TX- (mirror of OUT, D-044)"
+        else:
+            pins = {"1": f"ECAT_{name}_TX+", "2": f"ECAT_{name}_TX-", "3": f"ECAT_{name}_RX+", "4": f"ECAT_{name}_RX-"}
+            desc = f"EtherCAT {name}: 1 TX+, 2 TX-, 3 RX+, 4 RX-"
         s.add(Part(f"J{401 + k}", CONN_GH4, 20200, y0 - 1200, 0, "SM04B-GHS-TB",
                    {"Manufacturer": "JST", "Manufacturer Part Number": "SM04B-GHS-TB(LF)(SN)",
-                    "Description": f"EtherCAT {name}: 1 TX+, 2 TX-, 3 RX+, 4 RX-"},
-                   {"1": f"ECAT_{name}_TX+", "2": f"ECAT_{name}_TX-", "3": f"ECAT_{name}_RX+",
-                    "4": f"ECAT_{name}_RX-", "MP1": None, "MP2": None}))
+                    "Description": desc},
+                   dict(pins, MP1=None, MP2=None)))
     s.add(Part("R460", RES, 19400, 6400, 90, "0", {"Description": "RES 0R 1210 (CHASSIS to GND, EMI tuning)"},
                {"2": "CHASSIS", "1": "GND"}, stub=100))
     return s
