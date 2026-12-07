@@ -2135,3 +2135,57 @@ Still open:
 | ID | Question | Recommendation |
 |---|---|---|
 | Q-016 | **Kelvin pairs against `GJD_DP_Kelvin` (3 mm uncoupled, Phase 3).** The shunt's sense pads are 2.1 mm apart, the INA241's inputs 2.6 mm. For U and V their order is inverted, so the lines cross; W's amplifier is 9 mm away. Each pair spends about 2 mm just fanning in and out, so 3 mm uncoupled cannot be met. Options: (a) keep the routes and raise the limit to 15 mm, keeping width and gap; (b) swap IN+/IN− at the U and V amplifiers (the sign is fixed in firmware), so their pairs no longer cross and can run coupled on L1; (c) move C616 and R202 out of the corridor and route U and V as one crossing (a figure-8, which cancels uniform-field pickup) | (a) for Rev A. The phase current through the shunts changes slowly (motor inductance), and the fast hot-loop current closes on L2, 0.092 mm under L1. Each loop is 5-10 mm². (b) is the cleaner layout, but it changes the approved schematic, so it is your call |
+
+### D-034 (M4): decoupling and supply/ground fan-out (2026-12-07)
+
+- **Method, per IC:**
+  - GND pins go straight down to L2, 0.092 mm under L1. Where a pin faces away from free
+    board, the via sits under the package body, between the pin rows. Exposed pads carry two
+    vias.
+  - A supply pin runs into its cap on L1 when the cap sits beside the pin. If not, it drops
+    through a via, and the cap joins it on L3.
+  - Every cap has its own GND via, except where its GND pad sits beside the IC's GND pin and
+    is joined to it directly.
+- **Done:**
+
+  | IC | How |
+  |---|---|
+  | INA241 ×4 (U201-U204) | GND and VS/REF vias under the body. The caps join on L3 (U201-U203 sit between the low-side GND field and the output channel, so no pin side is free on L1); U204's cap sits beside its pins on L1 |
+  | Comparators U205, U206 | Two vias in each exposed pad, GND pins bridged in. +3V3 through a via in the 0.8 mm between the pin column and L601's VBUS pad. Each FAULT_N row is tied and ends in a via (M7) |
+  | STM32 U301 | Each GND pin on its own via under the body. VDD 24/36 run straight into C301/C302, with VSS 23/35 going straight into the same caps' GND pads (C302 turned 180°). VBAT and VDD48 are tied round the corner, with C303/C305 on L3. VDDA/VREF+ go to a +3V3A via under the body |
+  | EEPROM U402 | VDD into C424; both GND pins tied under the body to one via |
+  | Encoder U501 (L6) | VDD/VDD3V3 into the 1 µF C502 with GND pin 13 beside it. The 100 nF C501 joins through the comparators' +3V3 vias, which reach L6 there |
+
+- **Moves:**
+  - C616 (U201's 4.7 µF) moved out of the Kelvin corridor (Q-016), where its +3V3A pad
+    could not be reached;
+  - C302 turned 180°;
+  - ISNS_V_P now comes up through a via above U202.
+- **Found and fixed:**
+  - C617's first GND via sat 0.17 mm hole to hole from a low-side field via. The rule asks
+    for 0.254 mm.
+  - U205's first +3V3 via landed on C501's GND pad on the motor side. Through vias within
+    5.5 mm of the centre pass the encoder pocket, so they must clear its pads (U501, C501,
+    C502).
+- **Q-015, caps still over 3 mm** (pad to home pin, on the placement), each with its reason:
+
+  | Caps | Distance | Why, and where it is resolved |
+  |---|---|---|
+  | LAN9252: C416-C421, C406, C408, C404, C423 | 3.2-8.2 mm | The top-row supply pins (51, 56, 58, 59, 64) alternate with both ports' TX/RX pins in the 1.3 mm strip to the transformers. The caps, the PHY pairs and the LINK straps R409/R410 that block that strip are one layout: **M6** |
+  | STM32 VDDA/VREF+: C306-C309 | 4.0-5.7 mm | The LM5163's 47 µH inductor L602 sits 0.25 mm right of pins 19-24 (risk R-18). The pins reach their caps through a via under the body and the +3V3A trunk: **M5** |
+  | STM32 VBAT/VDD48 C305, C303; bulk C304 | 6.3, 3.4, 4.7 mm | No room on L1 between the pin column and the comparators' caps. They join on L3 (corner tie, one via). VBAT draws microamps |
+  | Reset filters C310 (NRST), C423 (ECAT_RST_N) | 6.4, 3.2 mm | Filter caps, not supply decoupling: **M7** (resets) |
+  | Comparator inputs C211, C212, C213, C215; U205's C209 | 3.2-4.6 mm | U205/U206 are boxed in by L601's VBUS pad, the STM32 and each other. The threshold nets are DC; C209 joins on L3 |
+  | Brake driver U604: C620, C621 | 4.3, 5.8 mm | Its VDD pin faces the brake wire pad J605. **M5**: turn U604 180° and move its pull-down R631 (brake chopper is a DNP option, D-018) |
+  | Encoder C501 | 4.4 mm | The motor-side pocket is 5.5 mm in radius, and bottom parts stay at rotation 0 (R-15). The 1 µF C502 sits at the supply pins |
+
+- **New risk R-18:** the LM5163 buck's inductor L602 sits beside the STM32's analog supply
+  pins (VREF+, VDDA).
+  - Mitigation in Rev A:
+    - +3V3A reaches the caps under L2's cover;
+    - VSSA (pin 19) has its own via;
+    - the ADC noise floor is measured at bring-up (Phase 6 plan).
+  - Rev B: move L602 away from the MCU's right side.
+- **Checks** (reloaded, repoured):
+  - copper over the whole board: 1,587 objects, 0 violations;
+  - connections: 573 down to 499.
