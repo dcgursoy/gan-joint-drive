@@ -257,6 +257,27 @@ MANUAL.update({
     # its bootstrap cap centred between the driver's HB (12) and SW (13) pins, so each pin fans
     # out to its own pad (the 0402's 0.85 mm pad pitch against the 0.5 mm pin pitch)
     "C101": (-23.95, -15.2, 0, "top"),
+    # V and W gate-driver support parts on one template (M3): bootstrap cap centred over the
+    # driver's HB/SW pins, bootstrap diode above the driver (BST runs on L3 from pin 17), VDD caps
+    # under the VDD pins (0402 HF centred, 0603 bulk beside it), DLH resistor right of the driver
+    "C121": (-5.95, -15.2, 0, "top"), "D121": (-7.6, -13.2, 180, "top"),
+    "C123": (-6.2, -21.75, 0, "top"), "C122": (-3.98, -21.95, 0, "top"),
+    "R122": (-3.55, -17.05, 90, "top"), "R121": (-5.15, -23.4, 0, "top"),
+    "C141": (12.05, -15.2, 0, "top"), "D141": (10.4, -13.2, 180, "top"),
+    "C143": (11.8, -21.75, 0, "top"), "C142": (14.02, -21.95, 0, "top"),
+    "R142": (14.45, -17.05, 90, "top"),
+    # parts already routed (M2, M3) stay where their copper is: the gate resistors beside each
+    # FET's gate pad, the phase and VBUS test pads, the bus divider top resistor
+    "R103": (-21.150, -14.100, 90, "top"),
+    "R104": (-21.150, -19.100, 90, "top"),
+    "R123": (-3.150, -14.100, 90, "top"),
+    "R124": (-3.150, -19.100, 90, "top"),
+    "R143": (14.850, -14.100, 90, "top"),
+    "R144": (14.850, -19.100, 90, "top"),
+    "TP121": (7.350, -29.800, 0, "top"),
+    "TP141": (23.700, -26.500, 0, "top"),
+    "TP601": (-10.900, -11.750, 0, "top"),
+    "R217": (-14.800, -14.050, 90, "top"),
     "J121": (8.03, -26.6, 0, "top"),
     "J141": (20.5, -27.0, 0, "top"),
     # encoder on the shaft axis, motor side (MEC-3, MEC-5)
@@ -329,7 +350,9 @@ MANUAL.update({
     "J604": (-4.5, -32.8, 0, "top"),
     "J605": (1.5, -33.6, 0, "top"),
     "D603": (-3.095, -27.8, 0, "top"),
-    "Q603": (-5.025, -23.3, 0, "top"),
+    # brake-chopper FET (DNP option, D-018) beside its own diode and the brake-resistor pad, rotated
+    # 90 degrees; it sat under the V-phase driver, where that driver's VDD caps belong (M3)
+    "Q603": (3.375, -28.63, 90, "top"),
 })
 
 
@@ -382,6 +405,8 @@ def round_radius(fp):
 # source bars (C-011 asks about one 0.3 mm via per amp). Hand-placed parts are not held to
 # these (the wire pads and amplifiers border them by design).
 POWER_KEEPOUTS = [
+    # gate-drive zones above each driver: bootstrap diode and the HB/BST routes (M3)
+    (-27.5, -15.8, -21.7, -12.2), (-9.5, -15.8, -3.7, -12.2), (8.5, -15.8, 14.3, -12.2),
     (-12.3, -24.3, -8.2, -19.2), (-20.6, -27.6, -16.9, -22.95),     # U: output, GND field
     (5.7, -24.3, 9.8, -19.2), (-2.6, -25.5, 1.1, -22.95),           # V
     (20.3, -24.65, 24.9, -19.2), (15.35, -27.6, 18.1, -22.95),      # W
