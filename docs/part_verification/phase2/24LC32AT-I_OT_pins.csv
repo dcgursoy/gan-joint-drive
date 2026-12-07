@@ -1,0 +1,7 @@
+pin,name,type,active_low,strap,description,source
+1,SCL,input (serial clock),-,-,I2C clock <- LAN9252 EESCL (pin 43). Pull-up to 3.3 V.,"Microchip DS20001713P (24AA32A/24LC32A, Rev P 2023) p.1 'Package Types'; p.5 Table 2-1 and Sec 2.1-2.4; p.7 Sec 5.0"
+2,VSS,power,-,-,Ground.,"Microchip DS20001713P (24AA32A/24LC32A, Rev P 2023) p.1 'Package Types'; p.5 Table 2-1 and Sec 2.1-2.4; p.7 Sec 5.0"
+3,SDA,bidirectional open-drain,-,-,"I2C data <-> LAN9252 EESDA (pin 42). Needs pull-up (DS: typ. 10 kohm @100 kHz, 2 kohm @400 kHz).","Microchip DS20001713P (24AA32A/24LC32A, Rev P 2023) p.1 'Package Types'; p.5 Table 2-1 and Sec 2.1-2.4; p.7 Sec 5.0"
+4,VCC,power,-,-,Supply 2.5-5.5 V (24LC32A); use 3.3 V. Decouple 0.1 uF (EVB-SPI C28; value not stated in DS20001713P).,"Microchip DS20001713P (24AA32A/24LC32A, Rev P 2023) p.1 'Package Types'; p.5 Table 2-1 and Sec 2.1-2.4; p.7 Sec 5.0; EVB-LAN9252-SPI RevA0 sheet 3"
+5,WP,input,N (high = protect),-,Write-protect: must be tied to VSS or VCC. Tie to VSS so the EtherCAT master can write the SII EEPROM.,"Microchip DS20001713P (24AA32A/24LC32A, Rev P 2023) p.1 'Package Types'; p.5 Table 2-1 and Sec 2.1-2.4; p.7 Sec 5.0"
+-,(A0-A2),not present,-,-,SOT-23 has no address pins (not connected internally); chip-select bits must be 0 -> control byte 1010 000 R/W = 0xA0 write / 0xA1 read (7-bit address 0x50). Only one SOT-23 device per bus.,"Microchip DS20001713P (24AA32A/24LC32A, Rev P 2023) p.1 'Package Types'; p.5 Table 2-1 and Sec 2.1-2.4; p.7 Sec 5.0"

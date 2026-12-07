@@ -1,0 +1,18 @@
+[
+ {
+  "ref": "Y301",
+  "param": "Designator",
+  "x": 2700,
+  "y": 9570,
+  "orient": 0,
+  "just": 0
+ },
+ {
+  "ref": "Y301",
+  "param": "Comment",
+  "x": 2700,
+  "y": 9480,
+  "orient": 0,
+  "just": 0
+ }
+]

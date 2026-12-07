@@ -1,0 +1,34 @@
+[
+ {
+  "ref": "TP201",
+  "param": "Designator",
+  "x": 4570,
+  "y": 14880,
+  "orient": 0,
+  "just": 0
+ },
+ {
+  "ref": "TP202",
+  "param": "Designator",
+  "x": 9370,
+  "y": 14880,
+  "orient": 0,
+  "just": 0
+ },
+ {
+  "ref": "TP203",
+  "param": "Designator",
+  "x": 14170,
+  "y": 14880,
+  "orient": 0,
+  "just": 0
+ },
+ {
+  "ref": "TP204",
+  "param": "Designator",
+  "x": 18970,
+  "y": 14880,
+  "orient": 0,
+  "just": 0
+ }
+]

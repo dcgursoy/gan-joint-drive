@@ -1,0 +1,122 @@
+[
+ {
+  "ref": "D101",
+  "param": "Designator",
+  "x": 3940,
+  "y": 14045,
+  "orient": 0,
+  "just": 5
+ },
+ {
+  "ref": "D101",
+  "param": "Comment",
+  "x": 3940,
+  "y": 13955,
+  "orient": 0,
+  "just": 5
+ },
+ {
+  "ref": "TP101",
+  "param": "Designator",
+  "x": 3270,
+  "y": 11380,
+  "orient": 0,
+  "just": 0
+ },
+ {
+  "ref": "R105",
+  "param": "Designator",
+  "x": 2100,
+  "y": 11135,
+  "orient": 0,
+  "just": 0
+ },
+ {
+  "ref": "R105",
+  "param": "Comment",
+  "x": 2100,
+  "y": 11045,
+  "orient": 0,
+  "just": 0
+ },
+ {
+  "ref": "D121",
+  "param": "Designator",
+  "x": 10840,
+  "y": 14045,
+  "orient": 0,
+  "just": 5
+ },
+ {
+  "ref": "D121",
+  "param": "Comment",
+  "x": 10840,
+  "y": 13955,
+  "orient": 0,
+  "just": 5
+ },
+ {
+  "ref": "TP121",
+  "param": "Designator",
+  "x": 10170,
+  "y": 11380,
+  "orient": 0,
+  "just": 0
+ },
+ {
+  "ref": "R125",
+  "param": "Designator",
+  "x": 9000,
+  "y": 11135,
+  "orient": 0,
+  "just": 0
+ },
+ {
+  "ref": "R125",
+  "param": "Comment",
+  "x": 9000,
+  "y": 11045,
+  "orient": 0,
+  "just": 0
+ },
+ {
+  "ref": "D141",
+  "param": "Designator",
+  "x": 17740,
+  "y": 14045,
+  "orient": 0,
+  "just": 5
+ },
+ {
+  "ref": "D141",
+  "param": "Comment",
+  "x": 17740,
+  "y": 13955,
+  "orient": 0,
+  "just": 5
+ },
+ {
+  "ref": "TP141",
+  "param": "Designator",
+  "x": 17070,
+  "y": 11380,
+  "orient": 0,
+  "just": 0
+ },
+ {
+  "ref": "R145",
+  "param": "Designator",
+  "x": 15900,
+  "y": 11135,
+  "orient": 0,
+  "just": 0
+ },
+ {
+  "ref": "R145",
+  "param": "Comment",
+  "x": 15900,
+  "y": 11045,
+  "orient": 0,
+  "just": 0
+ }
+]

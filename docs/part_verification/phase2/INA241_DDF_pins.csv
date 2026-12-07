@@ -1,0 +1,9 @@
+pin,name,type,active_low,description,source
+1,IN-,Input,no,"Current-sense amplifier negative input. High-side: connect to load side of sense resistor. Low-side: connect to ground side of sense resistor.","TI SBOSA30D (Rev D, Dec 2024) p.2 Fig 5-1 (DDF top view) + Table 5-1"
+2,GND,Power,no,"Ground. (TI pin type: Ground)","TI SBOSA30D p.2 Fig 5-1 + Table 5-1"
+3,REF2,Input,no,"Reference 2 voltage. Connect to a potential from 0 V to VS; see datasheet section 7.4 'Adjusting the Output With the Reference Pins'. Abs max GND-0.3 V to VS+0.3 V.","TI SBOSA30D p.2 Fig 5-1; p.3 Table 5-1 (cont.); p.4 Sec 6.1"
+4,NC,Power,no,"Reserved. Connect to ground. (TI pin type: Ground; layout example Fig 8-3 shows a via to the ground plane.) Abs max GND-0.3 V to VS+0.3 V.","TI SBOSA30D p.2 Fig 5-1 + Table 5-1; p.4 Sec 6.1; p.25 Fig 8-3"
+5,OUT,Output,no,"Output voltage. Max capacitive load 1 nF with no isolation resistor (no sustained oscillations).","TI SBOSA30D p.2 Fig 5-1 + Table 5-1; p.6 Table 6.5"
+6,VS,Power,no,"Power supply, 2.7 V to 20 V. Bypass with 0.1 uF placed as close to the supply and ground pins as possible.","TI SBOSA30D p.2 Fig 5-1; p.3 Table 5-1 (cont.); p.24 Sec 8.3.1"
+7,REF1,Input,no,"Reference 1 voltage. Connect to a potential from 0 V to VS; see datasheet section 7.4. Abs max GND-0.3 V to VS+0.3 V.","TI SBOSA30D p.2 Fig 5-1; p.3 Table 5-1 (cont.); p.4 Sec 6.1"
+8,IN+,Input,no,"Current-sense amplifier positive input. High-side: connect to bus-voltage side of sense resistor. Low-side: connect to load side of sense resistor.","TI SBOSA30D p.2 Fig 5-1 + Table 5-1"

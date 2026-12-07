@@ -611,3 +611,400 @@ The reviewer **approved Phase 1 as proposed**. That makes these decisions final:
 - A-004 and A-009 (housing 60 °C, height limits) are accepted as working assumptions.
 
 Still open: Q-004 (motor parameters) and Q-007 (where commits are pushed).
+
+---
+
+## Phase 2: schematics (started 2026-12-06)
+
+### How the schematics are produced (method)
+
+- **Verified pin data first.** Every IC and pinned module was re-verified pin by pin against its
+  datasheet by five verification passes, one per block. The pin tables, with document, revision,
+  page and table, are in `docs/part_verification/phase2/` (`*_pins.csv` plus reports P1 to P4).
+- **Schematic as code.** `tools/schgen/` holds the design: every part, value, pin and net, in
+  one reviewable Python file per sheet (`sheet_01_power.py` ... `sheet_06_power_protection.py`,
+  `sheet_00_top.py`).
+  - `build_symbols.py` writes the library symbols.
+  - `regen.py` stages a sheet.
+  - `apply_jobs.pas` (run inside Altium through the MCP) clears the sheet's drawing and redraws
+    it as one undo step.
+  - The Altium files remain the deliverable; the generator makes them reproducible and
+    reviewable as a diff.
+- **Drafting conventions** (checked with `check_schematic`):
+  - power paths and local nodes are drawn as wires: the half bridges, DC-link banks, dividers,
+    filters, the input protection chain and the buck output stages (`~NET` pins in the
+    generator, joined by `Sheet.wire`, `Sheet.tap` and `Sheet.vchain`);
+  - pins on dense IC edges get a short stub and a net label;
+  - rails and ground end in global power ports;
+  - signals leaving the sheet end in a port. **Altium does not join a port to a net label of
+    the same name on its sheet** (found by ERC, D-019). A signal used more than once on a sheet
+    therefore has its port on a wire that also carries the net label, either in a port column
+    in free space or in line with a label;
+  - neighbouring pins on the same rail share one power port through a short bus with junctions;
+  - two-pin parts that join directly are drawn touching (`=NET` in the generator);
+  - each sheet carries a numbered NOTES block with the values a reviewer needs.
+- **Verification of every redraw, independent of the drawing:**
+  - `core.check_wiring` unions wires, pins, labels and ports before anything is drawn and
+    reports shorts, opens and port/label splits;
+  - after drawing, Altium's compiled (flattened) netlist is dumped and compared pin by pin with
+    the generator's netlist (`compare_netlist.py`; stacked pins accounted for);
+  - then ERC, `check_hierarchy` and `check_schematic`.
+- **Part text.** Designator and comment positions that collide are fixed from
+  `check_schematic`'s collision-free suggestions, stored in `tools/schgen/textfix/*.json` so a
+  redraw keeps them.
+- **Caveat for Phase 4.** A redraw re-places every component with new unique IDs. Once the PCB
+  exists, schematic edits are made in place (or the PCB is re-linked by designator); the
+  generator is not re-run blindly.
+- **Project library.** `GaN_Joint_Drive.SchLib` holds 30 symbols in the style of the reviewer's
+  existing library: 200 mil IC pins, 100 mil grid, Times New Roman 10.
+  - Supply pins sit at the top of the left edge and ground-tied pins at the bottom, so shared
+    power ports always land in free space.
+  - Pin numbers and names are the datasheet's.
+  - Where a manufacturer gives no terminal numbers (Vishay WSK1216 shunt), the project defines
+    them, and the Phase 4 footprint will match: 1/2 force, 3/4 sense.
+
+### D-014: LMG1210 in PWM mode (hardware dead time, hardware enable)
+
+The verification found that in independent-input mode the LMG1210's pin 18 is HI, not an
+enable. With HI = LI = 1 both FETs turn on (SNOSD12D Table 1, p.15), so the MCU's dead time would
+be the only shoot-through protection.
+
+**PWM mode** gives three things:
+- an **EN pin**: EN = 0 forces HO = LO = 0;
+- **dead time set in hardware** by RDHL/RDLH: one input per phase, so shoot-through is
+  impossible by construction;
+- **one PWM pin per phase** instead of two, which relieves the 38-pin I/O budget.
+
+Dead time: Rext = 900/t_dt − 25 kΩ (Eq. 4). **34.8 kΩ gives 15.05 ns** on both edges, the
+value used in the C-003 loss model. It gets tuned on the double-pulse test.
+
+The cost is that a phase can't sit with only one FET on except at 0 or 100 % duty; FOC doesn't
+need that. The mode is sampled at power-up (§7.4), so the straps are resistors to VSS and are
+never driven by the MCU.
+
+**Enable / fault net (FAULT_N)** is wired to:
+- the EN pins of all three LMG1210s;
+- eight open-drain comparator outputs;
+- the MCU's fault input (PB10 = HRTIM_FLT3 and TIM1_BKIN);
+- DRV_EN, the MCU's enable output, through 3.3 kΩ.
+
+How it behaves:
+- **Default off.** A 100 kΩ pull-down keeps the drivers off while the MCU is in reset or
+  unprogrammed.
+- **High level.** The LMG1210 input threshold is 2.45 V max (Eq. table p.6); its internal
+  pull-downs are 100–300 kΩ. The net's high level is about 2.9 V.
+- **Comparator sink current.** At most 1 mA, which is within the TLV9024 pull-up guidance of
+  100 µA to 1 mA (SNOSDA3H §6.4.1.1).
+- **Two independent hardware paths** shut the bridge off with no firmware in the loop:
+  - comparator → EN;
+  - comparator → timer break.
+
+### C-006: thresholds and analog scaling
+
+Phase overcurrent window, shared by all three phases (sense gain 10 mV/A, C-005):
+
+| Threshold | Divider | Level | Current |
+|---|---|---|---|
+| TH_HI | 7.5k / 10k / 7.5k from +3V3A | 2.31 V | +66 A |
+| TH_LO | same divider | 0.99 V | −66 A |
+
+Both thresholds are ratiometric with the INA241 zero (REF1 to VS, REF2 to GND, VS = +3V3A).
+0.1 % resistors.
+
+| Threshold | Divider | Level | Trip point |
+|---|---|---|---|
+| Bus overcurrent | 10k / 20k | 2.20 V | +55 A |
+| Bus overvoltage | 2.49k / 7.5k | 2.478 V | 57.1 V |
+
+- **Bus divider:** 2 × 49.9 kΩ (0805, 150 V each, in series: 0603 is only rated 75 V) over
+  4.53 kΩ, ratio 0.04342, 75 V full scale. 1 nF on the divider gives a 4.3 µs time constant.
+- **Comparator hysteresis:** none. The TLV9024 has none internally, and feedback through the
+  shared wired-OR node would couple all eight channels. A trip shuts the bridge off, so the
+  current only falls afterwards; there is nothing to chatter.
+- **Amplifier output:** 150 Ω isolation into 2.2 nF C0G, about 480 kHz. The INA241 drives at
+  most 1 nF directly (SBOSA30D p.6). No series resistors at its inputs: the datasheet gives no
+  guidance, and the gain error rises quickly with input resistance.
+- **Board NTC:** Murata NCU15XH103F60RC, 10 kΩ, from Murata's R-T table. The pull-up is chosen
+  for sensitivity where the overtemperature trip matters (80 to 110 °C):
+
+  | Temperature | NTC resistance | V_ADC, 10 kΩ pull-up | V_ADC, 4.7 kΩ pull-up |
+  |---|---|---|---|
+  | 25 °C | 10.00 kΩ | 1.65 V | 2.24 V |
+  | 60 °C | 3.014 kΩ | 0.76 V | 1.29 V |
+  | 80 °C | 1.669 kΩ | 0.47 V | 0.86 V |
+  | 100 °C | 0.974 kΩ | 0.29 V | 0.57 V |
+  | 125 °C | 0.531 kΩ | 0.17 V | 0.34 V |
+
+  - With 10 kΩ: about 9 mV/°C between 80 and 100 °C.
+  - **With 4.7 kΩ (chosen): about 15 mV/°C**, about 0.05 °C per LSB.
+  - Self-heating is at most about 0.5 mW, around 0.5 °C for an 0402 NTC (dissipation constant
+    about 1 mW/°C, typical; UNVERIFIED for this part). That fits SNS-8's ±3 °C.
+  - The motor-winding input uses the same 4.7 kΩ pull-up for a 10 kΩ NTC. A PT1000 or KTY84
+    needs a different pull-up, fitted to suit.
+
+### C-007: gate-drive values
+
+- **Bootstrap capacitor 0.47 µF**, X7R, 16 V or higher, from LMG1210 Eq. 7:
+  - (0.5 nC + Q_rr + Q_gH + I_HB·t_on) / ΔV;
+  - with I_HB = 4.5 mA max and a 10 µs on-time this needs ≥ 0.56 µF in the worst case and
+    0.12 µF typical;
+  - 0.47 µF matches TI's EVM.
+  - It refreshes only while LO is on. The firmware keeps the duty below 100 % and waits
+    ≥ 2.5 ms after enable (5τ of the internal 1 kΩ start-up path).
+- **VDD capacitance:** 4.7 µF + 100 nF per driver, at least 5× C_BST (§8.2.2.1). VIN is tied
+  to VDD and the LDO is bypassed (§7.3.2).
+- **Bootstrap diode:** BAT46WJ, 100 V Schottky, the diode on TI's LMG1210 EVM BOM. Digi-Key has
+  0 (Nov 2027); LCSC has 43,540. In-stock alternate: Diotec BAT46WS.
+- **Gate resistors:** 0 Ω in 0402 footprints, as on TI's EVM.
+  - A plain series resistor slows turn-off as much as turn-on. With EPC2367 C_rss ≈ 8 pF at
+    50 V/ns, 2.2 Ω would let the gate rise to about 1.1 V, above the 0.8 V minimum threshold.
+  - Start at 0 Ω; raise it only together with a turn-off diode, on the bench.
+
+### D-015: STM32G474CET6 pin plan (37 of 38 I/Os)
+
+| Function | Pin(s) | Why there |
+|---|---|---|
+| PWM_U/V/W | PA8, PA9, PA10 | HRTIM CHA1/CHA2/CHB1 *and* TIM1_CH1/2/3: firmware can use either timer |
+| BRAKE_PWM | PA11 | HRTIM CHB2 / TIM1_CH4 |
+| FAULT_N in | PB10 | HRTIM_FLT3 and TIM1_BKIN on the same pin |
+| DRV_EN | PA12 | GPIO, through 3.3 kΩ to FAULT_N |
+| ADC_IU / IV / IW | PA0 / PA1 / PB1 | ADC1 / ADC2 / ADC3, all fast channels, sampled at the same instant |
+| ADC_IBUS / VBUS | PB12 / PA3 | ADC4_IN3 / ADC1_IN4, fast channels |
+| ADC_NTC_BRD / MOT | PB0 / PB2 | slow channels are fine for temperature |
+| ECAT SPI1 | PA5 SCK, PA6 MISO, PA7 MOSI, PA4 CS | SPI1 at up to 42.5 MHz (LAN9252 FASTREAD runs to 80 MHz) |
+| ECAT IRQ / SYNC0 / SYNC1 / RST | PB13 / PB7 / PB6 / PB14 | SYNC0 and SYNC1 on HRTIM_EEV3 / EEV4, so the PWM can lock to EtherCAT distributed clocks in hardware |
+| ENC SPI3 | PB3 SCK, PB4 MISO, PB5 MOSI, PA15 CS | SPI3 at 170/32 = 5.3 MHz (AS5047U limit 10 MHz) |
+| SWD | PA13, PA14 | SWO not used: PB3 is the encoder SCK |
+| UART | PB9 TX, PB11 RX | USART3 |
+| LEDs | PC13, PC14, PC15 | Sink-only pins (≤ 3 mA, DS note 2); LEDs active low at ≈ 1.2 mA |
+| BOOT0 | PB8 | 10 kΩ pull-down, plus a test pad |
+| Spare | PA2, PB15 | Test pads (PA2 = ADC1_IN3 fast; PB15 = ADC4_IN5 / HRTIM CHD2) |
+
+Firmware note: set PWR_CR3.UCPD1_DBDIS at boot. PWM activity on PA9/PA10 otherwise enables
+5.1 kΩ dead-battery pull-downs on PB6/PB4.
+
+### D-016: EtherCAT sheet choices not taken from a source
+
+- **Unused GPIO pins.** The 13 LAN9252 GPIO inputs without internal pull-ups, plus the unused
+  pin 25, get 10 kΩ pull-down arrays (4 × Yageo YC124). No Microchip document gives a rule
+  (P4 report §1.8). Pins with internal strap pull-ups (15, 16, 29) and SIO2/SIO3 are left
+  open.
+- **SYNC pull-downs.** 10 kΩ on SYNC0 and SYNC1: both stay high-Z until the EEPROM loads.
+- **EMC line caps omitted.** The checklist calls the four "<22 pF" caps per port optional (DNP
+  on the Microchip EVB); left out for board area.
+- **Chassis.** A CHASSIS net carries the Bob-Smith 1 nF 2 kV caps, tied to GND through a 1210
+  0 Ω for EMI tuning (checklist p.25).
+- **Connector pin order.** 1 TX+, 2 TX−, 3 RX+, 4 RX− on the JST GH. No common robotics standard
+  exists; HP Auto-MDIX is on by default.
+- **Clock.** SiTime SiT1602BI 25 MHz oscillator (±20 ppm including first-year aging) into OSCI,
+  with OSCO open. No in-stock crystal rated ≥ 300 µW drive was found.
+  - Margin to watch: the oscillator's V_OL is specified at 10 % of VDD. Keep +3V3 ≤ 3.5 V.
+
+### D-017: sheet 06 as drawn (power entry, protection, supplies, temperature inputs)
+
+Pin tables and values: `docs/part_verification/phase2/P5_power_protection.md` and the
+`LM5163`, `TPS62821`, `TPS48000`, `ISC022N10NM6` pin CSVs.
+
+**Power path, as drawn:**
+
+| Stage | Parts | Role |
+|---|---|---|
+| Input pads | J601 VIN+, J602 VIN− | Plated holes for AWG14 (D-013) |
+| Surge clamp | D601 SMDJ60CA | Bidirectional, at the pads, ahead of the switch (D-012) |
+| Switch | Q601, Q602 ISC022N10NM6, back to back, common source SRC_PROT | Reverse polarity, inrush, short circuit; conducts both ways when on, so regen returns to the battery |
+| Bus shunt | R613 1 mΩ 4-terminal (VBUS_IN → VBUS_FILT) | Kelvin S1/S2 to the bus amplifier on sheet 02 |
+| Bulk and LM5163 input | C606 22 µF hybrid on VBUS_FILT | Damping (C-002) |
+| Filter | L601 0.47 µH (VBUS_FILT → VBUS) | Keeps the bulk cap from taking the DC-link ripple (C-002) |
+
+**U601 TPS48000-Q1** is connected as TI's "Smart High Side Driver for DC-DC" (SLUSEZ1B p.1 and
+Fig. 7-12, not Fig. 7-7, which disagrees):
+- PD goes straight to the gate node GATE_PROT; R611/R612 (0 Ω) reach each gate.
+- PU goes through R609 100 kΩ; R610 10 Ω + C605 8.2 nF to GND set the inrush slew.
+- BST–SRC C603 330 nF; SRC C604 22 nF (datasheet minimum); VS through R601 100 Ω + C601 100 nF.
+
+Decisions in this sheet:
+- **Short-circuit sensing on Q601's VDS**, not on the bus shunt:
+  - CS+ goes to VIN_RAW, CS− to SRC_PROT, and CS_SEL to GND.
+  - The shunt sits after Q602, so both CS pins would sit near 0 V while VS is at 48 V. That
+    operating point is not specified (UNVERIFIED).
+  - The shunt serves the bus amplifier and the firmware overload limit.
+- **One ladder for EN/UVLO and OV; INP gets its own divider.** The switch closes by itself
+  above 8 V, because the MCU is powered through the switch and could not be the one to close
+  it. SCP_TEST is tied to GND: a run-time test would drop the MCU's own supply.
+- **FLT and FLT_GD go to test pads only** (TP603, TP604), with 10 kΩ pull-ups to +3V3.
+  - The MCU has no free I/O (D-015).
+  - More to the point, it is powered through this switch. Any fault that opens the switch
+    collapses the MCU's supply within milliseconds, so the MCU could not log it.
+  - The pads serve bring-up.
+- **Rail sequencing.** LM5163 PGOOD (100 kΩ to +5V) drives the TPS62821 EN, so the 3.3 V rail
+  starts only after 5 V is in regulation. The TPS62821 PG (100 kΩ to +3V3) is left unrouted;
+  the STM32G474 has its own brown-out reset.
+- **+3V3A:** BLM18KG601SN1D bead with 4.7 µF + 100 nF. It feeds the INA241s, the comparator
+  thresholds, the NTC pull-ups and the MCU VDDA/VREF+.
+- **Power LED from +5V** through 1.1 kΩ. Green from 3.3 V would have only 0.54 V of headroom
+  (P5 §8).
+- **Temperature inputs:**
+  - Board NTC RT601: 4.7 kΩ 0.1 % pull-up from +3V3A and 100 nF (C-006).
+  - Motor sensor on J603 (JST GH 2-pin): the same 4.7 kΩ pull-up, then 1 kΩ in series to the
+    ADC pin and 100 nF.
+  - The motor input is an external cable with no ESD diode. 1 kΩ limits the clamp current
+    into the MCU pin. An ESD diode footprint will be considered in Phase 4 if there is room.
+
+### C-008: sheet 06 values
+
+All from P5 (`P5_power_protection.md`), which cites the datasheet equation for each line.
+
+| Item | Parts | Result |
+|---|---|---|
+| UVLO / OV ladder | R602 475k (≥ 100 V working) / R603 49.9k / R604 9.53k | UVLO on 10.52 / 11.06 / 11.60 V, off 9.80 / 10.25 / 10.70 V. OV opens at 65.61 / 68.98 / 71.78 V and re-closes at 60.56 / 63.93 / 66.73 V: never at a legitimate bus voltage up to 60 V |
+| INP divider | R605 300k (≥ 100 V) / R606 100k | INP = VIN/4: high above 8 V (2 V threshold max); 2.63 V at the lowest UVLO |
+| Inrush | R609 100k, R610 10 Ω, C605 8.2 nF 250 V | 0.51 A (0.38–0.64 A over the charge-pump spread). 60 µF charges in 5.7 ms at 48 V. Q601 takes 69 mJ at 48 V and 108 mJ at 60 V, about 3× under the 10 ms SOA line at 25 °C |
+| Short circuit | R608 140k | VSCP 283 / 300 / 318 mV → trips at 75 to 237 A over the RDS(on) range. No false trip at the 50 A overload (VDS 189 mV at 125 °C) |
+| Fault timer | C602 3.9 nF C0G | t_SC 49 µs (32–76 µs); auto-retry every 88.5 ms |
+| Bootstrap | C603 330 nF | ≥ 264 nF needed (2 × 91 nC + 10·C1); gate drive ready after 10.3 ms typical |
+| LM5163 frequency | R617 24.9k | 502 kHz; on-time 166 ns at 60 V (≥ 50 ns minimum) |
+| LM5163 inductor | L602 TDK SPM7054VC-470M-D, 47 µH, 80 V, 5.2 A sat | Ripple 190 mA at 48 V; worst-case peak 0.62 A |
+| LM5163 output | R618 453k / R619 143k | 5.001 V (4.92–5.08 V over VREF) |
+| Ripple injection, Type 3 | R620 383k (≥ 100 V), C611 1 nF, C622 56 pF C0G | 15–24 mV at FB; about +49 mV DC offset, so 5.05 V typical |
+| LM5163 enable | R615 1M / R616 165k | On at 10.6 V, off at 9.9 V; starts from a 12 V bring-up supply (SUP-3) |
+| LM5163 CIN / COUT | C607, C608 2.2 µF 100 V 1210 / C610 22 µF 16 V 1210 | ≥ 0.97 µF / ≥ 2.42 µF needed |
+| TPS62821 | R623 453k / R624 100k, C615 120 pF, L603 0.47 µH, C612 10 µF, C613 + C614 2 × 10 µF | 3.318 V (3.285–3.351 V, within SUP-2's ±3 %). Peak 1.80 A < 2.4 A current limit < 3.6 A inductor rating |
+| Input filter | L601 Würth 7443330047 | 1.85 mΩ: 0.82 W at 21 A. Saturation 46.5 A at 10 % drop, 54.9 A at 30 % |
+| TVS | D601 SMDJ60CA | VRWM 60 V; VBR 66.7–73.7 V; VC 96.8 V at 31 A (10/1000 µs) |
+| Power LED | R626 1.1 kΩ from +5V | 2.0 mA; 1.8 mA if VF is 0.3 V high |
+
+### D-018: brake chopper option (DNP)
+
+- **Topology:**
+  - U604 UCC27517A runs from +5V. Pins per TI SLUSBQ0C: 1 VDD, 2 GND, 3 IN+, 4 IN−, 5 OUT.
+  - It drives Q603 EPC2367 through R630 0 Ω.
+  - D603 PDS5100 freewheels across the external brake resistor: J604 BR+ = VBUS, J605 BR− =
+    BRAKE_SW.
+- **Brake switch changed from P5's suggestion** (a third ISC022N10NM6). That FET needs about
+  10 V of gate drive, and the board has no 10 V rail. An EPC2367 is fully on at 5 V and is
+  already on the BOM.
+- **R631 and R632 are my additions, not from a source.** R631 is 10 kΩ BRAKE_PWM to GND; R632 is
+  10 kΩ gate to source. Both are DNP with the option.
+  - The chopper must stay off while the MCU is in reset or unprogrammed, and while +5V is
+    absent.
+  - The UCC27517A's own input bias was not re-checked (UNVERIFIED), so the pull-downs make the
+    off state independent of it.
+- **Threshold:** set in firmware. It must sit above the highest legitimate supply voltage and
+  well below the TPS48000 OV opening (65.6 V minimum); see Q-008.
+- **UVLO margin:** the UCC27517A's UVLO at a 5 V supply leaves only about 0.35 V. Noted as a
+  risk below.
+
+### D-019: what ERC taught the drafting method
+
+The first full ERC (2026-12-06) gave **34 errors**. They had two root causes, both in the
+generator, not in the circuit:
+1. **Port vs net label.** Altium joins ports to ports and labels to labels by name, but never a
+   port to a net label on the same sheet.
+   - The generator had given each signal one port and labels for its other uses on the sheet.
+   - That left TP304–TP311, R501, and the V/W LMG1210 EN pins on orphan nets: 9 "only one pin"
+     errors and 1 "floating input" error.
+   - Fix: a signal used more than once now has its port on a wire that also carries its label
+     (port column, or label + port in line).
+   - `check_wiring` now models this rule. A regression test shows the old drawing is flagged.
+2. **Sheet entries.** The applier registered each sheet symbol before adding its entries.
+   - The saved file looked right, but the compiler saw 0 entries.
+   - It therefore treated the design as flat and joined the children's ports globally by name.
+   - Connectivity happened to be right, but each top-sheet label formed an empty net with a
+     child's name: 19 "Duplicate Net Names" errors (the ECAT_CS_N one the reviewer spotted).
+   - Fix: register a symbol only after its entries are attached, with each entry's hotspot set.
+   - Verified: 6 children and 65 entries linked. The compiled netlist is identical to the
+     generator's, with no empty nets.
+3. **Directions.** FAULT_N (a wired-OR, open-drain node) and ECAT_RST_N are bidirectional on
+   every sheet. The LAN9252 RST# is also an open-drain output during POR (P4). The mismatch
+   accounted for the other 2 errors.
+
+### Test points (TST-1, TST-2)
+
+Checked against the compiled netlist:
+
+| Group | Nets → test pads |
+|---|---|
+| Rails | VBUS TP601, VIN_RAW TP602, +5V TP605, +3V3 TP606, +3V3A TP607, GND TP608/TP609 |
+| Phase voltages | PH_U TP101, PH_V TP121, PH_W TP141 |
+| Current-amp outputs (after the filter) | ADC_IU TP201, ADC_IV TP202, ADC_IW TP203, ADC_IBUS TP204 |
+| EtherCAT SPI | ECAT_SCK TP304, ECAT_MOSI TP305, ECAT_MISO TP306, ECAT_CS_N TP307 |
+| Encoder SPI | ENC_SCK TP308, ENC_MOSI TP309, ENC_MISO TP310, ENC_CS_N TP311 |
+| EtherCAT IRQ / SYNC | ECAT_IRQ TP401, ECAT_SYNC0 TP402, ECAT_SYNC1 TP403 |
+| Break input and protection | FAULT_N TP205, PWR_FLT_N TP603, PWR_FLT_GD TP604 |
+| Other | BOOT0 TP301, UART TX/RX TP302/TP303, spare PA2/PB15 TP312/TP313 |
+
+- 33 test pads in total.
+- The EtherCAT 100 Ω pairs have no pads, by design: a pad is a stub on the line.
+- **TST-2 (double-pulse test):** the inductor goes between a phase pad (J101, J121 or J141) and
+  J604 (VBUS) or J602 (GND). J604 is a plated hole on every board, even with the chopper
+  unfitted.
+
+### ERC and verification results (Phase 2 final, 2026-12-06)
+
+- **Netlist:** Altium's compiled netlist equals the generator's: 189 multi-pin nets plus 34
+  single-pin no-connect nets, **0 differences**.
+- **Hierarchy check:** 0 issues. Every sheet entry matches a port by name and direction.
+- **ERC: 0 errors, 377 warnings**, all in three explained classes. The full report is
+  `docs/erc/phase2_erc_final.json`.
+
+| Warnings | Class | Why it is expected |
+|---|---|---|
+| 313 | Missing component models | No footprints are assigned yet; that is Phase 4 |
+| 37 | Nets with no driving source | Nets fed only by passive parts into input pins: dead-time resistors, dividers into comparator and EN/UV/OV/INP inputs, the shunt Kelvin lines, bootstrap and switch nodes, VIN_RAW. Altium does not count a passive pin as a driver |
+| 27 | Possible connection problems | STM32G474 GPIOs are typed IO and meet input or output ports, or the LAN9252/AS5047U outputs. A GPIO is genuinely bidirectional |
+
+- **Drafting:** `check_schematic` reports 12 text overlaps per sheet, all inside Altium's
+  title-block template.
+  - Special strings such as `=DOC_NO_SCH_DWG` and `=SheetNumber` sit on top of each other while
+    the project parameters are empty.
+  - They are cleared in Phase 6, when the title-block parameters are filled.
+  - Nothing else is reported.
+
+### Risks found in Phase 2
+
+| # | Risk | Mitigation |
+|---|---|---|
+| R-1 | Power-up into a shorted DC link: short-circuit protection arms only once the gate is enhanced, so Q601 runs in linear mode for about 1.4 ms with the current limited only by the source | Current-limited supply for bring-up; fuse or breaker in the supply harness (Q-010) |
+| R-2 | Negative surge: the bidirectional TVS clamps at up to −96.8 V, beyond U601's −65 V abs min. A static −60 V is fine | Accept for Rev A (battery supply); revisit if a surge standard applies |
+| R-3 | U601 describes no reverse-current protection. An input-side short with the FETs on would discharge the DC link backwards (UNVERIFIED) | Firmware watches the bus current; the harness fuse |
+| R-4 | L601 partly saturates during the 2 s overload (46.5 A at 10 % drop) | Acceptable for a filter; the inductance falls 10–30 % for 2 s |
+| R-5 | UCC27517A UVLO margin at 5 V is about 0.35 V | The option is DNP; check on the bench before fitting |
+| R-6 | Overvoltage thresholds against the operating range | Q-008 |
+| R-7 | Input switch loss: 2 × 0.99 W at 25 °C, about 3.3 W at 125 °C, at 21 A | In the thermal budget over the gap pad (C-003) |
+
+### UNVERIFIED (Phase 2 additions)
+
+- TDK SPM7054VC catalog PDF. TDK returned 403; the product-page values were used.
+- DC-bias derating of every MLCC. No part-specific curve was read; each margin is stated.
+- BLM18KG601SN1D impedance under DC current.
+- ISC022N10NM6:
+  - land pattern (not in the datasheet; Phase 4);
+  - minimum RDS(on), not published, so the 237 A SCP upper bound uses the typical value.
+- TPS48000:
+  - behaviour with sustained reverse current;
+  - behaviour with CS± at the output common mode (avoided by VDS sensing).
+- UCC27517A input bias. R631 makes the off state independent of it.
+- SOA, Zth and RDS(on)(T) values are read from plots.
+- LM5169 drop-in compatibility was not re-checked in this pass.
+
+### Phase 2 summary (2026-12-06)
+
+- **Hierarchy:** 7 sheets, one top sheet and six blocks. 313 parts, of which 10 are DNP (the
+  brake chopper).
+- **Library:** 34 symbols, every pin taken from a verified pin table.
+- **Results:** ERC 0 errors with 377 explained warnings; hierarchy clean; compiled netlist equal
+  to the design netlist; TST-1 met.
+- **Generator:** the schematics are reproducible from `tools/schgen`.
+  - Every redraw is checked three ways: connectivity before drawing, compiled-netlist
+    comparison after, then ERC.
+- **Figures:** `docs/figures/p2_*.png`, captioned in `docs/portfolio/README.md`.
+
+### Open questions for the Phase 2 review
+
+| ID | Question | Recommendation |
+|---|---|---|
+| Q-008 | **Overvoltage thresholds against the operating range.** PRT-3 puts the hardware trip at 57 V ±1 V. The divider gives 57.1–57.4 V depending on +3V3A. But PWR-1 promises full function up to 58 V, and PRT-3 puts the brake at ≤ 56 V: a 58 V supply would trip the bridge and feed the chopper. What is the real maximum supply voltage? | If the supply is a 13S Li-ion pack (54.6 V full): keep the 57 V trip and restate PWR-1 as full function 24–55 V, with the firmware regen limit at 55.5 V and the brake at 56 V. If 58 V operation is needed: R214 2.49k → 2.15k moves the trip to 59.4 V; then regen limit 58.5 V and brake 59 V, all still below the TPS48000's 65.6 V OV |
+| Q-009 | **SWO (CTL-3).** D-015 gave PB3 to the encoder SCK, so the TC2030 has SWD and NRST but no SWO. On the LQFP48, SPI3's only SCK pin is PB3 | Accept SWD + UART (+ RTT) for Rev A and amend CTL-3 |
+| Q-010 | **Input fuse.** No fuse is on the board (68 mm; the 2 s overload draws about 42 A from the bus). OK to require a fuse or breaker in the supply harness, plus a current-limited supply for bring-up (R-1)? | Yes: harness fuse sized by the robot's supply design |
+| Q-004 | (still open) Motor parameters: pole pairs, R, L, Kt, maximum speed | Needed for CTL-2 and dead-time tuning |
+| Q-007 | (still open) Where to push commits: Altium 365 workspace remote, and/or a GitHub mirror for the portfolio? | Phase 2 is committed locally only, as in Phase 1 |

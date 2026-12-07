@@ -1,0 +1,10 @@
+pin,name,type,active_low,description,source
+1,EN,I,no,"Enable input (High = enabled, Low = disabled). Do not leave floating. VH 1.0 V min, VL 0.4 V max; leakage 10 nA typ / 100 nA max; abs max 6 V. Low forces shutdown and actively discharges VOUT through SW (VIN must be present).","TI SLVSDV6C (Nov 2017, rev. Nov 2019) p3 Pin Functions; p5 EC Control rows; p4 §7.1; p8 §8.3.1"
+2,FB,I,no,"Output voltage feedback. Connect the resistive divider; VFB = 600 mV (594-606 mV). Abs max 6 V.","SLVSDV6C p3 Pin Functions; p5 EC VFB; p4 §7.1"
+3,AGND,-,no,"Signal ground. Internally connected to PGND. Can be left floating (connect it to GND in this design).","SLVSDV6C p3 Pin Functions"
+4,NC,-,no,"Internally not connected. Can be connected to VOUT, GND or left floating (abs max 6 V).","SLVSDV6C p3 Pin Functions; p4 §7.1"
+5,PGND,Power,no,"Power ground.","SLVSDV6C p3 Pin Functions"
+6,SW,Power,no,"Switch node, connected to the internal MOSFET switches. Connect to the inductor with a short trace.","SLVSDV6C p3 Pin Functions; p21 §11.1"
+7,VIN,Power,no,"Supply voltage, 2.4-5.5 V operating (abs max 6 V); UVLO 2.1-2.3 V falling, 160 mV hysteresis.","SLVSDV6C p3 Pin Functions; p4 §7.1 and §7.3; p5 EC"
+8,PG,O,no,"Power-good output, open drain; needs a pull-up and sinks up to 1 mA. High-impedance when VOUT is in the window (VFB >= 94-98 % and <= 108-112 % of target); low when out of window, EN low, in UVLO or thermal shutdown. 100 us rising / 20 us falling delay. If unused, leave floating or connect to GND.","SLVSDV6C p3 Pin Functions; p8 §8.3.3 and Table 1; p5 EC PG rows; p4 §7.1"
+-,(no exposed pad),-,-,"The DLC (VSON-HR, 2.0 x 1.5 mm) land pattern has 8 signal pads and no thermal pad.","SLVSDV6C p30 DLC0008B Example Board Layout"

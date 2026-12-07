@@ -1,0 +1,106 @@
+[
+ {
+  "ref": "TP602",
+  "param": "Designator",
+  "x": 2370,
+  "y": 15180,
+  "orient": 0,
+  "just": 0
+ },
+ {
+  "ref": "TP601",
+  "param": "Designator",
+  "x": 9870,
+  "y": 15180,
+  "orient": 0,
+  "just": 0
+ },
+ {
+  "ref": "R613",
+  "param": "Designator",
+  "x": 5700,
+  "y": 14935,
+  "orient": 0,
+  "just": 0
+ },
+ {
+  "ref": "R613",
+  "param": "Comment",
+  "x": 5700,
+  "y": 14845,
+  "orient": 0,
+  "just": 0
+ },
+ {
+  "ref": "Q601",
+  "param": "Designator",
+  "x": 3500,
+  "y": 14970,
+  "orient": 0,
+  "just": 0
+ },
+ {
+  "ref": "Q601",
+  "param": "Comment",
+  "x": 3500,
+  "y": 14880,
+  "orient": 0,
+  "just": 0
+ },
+ {
+  "ref": "TP605",
+  "param": "Designator",
+  "x": 8970,
+  "y": 8380,
+  "orient": 0,
+  "just": 0
+ },
+ {
+  "ref": "TP606",
+  "param": "Designator",
+  "x": 15970,
+  "y": 8480,
+  "orient": 0,
+  "just": 0
+ },
+ {
+  "ref": "TP607",
+  "param": "Designator",
+  "x": 18370,
+  "y": 8480,
+  "orient": 0,
+  "just": 0
+ },
+ {
+  "ref": "C612",
+  "param": "Designator",
+  "x": 10300,
+  "y": 8100,
+  "orient": 0,
+  "just": 5
+ },
+ {
+  "ref": "C612",
+  "param": "Comment",
+  "x": 10500,
+  "y": 8100,
+  "orient": 0,
+  "just": 3
+ },
+ {
+  "ref": "TP608",
+  "param": "Designator",
+  "x": 20570,
+  "y": 7480,
+  "orient": 0,
+  "just": 0
+ },
+ {
+  "ref": "TP609",
+  "param": "Designator",
+  "x": 20970,
+  "y": 7480,
+  "orient": 0,
+  "just": 0
+ }
+]

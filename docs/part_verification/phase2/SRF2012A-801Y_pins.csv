@@ -1,0 +1,5 @@
+pin,name,type,active_low,strap,description,source
+1,L1_IN_DOT,winding terminal,-,-,"Line 1 start (polarity dot). Line 1 = pins 1-2. Suggested: transformer side, + line.","Bourns SRF2012A-801Y datasheet REV. 06/24, p.1 'Schematic' + 'Product Dimensions'"
+2,L1_OUT,winding terminal,-,-,"Line 1 end. Suggested: connector side, + line.","Bourns SRF2012A-801Y datasheet REV. 06/24, p.1 'Schematic' + 'Product Dimensions'"
+3,L2_OUT,winding terminal,-,-,"Line 2 end. Suggested: connector side, - line.","Bourns SRF2012A-801Y datasheet REV. 06/24, p.1 'Schematic' + 'Product Dimensions'"
+4,L2_IN_DOT,winding terminal,-,-,"Line 2 start (polarity dot). Line 2 = pins 4-3. Suggested: transformer side, - line.","Bourns SRF2012A-801Y datasheet REV. 06/24, p.1 'Schematic' + 'Product Dimensions'"

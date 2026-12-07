@@ -1,0 +1,1897 @@
+{
+ "project_path": "C:\\Users\\Public\\Documents\\Altium\\GaN_Joint_Drive\\GaN_Joint_Drive.PrjPcb",
+ "compiled": true,
+ "unsaved_in_altium": [],
+ "missing_on_disk": [],
+ "total": 377,
+ "fatal": 0,
+ "errors": 0,
+ "warnings": 377,
+ "violations": [
+  {
+   "level": "warning",
+   "type": "Nets with possible connection problems",
+   "detail": "ECAT_CS_N contains IO Pin and Output Port objects (Pin U301-12, Port ECAT_CS_N)."
+  },
+  {
+   "level": "warning",
+   "type": "Nets with possible connection problems",
+   "detail": "ECAT_IRQ contains IO Pin and Output Pin objects (Pin U301-27, Pin U401-44)."
+  },
+  {
+   "level": "warning",
+   "type": "Nets with possible connection problems",
+   "detail": "ECAT_MISO contains IO Pin and Input Port objects (Pin U301-14, Port ECAT_MISO)."
+  },
+  {
+   "level": "warning",
+   "type": "Nets with possible connection problems",
+   "detail": "ECAT_MISO contains IO Pin and Output Pin objects (Pin U301-14, Pin U401-13)."
+  },
+  {
+   "level": "warning",
+   "type": "Nets with possible connection problems",
+   "detail": "ECAT_MOSI contains IO Pin and Output Port objects (Pin U301-15, Port ECAT_MOSI)."
+  },
+  {
+   "level": "warning",
+   "type": "Nets with possible connection problems",
+   "detail": "ECAT_SCK contains IO Pin and Output Port objects (Pin U301-13, Port ECAT_SCK)."
+  },
+  {
+   "level": "warning",
+   "type": "Nets with possible connection problems",
+   "detail": "ECAT_SYNC0 contains IO Pin and Output Pin objects (Pin U301-44, Pin U401-34)."
+  },
+  {
+   "level": "warning",
+   "type": "Nets with possible connection problems",
+   "detail": "ECAT_SYNC1 contains IO Pin and Output Pin objects (Pin U301-43, Pin U401-18)."
+  },
+  {
+   "level": "warning",
+   "type": "Nets with possible connection problems",
+   "detail": "ENC_CS_N contains IO Pin and Output Port objects (Pin U301-39, Port ENC_CS_N)."
+  },
+  {
+   "level": "warning",
+   "type": "Nets with possible connection problems",
+   "detail": "ENC_MISO contains IO Pin and Input Port objects (Pin U301-41, Port ENC_MISO)."
+  },
+  {
+   "level": "warning",
+   "type": "Nets with possible connection problems",
+   "detail": "ENC_MISO contains IO Pin and Output Pin objects (Pin U301-41, Pin U501-3)."
+  },
+  {
+   "level": "warning",
+   "type": "Nets with possible connection problems",
+   "detail": "ENC_MOSI contains IO Pin and Output Port objects (Pin U301-42, Port ENC_MOSI)."
+  },
+  {
+   "level": "warning",
+   "type": "Nets with possible connection problems",
+   "detail": "ENC_SCK contains IO Pin and Output Port objects (Pin U301-40, Port ENC_SCK)."
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component C101 0.47uF cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component C102 4.7uF cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component C103 100nF cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component C104 4.7uF cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component C105 4.7uF cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component C106 4.7uF cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component C107 4.7uF cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component C108 4.7uF cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component C109 4.7uF cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component C110 100nF cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component C111 10nF cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component C121 0.47uF cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component C122 4.7uF cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component C123 100nF cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component C124 4.7uF cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component C125 4.7uF cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component C126 4.7uF cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component C127 4.7uF cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component C128 4.7uF cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component C129 4.7uF cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component C130 100nF cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component C131 10nF cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component C141 0.47uF cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component C142 4.7uF cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component C143 100nF cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component C144 4.7uF cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component C145 4.7uF cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component C146 4.7uF cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component C147 4.7uF cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component C148 4.7uF cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component C149 4.7uF cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component C150 100nF cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component C151 10nF cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component C201 100nF cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component C202 100nF cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component C203 100nF cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component C204 100nF cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component C205 2.2nF cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component C206 2.2nF cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component C207 2.2nF cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component C208 2.2nF cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component C209 100nF cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component C210 100nF cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component C211 100nF cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component C212 100nF cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component C213 100nF cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component C214 100nF cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component C215 1nF cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component C301 100nF cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component C302 100nF cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component C303 100nF cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component C304 4.7uF cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component C305 100nF cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component C306 1uF cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component C307 100nF cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component C308 1uF cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component C309 100nF cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component C310 100nF cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component C311 10pF cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component C312 10pF cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component C401 10uF cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component C402 1uF cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component C403 1uF cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component C404 1uF cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component C405 1uF cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component C406 1uF cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component C407 470pF cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component C408 10nF cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component C409 10nF cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component C410 10nF cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component C411 10nF cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component C412 10nF cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component C413 10nF cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component C414 10nF cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component C415 10nF cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component C416 10nF cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component C417 10nF cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component C418 10nF cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component C419 10nF cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component C420 10nF cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component C421 10nF cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component C422 100nF cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component C423 100nF cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component C424 100nF cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component C425 22nF cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component C426 1nF 2kV cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component C427 22nF cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component C428 1nF 2kV cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component C501 100nF cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component C502 1uF cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component C601 100nF cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component C602 3.9nF cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component C603 330nF cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component C604 22nF cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component C605 8.2nF cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component C606 22uF 100V cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component C607 2.2uF cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component C608 2.2uF cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component C609 2.2nF cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component C610 22uF cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component C611 1nF cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component C612 10uF cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component C613 10uF cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component C614 10uF cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component C615 120pF cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component C616 4.7uF cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component C617 100nF cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component C618 100nF cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component C619 100nF cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component C620 100nF cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component C621 4.7uF cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component C622 56pF cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component D101 BAT46WJ cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component D121 BAT46WJ cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component D141 BAT46WJ cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component D301 Green cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component D302 Red cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component D303 Red cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component D401 Green cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component D402 Yellow cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component D403 Yellow cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component D601 SMDJ60CA cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component D602 Green cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component D603 PDS5100 cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component FB401 220R@100MHz cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component FB402 220R@100MHz cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component FB403 220R@100MHz cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component FB404 220R@100MHz cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component FB601 600R@100MHz cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component J101 MOTOR_U cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component J121 MOTOR_V cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component J141 MOTOR_W cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component J301 TC2030-NL cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component J401 SM04B-GHS-TB cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component J402 SM04B-GHS-TB cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component J601 VIN+ cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component J602 VIN- cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component J603 SM02B-GHS-TB cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component J604 BR+ cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component J605 BR- cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component L401 SRF2012A-801Y cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component L402 SRF2012A-801Y cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component L403 SRF2012A-801Y cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component L404 SRF2012A-801Y cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component L601 0.47uH cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component L602 47uH cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component L603 0.47uH cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component Q101 EPC2367 cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component Q102 EPC2367 cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component Q121 EPC2367 cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component Q122 EPC2367 cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component Q141 EPC2367 cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component Q142 EPC2367 cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component Q601 ISC022N10NM6 cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component Q602 ISC022N10NM6 cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component Q603 EPC2367 cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component R101 34.8k cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component R102 34.8k cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component R103 0 cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component R104 0 cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component R105 1m cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component R121 34.8k cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component R122 34.8k cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component R123 0 cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component R124 0 cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component R125 1m cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component R141 34.8k cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component R142 34.8k cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component R143 0 cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component R144 0 cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component R145 1m cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component R201 150 cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component R202 150 cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component R203 150 cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component R204 150 cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component R209 7.5k cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component R210 10k cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component R211 7.5k cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component R212 10k cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component R213 20k cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component R214 2.49k cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component R215 7.5k cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component R216 4.7k cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component R217 49.9k cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component R218 49.9k cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component R219 4.53k cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component R220 0 cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component R301 10k cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component R302 1k cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component R303 1k cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component R304 1k cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component R305 3.3k cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component R306 100k cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component R401 12.1k cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component R402 10k cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component R403 10k cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component R404 10k cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component R405 10k cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component R406 10k cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component R407 10k cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component R408 270 cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component R409 10k cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component R410 10k cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component R411 1k cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component R412 1k cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component R413 4.7k cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component R414 4.7k cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component R420 49.9 cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component R421 49.9 cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component R422 49.9 cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component R423 49.9 cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component R424 75 cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component R425 75 cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component R440 49.9 cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component R441 49.9 cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component R442 49.9 cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component R443 49.9 cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component R444 75 cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component R445 75 cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component R460 0 cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component R501 10k cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component R601 100 cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component R602 475k cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component R603 49.9k cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component R604 9.53k cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component R605 300k cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component R606 100k cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component R607 10k cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component R608 140k cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component R609 100k cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component R610 10 cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component R611 0 cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component R612 0 cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component R613 1m cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component R614 10k cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component R615 1M cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component R616 165k cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component R617 24.9k cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component R618 453k cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component R619 143k cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component R620 383k cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component R622 100k cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component R623 453k cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component R624 100k cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component R625 100k cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component R626 1.1k cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component R627 4.7k cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component R628 4.7k cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component R629 1k cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component R630 0 cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component R631 10k cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component R632 10k cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component RN401 10k cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component RN402 10k cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component RN403 10k cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component RN404 10k cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component RT601 10k NTC cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component T401 SM453229-381N7Y cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component T402 SM453229-381N7Y cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component T403 SM453229-381N7Y cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component T404 SM453229-381N7Y cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component TP101 TP cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component TP121 TP cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component TP141 TP cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component TP201 TP cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component TP202 TP cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component TP203 TP cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component TP204 TP cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component TP205 TP cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component TP301 TP cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component TP302 TP cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component TP303 TP cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component TP304 TP cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component TP305 TP cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component TP306 TP cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component TP307 TP cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component TP308 TP cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component TP309 TP cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component TP310 TP cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component TP311 TP cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component TP312 TP cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component TP313 TP cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component TP401 TP cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component TP402 TP cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component TP403 TP cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component TP601 TP cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component TP602 TP cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component TP603 TP cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component TP604 TP cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component TP605 TP cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component TP606 TP cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component TP607 TP cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component TP608 TP cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component TP609 TP cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component U101 LMG1210RVRR cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component U121 LMG1210RVRR cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component U141 LMG1210RVRR cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component U201 INA241A1IDDFR cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component U202 INA241A1IDDFR cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component U203 INA241A1IDDFR cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component U204 INA241A1IDDFR cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component U205 TLV9024RTER cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component U206 TLV9024RTER cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component U301 STM32G474CET6 cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component U401 LAN9252I/ML cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component U402 24LC32AT-I/OT cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component U501 AS5047U-HTSM cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component U601 TPS48000QDGXRQ1 cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component U602 LM5163DDAR cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component U603 TPS62821DLCR cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component U604 UCC27517ADBVR cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component Y301 24MHz cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Missing component models",
+   "detail": "Footprint of component Component Y401 25MHz cannot be found"
+  },
+  {
+   "level": "warning",
+   "type": "Nets with no driving source",
+   "detail": "Net EN5 has no driving source (Pin R615-1, Pin R616-2, Pin U602-3)"
+  },
+  {
+   "level": "warning",
+   "type": "Nets with no driving source",
+   "detail": "Net EN_UV has no driving source (Pin R602-1, Pin R603-2, Pin U601-1)"
+  },
+  {
+   "level": "warning",
+   "type": "Nets with no driving source",
+   "detail": "Net FB3 has no driving source (Pin C615-1, Pin R623-1, Pin R624-2, Pin U603-2)"
+  },
+  {
+   "level": "warning",
+   "type": "Nets with no driving source",
+   "detail": "Net FB5 has no driving source (Pin C622-2, Pin R618-1, Pin R619-2, Pin U602-5)"
+  },
+  {
+   "level": "warning",
+   "type": "Nets with no driving source",
+   "detail": "Net HB_U has no driving source (Pin C101-2, Pin D101-1, Pin U101-12)"
+  },
+  {
+   "level": "warning",
+   "type": "Nets with no driving source",
+   "detail": "Net HB_V has no driving source (Pin C121-2, Pin D121-1, Pin U121-12)"
+  },
+  {
+   "level": "warning",
+   "type": "Nets with no driving source",
+   "detail": "Net HB_W has no driving source (Pin C141-2, Pin D141-1, Pin U141-12)"
+  },
+  {
+   "level": "warning",
+   "type": "Nets with no driving source",
+   "detail": "Net INP_TPS has no driving source (Pin R605-1, Pin R606-2, Pin U601-3)"
+  },
+  {
+   "level": "warning",
+   "type": "Nets with no driving source",
+   "detail": "Net ISCP has no driving source (Pin R608-2, Pin U601-8)"
+  },
+  {
+   "level": "warning",
+   "type": "Nets with no driving source",
+   "detail": "Net ISNS_BUS_N has no driving source (Pin R613-4, Pin U204-1)"
+  },
+  {
+   "level": "warning",
+   "type": "Nets with no driving source",
+   "detail": "Net ISNS_BUS_P has no driving source (Pin R613-3, Pin U204-8)"
+  },
+  {
+   "level": "warning",
+   "type": "Nets with no driving source",
+   "detail": "Net ISNS_U_N has no driving source (Pin R105-4, Pin U201-1)"
+  },
+  {
+   "level": "warning",
+   "type": "Nets with no driving source",
+   "detail": "Net ISNS_U_P has no driving source (Pin R105-3, Pin U201-8)"
+  },
+  {
+   "level": "warning",
+   "type": "Nets with no driving source",
+   "detail": "Net ISNS_V_N has no driving source (Pin R125-4, Pin U202-1)"
+  },
+  {
+   "level": "warning",
+   "type": "Nets with no driving source",
+   "detail": "Net ISNS_V_P has no driving source (Pin R125-3, Pin U202-8)"
+  },
+  {
+   "level": "warning",
+   "type": "Nets with no driving source",
+   "detail": "Net ISNS_W_N has no driving source (Pin R145-4, Pin U203-1)"
+  },
+  {
+   "level": "warning",
+   "type": "Nets with no driving source",
+   "detail": "Net ISNS_W_P has no driving source (Pin R145-3, Pin U203-8)"
+  },
+  {
+   "level": "warning",
+   "type": "Nets with no driving source",
+   "detail": "Net NetR101_2 has no driving source (Pin R101-2, Pin U101-5)"
+  },
+  {
+   "level": "warning",
+   "type": "Nets with no driving source",
+   "detail": "Net NetR102_2 has no driving source (Pin R102-2, Pin U101-6)"
+  },
+  {
+   "level": "warning",
+   "type": "Nets with no driving source",
+   "detail": "Net NetR121_2 has no driving source (Pin R121-2, Pin U121-5)"
+  },
+  {
+   "level": "warning",
+   "type": "Nets with no driving source",
+   "detail": "Net NetR122_2 has no driving source (Pin R122-2, Pin U121-6)"
+  },
+  {
+   "level": "warning",
+   "type": "Nets with no driving source",
+   "detail": "Net NetR141_2 has no driving source (Pin R141-2, Pin U141-5)"
+  },
+  {
+   "level": "warning",
+   "type": "Nets with no driving source",
+   "detail": "Net NetR142_2 has no driving source (Pin R142-2, Pin U141-6)"
+  },
+  {
+   "level": "warning",
+   "type": "Nets with no driving source",
+   "detail": "Net OSC_OE has no driving source (Pin R402-1, Pin Y401-1)"
+  },
+  {
+   "level": "warning",
+   "type": "Nets with no driving source",
+   "detail": "Net OV_SNS has no driving source (Pin R603-1, Pin R604-2, Pin U601-2)"
+  },
+  {
+   "level": "warning",
+   "type": "Nets with no driving source",
+   "detail": "Net RBIAS has no driving source (Pin R401-2, Pin U401-57)"
+  },
+  {
+   "level": "warning",
+   "type": "Nets with no driving source",
+   "detail": "Net RON5 has no driving source (Pin R617-2, Pin U602-4)"
+  },
+  {
+   "level": "warning",
+   "type": "Nets with no driving source",
+   "detail": "Net SW_U has no driving source (Pin C101-1, Pin Q101-2, Pin Q101-4, Pin Q102-3, Pin Q102-5, Pin R105-1, Pin U101-9, Pin U101-13, Pin U101-14, Pin U101-16, Pin U101-21)"
+  },
+  {
+   "level": "warning",
+   "type": "Nets with no driving source",
+   "detail": "Net SW_V has no driving source (Pin C121-1, Pin Q121-2, Pin Q121-4, Pin Q122-3, Pin Q122-5, Pin R125-1, Pin U121-9, Pin U121-13, Pin U121-14, Pin U121-16, Pin U121-21)"
+  },
+  {
+   "level": "warning",
+   "type": "Nets with no driving source",
+   "detail": "Net SW_W has no driving source (Pin C141-1, Pin Q141-2, Pin Q141-4, Pin Q142-3, Pin Q142-5, Pin R145-1, Pin U141-9, Pin U141-13, Pin U141-14, Pin U141-16, Pin U141-21)"
+  },
+  {
+   "level": "warning",
+   "type": "Nets with no driving source",
+   "detail": "Net TH_HI has no driving source (Pin C211-2, Pin R209-1, Pin R210-2, Pin U205-4, Pin U205-8, Pin U206-4)"
+  },
+  {
+   "level": "warning",
+   "type": "Nets with no driving source",
+   "detail": "Net TH_IBUS has no driving source (Pin C213-2, Pin R212-1, Pin R213-2, Pin U206-8)"
+  },
+  {
+   "level": "warning",
+   "type": "Nets with no driving source",
+   "detail": "Net TH_LO has no driving source (Pin C212-2, Pin R210-1, Pin R211-2, Pin U205-5, Pin U205-9, Pin U206-5)"
+  },
+  {
+   "level": "warning",
+   "type": "Nets with no driving source",
+   "detail": "Net TH_OV has no driving source (Pin C214-2, Pin R214-1, Pin R215-2, Pin U206-11)"
+  },
+  {
+   "level": "warning",
+   "type": "Nets with no driving source",
+   "detail": "Net TMR has no driving source (Pin C602-2, Pin U601-9)"
+  },
+  {
+   "level": "warning",
+   "type": "Nets with no driving source",
+   "detail": "Net VBUS_SNS has no driving source (Pin C215-2, Pin R218-1, Pin R219-2, Pin R220-1, Pin U206-9)"
+  },
+  {
+   "level": "warning",
+   "type": "Nets with no driving source",
+   "detail": "Net VIN_RAW has no driving source (Pin D601-2, Pin J601-1, Pin Q601-5, Pin Q601-6, Pin Q601-7, Pin Q601-8, Pin Q601-EP, Pin R601-1, Pin R602-2, Pin R605-2, Pin TP602-1, Pin U601-18)"
+  },
+  {
+   "level": "warning",
+   "type": "Nets with possible connection problems",
+   "detail": "NetU301_8 contains IO Pin and Input Port objects (Pin U301-8, Port ADC_IU)."
+  },
+  {
+   "level": "warning",
+   "type": "Nets with possible connection problems",
+   "detail": "NetU301_9 contains IO Pin and Input Port objects (Pin U301-9, Port ADC_IV)."
+  },
+  {
+   "level": "warning",
+   "type": "Nets with possible connection problems",
+   "detail": "NetU301_11 contains IO Pin and Input Port objects (Pin U301-11, Port ADC_VBUS)."
+  },
+  {
+   "level": "warning",
+   "type": "Nets with possible connection problems",
+   "detail": "NetU301_16 contains IO Pin and Input Port objects (Pin U301-16, Port ADC_NTC_BRD)."
+  },
+  {
+   "level": "warning",
+   "type": "Nets with possible connection problems",
+   "detail": "NetU301_17 contains IO Pin and Input Port objects (Pin U301-17, Port ADC_IW)."
+  },
+  {
+   "level": "warning",
+   "type": "Nets with possible connection problems",
+   "detail": "NetU301_18 contains IO Pin and Input Port objects (Pin U301-18, Port ADC_NTC_MOT)."
+  },
+  {
+   "level": "warning",
+   "type": "Nets with possible connection problems",
+   "detail": "NetU301_26 contains IO Pin and Input Port objects (Pin U301-26, Port ADC_IBUS)."
+  },
+  {
+   "level": "warning",
+   "type": "Nets with possible connection problems",
+   "detail": "NetU301_27 contains IO Pin and Input Port objects (Pin U301-27, Port ECAT_IRQ)."
+  },
+  {
+   "level": "warning",
+   "type": "Nets with possible connection problems",
+   "detail": "NetU301_30 contains IO Pin and Output Port objects (Pin U301-30, Port PWM_U)."
+  },
+  {
+   "level": "warning",
+   "type": "Nets with possible connection problems",
+   "detail": "NetU301_31 contains IO Pin and Output Port objects (Pin U301-31, Port PWM_V)."
+  },
+  {
+   "level": "warning",
+   "type": "Nets with possible connection problems",
+   "detail": "NetU301_32 contains IO Pin and Output Port objects (Pin U301-32, Port PWM_W)."
+  },
+  {
+   "level": "warning",
+   "type": "Nets with possible connection problems",
+   "detail": "NetU301_33 contains IO Pin and Output Port objects (Pin U301-33, Port BRAKE_PWM)."
+  },
+  {
+   "level": "warning",
+   "type": "Nets with possible connection problems",
+   "detail": "NetU301_43 contains IO Pin and Input Port objects (Pin U301-43, Port ECAT_SYNC1)."
+  },
+  {
+   "level": "warning",
+   "type": "Nets with possible connection problems",
+   "detail": "NetU301_44 contains IO Pin and Input Port objects (Pin U301-44, Port ECAT_SYNC0)."
+  }
+ ]
+}

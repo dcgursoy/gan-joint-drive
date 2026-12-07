@@ -1,0 +1,7 @@
+pin,name,type,active_low,strap,description,source
+1,TX+,contact,-,-,"Suggested (no common standard found): TX pair +, = cable side of TX transformer via CMC (maps to RJ45 MDI pin 1). 'No. 1 circuit' position per JST drawing.","JST GH catalog eGH.pdf (no doc no./rev printed) p.2 'PC board layout' (side entry) and p.3 'Header' table; assignment = suggestion, see P4_ethercat.md"
+2,TX-,contact,-,-,Suggested: TX pair - (RJ45 MDI pin 2). Keep pair on adjacent pins 1-2.,JST GH catalog eGH.pdf (no doc no./rev printed) p.2 'PC board layout' (side entry) and p.3 'Header' table; suggestion
+3,RX+,contact,-,-,Suggested: RX pair + (RJ45 MDI pin 3).,JST GH catalog eGH.pdf (no doc no./rev printed) p.2 'PC board layout' (side entry) and p.3 'Header' table; suggestion
+4,RX-,contact,-,-,Suggested: RX pair - (RJ45 MDI pin 6).,JST GH catalog eGH.pdf (no doc no./rev printed) p.2 'PC board layout' (side entry) and p.3 'Header' table; suggestion
+MP1,REINF_1,"mechanical (reinforcement tab, tin-plated copper alloy)",-,-,Mounting/reinforcement land (1.0 x 2.7 mm). Not a signal contact; the catalog gives it no electrical function. Solder it. Net: leave isolated or tie to chassis/GND (designer's choice; catalog silent).,"JST GH catalog eGH.pdf (no doc no./rev printed) p.2 'PC board layout' (side entry) and p.3 'Header' table ('Reinforcement: Copper alloy, tin-plated')"
+MP2,REINF_2,mechanical (reinforcement tab),-,-,Second reinforcement land; same as MP1.,JST GH catalog eGH.pdf (no doc no./rev printed) p.2 'PC board layout' (side entry) and p.3 'Header' table

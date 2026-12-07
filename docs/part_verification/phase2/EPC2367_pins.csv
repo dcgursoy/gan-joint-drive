@@ -1,0 +1,6 @@
+pin,name,type,active_low,description,source
+1,G,Passive,No,"Gate","EPC2367 datasheet v2.2 (Revised June 12, 2026), p8 'Transparent View' + 'PIN Description' table; G/D/S symbol p1. Datasheet has no I/O column: Passive is the schematic convention for a discrete FET, not a datasheet value"
+2,S,Passive,No,"Source. This is the source pad next to the gate pad: the datasheet puts the Kelvin gate-return via on this pad, beside pin 1 (Fig. 13 'Source Kelvin Connection' star)","EPC2367 datasheet v2.2, p8 PIN Description table; Kelvin via: p10 Layout Considerations text + Figure 13. No I/O column (Passive = convention)"
+3,D,Passive,No,"Drain","EPC2367 datasheet v2.2, p8 PIN Description table. No I/O column (Passive = convention)"
+4,S,Passive,No,"Source","EPC2367 datasheet v2.2, p8 PIN Description table. No I/O column (Passive = convention)"
+5,D,Passive,No,"Drain","EPC2367 datasheet v2.2, p8 PIN Description table. No I/O column (Passive = convention)"

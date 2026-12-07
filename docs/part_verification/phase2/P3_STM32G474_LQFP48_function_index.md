@@ -1,0 +1,349 @@
+
+**TIM1**
+
+| Function | LQFP48 pin/port (AF or add.) |
+|---|---|
+| TIM1_BKIN | 2/PC13(AF2), 14/PA6(AF6), 22/PB10(AF12), 26/PB12(AF6), 38/PA14(AF6), 39/PA15(AF9), 45/PB8(AF12) |
+| TIM1_BKIN2 | 33/PA11(AF12) |
+| TIM1_CH1 | 30/PA8(AF6) |
+| TIM1_CH1N | 2/PC13(AF4), 15/PA7(AF6), 27/PB13(AF6), 33/PA11(AF6) |
+| TIM1_CH2 | 31/PA9(AF6) |
+| TIM1_CH2N | 16/PB0(AF6), 28/PB14(AF6), 34/PA12(AF6) |
+| TIM1_CH3 | 32/PA10(AF6) |
+| TIM1_CH3N | 5/PF0(AF6), 17/PB1(AF6), 29/PB15(AF4), 46/PB9(AF12) |
+| TIM1_CH4 | 33/PA11(AF11) |
+| TIM1_ETR | 34/PA12(AF11) |
+
+**HRTIM1**
+
+| Function | LQFP48 pin/port (AF or add.) |
+|---|---|
+| HRTIM1_CHA1 | 30/PA8(AF13) |
+| HRTIM1_CHA2 | 31/PA9(AF13) |
+| HRTIM1_CHB1 | 32/PA10(AF13) |
+| HRTIM1_CHB2 | 33/PA11(AF13) |
+| HRTIM1_CHC1 | 26/PB12(AF13) |
+| HRTIM1_CHC2 | 27/PB13(AF13) |
+| HRTIM1_CHD1 | 28/PB14(AF13) |
+| HRTIM1_CHD2 | 29/PB15(AF13) |
+| HRTIM1_EEV3 | 44/PB7(AF13) |
+| HRTIM1_EEV4 | 43/PB6(AF13) |
+| HRTIM1_EEV5 | 46/PB9(AF13) |
+| HRTIM1_EEV6 | 42/PB5(AF13) |
+| HRTIM1_EEV7 | 41/PB4(AF13) |
+| HRTIM1_EEV8 | 45/PB8(AF13) |
+| HRTIM1_EEV9 | 40/PB3(AF13) |
+| HRTIM1_FLT1 | 34/PA12(AF13) |
+| HRTIM1_FLT2 | 39/PA15(AF13) |
+| HRTIM1_FLT3 | 22/PB10(AF13) |
+| HRTIM1_FLT4 | 25/PB11(AF13) |
+| HRTIM1_FLT5 | 16/PB0(AF13) |
+| HRTIM1_SCIN | 18/PB2(AF13), 43/PB6(AF12) |
+| HRTIM1_SCOUT | 17/PB1(AF13), 40/PB3(AF12) |
+
+**TIM8**
+
+| Function | LQFP48 pin/port (AF or add.) |
+|---|---|
+| TIM8_BKIN | 8/PA0(AF9), 14/PA6(AF4), 32/PA10(AF11), 44/PB7(AF5) |
+| TIM8_BKIN2 | 43/PB6(AF10) |
+| TIM8_CH1 | 39/PA15(AF2), 43/PB6(AF5) |
+| TIM8_CH1N | 15/PA7(AF4), 40/PB3(AF4) |
+| TIM8_CH2 | 38/PA14(AF5), 45/PB8(AF10) |
+| TIM8_CH2N | 16/PB0(AF4), 41/PB4(AF4) |
+| TIM8_CH3 | 46/PB9(AF10) |
+| TIM8_CH3N | 17/PB1(AF4), 42/PB5(AF3) |
+| TIM8_CH4N | 2/PC13(AF6) |
+| TIM8_ETR | 8/PA0(AF10), 43/PB6(AF6) |
+
+**SPI1**
+
+| Function | LQFP48 pin/port (AF or add.) |
+|---|---|
+| SPI1_MISO | 14/PA6(AF5), 41/PB4(AF5) |
+| SPI1_MOSI | 15/PA7(AF5), 42/PB5(AF5) |
+| SPI1_NSS | 12/PA4(AF5), 39/PA15(AF5) |
+| SPI1_SCK | 13/PA5(AF5), 40/PB3(AF5) |
+
+**SPI2**
+
+| Function | LQFP48 pin/port (AF or add.) |
+|---|---|
+| I2S2_MCK | 30/PA8(AF5) |
+| SPI2_MISO | 28/PB14(AF5), 32/PA10(AF5) |
+| SPI2_MOSI/I2S2_SD | 29/PB15(AF5), 33/PA11(AF5) |
+| SPI2_NSS/I2S2_WS | 5/PF0(AF5), 26/PB12(AF5) |
+| SPI2_SCK/I2S2_CK | 6/PF1(AF5), 27/PB13(AF5) |
+
+**SPI3**
+
+| Function | LQFP48 pin/port (AF or add.) |
+|---|---|
+| I2S3_MCK | 31/PA9(AF5) |
+| SPI3_MISO | 41/PB4(AF6) |
+| SPI3_MOSI/I2S3_SD | 42/PB5(AF6) |
+| SPI3_NSS/I2S3_WS | 12/PA4(AF6), 39/PA15(AF6) |
+| SPI3_SCK/I2S3_CK | 40/PB3(AF6) |
+
+**USART1**
+
+| Function | LQFP48 pin/port (AF or add.) |
+|---|---|
+| USART1_CK | 30/PA8(AF7) |
+| USART1_CTS | 33/PA11(AF7) |
+| USART1_RTS_DE | 34/PA12(AF7) |
+| USART1_RX | 32/PA10(AF7), 44/PB7(AF7) |
+| USART1_TX | 31/PA9(AF7), 43/PB6(AF7) |
+
+**USART2**
+
+| Function | LQFP48 pin/port (AF or add.) |
+|---|---|
+| USART2_CK | 12/PA4(AF7), 42/PB5(AF7) |
+| USART2_CTS | 8/PA0(AF7) |
+| USART2_RTS_DE | 9/PA1(AF7) |
+| USART2_RX | 11/PA3(AF7), 39/PA15(AF7), 41/PB4(AF7) |
+| USART2_TX | 10/PA2(AF7), 38/PA14(AF7), 40/PB3(AF7) |
+
+**USART3**
+
+| Function | LQFP48 pin/port (AF or add.) |
+|---|---|
+| USART3_CK | 26/PB12(AF7) |
+| USART3_CTS | 27/PB13(AF7), 37/PA13(AF7) |
+| USART3_RTS_DE | 28/PB14(AF7) |
+| USART3_RX | 25/PB11(AF7), 45/PB8(AF7) |
+| USART3_TX | 22/PB10(AF7), 46/PB9(AF7) |
+
+**LPUART1**
+
+| Function | LQFP48 pin/port (AF or add.) |
+|---|---|
+| LPUART1_CTS | 14/PA6(AF12), 27/PB13(AF8) |
+| LPUART1_RTS_DE | 17/PB1(AF12), 26/PB12(AF8) |
+| LPUART1_RX | 11/PA3(AF12), 22/PB10(AF8) |
+| LPUART1_TX | 10/PA2(AF12), 25/PB11(AF8) |
+
+**UART4/5**
+
+| Function | LQFP48 pin/port (AF or add.) |
+|---|---|
+| UART4_CTS | 44/PB7(AF14) |
+| UART4_RTS_DE | 39/PA15(AF8) |
+| UART5_CTS | 42/PB5(AF14) |
+| UART5_RTS_DE | 41/PB4(AF8) |
+
+**FDCAN**
+
+| Function | LQFP48 pin/port (AF or add.) |
+|---|---|
+| FDCAN1_RX | 33/PA11(AF9), 45/PB8(AF9) |
+| FDCAN1_TX | 34/PA12(AF9), 46/PB9(AF9) |
+| FDCAN2_RX | 26/PB12(AF9), 42/PB5(AF9) |
+| FDCAN2_TX | 27/PB13(AF9), 43/PB6(AF9) |
+| FDCAN3_RX | 30/PA8(AF11), 40/PB3(AF11) |
+| FDCAN3_TX | 39/PA15(AF11), 41/PB4(AF11) |
+
+**I2C**
+
+| Function | LQFP48 pin/port (AF or add.) |
+|---|---|
+| I2C1_SCL | 37/PA13(AF4), 39/PA15(AF4), 45/PB8(AF4) |
+| I2C1_SDA | 38/PA14(AF4), 44/PB7(AF4), 46/PB9(AF4) |
+| I2C1_SMBA | 42/PB5(AF4) |
+| I2C2_SCL | 31/PA9(AF4) |
+| I2C2_SDA | 5/PF0(AF4), 30/PA8(AF4) |
+| I2C2_SMBA | 26/PB12(AF4), 32/PA10(AF4) |
+| I2C3_SCL | 30/PA8(AF2) |
+| I2C3_SDA | 42/PB5(AF8) |
+| I2C3_SMBA | 18/PB2(AF4), 31/PA9(AF2) |
+| I2C4_SCL | 37/PA13(AF3) |
+| I2C4_SDA | 44/PB7(AF3) |
+| I2C4_SMBA | 38/PA14(AF3) |
+
+**ADC**
+
+| Function | LQFP48 pin/port (AF or add.) |
+|---|---|
+| ADC1_IN3 | 10/PA2(add) |
+| ADC1_IN4 | 11/PA3(add) |
+| ADC1_IN5 | 28/PB14(add) |
+| ADC1_IN10 | 5/PF0(add) |
+| ADC1_IN11 | 26/PB12(add) |
+| ADC1_IN12 | 17/PB1(add) |
+| ADC1_IN15 | 16/PB0(add) |
+| ADC2_IN3 | 14/PA6(add) |
+| ADC2_IN4 | 15/PA7(add) |
+| ADC2_IN10 | 6/PF1(add) |
+| ADC2_IN12 | 18/PB2(add) |
+| ADC2_IN13 | 13/PA5(add) |
+| ADC2_IN15 | 29/PB15(add) |
+| ADC2_IN17 | 12/PA4(add) |
+| ADC3_IN1 | 17/PB1(add) |
+| ADC3_IN5 | 27/PB13(add) |
+| ADC3_IN12 | 16/PB0(add) |
+| ADC4_IN3 | 26/PB12(add) |
+| ADC4_IN4 | 28/PB14(add) |
+| ADC4_IN5 | 29/PB15(add) |
+| ADC5_IN1 | 30/PA8(add) |
+| ADC5_IN2 | 31/PA9(add) |
+| ADC12_IN1 | 8/PA0(add) |
+| ADC12_IN2 | 9/PA1(add) |
+| ADC12_IN14 | 25/PB11(add) |
+
+**OPAMP**
+
+| Function | LQFP48 pin/port (AF or add.) |
+|---|---|
+| OPAMP1_VINM | 11/PA3(add) |
+| OPAMP1_VINP | 9/PA1(add), 11/PA3(add), 15/PA7(add) |
+| OPAMP1_VOUT | 10/PA2(add) |
+| OPAMP2_VINM | 13/PA5(add) |
+| OPAMP2_VINP | 15/PA7(add), 16/PB0(add), 28/PB14(add) |
+| OPAMP2_VOUT | 14/PA6(add) |
+| OPAMP3_VINM | 18/PB2(add), 22/PB10(add) |
+| OPAMP3_VINP | 9/PA1(add), 16/PB0(add), 27/PB13(add) |
+| OPAMP3_VOUT | 17/PB1(add) |
+| OPAMP4_VINM | 22/PB10(add) |
+| OPAMP4_VINP | 25/PB11(add), 27/PB13(add) |
+| OPAMP4_VOUT | 26/PB12(add) |
+| OPAMP5_VINM | 11/PA3(add), 29/PB15(add) |
+| OPAMP5_VINP | 28/PB14(add) |
+| OPAMP5_VOUT | 30/PA8(add) |
+| OPAMP6_VINM | 9/PA1(add), 17/PB1(add) |
+| OPAMP6_VINP | 26/PB12(add), 27/PB13(add) |
+| OPAMP6_VOUT | 25/PB11(add) |
+
+**COMP**
+
+| Function | LQFP48 pin/port (AF or add.) |
+|---|---|
+| COMP1_INM | 8/PA0(add), 12/PA4(add) |
+| COMP1_INP | 9/PA1(add), 17/PB1(add) |
+| COMP1_OUT | 8/PA0(AF8), 14/PA6(AF8), 33/PA11(AF8), 45/PB8(AF8) |
+| COMP2_INM | 10/PA2(add), 13/PA5(add) |
+| COMP2_INP | 11/PA3(add), 15/PA7(add) |
+| COMP2_OUT | 10/PA2(AF8), 15/PA7(AF8), 34/PA12(AF8), 46/PB9(AF8) |
+| COMP3_INM | 6/PF1(add) |
+| COMP3_INP | 8/PA0(add) |
+| COMP3_OUT | 29/PB15(AF3), 44/PB7(AF8) |
+| COMP4_INM | 18/PB2(add) |
+| COMP4_INP | 16/PB0(add) |
+| COMP4_OUT | 17/PB1(AF8), 28/PB14(AF8), 43/PB6(AF8) |
+| COMP5_INM | 22/PB10(add) |
+| COMP5_INP | 27/PB13(add) |
+| COMP5_OUT | 31/PA9(AF8) |
+| COMP6_INM | 29/PB15(add) |
+| COMP6_INP | 25/PB11(add) |
+| COMP6_OUT | 32/PA10(AF8) |
+| COMP7_INM | 26/PB12(add) |
+| COMP7_INP | 28/PB14(add) |
+| COMP7_OUT | 30/PA8(AF8) |
+
+**DAC**
+
+| Function | LQFP48 pin/port (AF or add.) |
+|---|---|
+| DAC1_OUT1 | 12/PA4(add) |
+| DAC1_OUT2 | 13/PA5(add) |
+| DAC2_OUT1 | 14/PA6(add) |
+
+**TIM2/3/4/5/15/16/17/20**
+
+| Function | LQFP48 pin/port (AF or add.) |
+|---|---|
+| TIM2_CH1 | 8/PA0(AF1), 13/PA5(AF1), 39/PA15(AF1) |
+| TIM2_CH2 | 9/PA1(AF1), 40/PB3(AF1) |
+| TIM2_CH3 | 10/PA2(AF1), 22/PB10(AF1), 31/PA9(AF10) |
+| TIM2_CH4 | 11/PA3(AF1), 25/PB11(AF1), 32/PA10(AF10) |
+| TIM2_ETR | 8/PA0(AF14), 13/PA5(AF2), 39/PA15(AF14) |
+| TIM3_CH1 | 14/PA6(AF2), 41/PB4(AF2) |
+| TIM3_CH2 | 12/PA4(AF2), 15/PA7(AF2), 42/PB5(AF2) |
+| TIM3_CH3 | 16/PB0(AF2) |
+| TIM3_CH4 | 17/PB1(AF2), 44/PB7(AF10) |
+| TIM3_ETR | 40/PB3(AF10) |
+| TIM4_CH1 | 33/PA11(AF10), 43/PB6(AF2) |
+| TIM4_CH2 | 34/PA12(AF10), 44/PB7(AF2) |
+| TIM4_CH3 | 37/PA13(AF10), 45/PB8(AF2) |
+| TIM4_CH4 | 46/PB9(AF2) |
+| TIM4_ETR | 30/PA8(AF10), 40/PB3(AF2) |
+| TIM5_CH1 | 8/PA0(AF2), 18/PB2(AF2) |
+| TIM5_CH2 | 9/PA1(AF2) |
+| TIM5_CH3 | 10/PA2(AF2) |
+| TIM5_CH4 | 11/PA3(AF2) |
+| TIM5_ETR | 26/PB12(AF2) |
+| TIM15_BKIN | 31/PA9(AF9) |
+| TIM15_CH1 | 10/PA2(AF9), 28/PB14(AF1) |
+| TIM15_CH1N | 9/PA1(AF9), 29/PB15(AF2) |
+| TIM15_CH2 | 11/PA3(AF9), 29/PB15(AF1) |
+| TIM16_BKIN | 42/PB5(AF1) |
+| TIM16_CH1 | 14/PA6(AF1), 34/PA12(AF1), 41/PB4(AF1), 45/PB8(AF1) |
+| TIM16_CH1N | 37/PA13(AF1), 43/PB6(AF1) |
+| TIM17_BKIN | 32/PA10(AF1), 41/PB4(AF10) |
+| TIM17_CH1 | 15/PA7(AF1), 42/PB5(AF10), 46/PB9(AF1) |
+| TIM17_CH1N | 44/PB7(AF1) |
+| TIM20_CH1 | 18/PB2(AF3) |
+
+**Debug/system**
+
+| Function | LQFP48 pin/port (AF or add.) |
+|---|---|
+| EVENTOUT | AF15 on every GPIO pin |
+| I2SCKIN | 34/PA12(AF5) |
+| IR_OUT | 37/PA13(AF5), 46/PB9(AF6) |
+| JTDI | 39/PA15(AF0) |
+| JTDO-TRACESWO | 40/PB3(AF0) |
+| JTRST | 41/PB4(AF0) |
+| LPTIM1_ETR | 43/PB6(AF11) |
+| LPTIM1_IN1 | 42/PB5(AF11) |
+| LPTIM1_IN2 | 44/PB7(AF11) |
+| LPTIM1_OUT | 18/PB2(AF1), 38/PA14(AF1) |
+| LSCO | 10/PA2(add) |
+| MCO | 7/PG10(AF0), 30/PA8(AF0) |
+| NRST | 7/PG10(add) |
+| OSC32_IN | 3/PC14(add) |
+| OSC32_OUT | 4/PC15(add) |
+| OSC_IN | 5/PF0(add) |
+| OSC_OUT | 6/PF1(add) |
+| PVD_IN | 32/PA10(add) |
+| QUADSPI1_BK1_IO0 | 17/PB1(AF10) |
+| QUADSPI1_BK1_IO1 | 16/PB0(AF10) |
+| QUADSPI1_BK1_IO2 | 15/PA7(AF10) |
+| QUADSPI1_BK1_IO3 | 14/PA6(AF10) |
+| QUADSPI1_BK1_NCS | 10/PA2(AF10), 25/PB11(AF10) |
+| QUADSPI1_BK2_IO1 | 18/PB2(AF10) |
+| QUADSPI1_CLK | 11/PA3(AF10), 22/PB10(AF10) |
+| RTC_OUT1 | 2/PC13(add) |
+| RTC_OUT2 | 18/PB2(AF0) |
+| RTC_REFIN | 9/PA1(AF0), 29/PB15(AF0) |
+| RTC_TAMP1 | 2/PC13(add) |
+| RTC_TAMP2 | 8/PA0(add) |
+| RTC_TS | 2/PC13(add) |
+| SAI1_CK1 | 11/PA3(AF3), 45/PB8(AF3) |
+| SAI1_CK2 | 30/PA8(AF12) |
+| SAI1_D1 | 32/PA10(AF12) |
+| SAI1_D2 | 46/PB9(AF3) |
+| SAI1_FS_A | 31/PA9(AF14), 46/PB9(AF14) |
+| SAI1_FS_B | 12/PA4(AF13), 38/PA14(AF13), 43/PB6(AF14) |
+| SAI1_MCLK_A | 11/PA3(AF13), 45/PB8(AF14) |
+| SAI1_MCLK_B | 41/PB4(AF14) |
+| SAI1_SCK_A | 22/PB10(AF14), 30/PA8(AF14) |
+| SAI1_SCK_B | 40/PB3(AF14) |
+| SAI1_SD_A | 32/PA10(AF14) |
+| SAI1_SD_B | 37/PA13(AF13), 42/PB5(AF12) |
+| SWCLK-JTCK | 38/PA14(AF0) |
+| SWDIO-JTMS | 37/PA13(AF0) |
+| UCPD1_CC1 | 43/PB6(add) |
+| UCPD1_CC2 | 41/PB4(add) |
+| UCPD1_DBCC1 | 31/PA9(add) |
+| UCPD1_DBCC2 | 32/PA10(add) |
+| UCPD1_FRSTX | 10/PA2(AF14), 13/PA5(AF14), 15/PA7(AF14), 16/PB0(AF14) |
+| USB_CRS_SYNC | 32/PA10(AF3), 40/PB3(AF3) |
+| USB_DM | 33/PA11(add) |
+| USB_DP | 34/PA12(add) |
+| VREFBUF_OUT | 20/VREF+(add) |
+| WKUP1 | 8/PA0(add) |
+| WKUP2 | 2/PC13(add) |
+| WKUP4 | 10/PA2(add) |
+
+Unclassified: FMC_NL

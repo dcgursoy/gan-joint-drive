@@ -1,0 +1,5 @@
+pin,name,type,active_low,strap,description,source
+1,OE,input (87 kohm typ internal pull-up),N (high = output on),-,Output enable ('E' option). Not driven: pull-up of 10 kohm or less to VDD recommended (note 1). Low = output high-Z.,SiTime SiT1602B datasheet Rev 1.08 (1 Jan 2023) p.2 'Pin Assignments' + notes 1-2
+2,GND,power,-,-,Ground.,SiTime SiT1602B datasheet Rev 1.08 (1 Jan 2023) p.2 'Pin Assignments' + notes 1-2
+3,OUT,LVCMOS output,-,-,25 MHz -> LAN9252 OSCI (pin 1). LAN9252 OSCO (pin 2) left unconnected.,SiTime SiT1602B datasheet Rev 1.08 (1 Jan 2023) p.2 'Pin Assignments' + notes 1-2; DS00001909C p.320 Sec 18.7
+4,VDD,power,-,-,3.3 V +/-10% ('33' option). 0.1 uF or larger to GND required (note 2).,SiTime SiT1602B datasheet Rev 1.08 (1 Jan 2023) p.2 'Pin Assignments' + notes 1-2

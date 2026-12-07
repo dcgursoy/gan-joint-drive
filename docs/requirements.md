@@ -296,7 +296,7 @@ BOM freeze.
 | 5 V → 3.3 V buck | TI TPS62821DLCR | 1 A; 2 × 1.5 mm | Digi-Key 35,232; LCSC 8,546 | TPS62822, TPS62A01 |
 | Input TVS | Littelfuse SMDJ60CA | 3 kW; VBR ≥ 66.7 V; V_C 96.8 V | LCSC 0 (SMDJ60A) | SMCJ60CA (1.5 kW, same footprint) |
 | Protection controller | TI TPS48000-Q1 | 3.5 to 95 V; −65 V reverse | Digi-Key 7,410; LCSC 352 | Single low-side N-FET (no inrush control) |
-| Protection FETs (×2, +1 brake DNP) | Infineon ISC022N10NM6 | 100 V; 2.24 mΩ; 5 × 6 mm | Digi-Key 4,064; LCSC 1,383 | Phase 2 |
+| Protection FETs (×2) | Infineon ISC022N10NM6 | 100 V; 2.24 mΩ; 5 × 6 mm | Digi-Key 4,064; LCSC 1,383 | — (the DNP brake switch is an EPC2367 with a UCC27517A, D-018) |
 | DC-link MLCC (×18) | Samsung CL32B475KCIZNWE | 1210, 4.7 µF, 100 V; **1.77 µF at 48 V**; 2.26 A at 10 °C rise | Digi-Key 45,017; Mouser 32,938 | Murata GCM32DC72A475KE02L (1.51 µF at 48 V) |
 | Bulk capacitor | Würth 875575957003 | 22 µF 100 V hybrid; 1.5 A; 10 × 10.5 mm | Digi-Key 91 | Würth 875575961005 (33 µF, 12.4 mm tall) |
 | Input filter inductor | 0.47 µH, ≥ 25 A RMS, ≥ 50 A saturation | — | — | **Selected in Phase 2** |
