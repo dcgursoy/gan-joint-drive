@@ -352,6 +352,9 @@ MANUAL.update({
     # phase U amplifier's 4.7 uF bulk cap: out of the Kelvin corridor between the shunt and
     # U201 (its +3V3A pad could not be reached there on L1), under the amplifier (M4)
     "C616": (-14.6, -30.3, 0, "top"),
+    # the MCU's pin-36 cap turned round so its +3V3 pad sits over VDD pin 36 and its GND pad
+    # over VSS pin 35: the shortest possible loop (M4)
+    "C302": (10.8, 11.75, 180, "top"),
 })
 # the parts under each gate driver, one template for all three phases (M3, D-033), x from the
 # FET column X. Fan-out order along the driver's bottom-right corner: VDD (pins 2 and 4, tied
