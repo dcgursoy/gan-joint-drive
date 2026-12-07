@@ -1838,3 +1838,48 @@ The reviewer **approved Phase 4 as proposed**:
 Still open:
 - **Q-008:** the maximum supply voltage (one resistor, R214).
 - **Q-004:** motor parameters.
+
+## Phase 5: routing (started 2026-12-07)
+
+### How the board is routed (method)
+
+- **The split (the reviewer's choice, 2026-12-07):**
+  - I route every critical net with checked waypoint routes (`route_path`). Each segment is
+    0, 45 or 90 degrees, and each route is checked against the board's rules as it is
+    added, then removed again if it breaks one.
+  - The plain digital nets go to Altium's autorouter (Situs), run by the reviewer on a
+    `DIGITAL` net class, with every critical route locked first.
+  - I then clean up and run the full DRC.
+- **Why not the MCP's maze router:**
+  - In this Altium version, `IPCB_Board.AnalyzeNet` deletes a net's connection lines
+    instead of rebuilding them. On +3V3, 60 lines became 0; a full `PCB:UpdateConnectivity`
+    brings all 733 back.
+  - The maze router reads the connections after `AnalyzeNet`, so it finds nothing to route.
+  - My own scripts list the connections straight after a full rebuild instead.
+- **Critical nets (routed by me):**
+  - power copper: VBUS, the switch and phase nodes, their GND returns;
+  - the input chain and both bucks;
+  - gate drive and the Kelvin current-sense pairs;
+  - every IC supply and ground fan-out, with the decoupling finished (Q-015);
+  - the EtherCAT pairs (cable side on L1 only);
+  - clocks, the encoder SPI, and the analog paths to the ADC and comparators.
+- **Errors left by Situs** are treated as DRC findings:
+  - Situs keeps to the rules (clearance, width, layers, keep-outs) and leaves what it cannot
+    route unrouted;
+  - every violation, off-angle segment or poor route is fixed by re-routing that net by
+    hand;
+  - no critical net depends on the autorouter.
+
+### Milestones (one commit each)
+
+| # | Milestone | Done when |
+|---|---|---|
+| M1 | Planes: GND pours on L2 and L4 over the whole board (the EtherCAT voids come from the keep-outs); power areas on L5 | Every pour poured, no copper island |
+| M2 | Power stage, three phases: VBUS, switch-node and GND copper after EPC's Fig. 13; via fields under the FETs and caps (C-011); phase copper to the wire pads through the shunts | Each power loop closes on L2; C-009 widths met |
+| M3 | Gate drive and Kelvin sense: driver outputs to the gates with Kelvin-source returns; shunt sense pairs to the INA241s as coupled pairs | Gate loops short and crossing the power loop at right angles |
+| M4 | Decoupling and fan-out (Q-015): finish the 28 caps; a via for every IC supply and ground pin | `check_decoupling.py`: each cap within 3 mm of its pin, or the reason logged |
+| M5 | Input chain and supplies: 48 V pads, protection FETs, bus shunt, L601, DC-link row; both bucks' loops in copper | C-009 widths met |
+| M6 | EtherCAT: the 12 pairs (cable side on L1 only, PHY side to the LAN9252) at 100 ohm, length matched | Matched-length rules pass |
+| M7 | Remaining critical signals: clocks, encoder SPI, the ADC and comparator analog paths, resets | Routed and checked |
+| M8 | Digital nets: Situs on the `DIGITAL` class (reviewer), then my cleanup | No unrouted nets |
+| M9 | Stitching vias, then the full batch DRC to 0 (waivers logged, e.g. Q-014), a clean routing-angle check, figures | Phase 5 review |
