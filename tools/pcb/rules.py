@@ -227,6 +227,19 @@ RULES = [
        {"gap": 0.15}, f"{d} straddles the barrier: its own pad spacing (D-022)") for d in BARRIER_PARTS],
     ("GJD_Clr_ISO_within", "clearance", "InNetClass('ECAT_ISO')", "InNetClass('ECAT_ISO')",
      {"gap": 0.15}, "Cable side to cable side: board default (D-022)"),
+    # Keep-outs that overlap each other forbid nothing more (the top mounting hole's all-layer
+    # ring reaches 0.4 mm into both EtherCAT inner-layer voids); Altium's online DRC reports
+    # them as clearance hits, so keep-out to keep-out has no gap (D-028, found 2026-12-07).
+    ("GJD_Clr_KeepoutOverlap", "clearance", "IsKeepOut", "IsKeepOut", {"gap": 0.0},
+     "Keep-out to keep-out: overlap allowed (D-028)"),
+    # Tag-Connect: the footprint's no-track rectangle between the contacts touches its own
+    # contacts by design; it still keeps every other object out (D-024, D-028).
+    ("GJD_Clr_J301_self", "clearance", "InComponent('J301') And IsKeepOut", "InComponent('J301') And IsPad",
+     {"gap": 0.0}, "Tag-Connect keep-out to its own pads (D-024)"),
+    # Mounting holes: each 2.7 mm non-plated hole sits inside its own 6 mm all-layer keep-out
+    # ring (board_features.pas). Only these pads have holes over 2.6 mm (the wire pads are 2.3).
+    ("GJD_Clr_MH_self", "clearance", "IsKeepOut", "IsPad And (AsMM(HoleSize) > 2.6)",
+     {"gap": 0.0}, "Mounting hole inside its own keep-out (D-027, Q-013)"),
     # width
     ("GJD_W_Supply", "width", "InNetClass('SUPPLY')", "", {"all": (0.30, 0.50, 5.0)}, "Supply rails"),
     ("GJD_W_Gate", "width", "InNetClass('GATE')", "", {"all": (0.30, 0.40, 2.0)}, "Gate-drive loops"),

@@ -71,3 +71,47 @@ What the design review of the rules found (all fixed in this phase):
 Evidence: `../design_log.md` D-020 to D-023 and C-009 to C-011; fab data in
 `../part_verification/phase3/F1_jlcpcb_fab.md`; DRC reports and the stackup readback in
 `../drc/`; calculations in `../../analysis/stackup_rules.py`.
+
+## Phase 4: footprints and placement (2026-12-07)
+
+45 footprints were generated from the manufacturers' own land patterns (six research passes,
+each tied to a document, revision and figure). 313 parts are placed on a 74 mm round board:
+91 by hand from the datasheets' layout guidance, the rest by a script that places each part
+next to the pin it belongs to. Every placement check passes on the final board:
+- Altium's own component-clearance test: 835 close pairs, 0 violations.
+- Copper clearance on all 985 pads: 0 violations.
+- Rules on the board against the generator: 70 of 70, 0 differences.
+- Schematic against board: no differences.
+
+| Figure | What it shows | Talking point |
+|---|---|---|
+| `../figures/p4_floorplan.png` | Every courtyard, coloured by schematic sheet | The board's floorplan in one view: three half bridges across the bottom, the input chain on the left, EtherCAT at the top behind its isolation zones, MCU and supplies on the right, the encoder alone on the motor side |
+| `../figures/p4_board_top_altium.png` | The placed board in Altium (top copper, keep-outs, courtyards) | The two blue zones are the EtherCAT cable sides: keep-outs on all five inner layers, so no plane runs under the cable-side copper |
+| `../figures/p4_phase_u_cell.png` | One GaN half bridge | EPC's "inner vertical" layout: bus caps over the high-side FET, high side over low side, the power loop closing on L2 0.092 mm below, the gate driver beside the FETs so the gate loop crosses the power loop at right angles |
+| `../figures/p4_supply_cluster.png` | The 48 V to 5 V and 5 V to 3.3 V bucks | Laid out as loops, not positions: input cap at VIN/GND (2.3 and 2.1 mm), switch node straight into the inductor (2.6 and 1.8 mm), down from 6-11 mm in the first pass |
+| `../figures/p4_ethercat_barrier.png` | Both EtherCAT ports | Connector, chokes and transformers inside each zone; Bob-Smith caps straddle the zone edge with a slot under the body; nothing ordinary inside the zones |
+
+What the final review found and fixed (each in `../design_log.md`, D-028 and D-029):
+- **My placement check and Altium's disagreed: 594 violations.**
+  - Courtyard lines were centred on the boundary, so touching courtyards overlapped by the
+    line width.
+  - The pin-1 dots sat outside the courtyards, where a neighbour could cover them.
+  - Courtyards now hold every primitive, and the rule is IPC-7351's: courtyards may touch,
+    never overlap.
+- **Altium mirrors bottom-side parts about the x axis, not the y axis.** My model had it the
+  other way, so the encoder's supply cap went to the wrong side of the chip. This was found
+  by reading back a placed pad, not by assuming.
+- **Clean clearance checks hid a bad layout.** A new decoupling check measured each cap's pad
+  to the pin it serves:
+  - the median cap was 9.3 mm away, and a buck converter's input cap 39 mm;
+  - fixing the anchor scoring, the placement order and both converters' loops brought the
+    median to 2.8 mm;
+  - 28 caps at 3-8 mm are left for the fan-out (Q-015), and the log lists them.
+- **A query that broke every rule lookup.** `HoleSize > 2.6mm` is not valid Altium query
+  syntax, and one bad rule scope made every rule lookup fail. Altium's form is
+  `AsMM(HoleSize) > 2.6`.
+
+Evidence: `../design_log.md` D-024 to D-029, the placement checks table, and the Phase 4
+open questions; land patterns in `../part_verification/phase4/`; tools in
+`../../tools/pcb/` (`footprints.py`, `placement.py`, `check_decoupling.py`,
+`board_features.pas`).

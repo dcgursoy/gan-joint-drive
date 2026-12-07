@@ -1433,3 +1433,393 @@ Still open:
   - `tools/pcb/board_shape.pas` now sets the outline and the DRC board region from one radius
     (37 mm). The outline method from Phase 3 is recovered into the script.
   - 74 mm still fits behind an 80-100 mm outrunner.
+
+### D-025: high-voltage pad spacing by voltage domain (Q-011 option (a), as built)
+
+- **Basis:** IPC-2221B A6 (51-100 V, uncoated component leads) asks 0.5 mm. The table is
+  UNVERIFIED (secondary source, D-021).
+- **Refinement of the approved option (a):** a flat "0.5 mm from any HV pad to any other pad"
+  would also force 0.5 mm between pads that differ by only a few volts. Examples: the
+  bootstrap cap on HB/HS, the gate resistor beside the driver's HO pin, a shunt's Kelvin pads.
+  Clearance depends on the voltage between two nets, so the HV nets are grouped into voltage
+  domains, each within about 15 V internally:
+
+  | Domain | Nets |
+  |---|---|
+  | IN | VIN_RAW, VS_TPS |
+  | PROT | SRC_PROT and the protection gate drive (G_Q601, G_Q602, GATE_PROT, PU_TPS, BST_TPS, RC_G) |
+  | BUS | VBUS_IN, VBUS_FILT, VBUS, bus-shunt sense |
+  | U, V, W | SW, PH, HB, HO, GH and the shunt sense nets of that phase |
+  | BUCK | SW5, BST5 |
+  | none | BRAKE_SW (0-60 V), VBUS_MID (half bus), BST_x (a ~5 V node next to a 60 V diode) |
+
+  Every pair of different domains can see the full 60 V: VBUS against a switch node with its
+  low side on, or SRC_PROT pulled below ground by a reverse-polarity input.
+- **Rules,** lowest priority first (all generated in `tools/pcb/rules.py`):
+
+  | Rule | Gap | What it covers |
+  |---|---|---|
+  | `GJD_Clr_HV_a/b` (Phase 3) | 0.25 mm | HV copper (tracks, pours) to anything |
+  | `GJD_Clr_HV_pads` | **0.5 mm** | An HV pad to any pad of another net |
+  | `GJD_Clr_HVD_<domain>` | 0.15 mm | Both nets in the same domain |
+  | `GJD_Clr_HV_hotloop_<phase>` | 0.25 mm | Among each phase's two EPC2367 and its 8 bus caps: the approved exception, so the GaN power loop stays as small as EPC's layout asks |
+  | `GJD_Clr_HV_part_<ref>` | 0.15 mm | Pads inside one HV part whose own pads of different domains are under 0.5 mm apart |
+  | `GJD_Clr_ExposedPads` (Phase 3) | 0.6 mm | The wire pads, on top of everything |
+
+- **The same-part list is computed, not hand-written.** For each part with an HV pin, the
+  generator measures the edge-to-edge gap between its own pads of different domains, using
+  the land-pattern records and the schematic nets. Result, 16 parts:
+
+  | Parts | Own gap |
+  |---|---|
+  | 7 x EPC2367 | 0.208 mm |
+  | 3 x LMG1210 | 0.225 mm |
+  | 4 x INA241 | 0.20 mm |
+  | TPS48000 | 0.20 mm |
+  | LM5163 | 0.45 mm |
+
+  The Infineon FETs are not on the list: drain to source is 1.1 mm and gate to source
+  0.73 mm.
+  - **A bug found on the way:** the generator first gave nets only to the one named pin of
+    each stack, which made the Infineon FETs look shorted (0.0 mm between "different" nets).
+    Stacked pins now take the net of the pin they sit on (`part_pin_nets`).
+- **Check:** `check_rules.py` compares every generated rule with the board. The final count
+  (70 rules, including three keep-out rules from D-028) and the placement checks are in
+  "Placement checks" below.
+
+### D-027: placement (74 mm board, top view, origin at the centre)
+
+**Method:** `tools/pcb/placement.py`.
+- 91 parts that set the layout are placed by hand, from the datasheet guidance below; the
+  other 222 are placed by the script.
+- 310 parts are on top. The encoder U501 and its two supply caps are on the bottom, inside
+  the motor-side pocket.
+- Every other part is auto-placed at the nearest free spot to its anchor: the pad of the
+  placed part it shares the most specific net with.
+  - A net counts 1/sqrt(its pin count), so a decoupling cap anchors to its own VDD pin, not
+    to a board-wide rail.
+  - ICs on the same sheet get a bonus.
+  - Timing and gate-loop parts are placed first: crystal, oscillator, bootstrap parts, gate
+    resistors.
+- Every run checks courtyard overlaps (0.02 mm minimum gap; hand-placed parts may touch),
+  the board edge (courtyard corners within r = 36.4 mm), the mounting-hole keep-outs (3 mm),
+  the motor-side pocket (r = 5.5 mm), the mating-plug space in front of each EtherCAT
+  connector, and the EtherCAT zones.
+- The courtyard is the footprint's own (D-028).
+- The result is applied with `apply_placement.pas`.
+
+**Floorplan:**
+
+| Region | What is there |
+|---|---|
+| Lower half | The three half bridges (U, V, W) side by side |
+| Left | The input chain |
+| Centre | The input inductor |
+| Top | EtherCAT |
+| Right | MCU and the 48 V to 5 V buck (D-029) |
+| Under the MCU | The 5 V to 3.3 V buck (D-029) |
+| Upper right | Tag-Connect SWD pads |
+| Motor side | Only the encoder and its two supply caps, in the 11 mm pocket (MEC-3, MEC-5) |
+
+**Power stage (EPC2367 datasheet, Fig. 13, "inner vertical layout"):**
+- One row of 18 DC-link 1210 caps runs across the board at y = -8.5 mm, 3.32 mm pitch
+  (courtyard to courtyard), VBUS pad down. Each phase owns six of them.
+- Under each phase's six caps, its two HF loop caps (0603) sit directly above the high-side
+  FET.
+- The high-side FET sits above the low-side FET, both in their native orientation, so the
+  drain stripes face the caps and the sources face down. The loop closes on L2 (GND), 0.092 mm
+  below.
+- The LMG1210 is on the left (rotated 90 degrees, outputs facing the FETs), so the gate loops
+  run horizontally, perpendicular to the power loop. The gate return uses pad 2, the Kelvin
+  source.
+- The switch node leaves to the right into the inline shunt (WSK1216, force pads in line).
+  The phase wire pad sits right of and below the shunt, so the phase copper runs straight
+  down from F2.
+- The INA241 sits under the shunt's sense pads.
+
+**Input chain:**
+- The 48 V pads are at the left rim, with the TVS across them.
+- The back-to-back FETs Q601/Q602 face each other, source to source. The TPS48000 is above
+  them.
+- Then the bus shunt R613 with its INA241, and the 22 uF hybrid bulk cap C606.
+- The filter inductor L601 sits in the centre: VBUS drops straight onto the DC-link row
+  below it, the shortest path for 21 A.
+
+**EtherCAT (D-022):**
+- Both JST GH connectors are at the top rim, facing out, one each side of the top mounting
+  hole.
+- Below each connector, in order: the two common-mode chokes, then the two transformers
+  (cable side up, 6.8 mm apart, so a PHY pin of one stays at least 2 mm from a cable pin of
+  the other), then the LAN9252.
+- The Bob-Smith 2 kV caps straddle each zone edge: BS pad in the zone, CHASSIS pad in the
+  middle column, where R460 (CHASSIS to GND) also sits.
+- The zones are x 2.6 to 17.6 mm, y 19.8 to 36.5 mm, and the mirror image. Every ordinary
+  part is kept out of them.
+  - A part with only cable-side nets must sit at least 1.75 mm inside a zone: 2 mm pad gap
+    less the 0.25 mm courtyard.
+- The zone's lower edge is 2 mm below the transformers' cable-side pads. The PHY-side pads
+  (y 19.9 to 20.8 mm) therefore lie inside the zone and over the inner-layer voids.
+  - Their pairs run on L1 without an L2 reference for at most 0.9 mm before they leave the
+    zone.
+  - This follows from the transformer's 2 mm pin spacing across its barrier and is
+    accepted.
+- The Bob-Smith parts are placed by hand:
+  - C426/C428 at x = +-2.4 mm, each with its slot on the zone edge.
+  - R460 (CHASSIS to GND) at (0, 23.2) in the middle column.
+  - The 75 ohm resistors (R424/R425, R444/R445) between the two common-mode chokes of each
+    port.
+- In front of each connector, 3 mm of mating-plug space is kept free of parts.
+- L2 to L6 carry keep-out regions over both zones (`board_features.pas`).
+  - Each is notched around the Bob-Smith cap's non-plated slot, so the slot is not inside a
+    keep-out.
+
+**Other board features (`board_features.pas`, run again after any placement change):**
+- 16 differential pairs: the 12 EtherCAT pairs and the 4 Kelvin sense pairs, so the pair
+  rules have objects.
+- A top-layer keep-out between L603's pads: Murata asks for no copper under the coil. It is
+  taken from the placed pads, 0.17 mm from each pad.
+  - It is a board object because a cutout inside the footprint is checked as netless copper
+    touching both pads.
+
+**Mounting holes (Q-013):**
+- MH1 to MH3 are 2.7 mm non-plated holes, 120 degrees apart at r = 34 mm, with 6 mm copper
+  keep-outs.
+- They are free pads, not components, so an Update PCB cannot delete them.
+- The housing's real bolt pattern is not specified; this one is my proposal.
+
+### D-028: courtyards hold every primitive; component clearance 0 (found at the final check, 2026-12-07)
+
+- **What the final check found:** my placement script kept courtyards apart, but Altium's own
+  component-clearance test did not agree.
+  - I ran the rule's own test (`Rule.ActualCheck`) on every pair of parts within 1 mm of each
+    other: 888 pairs, 594 flagged.
+  - Without 3D bodies, Altium measures each part as the box of all of its primitives (pads,
+    silkscreen, mechanical lines), with the default 10 mil gap.
+- **Two real causes:**
+  1. **Courtyard line width.** The 0.05 mm courtyard line was centred on the boundary. Two
+     courtyards placed 0.02 mm apart therefore overlapped by 0.03 mm of line.
+  2. **Pin-1 dots outside the courtyard.** `pin1_dot` puts the dot beyond the pads, and it
+     sat 0.3-0.4 mm outside the courtyard. A neighbour could be placed on the dot. U401's dot
+     lay in Y401's courtyard, a few tenths of a millimetre from Y401's pad.
+- **Fixes (`tools/pcb/footprints.py`, `courtyard_box`):**
+  - The courtyard is pads and body plus 0.25 mm, **grown to hold the pin-1 dot (plus
+    0.05 mm) and every region of the footprint**. It is the one courtyard definition, used
+    by both the footprint generator and the placement script.
+  - The courtyard line is drawn **inside** the boundary, so its outer edge is the courtyard.
+  - Single-pad footprints (the wire pads) get no dot.
+  - JST GH headers: the dot sits beside pin 1, between it and the mounting tab, inside the
+    courtyard. Otherwise the courtyard would grow 0.4 mm in front of the connector, where the
+    Bob-Smith resistors are.
+  - Tag-Connect: the dot sits inside the plug's clearance area, just beyond pad 1.
+  - Result: 23 of the 45 courtyards grow by 0.3-0.4 mm on their pin-1 side.
+- **Rule:** the default `ComponentClearance` rule is now 0 mm horizontal (vertical stays
+  10 mil). The courtyard already includes IPC-7351B's nominal 0.25 mm excess and now
+  encloses every primitive, so courtyards may touch but not overlap. Generated from
+  `DEFAULT_EDITS` in `rules.py`.
+- **Re-placement:**
+  - Thirteen hand placements had to move, by 0.03 to 0.75 mm:
+
+    | Part | Move | Clears |
+    |---|---|---|
+    | Q602 | +0.62 mm x | Q601 (sources still face each other) |
+    | L601 | +0.12 mm x | C606 |
+    | U603 | -0.345 mm x | U602 (then laid out again, D-029) |
+    | D603 | -0.745 mm x | U202 |
+    | Q603 | +0.345 mm x, -0.37 mm y | U121, J101 |
+    | L401-L404 | 0.03 mm outward | R424/R425/R444/R445 |
+    | R424/R425, R444/R445 | 0.1 / 0.3 mm in x | centred between the chokes, 0.03 mm each side |
+
+  - Every auto-placed part was placed again.
+- **Keep-outs that overlap by design:** Altium's online DRC also showed 16 clearance hits
+  between keep-outs and things they are meant to contain. Each got a narrow rule with no gap:
+  - `GJD_Clr_KeepoutOverlap`: keep-out to keep-out. The top mounting hole's all-layer ring
+    reaches 0.4 mm into both EtherCAT inner-layer voids.
+  - `GJD_Clr_J301_self`: the Tag-Connect's no-track rectangle touches its own contacts.
+  - `GJD_Clr_MH_self`: each mounting hole sits inside its own ring. The scope is pads with a
+    hole over 2.6 mm, which matches only the three mounting holes; Altium's query language
+    needs `AsMM(HoleSize) > 2.6`, not `2.6mm`.
+- **Updating the board:** the board's footprints were updated from the rebuilt library
+  (PcbLib: Tools > Update PCB With All Footprints, run by the reviewer). The L603 keep-out
+  (`board_features.pas`) is now taken from L603's placed pads, so it follows the part.
+- **A second finding on the way: Altium's flip to the bottom mirrors about the x axis.**
+  - `placement.py` assumed an x-mirror. On the board, U501's pad 1 (footprint
+    (-1.95, -2.89)) sits at (-1.95, +2.89).
+  - Effect: C502, the encoder's 1 uF supply cap, was anchored to the wrong side of
+    U501, about 7 mm from the +3V3 pins (11, 12) instead of next to them. Its courtyard also
+    met U501's pin-1 dot. This was the only component-clearance hit left after the fixes
+    above.
+  - Fix: the transform is now (x, y) -> (x, -y), measured at rotation 0, and bottom-side
+    parts are kept at rotation 0. C502 was placed again.
+
+### D-029: every decoupling cap is placed at its own pin (found at the final check, 2026-12-07)
+
+- **What was wrong:** a new check (`tools/pcb/check_decoupling.py`) measures each decoupling
+  cap's pad to the pin it serves. On the placement that had passed every clearance check:
+  - the median cap was 9.3 mm from its pin, 57 of 68 were more than 3 mm away, and the worst
+    was 63.6 mm;
+  - among them: the LM5163's input caps (C607/C608, "CIN") were 31-39 mm from its VIN pin;
+  - the TPS62821's input cap (C612) was 11 mm away;
+  - the LAN9252's supply caps were 3.5-11.5 mm away.
+- **Three causes in `placement.py`:**
+  1. **The anchor score counted pins, not nets.** The 64-pin LAN9252, with six +3V3 pins,
+     outbid the 14-pin encoder for the encoder's own cap.
+  2. **Placement order.** Large parts were placed before the small caps and took the space
+     next to the IC pins.
+  3. **One anchor pin per net.** Every cap on a rail spiralled around the same pin.
+- **Fix: each cap gets a home pin** (`homes()`), read from its schematic description, in this
+  order:
+  1. a pin number ("VDD pin 24", "p56");
+  2. a pin name ("VDDA", "VREF+", "RST#", "VS");
+  3. CIN means the converter's VIN pin; COUT means its inductor's output pad;
+  4. bead output means the bead; centre tap means the RX transformer; HSE load means the
+     crystal;
+  5. otherwise, the IC on the same sheet with the nearest designator number (so C122 goes to
+     U121, not U101).
+  - A cap with no pin named in its description takes a free supply pin of its IC.
+  - Five homes are explicit, each with its reason in the code: the oscillator cap, the
+    EEPROM cap, the brake-driver caps, the LAN9252 feed bulk cap and one cap per comparator.
+  - ADC anti-alias caps are left to the generic anchor.
+- **New order:** hand-placed parts, then the priority list (crystals, bootstrap and gate
+  parts), then the remaining ICs, oscillators and inductors, then every homed cap
+  (converter CIN/COUT first, then smallest first), then everything else.
+- **The two buck converters were laid out by hand.** The check also showed that their
+  first placement was only positions, not loops.
+
+  | Loop (centre to centre) | Before | After |
+  |---|---|---|
+  | LM5163 SW pin to L602's SW pad | 10.6 mm | 2.6 mm |
+  | LM5163 VIN pin to the first input cap's VIN pad | 6.1 mm | 2.3 mm |
+  | TPS62821 VIN pin to its input cap | 11 mm | 2.1 mm |
+  | TPS62821 SW pin to L603 | 7.6 mm | 1.8 mm |
+
+  - **LM5163** (TI's layout guidance: input cap at VIN/GND, short SW node, BST cap at the
+    pins):
+    - rotated 180 degrees, so VIN and GND face the rim, where both 2.2 uF input caps sit;
+      the first one's GND return runs under it on L2;
+    - the SW pin faces down, into the 47 uH inductor;
+    - the BST cap sits between the BST and SW pins;
+    - the 22 uF output cap sits at the inductor's +5V pad.
+  - **TPS62821:** under the MCU it feeds, with the input cap at VIN/GND, the inductor at SW
+    and both output caps at the inductor.
+  - **Tag-Connect (SWD pads):** moved to the upper right, outside zone A, to make room. SWD
+    is slow, so the longer traces do not matter.
+- **Result** (`check_decoupling.py` on the final placement, 62 caps that have a home pin; the
+  six converter caps are placed by hand and measured above):
+  - median 2.76 mm (was 9.3 mm), maximum 8.2 mm (was 63.6 mm);
+  - 28 caps are still more than 3 mm from their pin. Most are around the LAN9252, whose
+    north side faces the EtherCAT magnetics, and the MCU:
+
+    | Cap | Pin | Distance |
+    |---|---|---|
+    | C420 | LAN9252 VDD33BIAS (58) | 8.2 mm |
+    | C416, C417 | LAN9252 VDD12TX (56, 59) | 6.4, 7.0 mm |
+    | C310 | MCU NRST | 6.4 mm |
+    | C305 | MCU VBAT | 6.3 mm |
+    | C308, C309 | MCU VREF+ | 5.1, 5.7 mm |
+    | C418, C419 | LAN9252 VDD33TXRX1/2 | 4.8, 5.3 mm |
+    | 21 others | | 3.0-4.7 mm |
+
+  - Finishing these by hand belongs with the routing, where each cap's vias set its loop
+    anyway (Q-015).
+
+### Placement checks (final, 2026-12-07)
+
+All checks run on the saved board after a reload. Before a reload Altium judges objects made
+by script on stale data (Phase 3 finding).
+
+| Check | Tool | Result |
+|---|---|---|
+| Courtyards apart, inside the board, clear of the holes, pocket, plug space and EtherCAT zones | `placement.py` (every run) | 313 placed, 0 problems |
+| Component clearance, Altium's own rule test on every pair of parts within 1 mm | `Rule.ActualCheck`, script | 835 pairs, 0 violations |
+| Height rules (12 mm top; 1.5 mm under the motor) | `Rule.ActualCheck`, script | 313 parts, 0 violations |
+| Copper clearance, short circuit, hole to hole, width, hole size (all GJD rules and the defaults) on every pad, in four boxes covering the board | `check_objects_drc` | 1,010 objects (all 985 pads), 22,225 pairs, 0 violations |
+| Keep-outs against each other and every hole pad (15 keep-outs) | `Rule.ActualCheck`, script | 360 pairs, 0 violations |
+| Rules on the board against the generator | `check_rules.py` | 70 generated, 70 on the board, 0 differences |
+| Schematic against board | `preview_eco` | No differences (it does not compare differential pairs) |
+| Decoupling: each cap's pad to its home pin (D-029) | `check_decoupling.py` | 62 caps: median 2.76 mm, 28 over 3 mm (Q-015) |
+| Altium's online DRC after a reload | violation objects | 0 (493 silkscreen text overlaps appear while parts are edited: Phase 6 silkscreen) |
+| Pad gaps and solder-mask webs inside every footprint (R-9) | script on the footprint data | see below |
+
+- **Why not the batch DRC:** it stops at its 500-violation limit on unrouted nets. Disabling
+  the unrouted-net rule by script did not take effect until a reload.
+  - Phase 5 runs the full batch DRC once the board is routed.
+- **R-9, fine pitch on 2 oz copper (closed):** every footprint keeps at least 0.15 mm of
+  copper between pads of different pins, except pins that share a net (transformer centre
+  taps 3/4, the Infineon exposed pad and pin 8).
+  - Every solder-mask web (pad gap less 2 x 0.05 mm expansion) is at least 0.10 mm, with one
+    exception: the LAN9252 corners. Pins 1/64 and the other three corner pairs are
+    0.125 mm apart in x and in y, a 0.177 mm diagonal.
+  - The mask web across that corner is about 0.035 mm. The fab will remove it (the two
+    openings merge at the corner), and the minimum-sliver rule will flag it in Phase 5.
+  - Bridging risk is low: there is a 0.177 mm copper gap and a stencil aperture on each pad.
+  - Decision proposed: accept Microchip's pattern as is (Q-014).
+  - The EPC2367 is solder-mask-defined to EPC's own openings, so its 0.18 mm pad gap is EPC's
+    design.
+
+### Risks found in Phase 4
+
+| # | Risk | Mitigation |
+|---|---|---|
+| R-12 | The mounting-hole pattern is my proposal (Q-013). A different housing pattern moves the holes, and parts near them would move | Confirm before routing |
+| R-13 | Routing density at the MCU and the LAN9252 (most of the ratsnest crosses the upper right quadrant) | Phase 5 starts there; parts may move a little, and every move re-runs the checks above |
+| R-14 | Board-level objects that depend on placement (the L603 keep-out, diff pairs, holes) live in `board_features.pas`, not in footprints | The script is idempotent and derives the L603 keep-out from the pads; re-run after any move |
+| R-15 | Bottom-side placement relies on a flip transform measured at rotation 0 only | Bottom parts are kept at rotation 0 (asserted in `placement.py`) |
+| R-16 | 28 decoupling caps are 3-8 mm from their pins (D-029) | Hand-finished with the fan-out (Q-015) |
+| R-17 | The 16 differential pairs exist only on the PCB, and `preview_eco` does not compare pairs | `board_features.pas` re-creates them; check the pair list after any Update PCB |
+
+### UNVERIFIED (Phase 4 additions)
+
+- **WSK1216 shunt terminals:** Vishay does not name force and sense. They are read from the
+  drawing topology. Wrong identity would break the Kelvin sense, so this is checked on the
+  first board (four-wire resistance of each shunt).
+- **EPC2367:** the pad-2 paste aperture width (label 0.55 mm vs. drawn 0.51 mm), the left
+  finger apertures' x position, and the corner and neck radii are not labelled. The stencil
+  is checked against EPC's Gerber example if one is available, or at the stencil review.
+- **AS5047U:** ams gives no land pattern; IPC-7351B nominal is used (DERIVED).
+- **14 AWG wire pad:** derived from the wire's conductor diameter and MIL-STD-275E (DERIVED).
+- **LMG1210 / TI parts:** TI's land and stencil values are "example" reference dimensions.
+- **BAT46WJ:** the datasheet is a mirror copy; v.3 may not be current.
+- **SPM7054VC:** TDK's land drawing was checked only through an in-browser render.
+- **Six indicator LEDs:** no MPN; assumed to be the same package as the one with an MPN.
+- **C1210:** a pattern between Samsung's and TDK's recommendations (D-024).
+- **LAN9252 exposed-pad paste (54 %):** an engineering choice (D-024).
+
+### Phase 4 summary (2026-12-07)
+
+- **Footprints:** 45 in `GaN_Joint_Drive.PcbLib`, generated from manufacturer land patterns
+  (six research passes, `docs/part_verification/phase4/`). 313 parts are mapped with
+  0 pin/pad mismatches.
+- **Board:** a 74 mm circle (D-026).
+  - 313 parts placed: 91 by hand from the datasheet layout guidance, 222 by the script; 310
+    top, 3 bottom.
+  - 3 M2.5 mounting holes, 16 differential pairs.
+  - Inner-layer voids under both EtherCAT cable sides.
+- **Rules:** HV pads by voltage domain (D-025), plus courtyard clearance and keep-out rules
+  (D-028): 70 GJD rules and 12 edited defaults, all generated.
+- **Checks:** every check in the table above passes. The open item is decoupling distance
+  (Q-015).
+- **Found and fixed in this phase:**
+  - wire-only nets without names (26 labels);
+  - the 0.0 mm stacked-pin false alarm;
+  - the board too small at 68 mm (D-026);
+  - courtyards not enclosing their pin-1 dots (D-028);
+  - the bottom-side flip transform;
+  - the anchor score counting pins instead of nets;
+  - decoupling caps far from their pins, and buck converters laid out as positions, not
+    loops (D-029).
+- **Figures:**
+  - `docs/figures/p4_floorplan.png` (courtyards by block, from the script);
+  - `p4_board_top_altium.png` (Altium, top copper);
+  - `p4_phase_u_cell.png` (one half bridge, EPC Fig. 13 layout);
+  - `p4_ethercat_barrier.png` (the cable-side zones over the inner-layer voids);
+  - `p4_supply_cluster.png` (both buck converters, D-029).
+
+### Open questions for the Phase 4 review
+
+| ID | Question | Recommendation |
+|---|---|---|
+| Q-013 | **Mounting holes.** The housing's bolt pattern is not specified. I placed 3 x M2.5 (2.7 mm non-plated, 6 mm keep-out) 120 degrees apart at r = 34 mm, one at the top between the EtherCAT connectors | Accept for Rev A unless you have a housing pattern; tell me before routing starts |
+| Q-014 | **LAN9252 corner mask web** (0.035 mm at the four corners; the fab removes it) | Accept Microchip's pattern; waive the four corner slivers in the Phase 5 DRC |
+| Q-015 | **Decoupling still 3-8 mm from its pins** (28 caps, D-029). Finish them by hand now, before the Phase 4 sign-off, or at the start of Phase 5 together with the fan-out and vias? | At the start of Phase 5. Each cap's via position decides its loop, so placing and fanning out together is one job. The power loops (GaN, both bucks) are already done |
+| Q-008 | (still open) Maximum supply voltage, which sets the OV trip (R214) | Does not block Phase 5 |
+| Q-004 | (still open) Motor parameters | Needed for CTL-2 and dead-time tuning |

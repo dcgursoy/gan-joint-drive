@@ -73,7 +73,100 @@ def load_parts():
             continue
         for pt in mod.build().parts:
             pins[pt.ref] = part_pin_nets(pt)
+            INFO[pt.ref] = {"desc": (pt.params or {}).get("Description", "") or "",
+                            "names": {q.number: (q.name or "") for q in pt.sym.pins}}
     return fps, fmap, pins
+
+
+INFO = {}          # ref -> {"desc": schematic Description, "names": pin number -> pin name}
+HOME_OVERRIDE = {"C422": "Y401",          # (oscillator): the SiT1602 supply pin
+                 "C424": "U402",          # (EEPROM)
+                 "C620": "U604", "C621": "U604",   # (driver VDD): the brake gate driver
+                 "C401": "U401",          # (3V3 feed bulk): at the LAN9252
+                 "C209": "U205", "C210": "U206"}   # one 100 nF per comparator
+
+
+def homes(fmap, pins):
+    """Decoupling cap -> (part, pin) it belongs next to, from the cap's schematic description:
+    a pin number ("pin 24", "p56"), else a pin name ("VDDA", "RST#", "VS"), else CIN (the
+    converter's VIN pin) or COUT (its inductor's output pad), else bead output / centre tap /
+    crystal load, else the IC on the same sheet with the nearest designator number. Each cap
+    with no named pin takes a free pin of that net, so caps on a multi-pin rail spread out.
+    Only two-pin caps with one pin on GND; ADC anti-alias caps are left to the generic anchor."""
+    import re
+    out, used, later = {}, {}, []
+    for ref, nets in pins.items():
+        if not ref.startswith("C") or ref in MANUAL or ref not in fmap or len(nets) != 2:
+            continue
+        others = [v for v in nets.values() if v != "GND"]
+        if len(others) != 1 or len(nets) - len(others) != 1:
+            continue
+        net = others[0]
+        if net.startswith("ADC_"):
+            continue
+        sheet = fmap[ref][1]
+        desc = INFO.get(ref, {}).get("desc", "")
+        tail = desc[desc.rfind("(") + 1:] if "(" in desc else ""
+
+        def on_net(part):
+            return [n for n, v in pins.get(part, {}).items() if v == net]
+
+        num = int(re.sub(r"\D", "", ref) or 0)
+        # nearest designator number first: C122 belongs to U121, not to U101 on the same sheet
+        same = sorted((o for o in pins if o != ref and fmap.get(o, (None, None))[1] == sheet and on_net(o)),
+                      key=lambda o: (abs(int(re.sub(r"\D", "", o) or 0) - num), o))
+        ics = [o for o in same if o[0] in "UY"]
+        if ref in HOME_OVERRIDE:
+            ics = [HOME_OVERRIDE[ref]]
+        home, pin = None, None
+        m = re.search(r"\bp(?:in)?\s?(\d+)\b", tail)
+        if m:
+            home = next((o for o in ics if m.group(1) in on_net(o)), None)
+            pin = m.group(1) if home else None
+        if home is None:
+            toks = [t for t in re.split(r"[^A-Za-z0-9+#]+", tail) if t]
+            for o in ics:
+                names = INFO.get(o, {}).get("names", {})
+                hit = [n for n in on_net(o) for t in toks if names.get(n, "").upper() == t.upper()] or \
+                      [n for n in on_net(o) for t in toks if len(t) > 2 and t.upper() in names.get(n, "").upper()]
+                if hit:
+                    home, pin = o, hit[0]
+                    break
+        if home is None and "CIN" in tail:
+            home = next((o for o in ics if any("VIN" in INFO.get(o, {}).get("names", {}).get(n, "").upper()
+                                                for n in on_net(o))), None)
+            if home:
+                pin = next(n for n in on_net(home) if "VIN" in INFO[home]["names"].get(n, "").upper())
+        if home is None and "COUT" in tail:
+            home = next((o for o in same if o.startswith("L")), None)
+        if home is None and "bead" in desc:
+            home = next((o for o in same if fmap.get(o, ("",))[0].startswith("FB")), None)
+        if home is None and "centre tap" in desc:
+            side_rx = "RX" in tail
+            home = next((o for o in same if o.startswith("T") and
+                         (not side_rx or any("RX" in v for v in pins.get(o, {}).values()))), None)
+        if home is None and "load" in tail:
+            home = next((o for o in same if o.startswith("Y")), None)
+        if home is None and ics:
+            home = ics[0]
+        if home is None:
+            continue
+        if pin is None:
+            later.append((ref, home, on_net(home)))
+        else:
+            used.setdefault(home, set()).add(pin)
+            out[ref] = (home, pin)
+    supply = ("VDD", "VCC", "V+", "VIN", "VS")
+    for ref, home, cand in sorted(later):
+        names = INFO.get(home, {}).get("names", {})
+        cand = sorted(cand, key=lambda n: (not any(k in names.get(n, "").upper() for k in supply), n))
+        free = [n for n in cand if n not in used.get(home, set())]
+        pin = (free or cand)[0]
+        if not any(k in names.get(pin, "").upper() for k in supply) and                 any(k in names.get(cand[0], "").upper() for k in supply):
+            pin = cand[0]                 # share a supply pin rather than sit at a strap pin
+        used.setdefault(home, set()).add(pin)
+        out[ref] = (home, pin)
+    return out
 
 
 def courtyard(fp):
@@ -83,7 +176,11 @@ def courtyard(fp):
 
 def rot_pt(x, y, rot, side="top"):
     if side == "bottom":
-        x = -x                     # mirrored when flipped to the bottom
+        # Altium's flip to the bottom mirrors about the x axis at rotation 0: measured on U501
+        # (2026-12-07), its pad 1 at (-1.95, -2.89) in the footprint sits at (-1.95, +2.89) on
+        # the board. Only rotation 0 is measured, so bottom parts must stay at rotation 0.
+        assert rot == 0, "bottom-side rotation other than 0 is not modelled"
+        y = -y
     t = math.radians(rot)
     return (x * math.cos(t) - y * math.sin(t), x * math.sin(t) + y * math.cos(t))
 
@@ -173,14 +270,29 @@ MANUAL.update({
     "U401": (0.0, 13.5, 0, "top"),
     # controller and supplies, right
     "U301": (13.5, 6.0, 0, "top"),
-    "J301": (26.5, 5.8, 90, "top"),
-    "U602": (26.0, 13.8, 0, "top"),
-    "L602": (22.25, 20.55, 0, "top"),   # outside cable-side zone A
+    # SWD pads (Tag-Connect): SWD is slow, so they take the upper right, outside zone A
+    "J301": (21.0, 21.5, 90, "top"),
+    # 48 V -> 5 V buck, LM5163 (D-029, laid out by hand for its three loops): rotated 180 so
+    # VIN/GND face the rim, where the two 2.2 uF input caps sit (the first one's VIN pad 2.3 mm
+    # from the VIN pin, the GND return under it on L2); the SW pin faces down, straight into
+    # the 47 uH inductor (2.6 mm to its pad); the BST cap between the BST and SW pins; the
+    # output cap at the inductor's +5V pad.
+    "U602": (25.5, 10.0, 180, "top"),
+    "C607": (32.12, 9.365, 180, "top"),
+    "C608": (32.12, 6.0, 180, "top"),
+    "L602": (22.8, 2.55, 270, "top"),
+    "C609": (21.1, 8.73, 90, "top"),
+    "C610": (22.8, -3.8, 0, "top"),
     # window comparators between the current-sense outputs and the MCU
     "U205": (5.0, -3.0, 0, "top"),
     "U206": (5.0, 1.5, 0, "top"),
-    # 3.3 V buck next to the 5 V buck that feeds it
-    "U603": (20.655, 11.6, 0, "top"),
+    # 5 V -> 3.3 V buck, TPS62821, under the MCU it feeds: input cap at VIN/GND (2.1 mm), the
+    # 0.47 uH inductor at SW (1.8 mm), both output caps at the inductor's +3V3 pad
+    "U603": (12.0, -2.5, 0, "top"),
+    "C612": (13.97, -1.3, 90, "top"),
+    "L603": (14.70, -4.1, 0, "top"),
+    "C613": (16.95, -4.1, 90, "top"),
+    "C614": (18.5, -4.1, 90, "top"),
     # Bob-Smith caps straddle each cable-side zone edge: BS pad in the zone, CHASSIS pad in the
     # middle column with R460 (CHASSIS to GND), outside both zones (D-022)
     "C426": (2.4, 27.0, 0, "top"),      # pin 2 = BS_A toward zone A (+x), pin 1 = CHASSIS
@@ -203,7 +315,7 @@ MANUAL.update({
 
 # motor-side parts (MEC-5: only inside the encoder pocket): the sensor and its decoupling.
 # R501 (CSn pull-up) needs no proximity and goes on top.
-BOTTOM = {"U501", "C502"}
+BOTTOM = {"U501", "C502", "C501"}   # the encoder and both its supply caps (the top above it is under L601)
 
 # ------------------------------------------------------------------ auto placement
 ANCHOR_ORDER = []        # filled in main(): decoupling first, then the rest
@@ -223,7 +335,9 @@ def anchor_target(ref, fps, fmap, pins, placed):
         shared = [(num, net) for num, net in pins.get(other, {}).items() if net in my_nets]
         if not shared:
             continue
-        s = sum(1 / math.sqrt(FANOUT.get(net, 2)) for _, net in set(shared))
+        # once per shared net, not per pin: a 64-pin IC with six +3V3 pins must not outbid the
+        # 14-pin IC that a decoupling cap belongs to (found 2026-12-07: C502 went to U401)
+        s = sum(1 / math.sqrt(FANOUT.get(net, 2)) for net in {n for _, n in shared})
         if fmap[other][1] == fmap[ref][1]:
             s += 0.3
         if other[0] in "UQTLJY" and not fmap[other][0].startswith(("C0", "R0")):
@@ -301,7 +415,7 @@ def auto_place(ref, fp, target, boxes, side="top", rmax=24.0, iso_ok=True):
             a = 2 * math.pi * k / n
             x = round((tx + r * math.cos(a)) / GRID) * GRID
             y = round((ty + r * math.sin(a)) / GRID) * GRID
-            for rot in (0, 90):
+            for rot in ((0, 90) if side == "top" else (0,)):   # bottom: only rotation 0 is modelled
                 box = placed_box(fp, x, y, rot, side)
                 if fits(box, boxes, side, round_radius(fp), iso_ok):
                     return (x, y, rot, side)
@@ -316,6 +430,14 @@ def main():
         for net in nets.values():
             FANOUT[net] = FANOUT.get(net, 0) + 1
     placed, boxes, problems = {}, [], []
+    HOMES = homes(fmap, pins)
+
+    def home_target(ref):
+        if ref not in HOMES or HOMES[ref][0] not in placed:
+            return None
+        part, pin = HOMES[ref]
+        x, y, rot, side = placed[part]
+        return pad_xy(fps[fmap[part][0]], pin, x, y, rot, side)
     for ref, (x, y, rot, side) in MANUAL.items():
         fp = fps[fmap[ref][0]]
         box = placed_box(fp, x, y, rot, side)
@@ -339,7 +461,38 @@ def main():
         if ref in HINT and HINT[ref] in placed:
             target = placed[HINT[ref]][:2]
         else:
-            target = anchor_target(ref, fps, fmap, pins, placed) or (0.0, 0.0)
+            target = home_target(ref) or anchor_target(ref, fps, fmap, pins, placed) or (0.0, 0.0)
+        spot = auto_place(ref, fp, target, boxes, side, iso_ok=iso_only(ref, pins))
+        if spot:
+            placed[ref] = spot
+            boxes.append((placed_box(fp, *spot), spot[3]))
+    # then the remaining ICs, oscillators and inductors (decoupling caps need their pins), then
+    # every decoupling cap at its own pin: converter CIN/COUT first, then smallest first
+    def area(ref):
+        x0, y0, x1, y1 = courtyard(fps[fmap[ref][0]])
+        return (x1 - x0) * (y1 - y0)
+    def cap_order(r):
+        return (0 if any(k in INFO.get(r, {}).get("desc", "") for k in ("CIN", "COUT")) else 1, area(r), r)
+
+    def run_stage(refs):
+        for ref in refs:
+            fp = fps[fmap[ref][0]]
+            side = "bottom" if ref in BOTTOM else "top"
+            target = home_target(ref) or anchor_target(ref, fps, fmap, pins, placed) or (0.0, 0.0)
+            spot = auto_place(ref, fp, target, boxes, side, iso_ok=iso_only(ref, pins))
+            if spot:
+                placed[ref] = spot
+                boxes.append((placed_box(fp, *spot), spot[3]))
+    # the caps of the ICs placed so far take the spots at their pins before anything else
+    run_stage(sorted((r for r in HOMES if r not in placed and HOMES[r][0] in placed), key=cap_order))
+    # then the remaining ICs, oscillators, inductors and beads, then their caps
+    run_stage(sorted((r for r in fmap if r not in placed and (r[0] in "UYL" or r.startswith("FB"))
+                      and not r.startswith("LED")), key=lambda r: (-area(r), r)))
+    stage = sorted((r for r in HOMES if r not in placed), key=cap_order)
+    for ref in stage:
+        fp = fps[fmap[ref][0]]
+        side = "bottom" if ref in BOTTOM else "top"
+        target = home_target(ref) or anchor_target(ref, fps, fmap, pins, placed) or (0.0, 0.0)
         spot = auto_place(ref, fp, target, boxes, side, iso_ok=iso_only(ref, pins))
         if spot:
             placed[ref] = spot
@@ -356,7 +509,8 @@ def main():
     for ref in sorted(rest, key=prio):
         fp = fps[fmap[ref][0]]
         side = "bottom" if ref in BOTTOM else "top"
-        target = anchor_target(ref, fps, fmap, pins, placed) or ((0.0, 0.0) if side == "bottom" else (0.0, 20.0))
+        target = home_target(ref) or anchor_target(ref, fps, fmap, pins, placed) or \
+            ((0.0, 0.0) if side == "bottom" else (0.0, 20.0))
         spot = auto_place(ref, fp, target, boxes, side, iso_ok=iso_only(ref, pins))
         if spot is None:
             unplaced.append(ref)
@@ -368,7 +522,7 @@ def main():
     for ref in retry:
         fp = fps[fmap[ref][0]]
         side = "bottom" if ref in BOTTOM else "top"
-        target = anchor_target(ref, fps, fmap, pins, placed) or (0.0, 0.0)
+        target = home_target(ref) or anchor_target(ref, fps, fmap, pins, placed) or (0.0, 0.0)
         spot = auto_place(ref, fp, target, boxes, side, rmax=40.0, iso_ok=iso_only(ref, pins))
         if spot is None:
             unplaced.append(ref)
