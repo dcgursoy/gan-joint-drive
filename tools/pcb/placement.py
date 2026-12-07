@@ -349,6 +349,9 @@ MANUAL.update({
     # brake-chopper FET (DNP option, D-018) beside its own diode and the brake-resistor pad, rotated
     # 90 degrees; it sat under the V-phase driver, where that driver's VDD caps belong (M3)
     "Q603": (3.375, -28.63, 90, "top"),
+    # phase U amplifier's 4.7 uF bulk cap: out of the Kelvin corridor between the shunt and
+    # U201 (its +3V3A pad could not be reached there on L1), under the amplifier (M4)
+    "C616": (-14.6, -30.3, 0, "top"),
 })
 # the parts under each gate driver, one template for all three phases (M3, D-033), x from the
 # FET column X. Fan-out order along the driver's bottom-right corner: VDD (pins 2 and 4, tied
