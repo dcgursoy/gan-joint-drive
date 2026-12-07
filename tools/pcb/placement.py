@@ -248,6 +248,9 @@ phase_cell("W", 18.0, 11.62, AMP)
 MANUAL.update({
     # phase wire pads at the rim, under each shunt
     "J101": (-9.97, -26.6, 0, "top"),
+    # phase-U test pad inside its own output channel, on the phase copper (M2): next to the
+    # wire pad for probing, and no track through the crowded area below the amplifier
+    "TP101": (-11.55, -23.5, 0, "top"),
     "J121": (8.03, -26.6, 0, "top"),
     "J141": (20.5, -27.0, 0, "top"),
     # encoder on the shaft axis, motor side (MEC-3, MEC-5)

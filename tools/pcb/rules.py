@@ -262,6 +262,11 @@ RULES = [
     # (Phase 5, M1)
     ("GJD_Poly_GNDThru", "polyconnect", "(IsVia Or (IsPad And (HoleSize > 0))) And InNet('GND')", "All",
      {"style": "direct"}, "GND vias and plated GND holes: direct connect"),
+    # the 1210 caps' GND pads (DC-link row, converter in/out caps) join the GND pours solidly:
+    # low loop inductance, and the 0.25 mm relief gaps left no room for the band over the row
+    # (Phase 5, M2). 1210 is large enough not to tombstone on a solid joint.
+    ("GJD_Poly_CapGND", "polyconnect", "InNet('GND') And HasFootprint('C1210')", "All",
+     {"style": "direct"}, "1210 cap GND pads: direct connect"),
     # differential pairs
     ("GJD_DP_Kelvin", "diffpair", "InDifferentialPairClass('KELVIN')", "",
      {"layers": {l: (0.15, 0.20, 0.30, 0.15, 0.20, 0.30) for l in LAYERS}, "uncoupled": 3.0},

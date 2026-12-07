@@ -1956,3 +1956,59 @@ Still open:
   - On the reloaded board: component clearance 0 of 834 close pairs; heights 0; copper on
     all pads and both GND planes 0 violations.
   - Decoupling unchanged (median 2.72 mm).
+
+### D-032 (M2): power-stage copper (2026-12-07)
+
+- **Source:** `tools/pcb/power_copper.py` holds every outline and via position as data, then
+  writes `power_copper.json` for the pour and via tools. Figure:
+  `docs/figures/p5_m2_power_stage_L1.png`.
+- **Pours on L1:**
+  - `VBUS_L1`: a band over the 18 bus caps' VBUS pads, with a tongue per phase down to the
+    high-side FET.
+    - The tongue joins drain bars 3 and 5 at their top ends and clears source bar 4 and the
+      gate pad.
+    - The HF caps' VBUS pads sit inside the tongue, next to the drain bars.
+  - `SW_x`: the strip between the FETs (D-030). It joins the high-side source and Kelvin
+    bars at their bottom ends, the low-side drain bars at their top ends, and the shunt's SW
+    pad.
+  - `PH_x`: the shunt's phase pad, the reserved output channel (D-031) and the wire pad.
+  - `GND_LS_x`: the low-side source-bar ends and the via field below them.
+  - `GND_CAPS`: a band over the bus caps' GND pads.
+- **Pours on L6:** `PH_x_L6` under each output channel, joined to L1 by 15 vias per phase.
+  The wire pads are plated through, so they join both layers as well (C-009 cross-section).
+- **Vias (0.6 / 0.3 mm):**
+
+  | Where | Net | Count |
+  |---|---|---|
+  | Low-side GND fields | GND | U 15, V 9, W 10 |
+  | In each HF cap's GND pad | GND | 6 |
+  | Between and beside the bus caps' GND pads | GND | 18 |
+  | Each output channel | PH_x | 15 per phase |
+
+  - The HF-cap vias are **via in pad**. That needs filled and capped vias: JLCPCB's POFV,
+    included free on 6-layer boards. Fab note for Phase 6.
+- **New rule `GJD_Poly_CapGND`:** the 1210 caps' GND pads connect directly to the pours.
+  - With the default 0.25 mm relief gaps, the band over the bus caps' GND pads had no room
+    to pour at all.
+  - A solid joint also lowers the loop inductance.
+- **Against C-011:** the low-side GND fields hold 9 to 15 vias, while C-011 asks for about 28
+  per 28.3 A path. I accept this for now, for three reasons:
+  - the current mostly leaves each via at L2, 0.092 mm down, not through the 1.56 mm barrel
+    C-011's figure assumes, so the resistance and heating per amp are far lower;
+  - each via also reaches L4 and L6;
+  - more GND vias go in around each low-side FET once the gate drive is routed (M3), with
+    a target of at least 20 per phase, logged then.
+  - UNVERIFIED: the real test is the locked-rotor heat run (PWR-4).
+- **Small fixes:**
+  - TP101 moved into its own output channel (hand-placed), where the phase copper takes it.
+    A track to its old position would have crossed C620's +5V pad, and the router rejected
+    it.
+  - TP121, TP141, R217 and TP601 are joined with short checked tracks.
+- **Check** (after a reload and repour):
+  - copper over the whole board: 0 violations;
+  - component clearance: 0 of 833 close pairs;
+  - routing angles: clean;
+  - pours: every one in one piece, no slivers;
+  - connections: 733 down to 660, with the power loops and phase paths now closed.
+- **Left for later milestones:** each driver's switch-node pins (M3); the VBUS feed from L601,
+  the L5 VBUS copper and the brake diode (M5).
