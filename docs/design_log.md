@@ -2189,3 +2189,50 @@ Still open:
 - **Checks** (reloaded, repoured):
   - copper over the whole board: 1,587 objects, 0 violations;
   - connections: 573 down to 499.
+
+### M5 so far, and Phase 4 placement found wanting (2026-12-07)
+
+- **Done** (`bus_copper.py`, all checks clean):
+  - Front end on L1: VIN_RAW from J601 to the TVS and Q601, SRC_PROT between the
+    back-to-back FETs, VBUS_IN from Q602 to the bus shunt R613, and the input GND (J602, the
+    TVS, C606).
+  - VIN_RAW and VBUS_IN copied on L6. 16 + 12 vias in the FETs' drain pads carry current and
+    heat to the gap-pad face.
+  - VBUS from L601 into the DC link:
+    - L601 sits over the motor-side encoder pocket (r 5.5 mm, L6 full of encoder copper), so
+      its output pad cannot take vias.
+    - VBUS runs on L1 under the inductor body to a crescent left of the pocket. There,
+      33 vias (all at r ≥ 6.0 mm) take it to VBUS pours on L6 and L5 under the whole DC-link
+      strip.
+    - 17 vias in the gaps between the bus caps' VBUS pads, and one per tongue, bring it up
+      into the L1 VBUS band.
+  - C606 is joined to L601's input pad on L1.
+  - Connections: 499 down to 490.
+- **Bus current, for the record:** PWR-4's 28.3 A is the phase current at standstill. The
+  DC bus carries about 21 A at full power (PWR-6: 1 kW at 48 V) and about 42 A for 2 s
+  (PWR-5). C-011 asks for at least 21 vias per layer change on the bus path, and prefers 42.
+- **Found while routing: three Phase 4 placements that routing cannot fix well on its own.**
+  1. **The bus shunt R613** is boxed in: Q602 west, the LAN9252's left caps east, EtherCAT
+     port 2 north, the bus amplifier U204 south. Its sense pads sit right under its force
+     pads.
+     - VBUS_FILT cannot leave its pad on L1 toward C606/L601. Through vias, only about
+       17-21 fit (8 in the pad, the rest east and north once D402, C406, FB402 and C422
+       move).
+     - A rotated shunt below Q602 does not fit: the bus amp has no room between C606, the
+       gate resistors and the shunt. **Q-017.**
+  2. **The 3.3 V buck's feedback network** (R623 453 kΩ, R624 100 kΩ, C615) sits 9-12 mm
+     from U603's FB pin, between the phase tongues next to the power stage. There is no free
+     0402 spot by U603: it is wedged between the MCU, the comparators, L602 and the DC link.
+     A high-impedance FB node routed across the power stage would pick up switching noise.
+  3. **The LM5163's inductor L602** sits 0.25 mm from the MCU's VREF+/VDDA pins (R-18, D-034).
+  - Smaller items already logged:
+    - the LAN9252 top-row caps and the PHY pairs share one strip (M6);
+    - the brake driver U604 faces its wire pad (D-034);
+    - the comparators are boxed in by L601 (D-034).
+
+### Open questions from M5
+
+| ID | Question | Recommendation |
+|---|---|---|
+| Q-017 | **R613's VBUS_FILT exit.** (a) Keep the placement: about 17-21 vias around and in R613's VBUS_FILT pad, 1.0-1.24 A per via at 1 kW continuous (about 20-33 °C local rise by C-011), after moving D402, C406, FB402 and C422. (b) Re-place the input chain's small parts: U204 and its cap move west, so VBUS_FILT gets an L1 neck east of the shunt and a wide L1/L6/L5 channel south to C606/L601 with vias along it | (b), as part of Q-018 |
+| Q-018 | **A targeted re-placement pass before M5-M7 go on** (D-036): (1) the input chain around R613/U204 (Q-017 b); (2) U603's feedback network, with the comparator filter caps and test pads beside it, so the divider sits at the FB pin; (3) optionally L602, away from the MCU's analog side (R-18). The power loops placed by hand in D-029 stay as they are. Cost: re-routing parts of M4 (U204, maybe U205/U206). The alternative is patching each spot in place and logging the compromises | Do (1) and (2) now. (3) only if you want R-18 closed in Rev A rather than Rev B |
