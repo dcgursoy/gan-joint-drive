@@ -2773,6 +2773,34 @@ Phase 2. The pair rules come from Phase 3: 100 Ω stripline on L3 (ECAT-4), L1 f
     - VDDCR is fully connected.
     - Connections went from 343 to 332.
 
+- **(5/n) VDD12TX, VDD33BIAS and OSCVDD12** with their caps (RC614955: each supply into its
+  mini-plane or trace through its bead, each decoupling cap with a short connection to its pin
+  and a via to each plane):
+  - **VDD33BIAS** (pin 58): its via drops on L6 and runs east at y = 17.2 to C420 (10 nF). It
+    continues down the east side on L6 to FB403's output and C404 (1 µF).
+  - **VDD12TX** (pins 56, 59), all 0.3 mm except one 0.2 mm branch:
+    - The two pin vias join on L6 just above BIAS's via.
+    - The east branch runs at y = 17.9 on L6 to C416. From there it goes down L1 to FB404's
+      output (the bead from VDDCR) and C405 (1 µF).
+    - The west branch, 0.2 mm (the LAN-supply minimum, `GJD_W_LANSupply`), squeezes past the
+      RXPB via and runs to C417.
+  - **OSCVDD12:** pin 3 to C421 on L1.
+  - **GND:** each cap's GND pad has a 0.55 mm GND via, in the pad where it fits.
+  - **Routing:** the router took waypoints (lanes) for BIAS and VDD12TX. BIAS's via sits
+    between VDD12TX's two pin vias, and unguided routing boxed one of them in.
+  - **Found and fixed before placing:**
+    - The task runner let a route start on any layer of the copper it joins, and it counted
+      waypoints as copper.
+    - The first generated script therefore had legs joined without a via. I caught it on
+      reading the script; it never reached the board.
+    - The fix keeps each piece of copper's own layers, and waypoints are targets only.
+  - **Checks:**
+    - Copper DRC over the chip area (x = -9.5 to 9.2, y = 6.2 to 20, 354 objects): no
+      violations.
+    - Every pour is one region.
+    - VDDCR, VDD12TX, VDD33BIAS and OSCVDD12 are closed.
+    - Connections went from 332 to 317.
+
 ### Found while routing the EtherCAT pairs (2026-12-07)
 
 - **The 49.9 Ω PHY pull-ups sit far from the pairs** (Phase 4 auto-placement; no spot was free

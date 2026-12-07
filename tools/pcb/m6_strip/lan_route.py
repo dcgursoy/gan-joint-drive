@@ -21,6 +21,9 @@ REGIONS = []
 
 
 def find(term, net):
+    if term.startswith("pt:"):
+        x, y, L = term[3:].split(",")
+        return ("pt", {L}, net, "", Point(float(x), float(y)).buffer(0.12, 8), term)
     for o in objs:
         if o[0] == "pad" and o[5].rstrip("*") == term:
             return o
@@ -69,16 +72,17 @@ def via_pad(net, term, d):
 
 
 def connect(net, terms, layers, w, vd=0.45):
-    tree = [find(terms[0], net)[4]]
+    t0 = find(terms[0], net)
+    tree = [(t0[4], set(t0[1]))]          # copper known connected: (geometry, the layers it is on)
     log = []
     for t in terms[1:]:
         to = find(t, net)
-        g = grid_for(tree + [to[4]])
+        g = grid_for([gm for gm, _ in tree] + [to[4]])
         tb, vb = blocked_masks(g, objs, ZONES, gap_needed, net, w, vd, layers=LAYERS, allowed_layers=layers)
         src = []
-        for geom in tree:
+        for geom, gl in tree:
             m = g.mask(geom)
-            for L in layers:
+            for L in gl & set(layers):
                 src += [(L, int(a), int(b)) for a, b in np.argwhere(m & ~tb[L])[::2]]
         tm = {L: np.zeros((g.nx, g.ny), bool) for L in LAYERS}
         for L in to[1] & set(layers):
@@ -89,7 +93,9 @@ def connect(net, terms, layers, w, vd=0.45):
             continue
         n0 = len(objs)
         segs = add_path(net, p, g, w, vd)
-        tree += [o[4] for o in objs[n0:]] + [to[4]]
+        tree += [(o[4], set(o[1])) for o in objs[n0:]]
+        if to[0] != "pt":                 # a waypoint is a target, not copper
+            tree.append((to[4], set(to[1])))
         log.append((t, round(sum(math.dist(a, b) for s in segs if s[0] == "trk" for a, b in zip(s[2], s[2][1:])), 2),
                     sum(1 for s in segs if s[0] == "via")))
     return log
@@ -121,3 +127,27 @@ if "gen" in sys.argv:
     out = sys.argv[sys.argv.index("gen") + 1]
     print("script:", generate(PLAN, out))
     json.dump([[r[1], r[2], r[3]] for r in REGIONS], open(out + ".regions.json", "w"))
+
+if "plot" in sys.argv:
+    import matplotlib; matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    k = sys.argv.index("plot")
+    x0, y0, x1, y1 = [float(v) for v in sys.argv[k + 1:k + 5]]
+    fig, axs = plt.subplots(1, 2, figsize=(26, 13 * (y1 - y0) / (x1 - x0) + 1))
+    for ax, L in zip(axs, ["L1", "L6"]):
+        for idx, o in enumerate(objs):
+            if L not in o[1] or o[4].geom_type != "Polygon" or not o[4].intersects(box(x0, y0, x1, y1)):
+                continue
+            new = idx >= BASE
+            c = {"pad": "gray", "via": "purple" if new else "black", "track": ("tab:red" if new else "tab:blue"), "pour": "pink"}[o[0]]
+            if o[2] == "__KEEPOUT__":
+                c = "orange"
+            xs, ys = o[4].exterior.xy
+            ax.fill(xs, ys, color=c, alpha=0.8 if new else 0.35, lw=0)
+            if o[0] == "pad" and o[2] and L == "L1":
+                ax.text(o[4].centroid.x, o[4].centroid.y, o[5].rstrip("*") + "\n" + o[2], fontsize=3.5, ha="center", va="center")
+            if new and o[0] == "track":
+                ax.text(o[4].centroid.x, o[4].centroid.y, o[2], fontsize=4, color="darkred")
+        ax.set_xlim(x0, x1); ax.set_ylim(y0, y1); ax.set_aspect("equal"); ax.grid(True, lw=0.2); ax.set_title(L)
+    fig.savefig("lan_plan.png", dpi=95, bbox_inches="tight")
+    print("plotted")
