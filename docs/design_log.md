@@ -1310,3 +1310,20 @@ What the coupons taught:
 | Q-008 | (still open) Maximum supply voltage, which sets the OV trip (R214) | Does not block Phase 4 |
 | Q-004 | (still open) Motor parameters | Needed for CTL-2 and dead-time tuning |
 | Q-007 | (still open) Where to push commits. **New fact:** at 19:25 on 2026-12-06, Altium 365's version control auto-committed the Phase 2 review edits (3ab2c21, "(auto)", plus an empty 468f5e9) under the A365 identity and pushed them to the Altium 365 remote. It was most likely triggered by the project save that registered the new PcbDoc; no `git push` was run. Phases 1–2 are therefore on the workspace. Phase 3 is local only, but a later project save in Altium may push it the same way | Decide whether the Altium 365 workspace may receive every phase (it is private to the workspace); if not, I avoid project saves that sync, and you choose the remote |
+
+### Phase 3 review outcome (2026-12-06)
+
+The reviewer **approved Phase 3 as proposed**:
+- The stackup (D-020), clearances (D-021), EtherCAT barrier (D-022), routing rules (D-023) and
+  C-009 to C-011 stand.
+- **Q-011 closed as recommended:** option (a). A 0.5 mm rule goes between HV pads and pads of
+  other components, with same-part exemptions for every HV part. The power-loop decoupling
+  caps next to each EPC2367 are the only named exception. It is built and tested in Phase 4,
+  before placement.
+- **Q-012 closed as recommended:** build the barrier as designed. Whether to hipot the cable
+  side is decided in the Phase 6 bring-up plan.
+
+Still open:
+- **Q-007:** where commits go, now including the Altium 365 auto-push.
+- **Q-008:** the maximum supply voltage (one resistor, R214).
+- **Q-004:** motor parameters.
