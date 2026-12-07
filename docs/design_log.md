@@ -2430,6 +2430,52 @@ Still open:
     LED and signal routing (M7). Any +5V path there now would cross the LAN9252's fan-out.
 - **Checks:** copper DRC clean over the whole lower half; connections 440 down to 434.
 
+### D-040 (M5): +3V3 and +3V3A distribution (2026-12-07)
+
+- **Why a plane for +3V3:** L3 is already crossed by the VBUS_FILT feed (y = 0.3, D-038), U603's
+  sense line (D-036), the +5V links (D-039) and the DC-link via row. Point-to-point +3V3 runs to
+  the MCU, the comparators and the LAN9252 would wall it off further. A +3V3 pour on L5
+  (`P3V3_L5`) covers the MCU, the comparators, U603 and the LAN9252. Each +3V3 pin or cap then
+  needs only a via.
+  - L5 sits under L4 GND (plane capacitance) and above L6, where the encoder's routing in the
+    pocket gets a reference.
+  - The outline keeps 0.3-0.35 mm from the VBUS crescent and the VBUS_FILT pours (HV 0.25 mm),
+    stays west of the R-19 lanes and below the EtherCAT cable-side voids (y = 19.8).
+  - Fed by vias in C613's and C614's +3V3 pads. U603's sense via (D-036) sits inside the plane
+    and joins it; the plane's current through that via barrel is about 0.2 A × 1.5 mΩ ≈ 0.3 mV,
+    which does not matter for regulation.
+  - Already on it: the MCU's corner via (VDD 1/48), new vias for VDD 24 (beside C301), VDD 36
+    (on C302's track) and C304 (in its pad), and the comparators' +3V3 vias.
+- **+3V3 south of the cap row:** from U205's +3V3 via on L3, crossing the cap row midway between
+  two VBUS vias (x = 5.81), to FB601's input (via in its pad) and the FAULT_N pull-up R216.
+- **+3V3A** (FB601's output):
+  - L1 to R209; L3 east along y = -11.62 through vias in R212's and R214's pads (the comparator
+    threshold dividers).
+  - North at x = 15.77 between two VBUS vias, past U603's sense line, up to L5 at
+    (17.725, -5.45), and north under the MCU's right edge to the VDDA/VREF+ via (16.4, 7.25).
+    On L5 the run is a peninsula in the +3V3 plane, which stays one piece.
+  - An L5 spine to vias at C306-C309 (C306 is joined to C309 on L1).
+  - **U204**: its +3V3A via is boxed in on L3 by the VBUS_FILT via fields (D-036). It is reached
+    from the south-west: L3 west along y = -8.4, the one clean corridor across the board between
+    the GND_CAPS vias (y = -6.93) and the cap row (y = -10.08), then north at x = -14.11.
+  - **Amps U201-U203:** L3 south at x = 5.0 to U202, then along y = -29.45, below the phase wire
+    pads' 0.6 mm keep-outs, west to U201 and east to U203.
+- **Found and fixed:**
+  - The first +3V3A layer-change via sat 0.114 mm from C613's GND pad; the gap between C613's and
+    C614's GND pads is too narrow for a via, so it moved below them (0.23 mm).
+  - Two amp runs first crossed the J101/J121 wire pads' 0.6 mm rule and a GND via; they were
+    taken back and re-routed at y = -29.45.
+  - The first U204 run crossed the VBUS_FILT channel's vias; re-routed as above.
+- **Left:**
+  - the LAN9252's +3V3 pins and caps (M6, vias onto the plane);
+  - the right-side LED and pull-up loads (R302-R304, D401, R625, TP606) and the Tag-Connect /
+    LAN pull-ups (J301, R404, R407, R413, R414), M7;
+  - the encoder pull-up R501;
+  - the NTC dividers' +3V3A tops R627 and R628 on the right rim, beyond the R-19 lanes (M7).
+- **Checks:** copper DRC clean over the whole board (six parts; the full lower right timed
+  out once with the new plane, so it is checked in halves); every pour one region; connections
+  434 down to 414.
+
 ### Open questions from M5
 
 | ID | Question | Recommendation |
