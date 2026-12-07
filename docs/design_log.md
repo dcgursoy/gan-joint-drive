@@ -2939,6 +2939,19 @@ Phase 2. The pair rules come from Phase 3: 100 Ω stripline on L3 (ECAT-4), L1 f
     - VDD33TXRX1, VDD33TXRX2 and TXPA/TXNA are closed.
     - Connections went from 282 to 258.
 
+- **(8/n) GND for C427 and C419** (port B; left open in 7/n). Neither cap had to move: each GND
+  pad reaches an existing GND via on L1, 0.25 mm wide.
+  - **C427** (22 nF, RX-B centre tap): 2.15 mm south to C403's in-pad GND via. It threads the
+    0.55 mm between the plane vias of C403 and FB402.
+  - **C419** (10 nF, pin 64): 2.51 mm east to Y401-2, the oscillator's GND pad with its via. It
+    runs under the oscillator between its pads (Y401-3/Y401-4 on one side, Y401-1/Y401-2 on the
+    other), 0.175 mm from each.
+  - **Checks:**
+    - Copper DRC over x = -14 to -5, y = 15.5 to 19.5 (79 objects): no violations.
+    - Connections went from 258 to 256.
+    - Every LAN9252 supply and decoupling pad is now connected. The GND pad still open in that
+      area is D602's (power protection), for the M9 GND-via pass.
+
 ### Found while routing the EtherCAT pairs (2026-12-07)
 
 - **The 49.9 Ω PHY pull-ups sit far from the pairs** (Phase 4 auto-placement; no spot was free
