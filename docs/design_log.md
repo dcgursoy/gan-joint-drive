@@ -2500,6 +2500,23 @@ Still open:
 |---|---|---|
 | Q-019 | **The LM5163's ripple network.** (a) Route it as placed for Rev A. SW5 runs from pin 8 to RA on L3 between the L2/L4 GND planes (about 10 mm, HV clearance), and the RA node runs to CA on L3 (about 19 mm; about 120 Ω through CA at the switching frequency). Both stay away from the +3V3A/ADC runs. Log it as risk R-19, with bring-up checks (FB ripple, 5 V jitter, ADC noise floor), and fix it with R-18 in Rev B. (b) Re-place the cluster now (Q-018 part 3 after all). L602 moves off the MCU's right side, which frees room for RA and CA by the inductor and CB at the FB pin. Cost: re-placing and re-routing the MCU's right-side caps (C301, C306-C309), the LEDs and parts of M4. There is no free area for L602 today, so this is a wide reshuffle, planned and fit-checked before anything moves | (a) for Rev A, with the cluster rework in Rev B |
 
+### Found while routing the brake option (2026-12-07)
+
+- **The brake chopper's VBUS feed has no room.**
+  - The brake parts (Q603, D603, U604, J604 BR+ and J605 BR−) sit at the bottom rim, below the
+    three phase stages (Phase 4 placement).
+  - VBUS comes no closer than the DC-link strip at y = -15. In between are phase V's driver,
+    FETs and low-side GND via field, and phases U and W with their output channels on each side.
+  - The only free path is an inner-layer corridor about 0.55 mm wide at x ≈ -4.9. It runs
+    between V's driver vias and its GND field, on L3, and on L6 too. A 0.5 mm track there
+    carries about 1-2 A per layer.
+  - D-018 gives no brake current. PRT-3 asks the chopper, when fitted, to hold the bus at
+    ≤ 56 V.
+
+| ID | Question | Recommendation |
+|---|---|---|
+| Q-020 | **The brake option's rating.** (a) Route it as placed, with VBUS on L3 and L6 through the corridor (about 3 A). Rate the option for a brake resistor of at least 20 Ω, which absorbs about 150 W peak at 56 V. PRT-3 then holds for regen power up to that level; above it, the firmware regen limit (about 55 V) is what keeps the bus down. Rev B moves the brake beside the DC link. (b) Re-place the brake section next to the DC-link strip, sized for the bus current. No rim area near the strip is big enough today (two 14 AWG pads, the PowerDI-5 diode, the FET and the driver need about 12 × 10 mm), so this is a wide reshuffle. (c) Leave the option out of Rev A and rely on the firmware limit and a battery or sinking supply | (a) |
+
 ### Answers to the M5 questions (2026-12-07)
 
 | ID | Answer | Done in |
