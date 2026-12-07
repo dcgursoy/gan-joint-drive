@@ -314,6 +314,11 @@ RULES = [
     # (Phase 5, M2). 1210 is large enough not to tombstone on a solid joint.
     ("GJD_Poly_CapGND", "polyconnect", "InNet('GND') And HasFootprint('C1210')", "All",
      {"style": "direct"}, "1210 cap GND pads: direct connect"),
+    # the LAN9252 PHY supply mini-planes on L5 (M6 7/n, D-043) take their vias solidly: the
+    # plane's narrow sections (the bridge north of FB401's +3V3 via) carry vias, and four
+    # 0.25 mm relief gaps round each one cut the copper into pieces joined only by spokes
+    ("GJD_Poly_LANPlanes", "polyconnect", "IsVia And (InNet('VDD33TXRX1') Or InNet('VDD33TXRX2'))", "All",
+     {"style": "direct"}, "LAN PHY supply mini-plane vias: direct connect"),
     # differential pairs
     ("GJD_DP_Kelvin", "diffpair", "InDifferentialPairClass('KELVIN')", "",
      {"layers": {l: (0.15, 0.20, 0.30, 0.15, 0.20, 0.30) for l in LAYERS}, "uncoupled": 3.0},

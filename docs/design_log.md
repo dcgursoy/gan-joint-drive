@@ -2867,6 +2867,78 @@ Phase 2. The pair rules come from Phase 3: 100 Ω stripline on L3 (ECAT-4), L1 f
     - The LINK straps R409 and R410 (with LINK0/1).
     - R405, R406 and C423, on ECAT_SYNC0/1 and ECAT_RST_N (M7).
 
+- **(7/n) VDD33TXRX1/2 mini-planes on L5** (RC614955: each PHY supply goes from +3V3 through
+  its bead into a mini-plane, which can be internal; caps short to the plane; the bulk cap
+  straight into it):
+  - **The planes** (`VDD33TXRX1_L5`, `VDD33TXRX2_L5`) are carved out of `P3V3_L5`. That pour
+    was re-outlined to stay 0.3 mm clear of both.
+    - **Port A:**
+      - A band under the cable-side void: x = 2.3 to 24.3, y = 17.4 to 19.6.
+      - A tab down to C418 (pin 51's cap).
+      - A corridor between zone A and J301's contact field (x = 17.9 to 19.6), up to the
+        pull-ups R420/R421 at y = 30.
+    - **Port B:**
+      - A band: x = -19.7 to -3.4, y = 17.95 to 19.6.
+      - A tab south of the port-B L3 lanes for FB402 and C403.
+      - A corridor west of zone B (x = -19.7 to -17.75) to the pull-ups R440-R443.
+    - All three pours are one region each. Every +3V3 and VDD33TXRX via lands inside its own
+      net's outline (checked offline before placing).
+  - **Pin 51 had only L5 left.** Its via from (2/n) is boxed in on three layers:
+    - L1: the TXNA, ECAT_CS_N and TXPA escapes;
+    - L3: the lanes;
+    - L6: the TXNA stub and the VDD12TX lane.
+    - FB401's +3V3 input via sat in the one pocket between pin 51 and the rest of the net.
+  - **FB401 turned 180° in place** (`placement.py` MANUAL; the placer moved nothing else):
+    - Its output now faces pin 51. The (6/n) pocket via and its stub moved from +3V3 to
+      VDD33TXRX1.
+    - The +3V3 input via (9.55, 18.8) sits on a 0.5 mm P3V3 finger, and the plane bridges north
+      of it.
+  - **Port A connections:**
+    - Vias into the plane: C402, C425, T401-5 (TX-A centre tap), C418 (in its pad, on the tab)
+      and the pull-ups' pads 2 (R420-R423, through short L1 stubs where needed).
+    - T402-5 (RX-A centre tap) joins C425 on L1, 1.45 mm.
+  - **T402-5 was fenced in** by the TXPA pull-up stub from (3/n). The stub ran on L1 along
+    y = 19.65 right under the pad, then north-east beside it. The ISO keep-out lies north and the
+    pad itself is in the void.
+    - The stub now drops to L6 at (12.75, 17.75). It passes south and east of TXNA's L6 run and
+      via, and comes back to L1 at (18.05, 22.0), north-west of TXNA's diagonal.
+    - TXNA got a 0.37 mm bump on its L1 run west of J301. TXPA/TXNA are now 30.47/30.47 mm (rule
+      0.5 mm; they were 29.53/29.74).
+  - **Port B connections:**
+    - FB402's output joins C427 and C419 on L1. FB402 and C403 each have a via into the plane's
+      tab.
+    - T404-5 (RX-B centre tap) has its via at (-12.95, 19.4).
+    - The pull-ups R440-R443 have vias in the corridor.
+    - Pin 64 and T403-5 reach the plane through their (2/n) via at the band's east end.
+  - **New rule `GJD_Poly_LANPlanes`:** direct connect for the VDD33TXRX1/2 vias. With the
+    default 0.25 mm relief, the gaps round the vias in the narrow sections cut the copper into
+    pieces joined only through spokes. `check_rules`: 85/85.
+  - **The first port-A pour came out in two pieces.**
+    - The bridge met the main plane at x = 10.2, where RXNA's via left a 0.11 mm neck. Altium
+      removes necks under 0.127 mm.
+    - The notch for the P3V3 finger now ends at x = 10.0, and the plane pours as one piece.
+  - **Found by DRC after placing, and fixed:**
+    - Two errors on the rerouted TXPA stub:
+      - Its L6-to-L1 via was 1.975 mm from T402-6 (ISO, rule 2.0).
+      - Its L6 diagonal was 0.03 mm from zone A's corner (rule 0.15).
+    - The via moved to x = 18.05 and the diagonal shifted east; DRC is clean.
+    - My offline checker had missed both, for two reasons:
+      - Delete and move tasks reset its start index. So new copper placed before a later
+        delete was never checked: the same class of bug as in (6/n).
+      - It held only vias and L3 copper to the voided zones.
+    - Both are fixed. Re-run on the placed plan, the checker reports exactly those two errors.
+  - **Left open:** C427's and C419's GND pads (port B).
+    - Both sit in the via shadow of the port-B L3 lanes: no via fits between y = 17.35 and
+      18.65.
+    - On L1 they are boxed in by the TXPB stub, C422's +3V3 trace and the bead/cap links.
+    - Next: re-place the two caps.
+  - **Checks:**
+    - Copper DRC, no violations, over x = 2 to 13, y = 13 to 20 (146 objects); x = 13 to 26,
+      y = 13 to 31 (152); and x = -21 to -2, y = 15 to 28 (248).
+    - All 11 pours in the area are one region each.
+    - VDD33TXRX1, VDD33TXRX2 and TXPA/TXNA are closed.
+    - Connections went from 282 to 258.
+
 ### Found while routing the EtherCAT pairs (2026-12-07)
 
 - **The 49.9 Ω PHY pull-ups sit far from the pairs** (Phase 4 auto-placement; no spot was free

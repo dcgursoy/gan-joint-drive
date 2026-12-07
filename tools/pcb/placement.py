@@ -318,6 +318,10 @@ MANUAL.update({
     # C406 (VDDCR 1 uF bulk) re-placed in M6 (D-043): beside U401's bottom-left corner, on the
     # L3 VDDCR plane under the chip; 0.05 mm to C410's courtyard
     "C406": (-5.2, 7.45, 0, "top"),
+    # FB401 (VDD33TXRX1 bead) turned 180 deg in place in M6 (7/n, D-043): its output pad faces
+    # U401 pin 51's side, so pin 51 (boxed in on L1/L3/L6) reaches the L5 mini-plane; the +3V3
+    # input via moves east of the bead onto a P3V3 finger
+    "FB401": (8.5, 18.45, 180, "top"),
     # 3.3 V buck feedback network beside U603's FB pin (D-036, TPS62821 layout guidelines): a
     # column R2 / R1 / Cff west of EN-FB-AGND, every FB3 pad facing the pin; R624's ground ties to
     # C209's GND pad and via. The two parts it displaces swap into the network's old spots below

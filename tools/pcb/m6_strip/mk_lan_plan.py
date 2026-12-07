@@ -21,6 +21,7 @@ N_FIXED = len(objs)'''
 t = t.replace("N_FIXED = len(objs)", pours, 1)
 t = t.replace('''    objs.append(("via", {"L1", "L3", "L6"}, net, "", Point(x, y).buffer(d / 2, 32), f"VIA* {net} ({x},{y})"))''',
               '''    objs.append(("via", {"L1", "L3", "L5", "L6"}, net, "", Point(x, y).buffer(d / 2, 32), f"VIA* {net} ({x},{y})"))''')
+t = t.replace('''        if a[0] == "via" or "L3" in a[1]:''', '''        if a[0] == "via" or (a[1] - {"L1"}):          # every inner-layer / L6 object keeps off the voided zones''')
 assert t.count('"L5"') >= 4, t.count('"L5"')
 open("lan_plan.py", "w", encoding="utf-8").write(t)
 print("ok")

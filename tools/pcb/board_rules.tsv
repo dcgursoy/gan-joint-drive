@@ -1,3 +1,4 @@
+GJD_Poly_LANPlanes	1	IsVia And (InNet('VDD33TXRX1') Or InNet('VDD33TXRX2'))	All	1
 GJD_Layers_ECAT_ISO	1	InNetClass('ECAT_ISO')	All	1
 GJD_Layers_ECAT	2	InNetClass('ECAT_PHY')	All	1
 GJD_W_LANSupply	1	InNet('VDD33TXRX1') Or InNet('VDD33TXRX2') Or InNet('VDD33BIAS') Or InNet('VDD12TX') Or InNet('VDDCR') Or InNet('OSCVDD12')	All	1
@@ -15,8 +16,8 @@ GJD_Clr_ISO_xfmr_T401_b	11	(InNet('TXA_CP') Or InNet('TXA_CN') Or InNet('TXA_CT2
 GJD_Clr_ISO_xfmr_T401_a	12	InComponent('T401') And IsPad And (InNet('TXA_CP') Or InNet('TXA_CN') Or InNet('TXA_CT2'))	(InNet('TXPA') Or InNet('TXNA') Or InNet('VDD33TXRX1')) And (IsTrack Or IsArc Or IsVia Or IsFill Or IsRegion Or InPolygon)	1
 GJD_W_ProtSense	2	InNet('VIN_RAW') Or InNet('SRC_PROT')	All	1
 GJD_W_SWDrive	3	InNet('SW_U') Or InNet('SW_V') Or InNet('SW_W')	All	1
-GJD_Poly_CapGND	1	InNet('GND') And HasFootprint('C1210')	All	1
-GJD_Poly_GNDThru	2	(IsVia Or (IsPad And (HoleSize > 0))) And InNet('GND')	All	1
+GJD_Poly_CapGND	2	InNet('GND') And HasFootprint('C1210')	All	1
+GJD_Poly_GNDThru	3	(IsVia Or (IsPad And (HoleSize > 0))) And InNet('GND')	All	1
 GJD_Clr_ISO_within	13	InNetClass('ECAT_ISO')	InNetClass('ECAT_ISO')	1
 GJD_Clr_ISO_part_J402	14	InComponent('J402') And IsPad	InComponent('J402') And IsPad	1
 GJD_Clr_ISO_part_J401	15	InComponent('J401') And IsPad	InComponent('J401') And IsPad	1
@@ -76,7 +77,7 @@ GJD_Match_PA_RX	11	InNet('RXPA') Or InNet('RXNA')	All	1
 GJD_Match_PA_TX	12	InNet('TXPA') Or InNet('TXNA')	All	1
 GJD_Height_Bottom	1	IsComponent And OnLayer('L6_BOT')	All	1
 GJD_DP_Kelvin	2	InDifferentialPairClass('KELVIN')	All	1
-GJD_Poly_Power	3	InNetClass('POWER_HC')	All	1
+GJD_Poly_Power	4	InNetClass('POWER_HC')	All	1
 GJD_AnnularRing	2	All	All	1
 GJD_Via_Power	1	InNetClass('POWER_HC') Or InNet('GND')	All	1
 GJD_W_Power	4	InNetClass('POWER_HC')	All	1
