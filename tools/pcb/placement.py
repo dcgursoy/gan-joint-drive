@@ -390,8 +390,10 @@ MANUAL.update({
     # inside the cable-side zone, clear of the connector anchors
     "R424": (9.9, 24.25, 0, "top"),
     "R425": (9.9, 25.7, 0, "top"),
-    "R444": (-10.3, 24.25, 0, "top"),
-    "R445": (-10.3, 25.7, 0, "top"),
+    # (port B: 0.1 mm north and 0.02 mm east in M6 (10/n), D-045, so RX-B's CP passes under R444 and the
+    # RX out pair's + track between L404 and the resistors)
+    "R444": (-10.28, 24.35, 0, "top"),
+    "R445": (-10.28, 25.8, 0, "top"),
     # connectors at the rim facing out: motor NTC (right), brake resistor pads (bottom, DNP)
     "J603": (32.5, -2.75, 90, "top"),
     "J604": (-4.5, -32.8, 0, "top"),

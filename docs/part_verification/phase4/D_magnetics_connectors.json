@@ -23,9 +23,9 @@
    {
     "name": "4",
     "x": -2.05,
-    "y": 1.4225,
+    "y": 1.42,
     "w": 0.9,
-    "h": 0.385,
+    "h": 0.39,
     "shape": "rect",
     "corner_pct": 0,
     "rot": 0,
@@ -35,9 +35,9 @@
    {
     "name": "3",
     "x": -2.05,
-    "y": 1.0375,
+    "y": 1.04,
     "w": 0.9,
-    "h": 0.385,
+    "h": 0.39,
     "shape": "rect",
     "corner_pct": 0,
     "rot": 0,
@@ -117,6 +117,7 @@
   "min_pad_gap_mm": 0.0,
   "flags": [
    "Pads 3 and 4 abut (0 mm gap): Bourns draws them as one 0.90 x 0.77 block split by a line, because 3-4 must be shorted (all specs 'short 3-4'). The schematic stacks hidden pin 4 on pin 3 (tools/schgen/symbols_ic.py XFMR), so both should land on net <TX|RX><port>_CT2. Confirm in the PCB netlist; a no-net pad 4 would be a short.",
+   "D-045 (2026-12-07): pads 3 and 4 are 0.39 mm tall at y 1.04 / 1.42 and overlap by 0.01 mm. Bourns' 0.385 mm pads at 0.385 mm pitch abut exactly; in mils they came out 0.001 mil apart, so Altium saw two pads that do not touch. The block's outer edges (y 0.845 and 1.615) and width are unchanged; the overlap lets the copper itself join 3 and 4, as Bourns draws it.",
    "Smallest gap between pads that are not meant to be shorted: 0.37 mm (pads 1-2). Next: 0.45 mm (6-7). No pad gap below 0.15 or 0.20 mm apart from the intended 3-4 short.",
    "Isolation barrier: cable side = pads 3,4,6,7 (top half, y >= +0.495); PHY side = pads 1,2,5 (bottom half, y <= -0.695). Smallest cable-to-PHY copper gap 1.54 mm (pad 3 to pad 2, left); 1.61 mm (pad 6 to pad 5, right). A straight horizontal keep-out band clear of all pads is only 1.19 mm wide (y -0.695 to +0.495); a stepped band keeps 1.54 mm. Both are below the 2.0 mm D-022 ECAT_ISO rule, which the per-part rule GJD_Clr_ISO_part_T40x already exempts.",
    "The barrier line runs horizontally (along x) through the part: cable side on +y, PHY side on -y. Each centre-tap pad (3/4 top-left, 5 bottom-right) is on its own winding's side of that line, so no centre-tap trace has to cross it. phase2/P4_ethercat.md 'Layout consequence' assumed a left/right split, where they would cross.",

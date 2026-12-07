@@ -274,6 +274,8 @@ RULES = [
     ("GJD_Clr_ISO_slots", "clearance", f"InNetClass('ECAT_ISO') And {NONPAD}",
      "(InComponent('C426') Or InComponent('C428')) And IsPad And (HoleSize > 0)", {"gap": 0.25},
      "Bob-Smith caps' slots: hole clearance, not the barrier (D-045)"),
+    ("GJD_Clr_ISO_keepouts", "clearance", "InNetClass('ECAT_ISO')", "IsKeepOut", {"gap": 0.15},
+     "keep-out regions are not copper: the Bob-Smith vias and L6 links sit in openings of the zone keep-outs (D-045)"),
     # width
     ("GJD_W_Supply", "width", "InNetClass('SUPPLY')", "", {"all": (0.30, 0.50, 5.0)}, "Supply rails"),
     ("GJD_W_Gate", "width", "InNetClass('GATE')", "", {"all": (0.30, 0.40, 2.0)}, "Gate-drive loops"),

@@ -23,5 +23,28 @@ t = t.replace('''    objs.append(("via", {"L1", "L3", "L6"}, net, "", Point(x, y
               '''    objs.append(("via", {"L1", "L3", "L5", "L6"}, net, "", Point(x, y).buffer(d / 2, 32), f"VIA* {net} ({x},{y})"))''')
 t = t.replace('''        if a[0] == "via" or "L3" in a[1]:''', '''        if a[0] == "via" or (a[1] - {"L1"}):          # every inner-layer / L6 object keeps off the voided zones''')
 assert t.count('"L5"') >= 4, t.count('"L5"')
+
+# Q-025 (a), D-045: openings in the zones' keep-outs for the Bob-Smith nets. OPEN_VIA: squares around the BS vias
+# (L2-L6 open); OPEN_L6: channels for the BS links on L6 (L6 open). The tasks fill both lists.
+t = t.replace("ZONES = [box(-17.6, 19.8, -2.6, 40), box(2.6, 19.8, 17.6, 40)]",
+              "ZONES = [box(-17.6, 19.8, -2.6, 40), box(2.6, 19.8, 17.6, 40)]" + chr(10) + "OPEN_VIA, OPEN_L6 = [], []" + chr(10) + "from shapely.ops import unary_union as _uu", 1)
+t = t.replace("""            for z in ZONES:
+                d = a[4].distance(z)""", """            for z in ZONES:
+                if a[0] == "via" and OPEN_VIA:
+                    z = z.difference(_uu(OPEN_VIA))
+                elif a[1] == {"L6"} and (OPEN_VIA or OPEN_L6):
+                    z = z.difference(_uu(OPEN_VIA + OPEN_L6))
+                d = a[4].distance(z)""", 1)
+# GJD_Clr_ISO_slots: the Bob-Smith caps' slot pads (no net) keep 0.25 mm from ISO copper, not the 2 mm barrier
+t = t.replace("""        iso, oth = (a, b) if ia else (b, a)
+""", """        iso, oth = (a, b) if ia else (b, a)
+        if oth[0] == "pad" and oth[3] in ("C426", "C428") and not oth[2]:
+            return 0.25
+        # GJD_Clr_ISO_xfmr_<T>_b: a transformer's cable-side nets (any copper) vs its own chip-side pads
+        if oth[0] == "pad" and oth[3] in XFMR_NETS and oth[2] in XFMR_NETS[oth[3]] and iso[2].startswith(XFMR_CABLE[oth[3]]):
+            return 1.5
+""", 1)
+t = t.replace("ZONES = [box(", 'XFMR_CABLE = {"T401": "TXA_", "T402": "RXA_", "T403": "TXB_", "T404": "RXB_"}' + chr(10) + "ZONES = [box(", 1)
+assert "OPEN_VIA, OPEN_L6" in t and "_uu(OPEN_VIA + OPEN_L6)" in t and '("C426", "C428")' in t
 open("lan_plan.py", "w", encoding="utf-8").write(t)
 print("ok")

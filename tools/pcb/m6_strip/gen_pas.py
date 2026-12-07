@@ -140,7 +140,7 @@ begin
     nV := nV + 1;
 end;
 
-Board := PCBServer.GetCurrentPCBBoard;
+Board := PCBServer.GetPCBBoardByPath('C:\Users\Public\Documents\Altium\GaN_Joint_Drive\GaN_Joint_Drive.PcbDoc');
 OX := Board.XOrigin; OY := Board.YOrigin; nT := 0; nV := 0; nD := 0; nR := 0; nC := 0;
 NetNames := TStringList.Create; NetObjs := TInterfaceList.Create;
 It := Board.BoardIterator_Create;

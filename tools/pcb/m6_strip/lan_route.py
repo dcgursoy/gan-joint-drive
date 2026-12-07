@@ -10,7 +10,8 @@ import numpy as np
 from shapely.geometry import Point, Polygon, box
 from shapely.ops import unary_union
 import lan_plan as LP
-from lan_plan import objs, via, trk, check, PLAN, ZONES, gap_needed, part
+from lan_plan import objs, via, trk, check, PLAN, ZONES, gap_needed, part, OPEN_VIA, OPEN_L6
+from shapely.geometry import LineString as _LS
 from maze import Grid, blocked_masks, astar, simplify
 
 LAYERS = ["L1", "L3", "L5", "L6"]
@@ -144,6 +145,7 @@ def connect(net, terms, layers, w, vd=0.45):
     return log
 
 
+OPENINGS = []
 ns = {}
 exec(open(sys.argv[1], encoding="utf-8").read(), ns)
 for t in ns["TASKS"]:
@@ -205,6 +207,12 @@ for t in ns["TASKS"]:
         print("via", t[2], via_pad(t[1], t[2], t[3]))
     elif t[0] == "connect":
         print("connect", t[1], connect(t[1], t[2], t[3], t[4]))
+    elif t[0] == "open_via":              # ("open_via", x, y, half): square opening in the L2-L6 zone keep-outs
+        OPEN_VIA.append(box(t[1] - t[3], t[2] - t[3], t[1] + t[3], t[2] + t[3]))
+        OPENINGS.append(("via", t[1:]))
+    elif t[0] == "open_l6":               # ("open_l6", [pts], half): channel in the L6 zone keep-out along a path
+        OPEN_L6.append(_LS(t[1]).buffer(t[2], cap_style=2, join_style=2))
+        OPENINGS.append(("l6", t[1:]))
     elif t[0] == "region":
         REGIONS.append(t)                 # an Altium pour: it clears round other nets, so it is no obstacle here
 bad = check(BASE)
@@ -216,6 +224,7 @@ if "gen" in sys.argv:
     out = sys.argv[sys.argv.index("gen") + 1]
     print("script:", generate(PLAN, out, DELETES, RENETS, MOVES, DELVIAS))
     json.dump([[r[1], r[2], r[3]] for r in REGIONS], open(out + ".regions.json", "w"))
+    json.dump(OPENINGS, open(out + ".openings.json", "w"))
 
 if "plot" in sys.argv:
     import matplotlib; matplotlib.use("Agg")
