@@ -1,5 +1,6 @@
+GJD_W_ProtSense	1	InNet('VIN_RAW') Or InNet('SRC_PROT')	All	1
 GJD_Clr_drive_pins	1	InNetClass('GATE')	IsPad And (InComponent('U101') Or InComponent('U121') Or InComponent('U141'))	1
-GJD_W_SWDrive	1	InNet('SW_U') Or InNet('SW_V') Or InNet('SW_W')	All	1
+GJD_W_SWDrive	2	InNet('SW_U') Or InNet('SW_V') Or InNet('SW_W')	All	1
 GJD_Poly_CapGND	1	InNet('GND') And HasFootprint('C1210')	All	1
 GJD_Poly_GNDThru	2	(IsVia Or (IsPad And (HoleSize > 0))) And InNet('GND')	All	1
 GJD_Clr_MH_self	2	IsKeepOut	IsPad And (AsMM(HoleSize) > 2.6)	1
@@ -69,6 +70,6 @@ GJD_DP_Kelvin	2	InDifferentialPairClass('KELVIN')	All	1
 GJD_Poly_Power	3	InNetClass('POWER_HC')	All	1
 GJD_AnnularRing	2	All	All	1
 GJD_Via_Power	1	InNetClass('POWER_HC') Or InNet('GND')	All	1
-GJD_W_Power	2	InNetClass('POWER_HC')	All	1
-GJD_W_Gate	3	InNetClass('GATE')	All	1
-GJD_W_Supply	4	InNetClass('SUPPLY')	All	1
+GJD_W_Power	3	InNetClass('POWER_HC')	All	1
+GJD_W_Gate	4	InNetClass('GATE')	All	1
+GJD_W_Supply	5	InNetClass('SUPPLY')	All	1

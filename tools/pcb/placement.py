@@ -285,6 +285,10 @@ MANUAL.update({
     "D601": (-27.0, 3.0, 90, "top"),
     "Q601": (-26.0, 12.8, 90, "top"),
     "Q602": (-18.18, 12.8, 270, "top"),
+    # Q601's gate resistor (0 ohm placeholder) on its gate pin, in the 1.1 mm strip between Q601's
+    # and U601's courtyards: the PD loop to Q601 drops from about 17 mm to about 5 mm (TPS4800-Q1
+    # 8.4.1: FET gates close to PU/PD; M5, D-042). Q602's R612 stays below, by its own gate pin
+    "R611": (-22.75, 16.15, 180, "top"),
     "R613": (-12.0, 12.8, 0, "top"),
     # bus amplifier west of the VBUS_FILT channel below the bus shunt (D-036): its IN+ pin sits
     # right under the shunt's P sense pad; its cap C204 between it and the channel
@@ -313,7 +317,7 @@ MANUAL.update({
     # pad faces free board for the plane via
     "C622": (24.85, 13.75, 270, "top"),
     "R616": (30.25, 12.05, 270, "top"),
-    "U601": (-22.0, 19.5, 0, "top"),
+    "U601": (-22.0, 19.55, 0, "top"),   # +0.05 mm (M5, D-042): room for R611 below it
     "C606": (-16.6, 0.0, 0, "top"),
     # input filter inductor in the centre: VBUS drops straight onto the DC-link row below
     "L601": (-3.38, 0.5, 0, "top"),

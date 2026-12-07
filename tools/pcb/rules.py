@@ -258,6 +258,13 @@ RULES = [
     # carry the gate-charge pulses and must land on 0.35 mm pins at 0.5 mm pitch (Phase 5, M3)
     ("GJD_W_SWDrive", "width", "InNet('SW_U') Or InNet('SW_V') Or InNet('SW_W')", "",
      {"all": (0.25, 0.40, 30.0)}, "Switch-node tracks are gate-drive returns only (M3)"),
+    # the input chain's power path (J601 -> Q601 -> Q602) is all pour (M5: VIN_RAW/SRC_PROT L1 and
+    # L6 pours, no tracks); its only tracks are U601's taps: CS+/CS- Kelvin lines, SRC (pin 13),
+    # the VS filter and divider feeds, carrying uA to mA and the PD gate-discharge pulses. They
+    # land on the TPS48000's 0.3 mm pins at 0.5 mm pitch beside pins of another HV domain, which
+    # leaves 0.2 mm for the 0.25 mm HV gap (Phase 5, M5, D-042)
+    ("GJD_W_ProtSense", "width", "InNet('VIN_RAW') Or InNet('SRC_PROT')", "",
+     {"all": (0.20, 0.25, 30.0)}, "Input-chain tracks are U601's sense and bias taps only (M5)"),
     # vias
     ("GJD_Via_Power", "via", "InNetClass('POWER_HC') Or InNet('GND')", "",
      {"hole": (0.30, 0.30, 0.40), "dia": (0.55, 0.60, 0.80)},
