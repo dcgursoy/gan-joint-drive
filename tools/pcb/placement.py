@@ -373,8 +373,10 @@ MANUAL.update({
     "J605": (1.5, -33.6, 0, "top"),
     "D603": (-3.095, -27.8, 0, "top"),
     # brake-chopper FET (DNP option, D-018) beside its own diode and the brake-resistor pad, rotated
-    # 90 degrees; it sat under the V-phase driver, where that driver's VDD caps belong (M3)
-    "Q603": (3.375, -28.63, 90, "top"),
+    # 90 degrees; it sat under the V-phase driver, where that driver's VDD caps belong (M3).
+    # x 3.375 -> 3.395 (M5, D-041): the drain link round pad 4's west end needs 0.25 + 0.5 + 0.25 mm
+    # between D603's VBUS pad and the bar ends; pad 5 keeps 0.11 mm spare to J121's 0.6 mm keep-out
+    "Q603": (3.395, -28.63, 90, "top"),
     # phase U amplifier's 4.7 uF bulk cap: out of the Kelvin corridor between the shunt and
     # U201 (its +3V3A pad could not be reached there on L1), under the amplifier (M4)
     "C616": (-14.6, -30.3, 0, "top"),

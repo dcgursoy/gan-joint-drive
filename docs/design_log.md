@@ -2476,6 +2476,59 @@ Still open:
   out once with the new plane, so it is checked in halves); every pour one region; connections
   434 down to 414.
 
+### D-041 (M5): the brake chopper, routed as placed (Q-020 (a), 2026-12-07)
+
+- **Rating:** brake resistor ≥ 20 Ω, so at most 2.8 A at 56 V (about 157 W peak); PRT-3
+  amended in `requirements.md` (Q-020).
+- **Current path,** with IPC-2221 capacity at a 20 °C rise (D-020 stackup):
+  - **VBUS:** from a DC-link via at (-4.98, -9.88), L3 and L6 at 0.5 mm in parallel down the
+    x = -4.925 corridor (about 1.0 A + 3.2 A), into three vias in D603's cathode pad. On L1 a
+    1.2 mm link joins the cathode pad to J604 (BR+).
+  - **BRAKE_SW:** J605 (BR-) to Q603 on L6 at 0.6 mm (about 3.7 A), into four vias in drain
+    bar 5. D603's anode joins the same L6 run through its own vias.
+  - **The two drain bars** (pads 3 and 5) are joined on L1 at 0.5 mm (about 3.2 A) round the
+    west end of source bar 4. That is the gate end, where EPC's Fig. 13 feeds the drain bars
+    (D-030).
+  - **Source:** three GND vias in pad 2. Pad 4 joins pad 2 on L1 at 0.4 mm round the east end
+    of drain bar 3, where Fig. 13 takes the source current out. The return is the L2/L4
+    planes.
+- **Why the drain bars are not joined by vias:** bar 3 is 0.62 mm wide with about 0.21 mm to
+  its neighbours. A via in it must keep 0.25 mm (HV) from pads 1, 2 and 4, so it can be at most
+  0.54 mm across, under the power-via rule's 0.55 mm minimum (`GJD_Via_Power`).
+- **Q603 moved 0.02 mm east** (x 3.375 to 3.395 mm, `placement.py`):
+  - The west drain link needs 0.25 + 0.5 + 0.25 mm between D603's VBUS pad and the bar ends,
+    and that gap was 5 µm short of 1.0 mm. It now has 0.2575 mm on each side.
+  - The east side stays outside J121's 0.6 mm exposed-pad keep-out: pad 5 has 0.11 mm to
+    spare and the source link 0.13 mm. The source link bends away from the wire pad (45°) to
+    keep that margin.
+  - The incremental placer moved only Q603; its placement check shows no overlaps.
+- **Gate drive:**
+  - U604's OUT (pin 5) to R630 (0 Ω) on L1 and L3: BRK_DRV, 14.3 mm at 0.3 mm. R630 was placed
+    in Phase 4 west of Q603's gate pad, so the run passes the FET and comes back.
+  - R630 to the gate on L1 (about 3.5 mm); from a via at the gate, L6 east to R632 (the 10 kΩ
+    gate pull-down) beside the driver.
+  - All of it runs over the L2 GND plane: L1 sits 0.092 mm above L2, and L3 lies between L2
+    and L4. The loop's area is therefore its length times the layer spacing, not an open loop.
+    Even so, driver to gate is about 18 mm. The phase stages' drivers sit beside their FETs.
+  - The gate return shares pad 2's vias with the source current. The phase stages have a
+    separate Kelvin via; the brake has none. New risk **R-20**, question **Q-021**.
+- **+5V and control:**
+  - +5V: an L1 track along y = -31.45 to U604's VDD and C620/C621, fed by an L5 extension at
+    x = 12.1 from the +5V trunk (D-039). GND vias at U604's GND pins, its caps and R632.
+  - BRAKE_PWM: R631's pull-down link along y = -34.75 to U604's IN+. The run to the MCU pin is
+    signal routing (M7/M8).
+- **Found and fixed:**
+  - The BRK_GATE layer-change via at R632 first landed on the +3V3A L3 run at y = -29.45
+    (D-040): a short, found by the copper DRC. The via moved 0.45 mm south to (8.35, -30.05).
+  - BRK_DRV and BRK_GATE were first drawn at 0.25 and 0.15 mm, under the GATE class's 0.3 mm
+    minimum, and were re-routed at 0.3 mm.
+  - The connection count showed Q603's drain bar 3 and source bar 4 unjoined; the two links
+    above close them.
+- **Checks:** copper DRC clean over the whole south band (y = -37 to -14, four parts) and the
+  corridor north to the DC-link via row; every pour one region; VBUS, BRAKE_SW, BRK_GATE,
+  BRK_DRV and the brake's GND closed; connections 414 down to 393.
+- **Left:** BRAKE_PWM to the MCU (M7/M8).
+
 ### Open questions from M5
 
 | ID | Question | Recommendation |
@@ -2517,6 +2570,15 @@ Still open:
 |---|---|---|
 | Q-020 | **The brake option's rating.** (a) Route it as placed, with VBUS on L3 and L6 through the corridor (about 3 A). Rate the option for a brake resistor of at least 20 Ω, which absorbs about 150 W peak at 56 V. PRT-3 then holds for regen power up to that level; above it, the firmware regen limit (about 55 V) is what keeps the bus down. Rev B moves the brake beside the DC link. (b) Re-place the brake section next to the DC-link strip, sized for the bus current. No rim area near the strip is big enough today (two 14 AWG pads, the PowerDI-5 diode, the FET and the driver need about 12 × 10 mm), so this is a wide reshuffle. (c) Leave the option out of Rev A and rely on the firmware limit and a battery or sinking supply | (a) |
 
+- **New risk R-20 (found while routing it, D-041):** the brake's gate path runs about 18 mm
+  from U604 to Q603's gate, over the L2 plane, with R630 at 0 Ω. The gate return shares the
+  source vias. Bring-up check, before a brake resistor is connected: scope V_GS at Q603 on the
+  first switching edges and compare the overshoot with the EPC2367's gate rating.
+
+| ID | Question | Recommendation |
+|---|---|---|
+| Q-021 | **R630's value (the brake's gate resistor).** (a) Keep 0 Ω for Rev A. The option is DNP, so if the V_GS overshoot comes near the EPC2367's gate rating at bring-up, fit a few ohms in R630; no layout change is needed. (b) Set a damping value in the schematic now, from the EPC2367's gate charge and an estimate of the loop inductance. (c) Re-place R630 beside U604's OUT pin to shorten the loop. That needs a fit-check of an area holding U604's caps, R632, the +5V run and J605's keep-out, so it belongs with the Rev B brake move | (a); asked at the Phase 5 review |
+
 ### Answers to the M5 questions (2026-12-07)
 
 | ID | Answer | Done in |
@@ -2524,3 +2586,4 @@ Still open:
 | Q-017 | (b): re-place the input chain's small parts | D-036 part 1 |
 | Q-018 | Parts (1) and (2) now. L602 is not moved: R-18 stays open for Rev B | D-036 |
 | Q-019 | You left it to me. My choice is (a): route as placed for Rev A. There is no free area for L602, and (b) would reshuffle the whole right side after Phase 4's approval. New risk **R-19**: the LM5163's RA sits 10 mm from its SW pin and CA 19 mm from RA. SW5 to RA and the RA node to CA run on L3 between the L2/L4 GND planes, at least 0.5 mm from other L3 copper. Bring-up: 5 V ripple and FB ripple on a scope, the switching frequency's jitter, and the ADC noise floor with the buck loaded. Rev B: re-place the cluster together with R-18 | M5 (U602) |
+| Q-020 | (a): route the brake as placed, rated for a brake resistor of at least 20 Ω (2.8 A, about 157 W peak at 56 V). Capacity by IPC-2221 at a 20 °C rise (D-020 stackup): a 0.5 mm track carries about 1.0 A on L3 (1 oz) and about 3.2 A on L6 (2 oz), so about 4 A with both through the corridor. **PRT-3 amended:** the brake holds ≤ 56 V for regen up to about 150 W; when the brake is the only sink, the firmware regen limit caps regen at that. Rev B: move the brake beside the DC link (with R-18 and R-19) | D-041 |

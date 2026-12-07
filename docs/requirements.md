@@ -60,7 +60,7 @@ your spec (derivation in the design log), **A** = my assumption, waiting for you
 |---|---|---|---|---|
 | PRT-1 | Hardware overcurrent | Any phase above about 66 A (either polarity), or bus current above its limit, forces all six switches off through the timer break input with no firmware involvement. Threshold ±10 % | Current ramp into a locked rotor | U |
 | PRT-2 | Overcurrent reaction time | ≤ 2 µs from the current crossing the threshold to both gates of every phase low | Scope: CSA output vs SW node | D |
-| PRT-3 | Bus overvoltage | Hardware comparator trips at 57 V ±1 V. Firmware regen limit acts first (≈ 55 V), and the brake chopper (when fitted) holds ≤ 56 V. The 60 V limit is never reached | Regen test with bench supply | D (D-004) |
+| PRT-3 | Bus overvoltage | Hardware comparator trips at 57 V ±1 V. Firmware regen limit acts first (≈ 55 V), and the brake chopper (when fitted) holds ≤ 56 V for regen up to about 150 W (brake resistor ≥ 20 Ω; amended in Phase 5, Q-020). When the brake is the only sink, the firmware regen limit caps regen at that. The 60 V limit is never reached | Regen test with bench supply | D (D-004) |
 | PRT-4 | Reverse polarity | −60 V on the input indefinitely, no damage, no current | Reversed current-limited supply | U |
 | PRT-5 | Input surge / hot-plug | Hot-plugging a 58 V supply through 1 m of cable keeps the bus peak below 75 V | Hot-plug test, scope on bus | D |
 | PRT-6 | Undervoltage | Bridge disabled below 20 V bus (firmware), plus the gate driver's own UVLO | Supply ramp | A |
