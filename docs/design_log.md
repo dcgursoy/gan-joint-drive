@@ -1823,3 +1823,18 @@ by script on stale data (Phase 3 finding).
 | Q-015 | **Decoupling still 3-8 mm from its pins** (28 caps, D-029). Finish them by hand now, before the Phase 4 sign-off, or at the start of Phase 5 together with the fan-out and vias? | At the start of Phase 5. Each cap's via position decides its loop, so placing and fanning out together is one job. The power loops (GaN, both bucks) are already done |
 | Q-008 | (still open) Maximum supply voltage, which sets the OV trip (R214) | Does not block Phase 5 |
 | Q-004 | (still open) Motor parameters | Needed for CTL-2 and dead-time tuning |
+
+### Phase 4 review outcome (2026-12-07)
+
+The reviewer **approved Phase 4 as proposed**:
+- **Footprints and placement:** D-024 to D-029 stand.
+- **Q-013 closed as proposed:** three M2.5 non-plated holes, 120 degrees apart at r = 34 mm,
+  with 6 mm keep-outs, stand for Rev A. No housing pattern was given.
+- **Q-014 closed as recommended:** Microchip's LAN9252 land pattern is kept. The four corner
+  mask slivers (about 0.035 mm) are waived in the Phase 5 DRC.
+- **Q-015 closed as recommended:** the 28 decoupling caps still 3-8 mm from their pins are
+  finished by hand at the start of Phase 5, together with their fan-out vias.
+
+Still open:
+- **Q-008:** the maximum supply voltage (one resistor, R214).
+- **Q-004:** motor parameters.
