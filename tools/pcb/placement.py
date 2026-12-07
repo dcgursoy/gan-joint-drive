@@ -290,6 +290,14 @@ MANUAL.update({
     # right under the shunt's P sense pad; its cap C204 between it and the channel
     "U204": (-14.95, 7.9, 0, "top"),
     "C204": (-12.2, 7.9, 90, "top"),
+    # parts the bus channel and the moved bus amp displaced (D-036); the upper half has no free
+    # spot within 19 mm of their anchors. The two LEDs go to the right board edge; RN402 (LAN
+    # strap pull-downs) and C406 (LAN9252 VDDCR bulk) wait in the free lower-left pocket until
+    # M6 re-places the LAN9252's support parts with its PHY pairs
+    "D401": (33.55, -8.15, 0, "top"),
+    "D402": (33.95, -6.7, 0, "top"),
+    "RN402": (-24.9, -3.0, 0, "top"),
+    "C406": (-21.8, 6.4, 0, "top"),
     "U601": (-22.0, 19.5, 0, "top"),
     "C606": (-16.6, 0.0, 0, "top"),
     # input filter inductor in the centre: VBUS drops straight onto the DC-link row below

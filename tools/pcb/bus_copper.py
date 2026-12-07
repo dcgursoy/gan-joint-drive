@@ -114,6 +114,27 @@ def vbus_inner():
     return pts
 
 
+# --- VBUS_FILT from the bus shunt R613 (D-036, Q-017 b): R613's sense pads sit under its force
+# pads, so VBUS_FILT leaves its pad 2 on the east side (a neck), turns south past the bus amp U204
+# (moved west) and C204, and joins C606/L601. L6 and L5 carry it in parallel, joined by vias in the
+# pad, along the channel and under C606's body.
+R613_P2 = (-11.74, 11.88, -10.15, 14.93)
+R613_SENSE = [(-13.85, 10.68, -12.25, 11.48), (-11.74, 10.68, -10.15, 11.48)]
+VBUS_FILT_CH_L1 = [(-10.15, 14.95), (-8.55, 14.95), (-8.55, 5.6), (-11.6, 5.6), (-11.6, 9.75),
+                   (-12.6, 9.75), (-12.6, 10.43), (-9.9, 10.43), (-9.9, 11.73), (-10.15, 11.73)]
+VBUS_FILT_INNER = [(-18.45, -4.6), (-9.75, -4.6), (-9.75, -1.6), (-6.9, -1.6), (-6.9, 14.95),
+                   (-11.9, 14.95), (-11.9, 10.3), (-18.45, 10.3)]
+# other-net copper beside the channel: the N sense escape (via + stub), C204, its vias, and the
+# ISNS_BUS_N run on L3 (y 10.15, 0.2 wide) under the channel's west lobe: the vias go through it
+FILT_OBST = R613_SENSE + [(-11.2, 9.9, -10.7, 11.48), (-12.52, 7.2, -11.87, 8.6),
+                          (-12.45, 6.5, -11.95, 7.0), (-12.45, 8.85, -11.95, 9.35),
+                          (-16.35, 10.05, -10.85, 10.25)]
+
+
+def r613_inpad():
+    return [(x, y) for x in (-11.35, -10.55) for y in (12.3, 13.1, 13.9, 14.6)]
+
+
 def main():
     data = {"pours": [], "vias": {}}
     data["pours"].append({"name": "VBUS_FILT_L1", "net": "VBUS_FILT", "layer": "L1_TOP",
@@ -127,7 +148,20 @@ def main():
     crescent = [(-9.4, -1.6), (-6.53, -1.6), (-6.53, 2.35), (0.0, 2.35), (0.0, -5.45), (-9.4, -5.45)]
     data["vias"]["vbus_crescent"] = mil(pack(crescent, [(L601_P1, HV)], keep_out_r=POCKET_KEEP,
                                              entries=[(-6.5, -1.6)]))
-    # VBUS_FILT vias under C606's body come with the L6/L5 path from R613 (Q-017)
+    # VBUS_FILT: channel on L1, L6/L5 pours, vias at both ends and along the channel
+    data["pours"].append({"name": "VBUS_FILT_CH_L1", "net": "VBUS_FILT", "layer": "L1_TOP",
+                          "outline": mil(VBUS_FILT_CH_L1)})
+    data["pours"].append({"name": "VBUS_FILT_L6", "net": "VBUS_FILT", "layer": "L6_BOT",
+                          "outline": mil(VBUS_FILT_INNER)})
+    data["pours"].append({"name": "VBUS_FILT_L5", "net": "VBUS_FILT", "layer": "L5_PWR",
+                          "outline": mil(VBUS_FILT_INNER)})
+    inpad = r613_inpad()
+    ch = pack(VBUS_FILT_CH_L1, [(rc, HV) for rc in FILT_OBST] + [(R613_P2, 0.05)],
+              entries=[(-10.15, 13.4)], existing=inpad)
+    data["vias"]["vbus_filt_r613"] = mil(inpad + ch)
+    c606 = pack(VBUS_FILT_L1, [(C606_P2, HV), (C606_P1, 0.05), (L601_P1, 0.05)],
+                keep_out_r=POCKET_KEEP, entries=[(-10.0, 0.0)])[:28]
+    data["vias"]["vbus_filt_c606"] = mil(c606)
     # DC-link: one via in each gap between adjacent bus caps' VBUS pads, one per tongue
     gaps = [((k - 8) * 3.32, -10.075) for k in range(17)]
     tongues = [(X, -12.95) for X in (-18.0, 0.0, 18.0)]
