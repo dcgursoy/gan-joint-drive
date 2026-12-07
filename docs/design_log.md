@@ -3071,6 +3071,28 @@ Phase 2. The pair rules come from Phase 3: 100 Ω stripline on L3 (ECAT-4), L1 f
 |---|---|---|
 | Q-024 | **The cable side's two crossings.** (a) Two schematic edits, and no copper crossings. First, swap the windings each choke carries: the P line on pins 4-3, the N line on pins 1-2. Both lines still enter on the transformer side, and a choke's two windings are identical, so nothing changes electrically (the SRF2012A winding diagram is to be re-checked: **UNVERIFIED**). Second, give J401 (EtherCAT IN) the mirror pinout of J402: 1 RX+, 2 RX-, 3 TX+, 4 TX-. A straight 1:1 cable from one board's OUT to the next board's IN then joins TX to RX without relying on Auto-MDIX. All eight cable-side pairs then route on L1, as the checklist asks. (b) Keep the schematic. Allow the ISO nets on L6 inside the zones, and cross through vias: four P/N crossings plus one TX/RX crossing for port A, about 12 vias in the voided zones, against the checklist's "component side" rule. (c) Re-place port A's chokes and transformers. The PHY pairs (D-043 (2/n)) are already routed to T401 (TX) and T402 (RX), so this undoes M6's pair routing | **Answered 2026-12-07: (a)**. Done in D-044 |
 
+- **After D-044 the eight signal pairs fit on L1, but the Bob-Smith network does not**
+  (found 2026-12-07 while planning the routes).
+  - Each transformer has its centre-tap pads (3/4, `*_CT2`) on its west edge and its cable
+    pads (6/7) on its east edge.
+  - Each TX or RX path (transformer east pads → choke → connector → board edge) is a
+    continuous wall on L1. The Bob-Smith parts on either side of a wall cannot meet.
+  - **Port A:** T401's centre tap and C426 (BS_A, at the zone's west edge, bridging to CHASSIS)
+    lie west of the TX path. T402's centre tap, R424 and R425 lie east of it. Two crossings.
+    - R424 cannot move west: the fit search finds no spot. J401's courtyard reaches y = 26.65,
+      and the strip inside the zone's 1.75 mm inset beside the TX pair is under 1 mm wide.
+  - **Port B:** C428 (east), T403's centre tap with R444/R445 (middle), and T404's centre tap
+    (west) lie in three regions. Two crossings.
+  - Under each connector's housing, between its signal pins and mounting pads, there is
+    about 1 mm of free L1. That passes one trace per port into the middle region, not two.
+- **Smaller item, no decision needed:** the RX-A pair needs about 0.3 mm more room east of
+  T402. The TXPA pull-up stub (D-043 (7/n)) at x = 17.9 would sit under 2 mm from it. I will
+  shift that stub east and re-size TXNA's bump to keep the pair matched.
+
+| ID | Question | Recommendation |
+|---|---|---|
+| Q-025 | **The Bob-Smith network's crossings.** (a) Let only the Bob-Smith nets (`TXA_CT2`, `RXA_CT2`, `BS_A` and port B's three) use L6 inside the zones. Each crossing becomes a short L6 link through a narrow channel cut in the zone's L6 keep-out: about two via pairs per port. L2-L5 stay voided under the cable side, and the eight differential pairs stay on L1. These nets carry the centre taps' common-mode current to the 1 nF chassis cap, not the signal, and are not impedance controlled. This amends D-022's "no track or via under the cable-side copper" for these nets only. (b) Stay on L1. Use the gap under each connector's housing for one crossing, and run a pair under a Bob-Smith 0603's body, between its pads, for the other, so that the resistor bridges the pair. No rule change, but traces under parts; not yet checked in detail for port B. (c) Re-place the cable side. C426/C428 must bridge to CHASSIS in the middle column, so this means moving the Bob-Smith caps or the CHASSIS tie-in: a large rework | (a) |
+
 ### Open questions from M5
 
 | ID | Question | Recommendation |
