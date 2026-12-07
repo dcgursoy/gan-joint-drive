@@ -286,7 +286,10 @@ MANUAL.update({
     "Q601": (-26.0, 12.8, 90, "top"),
     "Q602": (-18.18, 12.8, 270, "top"),
     "R613": (-12.0, 12.8, 0, "top"),
-    "U204": (-12.0, 8.0, 0, "top"),
+    # bus amplifier west of the VBUS_FILT channel below the bus shunt (D-036): its IN+ pin sits
+    # right under the shunt's P sense pad; its cap C204 between it and the channel
+    "U204": (-14.95, 7.9, 0, "top"),
+    "C204": (-12.2, 7.9, 90, "top"),
     "U601": (-22.0, 19.5, 0, "top"),
     "C606": (-16.6, 0.0, 0, "top"),
     # input filter inductor in the centre: VBUS drops straight onto the DC-link row below
@@ -435,6 +438,9 @@ POWER_KEEPOUTS = [
     # and the VDD/DHL/DLH fan-out under the driver
     *[(X - 4.25, -18.1, X - 2.15, -15.1) for X in (-18.0, 0.0, 18.0)],
     *[(X - 8.2, -23.9, X - 2.15, -20.4) for X in (-18.0, 0.0, 18.0)],
+    # VBUS_FILT copper from the bus shunt R613 to C606/L601 (D-036): a neck east of R613's VBUS_FILT
+    # pad (its sense pads sit under its force pads) and a channel south of it, beside the bus amp
+    (-10.2, 9.7, -8.45, 15.0), (-11.6, 5.6, -8.45, 9.7), (-13.05, 9.7, -8.45, 10.45),
     # and the corridor left of each driver, where PWM and FAULT_N leave its left pins (M7)
     # (it ends at the FAULT_N test pad TP205, 0.5 mm from phase V's shunt pad)
     *[(X - 9.65, -19.2, X - 8.15, -16.1) for X in (-18.0, 0.0, 18.0)],
