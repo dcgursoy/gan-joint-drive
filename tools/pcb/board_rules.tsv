@@ -1,3 +1,5 @@
+GJD_Layers_ECAT_ISO	1	InNetClass('ECAT_ISO')	All	1
+GJD_Layers_ECAT	2	InNetClass('ECAT_PHY')	All	1
 GJD_W_LANSupply	1	InNet('VDD33TXRX1') Or InNet('VDD33TXRX2') Or InNet('VDD33BIAS') Or InNet('VDD12TX') Or InNet('VDDCR') Or InNet('OSCVDD12')	All	1
 GJD_Clr_drive_pins	1	InNetClass('GATE')	IsPad And (InComponent('U101') Or InComponent('U121') Or InComponent('U141'))	1
 GJD_Clr_MH_self	2	IsKeepOut	IsPad And (AsMM(HoleSize) > 2.6)	1
@@ -57,7 +59,6 @@ GJD_Clr_HVD_IN	51	InNetClass('HVD_IN')	InNetClass('HVD_IN')	1
 GJD_Clr_HV_pads	52	InNetClass('HV') And IsPad	IsPad	1
 GJD_Clr_HV_b	53	InNetClass('HV') And (IsTrack Or IsArc Or IsVia Or IsFill Or IsRegion Or InPolygon)	All	1
 GJD_Clr_HV_a	54	InNetClass('HV')	(IsTrack Or IsArc Or IsVia Or IsFill Or IsRegion Or InPolygon)	1
-GJD_Layers_ECAT_ISO	1	InNetClass('ECAT_ISO')	All	1
 GJD_AnnularRing_PTH	1	IsPad And (HoleSize > 0)	All	1
 GJD_DP_ECAT	1	InDifferentialPairClass('ECAT_100R')	All	1
 GJD_Outline	1	All	All	1
@@ -74,7 +75,6 @@ GJD_Match_PB_TX	10	InNet('TXPB') Or InNet('TXNB')	All	1
 GJD_Match_PA_RX	11	InNet('RXPA') Or InNet('RXNA')	All	1
 GJD_Match_PA_TX	12	InNet('TXPA') Or InNet('TXNA')	All	1
 GJD_Height_Bottom	1	IsComponent And OnLayer('L6_BOT')	All	1
-GJD_Layers_ECAT	2	InNetClass('ECAT_PHY')	All	1
 GJD_DP_Kelvin	2	InDifferentialPairClass('KELVIN')	All	1
 GJD_Poly_Power	3	InNetClass('POWER_HC')	All	1
 GJD_AnnularRing	2	All	All	1

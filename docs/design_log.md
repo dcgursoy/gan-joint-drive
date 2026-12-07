@@ -2702,6 +2702,55 @@ Phase 2. The pair rules come from Phase 3: 100 Ω stripline on L3 (ECAT-4), L1 f
     - Connections went from 364 to 351. RBIAS is closed, and the PHY nets' only open
       connections are the eight pull-up stubs (Q-023).
 
+- **(3/n) The eight pull-up stubs** (Q-023 (a): routed as placed, P and N matched):
+  - **Why it needed more than a route:**
+    - On each port the RX pair's transformer-end transitions sit between the TX pair's
+      copper and the pull-ups, and RXNB's and RXNA's own transitions sit behind RXPB's and
+      RXPA's.
+    - L3 alone cannot cross them, and the top layer has no room.
+    - My M5 GATE_PROT branch for U601 (to R609) ran on L6 right under R441.
+  - **Two changes:**
+    - `GJD_Layers_ECAT` now allows L6 for the PHY nets, for these stubs. The pairs themselves
+      run on L3 with L1 breakouts, as built in (2/n).
+    - U601's GATE_PROT north branch moved from L6 to L3 on the same path. It is a 100 kΩ
+      pull-up path, so its layer does not matter electrically.
+  - **Method:** a small rule-aware maze router (`tools/pcb/m6_strip/maze.py`). It runs grid A*
+    on L1, L3 and L6 with 45° moves and vias. Each net's free space comes from the board's
+    clearance rules, including:
+    - the 2 mm barrier and its 1.5 mm transformer exception;
+    - 0.25 mm to HV copper;
+    - the inner-layer voids;
+    - keep-outs for J301's Tag-Connect contact field and for U401's body inside its pad ring.
+  - **Routing order:** TX before RX on each port. That gave the most even P/N stubs.
+    - Port B stubs: 15.9 and 16.7 mm (TX), 8.9 and 9.8 mm (RX).
+    - Port A stubs: 24.7 and 24.5 mm (TX), 14.4 and 14.9 mm (RX).
+  - **Matching (ECAT-5):** meanders were added to the shorter stub, so P and N see the same
+    termination branch:
+    - RXPA: +7.05 mm on L3;
+    - TXNB: +0.72 mm on L6;
+    - RXNB: +1.10 mm on L1.
+
+    Altium's own net lengths:
+
+    | Pair | P / N (mm) | Difference |
+    |---|---|---|
+    | TX-A | 29.53 / 29.74 | 0.21 mm |
+    | RX-A | 28.729 / 28.727 | 0.002 mm |
+    | TX-B | 25.163 / 25.167 | 0.004 mm |
+    | RX-B | 27.536 / 27.536 | 0 |
+
+  - **Vias:** four stubs end in a filled via inside their resistor's pad (via-in-pad, as
+    D-032).
+  - **Checks:**
+    - Copper DRC over both edges (x = -22.5 to -8, y = 15 to 28.2, and x = 1 to 26,
+      y = 14.5 to 31): no violations.
+    - Every pour is one region.
+    - `check_rules`: 84 of 84.
+    - Connections went from 351 to 343. No PHY or GATE_PROT connection is left open.
+  - **Left for M9:** the pairs' "max uncoupled length" check (3 mm) will count these stubs,
+    since a stub's P and N go to different resistors. They are termination branches, not the
+    signal path, so expect waivers there.
+
 ### Found while routing the EtherCAT pairs (2026-12-07)
 
 - **The 49.9 Ω PHY pull-ups sit far from the pairs** (Phase 4 auto-placement; no spot was free
@@ -2716,7 +2765,7 @@ Phase 2. The pair rules come from Phase 3: 100 Ω stripline on L3 (ECAT-4), L1 f
 
 | ID | Question | Recommendation |
 |---|---|---|
-| Q-023 | **The PHY pull-up stubs.** (a) Route them as placed on L3, outside the cable-side zones, with each pair's P and N stubs matched. At 100BASE-TX edge rates (3-5 ns rise, **UNVERIFIED**: my recollection of the IEEE 802.3 TP-PMD figure, not checked) a 24 mm stub is about 0.17 ns long, so it acts as a small lumped load. Check link stability and the transmit waveform at bring-up. (b) Re-place the eight resistors beside the PHY or the transformers first. No 0402 spot is free there today, so other parts would have to move. (c) As (b), but each port's four resistors become one 4-resistor array. This is a schematic and BOM change and still needs a spot | Asked 2026-12-07 |
+| Q-023 | **The PHY pull-up stubs.** (a) Route them as placed on L3, outside the cable-side zones, with each pair's P and N stubs matched. At 100BASE-TX edge rates (3-5 ns rise, **UNVERIFIED**: my recollection of the IEEE 802.3 TP-PMD figure, not checked) a 24 mm stub is about 0.17 ns long, so it acts as a small lumped load. Check link stability and the transmit waveform at bring-up. (b) Re-place the eight resistors beside the PHY or the transformers first. No 0402 spot is free there today, so other parts would have to move. (c) As (b), but each port's four resistors become one 4-resistor array. This is a schematic and BOM change and still needs a spot | **Answered 2026-12-07: (a)**. Done in D-043 (3/n) |
 
 ### Open questions from M5
 

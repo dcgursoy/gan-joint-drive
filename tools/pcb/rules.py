@@ -326,8 +326,10 @@ RULES = [
     # routing layers: PHY-side pairs on L1 (breakout) and L3 (100 ohm stripline);
     # cable-side nets on L1 only, because every other layer is voided under the
     # cable-side zone (D-022: the clearance rule is in-plane only)
+    # L6 joined in M6 (D-043, Q-023 (a)): the 49.9 ohm pull-up stubs, placed far from the pairs, cross
+    # the pairs' own L3 transitions on L6; the pairs themselves run on L3 with L1 breakouts as built
     ("GJD_Layers_ECAT", "layers", "InNetClass('ECAT_PHY')", "",
-     {"off": ["L2", "L4", "L5", "L6"]}, "Controlled impedance only on L3 (ECAT-4)"),
+     {"off": ["L2", "L4", "L5"]}, "Pairs on L3 (ECAT-4), L1 breakouts, L6 for the pull-up stubs (D-043)"),
     ("GJD_Layers_ECAT_ISO", "layers", "InNetClass('ECAT_ISO')", "",
      {"off": ["L2", "L3", "L4", "L5", "L6"]}, "Cable side on L1 only, inner layers voided (D-022)"),
     # board edge
