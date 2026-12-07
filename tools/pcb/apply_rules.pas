@@ -486,6 +486,16 @@ begin
 end
 else SandboxLog('missing default Height');
 SandboxLog('edited Height');
+R := FindRule('ComponentClearance');
+if R <> nil then
+begin
+    PCBServer.SendMessageToRobots(R.I_ObjectAddress, c_Broadcast, PCBM_BeginModify, c_NoEventData);
+    R.Gap := MM(0.0);
+    R.VerticalGap := MM(0.254);
+    PCBServer.SendMessageToRobots(R.I_ObjectAddress, c_Broadcast, PCBM_EndModify, c_NoEventData);
+end
+else SandboxLog('missing default ComponentClearance');
+SandboxLog('edited ComponentClearance');
 R := PCBServer.PCBRuleFactory(eRule_Clearance);
 R.Name := 'GJD_Clr_HV_a';
 R.Scope1Expression := 'InNetClass(''HV'')';

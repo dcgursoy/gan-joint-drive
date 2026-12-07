@@ -6,17 +6,20 @@
 //   2. Mounting holes MH1..MH3: free non-plated pads (2.7 mm, M2.5 medium clearance) with a
 //      6 mm copper keep-out on every layer, 120 deg apart at r = 34 mm (Q-013). Free pads, not
 //      components, so an Update PCB never proposes to delete them.
-//   4. A top-layer keep-out under the L603 coil (Murata), see section 4.
 //   3. EtherCAT cable-side voids (D-022): keep-out regions on L2..L6 over each cable-side zone
 //      (x 2.6..17.6 mm, y 19.8..36.5 mm and its mirror), notched around the Bob-Smith caps'
 //      slots (C426/C428 at x = +-2.4, y = 27.0: slot x 1.9..2.9, y 25.9..28.1) so the
 //      non-plated slot is not inside a keep-out. No plane, pour, track or via can sit under the cable-side copper.
+//   4. A top-layer keep-out under the L603 coil (Murata), taken from the placed pads.
 
 var
     Board, It, O, DP, NP, NN, P, Rg, C : IDispatch;
     Pairs, Have : TStringList;
     Victims : TInterfaceList;
-    i, k, L, Z, p1, OX, OY, nDP, nMH, nKO : Integer;
+    i, k, L, Z, p1, OX, OY, nDP, nMH, nKO, Ka, Kb, Kc, Kd : Integer;
+    G1, G2 : TCoordRect;
+    LC : IPCB_Component;
+    PA, PB, PX : IPCB_Pad;
     Nm, V : String;
     HX, HY : array[0..2] of Double;
     Layers : array[0..4] of Integer;
@@ -153,15 +156,45 @@ begin
     end;
 end;
 // ---- 4. L603 (Murata DFE201610E): no copper under the coil between its pads (Murata). The
-// inductor sits at (31.05, 7.2) mm, rotated 90: pads y 6.0..6.8 and 7.6..8.4, x 30.15..31.95.
-// Keep-out between them, 0.17 mm from each pad (0.15 exactly rounds under the rule). Move it with the part.
+// keep-out is taken from the placed part's two pads, so it follows the part: it spans the
+// pads' width and fills the gap between them, 0.17 mm from each pad (0.15 exactly rounds
+// under the rule).
 C := PCBServer.PCBContourFactory;
-Pt(30.15, 6.97); Pt(31.95, 6.97); Pt(31.95, 7.43); Pt(30.15, 7.43);
-Rg := PCBServer.PCBObjectFactory(eRegionObject, eNoDimension, eCreate_Default);
-Rg.Layer := eTopLayer;
-Rg.IsKeepout := True;
-Rg.SetOutlineContour(C);
-Reg(Rg);
+LC := Board.GetPcbComponentByRefDes('L603');
+if LC <> nil then
+begin
+    It := LC.GroupIterator_Create;
+    It.AddFilter_ObjectSet(MkSet(ePadObject));
+    PX := It.FirstPCBObject;
+    PA := nil; PB := nil;
+    while PX <> nil do
+    begin
+        if PA = nil then PA := PX else PB := PX;
+        PX := It.NextPCBObject;
+    end;
+    LC.GroupIterator_Destroy(It);
+    if Abs(PA.Y - PB.Y) > Abs(PA.X - PB.X) then
+    begin
+        // pads one above the other: G1 = the lower pad
+        if PA.Y < PB.Y then begin G1 := PA.BoundingRectangle; G2 := PB.BoundingRectangle; end
+        else begin G1 := PB.BoundingRectangle; G2 := PA.BoundingRectangle; end;
+        Ka := Min(G1.Left, G2.Left); Kb := G1.Top + MM(0.17); Kc := Max(G1.Right, G2.Right); Kd := G2.Bottom - MM(0.17);
+    end
+    else
+    begin
+        // pads side by side: G1 = the left pad
+        if PA.X < PB.X then begin G1 := PA.BoundingRectangle; G2 := PB.BoundingRectangle; end
+        else begin G1 := PB.BoundingRectangle; G2 := PA.BoundingRectangle; end;
+        Ka := G1.Right + MM(0.17); Kb := Min(G1.Bottom, G2.Bottom); Kc := G2.Left - MM(0.17); Kd := Max(G1.Top, G2.Top);
+    end;
+    C.AddPoint(Ka, Kb); C.AddPoint(Kc, Kb); C.AddPoint(Kc, Kd); C.AddPoint(Ka, Kd);
+    Rg := PCBServer.PCBObjectFactory(eRegionObject, eNoDimension, eCreate_Default);
+    Rg.Layer := eTopLayer;
+    Rg.IsKeepout := True;
+    Rg.SetOutlineContour(C);
+    Reg(Rg);
+    nKO := nKO + 1;
+end;
 PCBServer.PostProcess;
 SaveDoc('C:\Users\Public\Documents\Altium\GaN_Joint_Drive\GaN_Joint_Drive.PcbDoc');
-ResultText := IntToStr(nDP) + ' diff pairs, ' + IntToStr(nMH) + ' mounting holes, ' + IntToStr(nKO) + ' cable-side keep-outs';
+ResultText := IntToStr(nDP) + ' diff pairs, ' + IntToStr(nMH) + ' mounting holes, ' + IntToStr(nKO) + ' keep-outs (10 cable-side + L603)';

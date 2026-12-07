@@ -17,7 +17,8 @@ What this script adds to the manufacturer's copper (the same for every footprint
   * a pin-1 dot (0.3 mm) on Top Overlay beside pad "1" (cathode on diodes and LEDs, "+" on
     the polarised capacitor), outside the body, also kept clear of pads;
   * the body outline on Mechanical 13 (assembly) and a courtyard on Mechanical 15:
-    the union of pads and body, plus 0.25 mm;
+    the union of pads and body, plus 0.25 mm, grown to hold the pin-1 dot and any region;
+    the 0.05 mm line lies inside that boundary (courtyard_box, design log D-028);
   * manufacturer stencil apertures, when given, as regions on Top Paste; the pad's own
     paste opening is then removed (manual paste expansion of -PASTE_KILL).
 
@@ -41,6 +42,9 @@ MIL = 1 / 0.0254          # mils per mm
 SILK_W = 0.15             # mm, JLCPCB legend line minimum
 SILK_CLR = 0.30           # mm, silk line centre to pad copper
 COURTYARD = 0.25          # mm beyond pads and body
+CY_LINE = 0.05            # mm, courtyard line width (drawn inside the courtyard boundary)
+DOT_R = 0.15              # mm, pin-1 dot outer radius (0.075 mm arc, 0.15 mm line)
+DOT_MARGIN = 0.05         # mm, courtyard beyond the pin-1 dot
 PASTE_KILL = 4.0          # mm of negative paste expansion: removes the pad's own opening
 MASK_KILL = 4.0           # mm of negative mask expansion: copper under mask (no opening)
 SHAPE = {"round": 1, "oval": 1, "rect": 2, "roundrect": 9}
@@ -162,31 +166,70 @@ def footprint_records(fp):
             for s, e in clip_segment(a, b, f, horiz, boxes):
                 pts = (s, f, e, f) if horiz else (f, s, f, e)
                 out.append("TRACK|" + "|".join(mils(v) for v in pts) + f"|{mils(SILK_W)}|Top Overlay")
-        dot = None if fp.get("symbol") in NO_PIN1 else pin1_dot(pads, bx, by, boxes)
+        dot = pin1_for(fp)
         if dot:
             out.append(f"ARC|{mils(dot[0])}|{mils(dot[1])}|{mils(0.075)}|0|360|{mils(0.15)}|Top Overlay")
     # assembly outline (Mechanical 13)
     for pts in ((-bx, by, bx, by), (bx, by, bx, -by), (bx, -by, -bx, -by), (-bx, -by, -bx, by)):
         out.append("TRACK|" + "|".join(mils(v) for v in pts) + f"|{mils(0.1)}|Mechanical Layer 13")
-    # courtyard (Mechanical 15)
-    xs0, ys0, xs1, ys1 = zip(*[pad_box(p) for p in pads]) if pads else ((0,), (0,), (0,), (0,))
-    cx0 = min(min(xs0), -bx) - COURTYARD
-    cy0 = min(min(ys0), -by) - COURTYARD
-    cx1 = max(max(xs1), bx) + COURTYARD
-    cy1 = max(max(ys1), by) + COURTYARD
     if fp.get("keepout_d"):
-        r = fp["keepout_d"] / 2
-        cx0, cy0, cx1, cy1 = -r, -r, r, r
         # copper keep-out on every layer under the screw head (32-gon, outside the circle)
-        k = r / math.cos(math.pi / 32)
+        k = fp["keepout_d"] / 2 / math.cos(math.pi / 32)
         ring = []
         for i in range(32):
             t = 2 * math.pi * i / 32
             ring += [k * math.cos(t), k * math.sin(t)]
         out.append("REGION|Keep Out Layer|0|" + "|".join(mils(v) for v in ring))
+    # courtyard (Mechanical 15): the line is drawn inside the boundary, so its outer edge is
+    # the courtyard and two courtyards that touch do not overlap by the line width
+    cx0, cy0, cx1, cy1 = courtyard_box(fp)
+    h = CY_LINE / 2
+    cx0, cy0, cx1, cy1 = cx0 + h, cy0 + h, cx1 - h, cy1 - h
     for pts in ((cx0, cy1, cx1, cy1), (cx1, cy1, cx1, cy0), (cx1, cy0, cx0, cy0), (cx0, cy0, cx0, cy1)):
-        out.append("TRACK|" + "|".join(mils(v) for v in pts) + f"|{mils(0.05)}|Mechanical Layer 15")
+        out.append("TRACK|" + "|".join(mils(v) for v in pts) + f"|{mils(CY_LINE)}|Mechanical Layer 15")
     return out
+
+
+def pin1_for(fp):
+    """Centre of the footprint's pin-1 dot, or None (no silkscreen, a non-polarised part, or a
+    single pad such as the wire pads)."""
+    if fp.get("no_silk") or fp.get("symbol") in NO_PIN1:
+        return None
+    if len({p["name"] for p in fp["pads"] if p["name"]}) < 2:
+        return None
+    if fp.get("pin1_xy"):
+        x, y = fp["pin1_xy"]
+        if any(b[0] - 0.1 < x < b[2] + 0.1 and b[1] - 0.1 < y < b[3] + 0.1
+               for b in (pad_box(p, SILK_CLR) for p in fp["pads"])):
+            raise SystemExit(f"{fp['footprint']}: pin-1 dot at {fp['pin1_xy']} is too close to a pad")
+        return (x, y)
+    bx, by = fp["body"]["x"] / 2, fp["body"]["y"] / 2
+    return pin1_dot(fp["pads"], bx, by, [pad_box(p, SILK_CLR) for p in fp["pads"]])
+
+
+def courtyard_box(fp):
+    """The courtyard boundary (outer edge of its line), footprint coordinates in mm: pads and
+    body plus COURTYARD, grown to hold the pin-1 dot (plus DOT_MARGIN) and every region of the
+    footprint. Placement keeps courtyards apart, so no neighbour can sit on any of this part's
+    copper, silkscreen or keep-out (Altium's component clearance without 3D bodies measures
+    the box of all of a footprint's primitives, design log D-028)."""
+    if fp.get("keepout_d"):
+        r = fp["keepout_d"] / 2
+        return (-r, -r, r, r)
+    bx, by = fp["body"]["x"] / 2, fp["body"]["y"] / 2
+    xs0, ys0, xs1, ys1 = zip(*[pad_box(p) for p in fp["pads"]])
+    cx0 = min(min(xs0), -bx) - COURTYARD
+    cy0 = min(min(ys0), -by) - COURTYARD
+    cx1 = max(max(xs1), bx) + COURTYARD
+    cy1 = max(max(ys1), by) + COURTYARD
+    dot = pin1_for(fp)
+    if dot:
+        g = DOT_R + DOT_MARGIN
+        cx0, cy0 = min(cx0, dot[0] - g), min(cy0, dot[1] - g)
+        cx1, cy1 = max(cx1, dot[0] + g), max(cy1, dot[1] + g)
+    for _layer, _kind, (x0, y0, x1, y1) in fp.get("regions", []):
+        cx0, cy0, cx1, cy1 = min(cx0, x0), min(cy0, y0), max(cx1, x1), max(cy1, y1)
+    return (cx0, cy0, cx1, cy1)
 
 
 def inside(a, p):
@@ -281,6 +324,9 @@ def override_tagconnect(fp):
     # Tag-Connect: no paste (handled by paste == []); no tracks or vias in the 2.54 x 1.27 mm
     # rectangle between the pad centres -> keep-out region.
     fp["regions"] = [("Keep Out Layer", 0, (-1.27, -0.635, 1.27, 0.635))]
+    # The "body" is the plug's clearance area, not a part: the pin-1 dot sits inside it, just
+    # beyond pad 1, so the courtyard does not grow (D-028).
+    fp["pin1_xy"] = (-1.27, -1.7)
     return fp
 
 
@@ -289,6 +335,16 @@ def override_dfe201610e(fp):
     # footprint is checked by Altium's DRC as netless copper touching both pads (found at
     # the Phase 4 placement check), so the rule is kept as a board-level top-layer keep-out
     # between the placed pads instead (tools/pcb/board_features.pas, section 4).
+    return fp
+
+
+def override_jst_gh(fp):
+    # JST GH right-angle headers: the pin-1 dot goes beside pin 1, between it and the mounting
+    # tab, at the height of the signal pads (0.4 mm clear of both, the same clearance
+    # pin1_dot keeps). There it sits inside the courtyard, which therefore does not grow in
+    # front of the connector, where the Bob-Smith resistors sit (D-028).
+    one = next(p for p in fp["pads"] if p["name"] == "1")
+    fp["pin1_xy"] = (one["x"] - 1.2, one["y"] + 0.225)
     return fp
 
 
@@ -315,6 +371,8 @@ OVERRIDES = {
     "MCHP_R4X_VQFN64_9x9mm_P0.5mm_EP6.1x6.1mm": override_lan9252,
     "TAGCONNECT_TC2030-IDC-NL_2x3_P1.27": override_tagconnect,
     "MURATA_DFE201610E_2016": override_dfe201610e,
+    "JST_GH_SM04B-GHS-TB_1x4_P1.25_RA_SMD": override_jst_gh,
+    "JST_GH_SM02B-GHS-TB_1x2_P1.25_RA_SMD": override_jst_gh,
 }
 
 

@@ -81,6 +81,10 @@ DEFAULT_EDITS = [
                                       "uncoupled": 6.0}),
     ("RoutingLayers", "layers", {"off": ["L2", "L4"]}),
     ("Height", "height", {"min": 0.0, "pref": 6.0, "max": 12.0}),
+    # The footprints have no 3D bodies, so Altium checks the box of all of a part's primitives.
+    # The courtyard (IPC-7351B nominal, 0.25 mm excess) encloses all of them, so the spacing is
+    # already in it: courtyards may touch, not overlap (D-028).
+    ("ComponentClearance", "component", {"gap": 0.0, "vgap": 0.254}),
 ]
 
 # --------------------------------------------------------------- HV voltage domains (D-025)
@@ -280,7 +284,7 @@ def factory(kind):
             "polyconnect": "eRule_PolygonConnectStyle", "diffpair": "eRule_DifferentialPairsRouting",
             "layers": "eRule_RoutingLayers", "outline": "eRule_BoardOutlineClearance",
             "annular": "eRule_MinimumAnnularRing", "matched": "eRule_MatchedLengths",
-            "height": "eRule_MaxMinHeight"}[kind]
+            "height": "eRule_MaxMinHeight", "component": "eRule_ComponentClearance"}[kind]
 
 
 def setters(kind, v):
@@ -335,6 +339,8 @@ def setters(kind, v):
     elif kind == "height":
         out += [f"R.MinHeight := MM({v['min']});", f"R.MaxHeight := MM({v['max']});",
                 f"R.PreferedHeight := MM({v['pref']});"]
+    elif kind == "component":
+        out += [f"R.Gap := MM({v['gap']});", f"R.VerticalGap := MM({v['vgap']});"]
     return out
 
 

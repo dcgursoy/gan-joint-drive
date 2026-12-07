@@ -77,10 +77,8 @@ def load_parts():
 
 
 def courtyard(fp):
-    xs0, ys0, xs1, ys1 = zip(*[F.pad_box(p) for p in fp["pads"]])
-    bx, by = fp["body"]["x"] / 2, fp["body"]["y"] / 2
-    c = F.COURTYARD
-    return (min(min(xs0), -bx) - c, min(min(ys0), -by) - c, max(max(xs1), bx) + c, max(max(ys1), by) + c)
+    # the footprint's own courtyard (pads, body, pin-1 dot, regions), as drawn on Mechanical 15
+    return F.courtyard_box(fp)
 
 
 def rot_pt(x, y, rot, side="top"):
@@ -152,24 +150,24 @@ MANUAL.update({
     "J602": (-33.5, 0.0, 0, "top"),
     "D601": (-27.0, 3.0, 90, "top"),
     "Q601": (-26.0, 12.8, 90, "top"),
-    "Q602": (-18.8, 12.8, 270, "top"),
+    "Q602": (-18.18, 12.8, 270, "top"),
     "R613": (-12.0, 12.8, 0, "top"),
     "U204": (-12.0, 8.0, 0, "top"),
     "U601": (-22.0, 19.5, 0, "top"),
     "C606": (-16.6, 0.0, 0, "top"),
     # input filter inductor in the centre: VBUS drops straight onto the DC-link row below
-    "L601": (-3.5, 0.5, 0, "top"),
+    "L601": (-3.38, 0.5, 0, "top"),
     # EtherCAT at the top (D-022, D-027): connectors at the rim facing out (rot 180),
     # common-mode chokes, then transformers (cable side up), LAN9252 below them
     "J401": (10.0, 30.0, 180, "top"),
     "J402": (-10.0, 30.0, 180, "top"),
     # transformers 6.8 mm apart: a PHY pin of one stays >= 2 mm from a cable pin of the other
-    "L401": (6.8, 25.05, 0, "top"),
-    "L402": (13.4, 25.05, 0, "top"),
+    "L401": (6.77, 25.05, 0, "top"),
+    "L402": (13.43, 25.05, 0, "top"),
     "T401": (6.5, 21.5, 0, "top"),
     "T402": (13.3, 21.5, 0, "top"),
-    "L403": (-6.8, 25.05, 0, "top"),
-    "L404": (-13.4, 25.05, 0, "top"),
+    "L403": (-6.77, 25.05, 0, "top"),
+    "L404": (-13.43, 25.05, 0, "top"),
     "T403": (-6.5, 21.5, 0, "top"),
     "T404": (-13.3, 21.5, 0, "top"),
     "U401": (0.0, 13.5, 0, "top"),
@@ -182,7 +180,7 @@ MANUAL.update({
     "U205": (5.0, -3.0, 0, "top"),
     "U206": (5.0, 1.5, 0, "top"),
     # 3.3 V buck next to the 5 V buck that feeds it
-    "U603": (21.0, 11.6, 0, "top"),
+    "U603": (20.655, 11.6, 0, "top"),
     # Bob-Smith caps straddle each cable-side zone edge: BS pad in the zone, CHASSIS pad in the
     # middle column with R460 (CHASSIS to GND), outside both zones (D-022)
     "C426": (2.4, 27.0, 0, "top"),      # pin 2 = BS_A toward zone A (+x), pin 1 = CHASSIS
@@ -190,16 +188,16 @@ MANUAL.update({
     "R460": (0.0, 23.2, 90, "top"),
     # Bob-Smith 75 ohm resistors (centre tap -> BS node): between each port's two chokes,
     # inside the cable-side zone, clear of the connector anchors
-    "R424": (10.0, 24.25, 0, "top"),
-    "R425": (10.0, 25.7, 0, "top"),
-    "R444": (-10.0, 24.25, 0, "top"),
-    "R445": (-10.0, 25.7, 0, "top"),
+    "R424": (9.9, 24.25, 0, "top"),
+    "R425": (9.9, 25.7, 0, "top"),
+    "R444": (-10.3, 24.25, 0, "top"),
+    "R445": (-10.3, 25.7, 0, "top"),
     # connectors at the rim facing out: motor NTC (right), brake resistor pads (bottom, DNP)
     "J603": (32.5, -2.75, 90, "top"),
     "J604": (-4.5, -32.8, 0, "top"),
     "J605": (1.5, -33.6, 0, "top"),
-    "D603": (-2.35, -27.8, 0, "top"),
-    "Q603": (-5.5, -22.65, 0, "top"),
+    "D603": (-3.095, -27.8, 0, "top"),
+    "Q603": (-5.155, -23.02, 0, "top"),
 })
 
 
