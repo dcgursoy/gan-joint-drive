@@ -895,7 +895,6 @@ TRACK|-183.071|-155.512|-183.071|155.512|1.969|Mechanical Layer 15
 FOOTPRINT|MURATA_DFE201610E_2016|DFE201610E-R47M=P2; MANUFACTURER; Murata Reference Specifications, Type DFE201610E, chip coil (chip inductor) for consumer equipment Spec No. J(E)TE243A-0001E-01 (PDF dated 2024-10-21; byte-identical to the 'Specifications Sheet' pim.murata.com serve
 PAD|1|-31.496|0.000|0|Top Layer|1|0|0|0|0|31.496|70.866|2|
 PAD|2|31.496|0.000|0|Top Layer|1|0|0|0|0|31.496|70.866|2|
-REGION|Top Layer|1|-15.748|-35.433|15.748|-35.433|15.748|35.433|-15.748|35.433
 TRACK|-3.937|35.433|3.937|35.433|5.906|Top Overlay
 TRACK|-3.937|-35.433|3.937|-35.433|5.906|Top Overlay
 TRACK|-43.307|35.433|43.307|35.433|3.937|Mechanical Layer 13

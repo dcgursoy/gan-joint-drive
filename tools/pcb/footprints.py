@@ -285,9 +285,10 @@ def override_tagconnect(fp):
 
 
 def override_dfe201610e(fp):
-    # Murata: no copper under the coil other than the two pads -> top-layer polygon cutout
-    # between them.
-    fp["regions"] = [("Top Layer", 1, (-0.4, -0.9, 0.4, 0.9))]
+    # Murata: no copper under the coil other than the two pads. A polygon cutout inside the
+    # footprint is checked by Altium's DRC as netless copper touching both pads (found at
+    # the Phase 4 placement check), so the rule is kept as a board-level top-layer keep-out
+    # between the placed pads instead (tools/pcb/board_features.pas, section 4).
     return fp
 
 

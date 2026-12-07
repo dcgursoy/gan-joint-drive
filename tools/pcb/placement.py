@@ -45,7 +45,14 @@ GAP = 0.02                # mm between courtyards (touching courtyards round to 
 # EtherCAT cable-side zones (D-022): the ISO copper of each port plus the 2 mm barrier. Only
 # parts whose every net is cable side (CMCs, Bob-Smith resistors) may sit inside; the parts
 # that straddle the barrier (transformers, Bob-Smith caps, connectors) are placed by hand.
-ISO_ZONES = [(2.6, 20.6, 17.6, 36.5), (-17.6, 20.6, -2.6, 36.5)]
+ISO_ZONES = [(2.6, 19.8, 17.6, 36.5), (-17.6, 19.8, -2.6, 36.5)]
+# ordinary (non cable-side) auto-placed parts keep out of the whole band, middle column
+# included: only the hand-placed CHASSIS parts (R460, the Bob-Smith caps' CHASSIS pads) sit there
+NON_ISO_KEEPOUT = (-17.6, 19.8, 17.6, 36.5)
+ISO_INSET = 1.75   # cable-side-only parts stay this far inside a zone (2 mm pad gap - 0.25 courtyard)
+# the mated JST GH plugs: 6.25 mm wide, 3.1 mm in front of each mating face (JST eGH.pdf via
+# D_magnetics_connectors.md); no part may sit there
+PLUG_KEEPOUTS = [(6.875, 32.6, 13.125, 35.6), (-13.125, 32.6, -6.875, 35.6)]   # from the connector courtyard edge
 
 # ------------------------------------------------------------------ data
 from rules import part_pin_nets  # noqa: E402
@@ -125,13 +132,13 @@ def phase_cell(ph, X, first_cap, amp_xy):
     MANUAL[f"U20{n // 2 + 1}"] = amp_xy[ph]
     # bus caps: six per phase in the shared DC-link row
     for k in range(6):
-        MANUAL[f"C1{n}{4 + k}"] = (first_cap + 3.3 * k, -8.5, 270, "top")
+        MANUAL[f"C1{n}{4 + k}"] = (first_cap + 3.32 * k, -8.5, 270, "top")
 
 
 AMP = {"U": (-14.4, -24.2, 0, "top"), "V": (3.6, -24.4, 0, "top"), "W": (16.0, -25.0, 0, "top")}
-phase_cell("U", -18.0, -28.05, AMP)
-phase_cell("V", 0.0, -8.25, AMP)
-phase_cell("W", 18.0, 11.55, AMP)
+phase_cell("U", -18.0, -28.22, AMP)    # 18 caps at 3.32 mm pitch, centred: x_k = (k - 8.5) * 3.32
+phase_cell("V", 0.0, -8.30, AMP)
+phase_cell("W", 18.0, 11.62, AMP)
 MANUAL.update({
     # phase wire pads at the rim, under each shunt
     "J101": (-10.0, -26.6, 0, "top"),
@@ -157,20 +164,20 @@ MANUAL.update({
     "J401": (10.0, 30.0, 180, "top"),
     "J402": (-10.0, 30.0, 180, "top"),
     # transformers 6.8 mm apart: a PHY pin of one stays >= 2 mm from a cable pin of the other
-    "L401": (6.6, 25.6, 0, "top"),
-    "L402": (13.4, 25.6, 0, "top"),
-    "T401": (6.6, 22.0, 0, "top"),
-    "T402": (13.4, 22.0, 0, "top"),
-    "L403": (-6.6, 25.6, 0, "top"),
-    "L404": (-13.4, 25.6, 0, "top"),
-    "T403": (-6.6, 22.0, 0, "top"),
-    "T404": (-13.4, 22.0, 0, "top"),
+    "L401": (6.8, 25.05, 0, "top"),
+    "L402": (13.4, 25.05, 0, "top"),
+    "T401": (6.5, 21.5, 0, "top"),
+    "T402": (13.3, 21.5, 0, "top"),
+    "L403": (-6.8, 25.05, 0, "top"),
+    "L404": (-13.4, 25.05, 0, "top"),
+    "T403": (-6.5, 21.5, 0, "top"),
+    "T404": (-13.3, 21.5, 0, "top"),
     "U401": (0.0, 13.5, 0, "top"),
     # controller and supplies, right
     "U301": (13.5, 6.0, 0, "top"),
     "J301": (26.5, 5.8, 90, "top"),
-    "U602": (26.0, 14.5, 0, "top"),
-    "L602": (20.5, 21.5, 0, "top"),
+    "U602": (26.0, 13.8, 0, "top"),
+    "L602": (22.25, 20.55, 0, "top"),   # outside cable-side zone A
     # window comparators between the current-sense outputs and the MCU
     "U205": (5.0, -3.0, 0, "top"),
     "U206": (5.0, 1.5, 0, "top"),
@@ -178,9 +185,15 @@ MANUAL.update({
     "U603": (21.0, 11.6, 0, "top"),
     # Bob-Smith caps straddle each cable-side zone edge: BS pad in the zone, CHASSIS pad in the
     # middle column with R460 (CHASSIS to GND), outside both zones (D-022)
-    "C426": (3.0, 27.5, 180, "top"),
-    "C428": (-3.0, 27.5, 0, "top"),
-    "R460": (0.0, 23.75, 90, "top"),
+    "C426": (2.4, 27.0, 0, "top"),      # pin 2 = BS_A toward zone A (+x), pin 1 = CHASSIS
+    "C428": (-2.4, 27.0, 180, "top"),   # pin 2 = BS_B toward zone B (-x)
+    "R460": (0.0, 23.2, 90, "top"),
+    # Bob-Smith 75 ohm resistors (centre tap -> BS node): between each port's two chokes,
+    # inside the cable-side zone, clear of the connector anchors
+    "R424": (10.0, 24.25, 0, "top"),
+    "R425": (10.0, 25.7, 0, "top"),
+    "R444": (-10.0, 24.25, 0, "top"),
+    "R445": (-10.0, 25.7, 0, "top"),
     # connectors at the rim facing out: motor NTC (right), brake resistor pads (bottom, DNP)
     "J603": (32.5, -2.75, 90, "top"),
     "J604": (-4.5, -32.8, 0, "top"),
@@ -232,12 +245,19 @@ def round_radius(fp):
     return None
 
 
-def fits(box, boxes, side, round_r=None, iso_ok=True):
+def fits(box, boxes, side, round_r=None, iso_ok=True, gap=GAP):
     x0, y0, x1, y1 = box
-    if not iso_ok:
-        for zx0, zy0, zx1, zy1 in ISO_ZONES:
-            if x0 < zx1 and x1 > zx0 and y0 < zy1 and y1 > zy0:
-                return False
+    for kx0, ky0, kx1, ky1 in PLUG_KEEPOUTS:
+        if x0 < kx1 and x1 > kx0 and y0 < ky1 and y1 > ky0:
+            return False
+    if iso_ok == "inside":                # cable-side-only part: well inside a zone
+        if not any(x0 >= zx0 + ISO_INSET and x1 <= zx1 - ISO_INSET and y0 >= zy0 + ISO_INSET
+                   for zx0, zy0, zx1, zy1 in ISO_ZONES):
+            return False
+    elif not iso_ok:                      # ordinary part: outside the whole band
+        zx0, zy0, zx1, zy1 = NON_ISO_KEEPOUT
+        if x0 < zx1 and x1 > zx0 and y0 < zy1 and y1 > zy0:
+            return False
     if round_r is not None:              # single round pad: check the circle, not the box
         if math.hypot((x0 + x1) / 2, (y0 + y1) / 2) + round_r > R_LIMIT:
             return False
@@ -254,7 +274,7 @@ def fits(box, boxes, side, round_r=None, iso_ok=True):
     for (b, s) in boxes:
         if s != side:
             continue
-        if x0 < b[2] + GAP and x1 > b[0] - GAP and y0 < b[3] + GAP and y1 > b[1] - GAP:
+        if x0 < b[2] + gap and x1 > b[0] - gap and y0 < b[3] + gap and y1 > b[1] - gap:
             return False
     return True
 
@@ -269,7 +289,7 @@ def iso_only(ref, pins):
         import rules
         ISO_NETS = set(rules.NET_CLASSES["ECAT_ISO"])
     nets = set(pins.get(ref, {}).values())
-    return bool(nets) and nets <= ISO_NETS
+    return "inside" if (nets and nets <= ISO_NETS) else False
 
 
 def auto_place(ref, fp, target, boxes, side="top", rmax=24.0, iso_ok=True):
@@ -301,7 +321,8 @@ def main():
     for ref, (x, y, rot, side) in MANUAL.items():
         fp = fps[fmap[ref][0]]
         box = placed_box(fp, x, y, rot, side)
-        if not fits(box, boxes, side, round_radius(fp)):
+        # hand-placed parts may touch exactly (the hot loop is laid out courtyard to courtyard)
+        if not fits(box, boxes, side, round_radius(fp), gap=-1e-6):
             problems.append(f"MANUAL {ref} does not fit at ({x}, {y}) rot {rot}")
         placed[ref] = (x, y, rot, side)
         boxes.append((box, side))
@@ -339,6 +360,18 @@ def main():
         side = "bottom" if ref in BOTTOM else "top"
         target = anchor_target(ref, fps, fmap, pins, placed) or ((0.0, 0.0) if side == "bottom" else (0.0, 20.0))
         spot = auto_place(ref, fp, target, boxes, side, iso_ok=iso_only(ref, pins))
+        if spot is None:
+            unplaced.append(ref)
+            continue
+        placed[ref] = spot
+        boxes.append((placed_box(fp, *spot), spot[3]))
+    # second pass for parts with no free spot near their anchor: search wider
+    retry, unplaced = unplaced, []
+    for ref in retry:
+        fp = fps[fmap[ref][0]]
+        side = "bottom" if ref in BOTTOM else "top"
+        target = anchor_target(ref, fps, fmap, pins, placed) or (0.0, 0.0)
+        spot = auto_place(ref, fp, target, boxes, side, rmax=40.0, iso_ok=iso_only(ref, pins))
         if spot is None:
             unplaced.append(ref)
             continue
