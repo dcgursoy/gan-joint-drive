@@ -295,8 +295,9 @@ MANUAL.update({
     # with its RBIAS pad right over pin 57; the CHIP_MODE straps R409/R410 (10 k, only sampled at
     # reset) take the only free 0402 spots in reach, below the chip, reached on L6.
     "R401": (0.25, 20.3, 180, "top"),
-    "R409": (-0.1, 6.525, 0, "top"),     # 0.025 mm to L601, C414 and C410 (row is 1.15 mm)
-    "R410": (-2.45, 6.525, 0, "top"),
+    # (spots swapped in M6 (9/n), D-043: LINK0 leaves U401's corner inside LINK1, so its strap is the western one)
+    "R409": (-2.45, 6.525, 0, "top"),    # 0.025 mm to L601, C414 and C410 (row is 1.15 mm)
+    "R410": (-0.1, 6.525, 0, "top"),
     # the inrush-slew RC (R610 10 ohm + C605 8.2 nF, GATE_PROT to GND) beside the FET gates, below
     # Q601: R610's GATE pad on the GATE_PROT via that feeds R612. The auto-placer had put R610 by
     # U601 and C605 25 mm away past the EtherCAT zone, with no free 0805 spot within 9 mm of

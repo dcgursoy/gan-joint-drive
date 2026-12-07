@@ -2952,6 +2952,56 @@ Phase 2. The pair rules come from Phase 3: 100 Ω stripline on L3 (ECAT-4), L1 f
     - Every LAN9252 supply and decoupling pad is now connected. The GND pad still open in that
       area is D602's (power protection), for the M9 GND-via pass.
 
+- **(9/n) U401's top-right corner: LINK0/LINK1 to their straps, and escapes for LAN_GP3 and
+  ECAT_CS_N.**
+  - **The problem:** pins 48 (LINK0), 49 (LAN_GP3) and 50 (ECAT_CS_N) sat in a sealed pocket.
+    - On L1: pin 47's +3V3 trace (6/n), C416, and VDD12TX's run from C416 to FB404 at
+      x = 6.65 (5/n).
+    - On L6: the VDD12TX and VDD33BIAS lanes (5/n) and the TXNA pull-up stub (3/n).
+    - On L3: the PHY lanes (2/n).
+    - LAN_GP3's and ECAT_CS_N's escape vias from (2/n) sat in a region that L3 and L6 close off,
+      so M7 could not have routed on from them. LINK0's pin had no via spot at all.
+  - **The fix:**
+    - VDD12TX's C416-to-FB404 link moved off the pocket's east side: L6 at x = 8.95, then a via
+      and L1 into FB404's output, 8.9 mm.
+    - VDD33BIAS's L6 lane now ends on C420's other via (7.625, 16.88). The via at (7.175, 17.15)
+      had narrowed the gap between C413 and C420 to 0.725 mm.
+    - LAN_GP3 and ECAT_CS_N leave the top row as a pair. They cross the pocket between C413 and
+      C416 and run down the 0.9 mm gap between C413 and C420 (gaps 0.157-0.2 mm), to escape vias
+      at (6.47, 15.65) and (7.15, 15.65) below the L6 lanes. M7 routes on from there; the
+      planner confirmed both still reach RN401 and the MCU side.
+    - LINK0 drops into a filled via in the 0.975 mm ring between the pin tips and the 6.1 mm
+      exposed pad, at (3.54, 16.65): 0.26 mm from the pins, 0.275 mm from the pad. It is the
+      corner's only via spot.
+    - **R409 and R410 swapped spots** (`placement.py`; both 10 kΩ straps with nothing routed on
+      them; the placer moved nothing else). LINK0 leaves the corner inside LINK1, so its strap
+      must be the western one, or the two runs cross on L6.
+    - LINK0 and LINK1 run side by side on L6, east of the exposed pad's via field (kept clear),
+      to their straps: 12.8 and 12.0 mm.
+  - **Left for M7:**
+    - The LED branches, LINK0 to R411 and LINK1 to R412. As placed they would be 29-33 mm L6
+      diagonals across the MCU side; R411 sits in the north-east corner while its LED is at the
+      south-east edge, so re-place it first.
+    - LAN_GP3 on to RN401, and ECAT_CS_N on to the MCU.
+  - **Checks:**
+    - Copper DRC over x = 2.5 to 10, y = 9 to 19.5 (161 objects) and x = -4 to 5, y = 5.5 to 11
+      (67): no violations.
+    - The pours in the area are one region each.
+    - Offline connectivity (`conn_check.py`): VDD12TX and VDD33BIAS are each one piece. LINK0/1
+      join pin to strap; only the M7 legs are open.
+  - **Found: Altium's ratsnest went stale for the six nets** (LINK0/1, LAN_GP3, ECAT_CS_N,
+    VDD12TX, VDD33BIAS).
+    - After the script removed two vias and moved two parts that were ends of ratsnest lines,
+      the lines kept their old ends. They survived a save and reload.
+    - Neither `PCB:UpdateConnectivity` nor per-net invalidation regenerated them.
+    - I removed the stale lines rather than leave lines that point at the swapped straps. The
+      six nets now show no lines at all, including their open M7 legs.
+    - The copper was checked offline. The un-routed-net DRC in M9 is the check that has to
+      confirm them.
+    - The batch DRC tried here stopped at Altium's 500-violation limit (silk-to-mask 314,
+      annular ring 141, board edge 45, all M9 items) before reaching that rule.
+    - Connection count: 249, but it excludes the six nets' open legs.
+
 ### Found while routing the EtherCAT pairs (2026-12-07)
 
 - **The 49.9 Ω PHY pull-ups sit far from the pairs** (Phase 4 auto-placement; no spot was free

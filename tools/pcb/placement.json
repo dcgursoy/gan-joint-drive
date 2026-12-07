@@ -1408,14 +1408,14 @@
 },
 {
 "designator": "R409",
-"x": -3.94,
+"x": -96.46,
 "y": 256.89,
 "rotation": 0,
 "layer": "top"
 },
 {
 "designator": "R410",
-"x": -96.46,
+"x": -3.94,
 "y": 256.89,
 "rotation": 0,
 "layer": "top"

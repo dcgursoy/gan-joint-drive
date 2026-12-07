@@ -104,12 +104,12 @@ def via_in(net, term, d, region, w=0.3):
 def connect(net, terms, layers, w, vd=0.45):
     t0 = find(terms[0], net)
     tree = [(t0[4], set(t0[1]))]          # copper known connected: (geometry, the layers it is on)
-    pad_idx = {0} if t0[0] == "pad" else set()
+    pad_idx = {0} if t0[0] in ("pad", "via") else set()      # pads and vias are left from their centre
     log = []
     last_pt = None
     for t in terms[1:]:
         to = find(t, net)
-        g = grid_for([gm for gm, _ in tree] + [to[4]])
+        g = grid_for([gm for gm, _ in tree] + [to[4]], 4.0)
         tb, vb = blocked_masks(g, objs, ZONES, gap_needed, net, w, vd, layers=LAYERS, allowed_layers=layers)
         src = []
         for k, (geom, gl) in enumerate([last_pt] if last_pt else tree):
@@ -133,7 +133,7 @@ def connect(net, terms, layers, w, vd=0.45):
         segs = add_path(net, p, g, w, vd)
         tree += [(o[4], set(o[1])) for o in objs[n0:]]
         if to[0] != "pt":                 # a waypoint is a target, not copper
-            if to[0] == "pad":
+            if to[0] in ("pad", "via"):
                 pad_idx.add(len(tree))
             tree.append((to[4], set(to[1])))
             last_pt = None
@@ -181,6 +181,11 @@ for t in ns["TASKS"]:
                 k += 1
         RENETS.append((n_from, n_to, bx))
         print("renet", k, n_from, "->", n_to)
+    elif t[0] == "keepout":               # ("keepout", name, ["L1", ...], (x1, y1, x2, y2)): planner-only obstacle
+        _, name, lays, bx = t
+        objs.insert(0, ("track", set(lays), "__KEEPOUT__", name, box(*bx), f"{name} keep-out"))
+        BASE += 1
+        print("keep-out", name)
     elif t[0] == "drop_keepout":
         gone = [k for k, o in enumerate(objs) if o[2] == "__KEEPOUT__" and o[3] == t[1]]
         BASE -= sum(1 for k in gone if k < BASE)      # keep BASE on the first new object
