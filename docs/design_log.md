@@ -2652,6 +2652,71 @@ Phase 2. The pair rules come from Phase 3: 100 Ω stripline on L3 (ECAT-4), L1 f
       LINK pins, beside the LED resistors R411/R412, or within 12 mm of (12, 18).
     - The strip is therefore laid out around them, with the vias it needs in the inner-layer
       column between the two zones (x = -2.6 to 2.6).
+- **(2/n) PHY strip and the four pairs, PHY to transformer** (approved: parts into the band
+  between the zones, all four pairs on L3):
+  - **Method:** an offline planner (`tools/pcb/m6_strip/`) checks every planned via and track
+    against a dump of the board with the board's clearance rules, the 2 mm barrier and the
+    inner-layer voids. One script then placed the 66 tracks and 23 vias. This keeps Altium calls
+    few (each one brings its window to the front).
+  - **Parts moved** (`placement.py`):
+    - R401 (RBIAS) stands in the band at (0.25, 20.3), turned 180°, so its RBIAS pad sits right
+      over pin 57. Nothing is routed under it.
+    - R409/R410 (the CHIP_MODE straps, 10 kΩ, sampled only at reset) moved to the only free
+      0402 spots in reach, at (-0.1, 6.525) and (-2.45, 6.525) below the chip. Their LINK nets
+      reach them on L6 (next step).
+    - The first try at y = 6.55 pushed C410, C414 and R215 off their spots, so it was refused.
+      Moved down 0.025 mm, the straps sit 0.025 mm from L601, C414 and C410, and the placer
+      moved only these three parts.
+  - **Pairs:**
+    - Each pin drops to L3 at a staggered via: two rows at y = 18.75 and 19.15, 0.45 mm vias,
+      at least 0.6 mm apart.
+    - The L3 lanes run in the strip below the zones' voids: port B TX at y = 18.6/18.95,
+      port B RX at 17.85/18.2, port A RX at 17.95/18.3.
+    - The pairs come back up at vias at y = 19.4, south of the transformer pads. Each pair's two
+      transition vias sit on whichever sides its P and N pads need, so port A's polarity
+      needs no extra crossing.
+    - TX-A, the shortest pair (about 4 mm), stays on L1. Its N line hops under P on L3
+      through two vias.
+  - **Supply and signal escapes:**
+    - VDD33TXRX2 (pin 64) runs on L1 straight to T403's centre-tap pad 5, with a via.
+    - VDD12TX (pins 59, 56), VDD33BIAS (58) and VDD33TXRX1 (51) each get a via for their L6
+      mini-planes (next step).
+    - ECAT_CS_N (50) and LAN_GP3 (49) get escape vias east of the corner.
+    - R401's GND pad links to R460's GND pad, which gets two filled vias; it had none.
+  - **New rules:**
+    - `GJD_Clr_ISO_xfmr_<T>_a/b` (8 rules): copper that lands on a transformer's pads keeps
+      1.5 mm, not 2 mm, from the same transformer's other-side pads.
+      - The SM453229's own pads sit 1.535 mm apart (pad 2 to pad 3) and 1.61 mm (pad 5 to
+        pad 6), so any track on pad 2 or pad 5 is under 2 mm from its own cable-side pads.
+      - The part's spacing is what holds the 1500 VAC barrier (Q-012). Every other pair of
+        nets still keeps 2 mm.
+    - `GJD_W_LANSupply`: the LAN9252's supply nets may be 0.2 mm wide (0.3 mm preferred).
+      - Their 0.3 mm pins at 0.5 mm pitch, between the pair vias, leave 0.2 mm for an escape.
+      - Each escape is under 1.5 mm long into a via. The largest load is the TX drivers'
+        82 mA for both ports.
+    - `check_rules`: 84 of 84 rules as specified.
+  - **Checks:**
+    - Copper DRC over the strip (three boxes, x = -17.2 to 12.5, y = 16.8 to 22.3) and the
+      strap row: no violations.
+    - Every pour is one region.
+    - Connections went from 364 to 351. RBIAS is closed, and the PHY nets' only open
+      connections are the eight pull-up stubs (Q-023).
+
+### Found while routing the EtherCAT pairs (2026-12-07)
+
+- **The 49.9 Ω PHY pull-ups sit far from the pairs** (Phase 4 auto-placement; no spot was free
+  near the chip). Each of the eight PHY lines needs one, to VDD33TXRXx (Microchip SC471248
+  p.2-4). The checklist gives no placement distance.
+  - Port B's (R440-R443) sit at the west edge beside T404. Their stubs from the pairs would
+    be about 9-15 mm.
+  - Port A's are scattered: R420 at (18.6, 29.9) and R421 at (20.6, 27.95) at the north-east
+    edge, R422 at (18.6, 15.7) and R423 at (25.0, 20.65). Their stubs would be about 11-24 mm,
+    and different for P and N. Matching each pair's total length to 0.5 mm (ECAT-5) then needs
+    serpentines on the shorter stub.
+
+| ID | Question | Recommendation |
+|---|---|---|
+| Q-023 | **The PHY pull-up stubs.** (a) Route them as placed on L3, outside the cable-side zones, with each pair's P and N stubs matched. At 100BASE-TX edge rates (3-5 ns rise, **UNVERIFIED**: my recollection of the IEEE 802.3 TP-PMD figure, not checked) a 24 mm stub is about 0.17 ns long, so it acts as a small lumped load. Check link stability and the transmit waveform at bring-up. (b) Re-place the eight resistors beside the PHY or the transformers first. No 0402 spot is free there today, so other parts would have to move. (c) As (b), but each port's four resistors become one 4-resistor array. This is a schematic and BOM change and still needs a spot | Asked 2026-12-07 |
 
 ### Open questions from M5
 

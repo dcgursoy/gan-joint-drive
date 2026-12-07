@@ -1,53 +1,62 @@
-GJD_W_ProtSense	1	InNet('VIN_RAW') Or InNet('SRC_PROT')	All	1
+GJD_W_LANSupply	1	InNet('VDD33TXRX1') Or InNet('VDD33TXRX2') Or InNet('VDD33BIAS') Or InNet('VDD12TX') Or InNet('VDDCR') Or InNet('OSCVDD12')	All	1
 GJD_Clr_drive_pins	1	InNetClass('GATE')	IsPad And (InComponent('U101') Or InComponent('U121') Or InComponent('U141'))	1
-GJD_W_SWDrive	2	InNet('SW_U') Or InNet('SW_V') Or InNet('SW_W')	All	1
-GJD_Poly_CapGND	1	InNet('GND') And HasFootprint('C1210')	All	1
-GJD_Poly_GNDThru	2	(IsVia Or (IsPad And (HoleSize > 0))) And InNet('GND')	All	1
 GJD_Clr_MH_self	2	IsKeepOut	IsPad And (AsMM(HoleSize) > 2.6)	1
 GJD_Clr_J301_self	3	InComponent('J301') And IsKeepOut	InComponent('J301') And IsPad	1
 GJD_Clr_KeepoutOverlap	4	IsKeepOut	IsKeepOut	1
-GJD_Clr_ISO_within	5	InNetClass('ECAT_ISO')	InNetClass('ECAT_ISO')	1
-GJD_Clr_ISO_part_J402	6	InComponent('J402') And IsPad	InComponent('J402') And IsPad	1
-GJD_Clr_ISO_part_J401	7	InComponent('J401') And IsPad	InComponent('J401') And IsPad	1
-GJD_Clr_ISO_part_C428	8	InComponent('C428') And IsPad	InComponent('C428') And IsPad	1
-GJD_Clr_ISO_part_C426	9	InComponent('C426') And IsPad	InComponent('C426') And IsPad	1
-GJD_Clr_ISO_part_T404	10	InComponent('T404') And IsPad	InComponent('T404') And IsPad	1
-GJD_Clr_ISO_part_T403	11	InComponent('T403') And IsPad	InComponent('T403') And IsPad	1
-GJD_Clr_ISO_part_T402	12	InComponent('T402') And IsPad	InComponent('T402') And IsPad	1
-GJD_Clr_ISO_part_T401	13	InComponent('T401') And IsPad	InComponent('T401') And IsPad	1
-GJD_Clr_ISO_pads	14	InNetClass('ECAT_ISO') And IsPad	IsPad	1
-GJD_Clr_ISO_b	15	InNetClass('ECAT_ISO') And (IsTrack Or IsArc Or IsVia Or IsFill Or IsRegion Or InPolygon)	All	1
-GJD_Clr_ISO_a	16	InNetClass('ECAT_ISO')	(IsTrack Or IsArc Or IsVia Or IsFill Or IsRegion Or InPolygon)	1
-GJD_Clr_ExposedPads	17	(InComponent('J601') Or InComponent('J602') Or InComponent('J101') Or InComponent('J121') Or InComponent('J141') Or InComponent('J604') Or InComponent('J605')) And IsPad	All	1
-GJD_Clr_HV_part_U602	18	InComponent('U602') And IsPad	InComponent('U602') And IsPad	1
-GJD_Clr_HV_part_U601	19	InComponent('U601') And IsPad	InComponent('U601') And IsPad	1
-GJD_Clr_HV_part_U204	20	InComponent('U204') And IsPad	InComponent('U204') And IsPad	1
-GJD_Clr_HV_part_U203	21	InComponent('U203') And IsPad	InComponent('U203') And IsPad	1
-GJD_Clr_HV_part_U202	22	InComponent('U202') And IsPad	InComponent('U202') And IsPad	1
-GJD_Clr_HV_part_U201	23	InComponent('U201') And IsPad	InComponent('U201') And IsPad	1
-GJD_Clr_HV_part_U141	24	InComponent('U141') And IsPad	InComponent('U141') And IsPad	1
-GJD_Clr_HV_part_U121	25	InComponent('U121') And IsPad	InComponent('U121') And IsPad	1
-GJD_Clr_HV_part_U101	26	InComponent('U101') And IsPad	InComponent('U101') And IsPad	1
-GJD_Clr_HV_part_Q603	27	InComponent('Q603') And IsPad	InComponent('Q603') And IsPad	1
-GJD_Clr_HV_part_Q142	28	InComponent('Q142') And IsPad	InComponent('Q142') And IsPad	1
-GJD_Clr_HV_part_Q141	29	InComponent('Q141') And IsPad	InComponent('Q141') And IsPad	1
-GJD_Clr_HV_part_Q122	30	InComponent('Q122') And IsPad	InComponent('Q122') And IsPad	1
-GJD_Clr_HV_part_Q121	31	InComponent('Q121') And IsPad	InComponent('Q121') And IsPad	1
-GJD_Clr_HV_part_Q102	32	InComponent('Q102') And IsPad	InComponent('Q102') And IsPad	1
-GJD_Clr_HV_part_Q101	33	InComponent('Q101') And IsPad	InComponent('Q101') And IsPad	1
-GJD_Clr_HV_hotloop_W	34	(InComponent('Q141') Or InComponent('Q142') Or InComponent('C144') Or InComponent('C145') Or InComponent('C146') Or InComponent('C147') Or InComponent('C148') Or InComponent('C149') Or InComponent('C150') Or InComponent('C151')) And IsPad	(InComponent('Q141') Or InComponent('Q142') Or InComponent('C144') Or InComponent('C145') Or InComponent('C146') Or InComponent('C147') Or InComponent('C148') Or InComponent('C149') Or InComponent('C150') Or InComponent('C151')) And IsPad	1
-GJD_Clr_HV_hotloop_V	35	(InComponent('Q121') Or InComponent('Q122') Or InComponent('C124') Or InComponent('C125') Or InComponent('C126') Or InComponent('C127') Or InComponent('C128') Or InComponent('C129') Or InComponent('C130') Or InComponent('C131')) And IsPad	(InComponent('Q121') Or InComponent('Q122') Or InComponent('C124') Or InComponent('C125') Or InComponent('C126') Or InComponent('C127') Or InComponent('C128') Or InComponent('C129') Or InComponent('C130') Or InComponent('C131')) And IsPad	1
-GJD_Clr_HV_hotloop_U	36	(InComponent('Q101') Or InComponent('Q102') Or InComponent('C104') Or InComponent('C105') Or InComponent('C106') Or InComponent('C107') Or InComponent('C108') Or InComponent('C109') Or InComponent('C110') Or InComponent('C111')) And IsPad	(InComponent('Q101') Or InComponent('Q102') Or InComponent('C104') Or InComponent('C105') Or InComponent('C106') Or InComponent('C107') Or InComponent('C108') Or InComponent('C109') Or InComponent('C110') Or InComponent('C111')) And IsPad	1
-GJD_Clr_HVD_BUCK	37	InNetClass('HVD_BUCK')	InNetClass('HVD_BUCK')	1
-GJD_Clr_HVD_W	38	InNetClass('HVD_W')	InNetClass('HVD_W')	1
-GJD_Clr_HVD_V	39	InNetClass('HVD_V')	InNetClass('HVD_V')	1
-GJD_Clr_HVD_U	40	InNetClass('HVD_U')	InNetClass('HVD_U')	1
-GJD_Clr_HVD_BUS	41	InNetClass('HVD_BUS')	InNetClass('HVD_BUS')	1
-GJD_Clr_HVD_PROT	42	InNetClass('HVD_PROT')	InNetClass('HVD_PROT')	1
-GJD_Clr_HVD_IN	43	InNetClass('HVD_IN')	InNetClass('HVD_IN')	1
-GJD_Clr_HV_pads	44	InNetClass('HV') And IsPad	IsPad	1
-GJD_Clr_HV_b	45	InNetClass('HV') And (IsTrack Or IsArc Or IsVia Or IsFill Or IsRegion Or InPolygon)	All	1
-GJD_Clr_HV_a	46	InNetClass('HV')	(IsTrack Or IsArc Or IsVia Or IsFill Or IsRegion Or InPolygon)	1
+GJD_Clr_ISO_xfmr_T404_b	5	(InNet('RXB_CP') Or InNet('RXB_CN') Or InNet('RXB_CT2')) And (IsTrack Or IsArc Or IsVia Or IsFill Or IsRegion Or InPolygon)	InComponent('T404') And IsPad And (InNet('RXPB') Or InNet('RXNB') Or InNet('VDD33TXRX2'))	1
+GJD_Clr_ISO_xfmr_T404_a	6	InComponent('T404') And IsPad And (InNet('RXB_CP') Or InNet('RXB_CN') Or InNet('RXB_CT2'))	(InNet('RXPB') Or InNet('RXNB') Or InNet('VDD33TXRX2')) And (IsTrack Or IsArc Or IsVia Or IsFill Or IsRegion Or InPolygon)	1
+GJD_Clr_ISO_xfmr_T403_b	7	(InNet('TXB_CP') Or InNet('TXB_CN') Or InNet('TXB_CT2')) And (IsTrack Or IsArc Or IsVia Or IsFill Or IsRegion Or InPolygon)	InComponent('T403') And IsPad And (InNet('TXPB') Or InNet('TXNB') Or InNet('VDD33TXRX2'))	1
+GJD_Clr_ISO_xfmr_T403_a	8	InComponent('T403') And IsPad And (InNet('TXB_CP') Or InNet('TXB_CN') Or InNet('TXB_CT2'))	(InNet('TXPB') Or InNet('TXNB') Or InNet('VDD33TXRX2')) And (IsTrack Or IsArc Or IsVia Or IsFill Or IsRegion Or InPolygon)	1
+GJD_Clr_ISO_xfmr_T402_b	9	(InNet('RXA_CP') Or InNet('RXA_CN') Or InNet('RXA_CT2')) And (IsTrack Or IsArc Or IsVia Or IsFill Or IsRegion Or InPolygon)	InComponent('T402') And IsPad And (InNet('RXPA') Or InNet('RXNA') Or InNet('VDD33TXRX1'))	1
+GJD_Clr_ISO_xfmr_T402_a	10	InComponent('T402') And IsPad And (InNet('RXA_CP') Or InNet('RXA_CN') Or InNet('RXA_CT2'))	(InNet('RXPA') Or InNet('RXNA') Or InNet('VDD33TXRX1')) And (IsTrack Or IsArc Or IsVia Or IsFill Or IsRegion Or InPolygon)	1
+GJD_Clr_ISO_xfmr_T401_b	11	(InNet('TXA_CP') Or InNet('TXA_CN') Or InNet('TXA_CT2')) And (IsTrack Or IsArc Or IsVia Or IsFill Or IsRegion Or InPolygon)	InComponent('T401') And IsPad And (InNet('TXPA') Or InNet('TXNA') Or InNet('VDD33TXRX1'))	1
+GJD_Clr_ISO_xfmr_T401_a	12	InComponent('T401') And IsPad And (InNet('TXA_CP') Or InNet('TXA_CN') Or InNet('TXA_CT2'))	(InNet('TXPA') Or InNet('TXNA') Or InNet('VDD33TXRX1')) And (IsTrack Or IsArc Or IsVia Or IsFill Or IsRegion Or InPolygon)	1
+GJD_W_ProtSense	2	InNet('VIN_RAW') Or InNet('SRC_PROT')	All	1
+GJD_W_SWDrive	3	InNet('SW_U') Or InNet('SW_V') Or InNet('SW_W')	All	1
+GJD_Poly_CapGND	1	InNet('GND') And HasFootprint('C1210')	All	1
+GJD_Poly_GNDThru	2	(IsVia Or (IsPad And (HoleSize > 0))) And InNet('GND')	All	1
+GJD_Clr_ISO_within	13	InNetClass('ECAT_ISO')	InNetClass('ECAT_ISO')	1
+GJD_Clr_ISO_part_J402	14	InComponent('J402') And IsPad	InComponent('J402') And IsPad	1
+GJD_Clr_ISO_part_J401	15	InComponent('J401') And IsPad	InComponent('J401') And IsPad	1
+GJD_Clr_ISO_part_C428	16	InComponent('C428') And IsPad	InComponent('C428') And IsPad	1
+GJD_Clr_ISO_part_C426	17	InComponent('C426') And IsPad	InComponent('C426') And IsPad	1
+GJD_Clr_ISO_part_T404	18	InComponent('T404') And IsPad	InComponent('T404') And IsPad	1
+GJD_Clr_ISO_part_T403	19	InComponent('T403') And IsPad	InComponent('T403') And IsPad	1
+GJD_Clr_ISO_part_T402	20	InComponent('T402') And IsPad	InComponent('T402') And IsPad	1
+GJD_Clr_ISO_part_T401	21	InComponent('T401') And IsPad	InComponent('T401') And IsPad	1
+GJD_Clr_ISO_pads	22	InNetClass('ECAT_ISO') And IsPad	IsPad	1
+GJD_Clr_ISO_b	23	InNetClass('ECAT_ISO') And (IsTrack Or IsArc Or IsVia Or IsFill Or IsRegion Or InPolygon)	All	1
+GJD_Clr_ISO_a	24	InNetClass('ECAT_ISO')	(IsTrack Or IsArc Or IsVia Or IsFill Or IsRegion Or InPolygon)	1
+GJD_Clr_ExposedPads	25	(InComponent('J601') Or InComponent('J602') Or InComponent('J101') Or InComponent('J121') Or InComponent('J141') Or InComponent('J604') Or InComponent('J605')) And IsPad	All	1
+GJD_Clr_HV_part_U602	26	InComponent('U602') And IsPad	InComponent('U602') And IsPad	1
+GJD_Clr_HV_part_U601	27	InComponent('U601') And IsPad	InComponent('U601') And IsPad	1
+GJD_Clr_HV_part_U204	28	InComponent('U204') And IsPad	InComponent('U204') And IsPad	1
+GJD_Clr_HV_part_U203	29	InComponent('U203') And IsPad	InComponent('U203') And IsPad	1
+GJD_Clr_HV_part_U202	30	InComponent('U202') And IsPad	InComponent('U202') And IsPad	1
+GJD_Clr_HV_part_U201	31	InComponent('U201') And IsPad	InComponent('U201') And IsPad	1
+GJD_Clr_HV_part_U141	32	InComponent('U141') And IsPad	InComponent('U141') And IsPad	1
+GJD_Clr_HV_part_U121	33	InComponent('U121') And IsPad	InComponent('U121') And IsPad	1
+GJD_Clr_HV_part_U101	34	InComponent('U101') And IsPad	InComponent('U101') And IsPad	1
+GJD_Clr_HV_part_Q603	35	InComponent('Q603') And IsPad	InComponent('Q603') And IsPad	1
+GJD_Clr_HV_part_Q142	36	InComponent('Q142') And IsPad	InComponent('Q142') And IsPad	1
+GJD_Clr_HV_part_Q141	37	InComponent('Q141') And IsPad	InComponent('Q141') And IsPad	1
+GJD_Clr_HV_part_Q122	38	InComponent('Q122') And IsPad	InComponent('Q122') And IsPad	1
+GJD_Clr_HV_part_Q121	39	InComponent('Q121') And IsPad	InComponent('Q121') And IsPad	1
+GJD_Clr_HV_part_Q102	40	InComponent('Q102') And IsPad	InComponent('Q102') And IsPad	1
+GJD_Clr_HV_part_Q101	41	InComponent('Q101') And IsPad	InComponent('Q101') And IsPad	1
+GJD_Clr_HV_hotloop_W	42	(InComponent('Q141') Or InComponent('Q142') Or InComponent('C144') Or InComponent('C145') Or InComponent('C146') Or InComponent('C147') Or InComponent('C148') Or InComponent('C149') Or InComponent('C150') Or InComponent('C151')) And IsPad	(InComponent('Q141') Or InComponent('Q142') Or InComponent('C144') Or InComponent('C145') Or InComponent('C146') Or InComponent('C147') Or InComponent('C148') Or InComponent('C149') Or InComponent('C150') Or InComponent('C151')) And IsPad	1
+GJD_Clr_HV_hotloop_V	43	(InComponent('Q121') Or InComponent('Q122') Or InComponent('C124') Or InComponent('C125') Or InComponent('C126') Or InComponent('C127') Or InComponent('C128') Or InComponent('C129') Or InComponent('C130') Or InComponent('C131')) And IsPad	(InComponent('Q121') Or InComponent('Q122') Or InComponent('C124') Or InComponent('C125') Or InComponent('C126') Or InComponent('C127') Or InComponent('C128') Or InComponent('C129') Or InComponent('C130') Or InComponent('C131')) And IsPad	1
+GJD_Clr_HV_hotloop_U	44	(InComponent('Q101') Or InComponent('Q102') Or InComponent('C104') Or InComponent('C105') Or InComponent('C106') Or InComponent('C107') Or InComponent('C108') Or InComponent('C109') Or InComponent('C110') Or InComponent('C111')) And IsPad	(InComponent('Q101') Or InComponent('Q102') Or InComponent('C104') Or InComponent('C105') Or InComponent('C106') Or InComponent('C107') Or InComponent('C108') Or InComponent('C109') Or InComponent('C110') Or InComponent('C111')) And IsPad	1
+GJD_Clr_HVD_BUCK	45	InNetClass('HVD_BUCK')	InNetClass('HVD_BUCK')	1
+GJD_Clr_HVD_W	46	InNetClass('HVD_W')	InNetClass('HVD_W')	1
+GJD_Clr_HVD_V	47	InNetClass('HVD_V')	InNetClass('HVD_V')	1
+GJD_Clr_HVD_U	48	InNetClass('HVD_U')	InNetClass('HVD_U')	1
+GJD_Clr_HVD_BUS	49	InNetClass('HVD_BUS')	InNetClass('HVD_BUS')	1
+GJD_Clr_HVD_PROT	50	InNetClass('HVD_PROT')	InNetClass('HVD_PROT')	1
+GJD_Clr_HVD_IN	51	InNetClass('HVD_IN')	InNetClass('HVD_IN')	1
+GJD_Clr_HV_pads	52	InNetClass('HV') And IsPad	IsPad	1
+GJD_Clr_HV_b	53	InNetClass('HV') And (IsTrack Or IsArc Or IsVia Or IsFill Or IsRegion Or InPolygon)	All	1
+GJD_Clr_HV_a	54	InNetClass('HV')	(IsTrack Or IsArc Or IsVia Or IsFill Or IsRegion Or InPolygon)	1
 GJD_Layers_ECAT_ISO	1	InNetClass('ECAT_ISO')	All	1
 GJD_AnnularRing_PTH	1	IsPad And (HoleSize > 0)	All	1
 GJD_DP_ECAT	1	InDifferentialPairClass('ECAT_100R')	All	1
@@ -70,6 +79,6 @@ GJD_DP_Kelvin	2	InDifferentialPairClass('KELVIN')	All	1
 GJD_Poly_Power	3	InNetClass('POWER_HC')	All	1
 GJD_AnnularRing	2	All	All	1
 GJD_Via_Power	1	InNetClass('POWER_HC') Or InNet('GND')	All	1
-GJD_W_Power	3	InNetClass('POWER_HC')	All	1
-GJD_W_Gate	4	InNetClass('GATE')	All	1
-GJD_W_Supply	5	InNetClass('SUPPLY')	All	1
+GJD_W_Power	4	InNetClass('POWER_HC')	All	1
+GJD_W_Gate	5	InNetClass('GATE')	All	1
+GJD_W_Supply	6	InNetClass('SUPPLY')	All	1

@@ -289,6 +289,14 @@ MANUAL.update({
     # and U601's courtyards: the PD loop to Q601 drops from about 17 mm to about 5 mm (TPS4800-Q1
     # 8.4.1: FET gates close to PU/PD; M5, D-042). Q602's R612 stays below, by its own gate pin
     "R611": (-22.75, 16.15, 180, "top"),
+    # LAN9252 PHY strip (M6, D-043): the 1.4 mm between U401's top pad row and the cable-side zone
+    # carries all four PHY pairs (to L3 by staggered vias) and the supply escapes, so the parts
+    # Phase 4 left there move. R401 (RBIAS) stands in the band between the two zones (x -2.6..2.6)
+    # with its RBIAS pad right over pin 57; the CHIP_MODE straps R409/R410 (10 k, only sampled at
+    # reset) take the only free 0402 spots in reach, below the chip, reached on L6.
+    "R401": (0.25, 20.3, 180, "top"),
+    "R409": (-0.1, 6.525, 0, "top"),     # 0.025 mm to L601, C414 and C410 (row is 1.15 mm)
+    "R410": (-2.45, 6.525, 0, "top"),
     # the inrush-slew RC (R610 10 ohm + C605 8.2 nF, GATE_PROT to GND) beside the FET gates, below
     # Q601: R610's GATE pad on the GATE_PROT via that feeds R612. The auto-placer had put R610 by
     # U601 and C605 25 mm away past the EtherCAT zone, with no free 0805 spot within 9 mm of

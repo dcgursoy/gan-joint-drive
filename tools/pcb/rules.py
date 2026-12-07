@@ -65,6 +65,10 @@ EXPOSED = ["J601", "J602", "J101", "J121", "J141", "J604", "J605"]
 EXPOSED_Q = "(" + " Or ".join(f"InComponent('{j}')" for j in EXPOSED) + ")"
 # parts whose pads sit on both sides of the EtherCAT barrier (sheet 04)
 BARRIER_PARTS = ["T401", "T402", "T403", "T404", "C426", "C428", "J401", "J402"]
+# each transformer's chip-side nets (pads 1, 2, 5) and cable-side nets (pads 3/4, 6, 7)
+XFMR_SIDES = {t: ([f"{x}P{p}", f"{x}N{p}", f"VDD33TXRX{1 if p == 'A' else 2}"],
+                  [f"{x}{p}_CP", f"{x}{p}_CN", f"{x}{p}_CT2"])
+              for t, x, p in (("T401", "TX", "A"), ("T402", "RX", "A"), ("T403", "TX", "B"), ("T404", "RX", "B"))}
 
 # default rules edited in place: (name, kind, {property: value})
 DEFAULT_EDITS = [
@@ -227,6 +231,22 @@ RULES = [
        {"gap": 0.15}, f"{d} straddles the barrier: its own pad spacing (D-022)") for d in BARRIER_PARTS],
     ("GJD_Clr_ISO_within", "clearance", "InNetClass('ECAT_ISO')", "InNetClass('ECAT_ISO')",
      {"gap": 0.15}, "Cable side to cable side: board default (D-022)"),
+    # Copper that lands on a transformer's pads, near that transformer's other-side pads (M6,
+    # D-043). The SM453229 holds the barrier with its own pad spacing: 1.535 mm from pad 2 (chip
+    # side) to pad 3 (cable side CT), 1.61 mm from pad 5 (chip CT) to pad 6. Any track on pad 2 or
+    # pad 5 is therefore closer than 2 mm to the part's own cable-side pads, and any track on
+    # pads 3/4/6/7 closer than 2 mm to its chip-side pads. Between one transformer's two sides
+    # (and only the nets on that transformer) the copper keeps 1.5 mm, under the part's own
+    # spacing; everything else keeps the 2 mm barrier.
+    *[(f"GJD_Clr_ISO_xfmr_{t}_{k}", "clearance", a, b, {"gap": 1.5},
+       f"{t}: copper on its pads vs its other-side pads, under the part's own 1.535 mm (D-043)")
+      for t, (chip, cable) in XFMR_SIDES.items()
+      for k, (a, b) in {
+          "a": (f"InComponent('{t}') And IsPad And ({' Or '.join(f'InNet({n!r})' for n in cable)})",
+                f"({' Or '.join(f'InNet({n!r})' for n in chip)}) And {NONPAD}"),
+          "b": (f"({' Or '.join(f'InNet({n!r})' for n in cable)}) And {NONPAD}",
+                f"InComponent('{t}') And IsPad And ({' Or '.join(f'InNet({n!r})' for n in chip)})"),
+      }.items()],
     # Keep-outs that overlap each other forbid nothing more (the top mounting hole's all-layer
     # ring reaches 0.4 mm into both EtherCAT inner-layer voids); Altium's online DRC reports
     # them as clearance hits, so keep-out to keep-out has no gap (D-028, found 2026-12-07).
@@ -265,6 +285,13 @@ RULES = [
     # leaves 0.2 mm for the 0.25 mm HV gap (Phase 5, M5, D-042)
     ("GJD_W_ProtSense", "width", "InNet('VIN_RAW') Or InNet('SRC_PROT')", "",
      {"all": (0.20, 0.25, 30.0)}, "Input-chain tracks are U601's sense and bias taps only (M5)"),
+    # the LAN9252's own supply nets leave its 0.3 mm top-row pins at 0.5 mm pitch between the PHY
+    # pairs' staggered vias, which leaves 0.2 mm; each escape is under 1.5 mm into a via and a
+    # mini-plane (Microchip RC614955). Load: the TX drivers' 82 mA for both ports is the largest
+    # (M6, D-043)
+    ("GJD_W_LANSupply", "width",
+     "InNet('VDD33TXRX1') Or InNet('VDD33TXRX2') Or InNet('VDD33BIAS') Or InNet('VDD12TX') Or InNet('VDDCR') "
+     "Or InNet('OSCVDD12')", "", {"all": (0.20, 0.30, 5.0)}, "LAN9252 supply escapes between its PHY pins (M6)"),
     # vias
     ("GJD_Via_Power", "via", "InNetClass('POWER_HC') Or InNet('GND')", "",
      {"hole": (0.30, 0.30, 0.40), "dia": (0.55, 0.60, 0.80)},
