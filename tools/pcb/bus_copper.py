@@ -166,6 +166,11 @@ def main():
     gaps = [((k - 8) * 3.32, -10.075) for k in range(17)]
     tongues = [(X, -12.95) for X in (-18.0, 0.0, 18.0)]
     data["vias"]["vbus_dclink"] = mil(gaps + tongues)
+    # ... and one in the middle of each bus cap's VBUS pad (2.7 x 1.35 mm; via in pad, filled and
+    # capped like the HF caps' GND vias, D-032). The 20 above alone fall short of C-011 at the
+    # bus's 21 A (D-035). Not in the HF caps' VBUS pads or the drain bars: their L2/L4 antipads
+    # would cut the hot loop's return under the tongue
+    data["vias"]["vbus_cap_inpad"] = mil([((k - 8.5) * 3.32, -10.075) for k in range(18)])
     data["via_mils"] = {"diameter": round(VIA_D * MIL, 3), "hole": round(VIA_H * MIL, 3)}
     OUT.write_text(json.dumps(data, indent=1), encoding="utf-8")
     print({k: len(v) for k, v in data["vias"].items()}, "->", OUT.name)

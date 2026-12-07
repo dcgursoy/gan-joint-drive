@@ -2205,7 +2205,7 @@ Still open:
       33 vias (all at r ≥ 6.0 mm) take it to VBUS pours on L6 and L5 under the whole DC-link
       strip.
     - 17 vias in the gaps between the bus caps' VBUS pads, and one per tongue, bring it up
-      into the L1 VBUS band.
+      into the L1 VBUS band. (Short of C-011; now 38, see D-035.)
   - C606 is joined to L601's input pad on L1.
   - Connections: 499 down to 490.
 - **Bus current, for the record:** PWR-4's 28.3 A is the phase current at standstill. The
@@ -2230,9 +2230,129 @@ Still open:
     - the brake driver U604 faces its wire pad (D-034);
     - the comparators are boxed in by L601 (D-034).
 
+### D-035 (M5): bus copper on L1, L6 and L5 (2026-12-07)
+
+- **Source:** `tools/pcb/bus_copper.py` holds the outlines and via positions as data and
+  writes `bus_copper.json`. The front end (VIN_RAW, SRC_PROT, VBUS_IN) is drawn by hand.
+- **Path:** R613 → VBUS_FILT → C606 and L601's input pad → L601 → VBUS → DC-link band on
+  L1.
+- **Copper against C-009** (at least 6 mm across L1 + L6 + L5):
+
+  | Stretch | L1 | L6 and L5 (each) |
+  |---|---|---|
+  | VBUS_FILT, shunt neck (D-036) | 1.6 mm (east of R613's sense pads) | 5.0 mm |
+  | VBUS_FILT, channel to C606 | 3.05 mm | 5.0 mm, then the whole area under C606 |
+  | VBUS, L601 to the DC link | under L601's body, then the crescent | the crescent and the 60 mm DC-link strip |
+
+- **Vias (0.6 / 0.3 mm) against C-011.** The bus carries about 21 A continuous (PWR-6) and
+  42 A for 2 s (PWR-5). So C-011 asks for at least 21 vias per layer change and prefers 42.
+
+  | Layer change | Where | Vias | Per amp at 21 A |
+  |---|---|---|---|
+  | VBUS_FILT L1 → L6/L5, at the shunt | 8 in R613's pad 2, 30 along the neck and channel | 38 | 1.8 |
+  | VBUS_FILT L6/L5 → L1, at C606 | under C606's body | 28 | 1.3 |
+  | VBUS L1 → L6/L5 | crescent left of the encoder pocket (all at r ≥ 6.0 mm) | 33 | 1.6 |
+  | VBUS L6/L5 → L1 band | 17 in the gaps between the bus caps' VBUS pads, 3 in the tongues, 18 in the bus caps' VBUS pads | 38 | 1.8 |
+
+- **Correction to "M5 so far":** that entry gave 17 + 3 = 20 vias for the DC link right
+  next to C-011's minimum of 21, without flagging the shortfall. It is now 38.
+  - The extra 18 vias sit one in the middle of each bus cap's VBUS pad (2.7 × 1.35 mm).
+    They are via-in-pad, filled and capped like the HF caps' GND vias (D-032, POFV).
+  - Trade-off: each via's L2/L4 antipad is 1.1 mm (0.6 mm via plus 2 × 0.25 mm,
+    `GJD_Clr_HV_b`). Along y = -10.08 the antipads now come every 1.66 mm, leaving 0.56 mm
+    GND webs on L2 and L4. Before the change, the webs were 2.2 mm.
+  - That line carries only the bulk caps' return. The HF loop's return, from the HF caps'
+    GND vias (y = -11.55) to the low-side fields, does not cross it.
+  - The vias do not go in the HF caps' VBUS pads or the drain bars. The tongue already holds
+    one via there, and more would merge their antipads into a slot across the hot loop's L2
+    return.
+- **At the 2 s overload (42 A):**
+  - The load per via is 1.1 A (38 vias), 1.3 A (33) and 1.5 A (28).
+  - C-011's 1.0 A is a 20 °C steady-state figure, and the overload lasts 2 s.
+  - Bring-up item for Phase 6: thermal camera on the via fields during the 40 A test.
+
+### D-036: targeted re-placement pass (Q-017 b, Q-018 parts 1 and 2) (2026-12-07)
+
+- **Moves** (mm from the centre, rotation; checked by the incremental placer against its
+  baseline; no other part moved):
+
+  | Part | Before | After | Why |
+  |---|---|---|---|
+  | U204 (bus amp) | (-12.0, 8.0) | (-14.95, 7.9) | VBUS_FILT channel east of it |
+  | C204 | (-9.2, 7.7) r90 | (-12.2, 7.9) r90 | beside U204, west of the channel |
+  | D401, D402 (LEDs) | (-16.55, 6.35), (-9.2, 10.5) r90 | (33.55, -8.15), (33.95, -6.7) | displaced; no free spot within 19 mm, so they go to the right board edge |
+  | RN402, C406 (LAN9252) | (-16.0, 8.65), (-9.05, 13.65) r90 | (-24.9, -3.0), (-21.8, 6.4) | displaced; parked in the lower-left pocket until M6 re-places the LAN9252's support parts |
+  | R624, R623, C615 (U603 divider) | (9.5, -11.55), (21.2, -14.85), (7.55, -12.3) r90 | (9.35, -2.4), (9.35, -3.55) r180, (9.6, -4.9) r180 | at the FB pin (below) |
+  | C215 (VBUS_SNS 1 nF) | (8.85, -3.05) r90 | (9.5, -11.6) | displaced by the divider |
+  | FB601 (+3V3 → +3V3A) | (9.55, -4.85) | (7.55, -12.3) r90 | displaced by the divider |
+
+- **Part 1, the input chain:**
+  - VBUS_FILT now leaves R613's pad 2 eastward through an L1 neck. It runs south in an L1
+    channel to C606/L601, with L6 and L5 pours under the whole path (copper and vias in
+    D-035).
+  - U204 was fanned out again:
+    - ISNS_BUS_P runs down x = -13.3 from R613's sense pad to IN+;
+    - ISNS_BUS_N goes through a via, along L3 at y = 10.15 and back up to IN-;
+    - AMP_IBUS runs at y = 6.0 to R204;
+    - GND and +3V3A have vias by C204.
+  - Found and fixed:
+    - AMP_IBUS's first run (y = 6.2) passed 0.05 mm from R204's pad; it was moved to
+      y = 6.0.
+    - One packed VBUS_FILT via landed on the ISNS_BUS_N L3 run (a short). The via was
+      removed, and the run was added to the generator's obstacles.
+- **Part 2, the 3.3 V buck's divider** (TPS62821 datasheet §11.1: "the resistive divider
+  should be placed close to the FB and AGND pins"; Figure 52 shows R2, R1 and Cff in a column
+  beside EN/FB/AGND):
+  - **Column west of U603.** R624 (R2), R623 (R1) and C615 (Cff) sit in a column, with every
+    FB3 pad facing pin 2. The FB node is 0.25 mm track: pin 2 → R624 → R623 → C615. That is
+    about 4.3 mm in all, and the farthest pad is 2.9 mm from the pin. The node stays on L1,
+    clear of the SW pin and inductor on the east side.
+  - **R624's ground** is tied on L1 to C209's GND pad. That pad's via reaches L2, 0.092 mm
+    down. AGND is tied to PGND inside the IC (pin table: AGND "can be left floating"), so the
+    divider's ground and the IC's grounds meet in the L2 plane.
+  - **VOUT sense:**
+    - The +3V3 pads of R623 and C615 are joined; one via takes them to L3.
+    - The L3 run sits at y = -5.3, between the L2/L4 GND planes, which shield it from the
+      switch node above.
+    - It ends at a via inside a 0.6 mm L1 link that joins L603's output pad to C613. This
+      closes the loop at the output cap, as §11.1 asks.
+    - The run sits low (y = -5.3) to keep y = -5.0..-3.0 free for U603's PGND vias and for
+      C310's NRST escape.
+  - **Rule for the rest of routing:** the column's +3V3 joins the +3V3 net only through this
+    sense path.
+    - The ratsnest shows a shortest hop from R623's +3V3 pad to C209's +3V3 pad. That hop
+      must not be routed: load current would flow through the sense line, and the sense point
+      would move.
+  - **C215 and FB601 swap into the divider's old spots.** A search found no free 0402/0603
+    spot within 15 mm of either part's own pins.
+    - C215, the 1 nF C0G VBUS_SNS filter, now sits on the divider tap between R219 and R218,
+      where the schematic draws it. It is now 12.8 mm from U206 pin 9 (it was 3.7 mm). The run
+      to the comparator goes on L3 between the GND planes (M7).
+    - FB601 now sits among the +3V3A threshold dividers it feeds (R209, R212, R214).
+  - **Left as it was: C310, the NRST filter, at (11.95, -4.5), 6.4 mm from NRST** (D-034's
+    Q-015 table: M7).
+    - Its NRST pad sits under U603's PGND pin.
+    - Its escape (a via to L3) and U603's PGND vias share the strip y = -5.0..-3.0, so the
+      M5 buck loops and M7 have to solve them together.
+    - There is no free spot near the STM32's NRST pin.
+- **Checks** (reloaded, repoured, every pour one region):
+  - component clearance on the moved parts and their neighbours: 0 overlaps (courtyards may
+    touch, D-028);
+  - copper DRC over the whole board, in four quarters: 0 violations;
+  - VBUS_FILT (R613 → C606/L601), ISNS_BUS_P/N and FB3 closed;
+  - connections: 490 down to 476.
+- **Figure:** `docs/figures/p5_floorplan.png` (placement after D-036).
+
 ### Open questions from M5
 
 | ID | Question | Recommendation |
 |---|---|---|
 | Q-017 | **R613's VBUS_FILT exit.** (a) Keep the placement: about 17-21 vias around and in R613's VBUS_FILT pad, 1.0-1.24 A per via at 1 kW continuous (about 20-33 °C local rise by C-011), after moving D402, C406, FB402 and C422. (b) Re-place the input chain's small parts: U204 and its cap move west, so VBUS_FILT gets an L1 neck east of the shunt and a wide L1/L6/L5 channel south to C606/L601 with vias along it | (b), as part of Q-018 |
 | Q-018 | **A targeted re-placement pass before M5-M7 go on** (D-036): (1) the input chain around R613/U204 (Q-017 b); (2) U603's feedback network, with the comparator filter caps and test pads beside it, so the divider sits at the FB pin; (3) optionally L602, away from the MCU's analog side (R-18). The power loops placed by hand in D-029 stay as they are. Cost: re-routing parts of M4 (U204, maybe U205/U206). The alternative is patching each spot in place and logging the compromises | Do (1) and (2) now. (3) only if you want R-18 closed in Rev A rather than Rev B |
+
+### Answers to the M5 questions (2026-12-07)
+
+| ID | Answer | Done in |
+|---|---|---|
+| Q-017 | (b): re-place the input chain's small parts | D-036 part 1 |
+| Q-018 | Parts (1) and (2) now. L602 is not moved: R-18 stays open for Rev B | D-036 |

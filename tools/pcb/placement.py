@@ -298,6 +298,16 @@ MANUAL.update({
     "D402": (33.95, -6.7, 0, "top"),
     "RN402": (-24.9, -3.0, 0, "top"),
     "C406": (-21.8, 6.4, 0, "top"),
+    # 3.3 V buck feedback network beside U603's FB pin (D-036, TPS62821 layout guidelines): a
+    # column R2 / R1 / Cff west of EN-FB-AGND, every FB3 pad facing the pin; R624's ground ties to
+    # C209's GND pad and via. The two parts it displaces swap into the network's old spots below
+    # the DC-link row: C215 (VBUS_SNS filter) onto the VBUS_SNS divider tap between R219 and
+    # R218, FB601 (+3V3 -> +3V3A) among the comparator threshold dividers it feeds
+    "R624": (9.35, -2.4, 0, "top"),
+    "R623": (9.35, -3.55, 180, "top"),
+    "C615": (9.6, -4.9, 180, "top"),
+    "C215": (9.5, -11.6, 0, "top"),
+    "FB601": (7.55, -12.3, 90, "top"),
     "U601": (-22.0, 19.5, 0, "top"),
     "C606": (-16.6, 0.0, 0, "top"),
     # input filter inductor in the centre: VBUS drops straight onto the DC-link row below
