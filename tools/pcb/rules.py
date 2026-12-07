@@ -83,6 +83,94 @@ DEFAULT_EDITS = [
     ("Height", "height", {"min": 0.0, "pref": 6.0, "max": 12.0}),
 ]
 
+# --------------------------------------------------------------- HV voltage domains (D-025)
+# Nets that stay within ~15 V of each other: a pad of one next to a pad of another needs only
+# the board default. Every other pair of HV nets can see the full 60 V (VBUS vs a switch node
+# with its low side on; the protection source swinging below ground on reverse polarity...).
+# Not in any domain: BRAKE_SW (0..60 V), VBUS_MID (half bus), BST_x (5 V node beside a 60 V diode).
+HV_DOMAINS = {
+    "IN": ["VIN_RAW", "VS_TPS"],
+    "PROT": ["SRC_PROT", "G_Q601", "G_Q602", "GATE_PROT", "PU_TPS", "BST_TPS", "RC_G"],
+    "BUS": ["VBUS_IN", "VBUS_FILT", "VBUS", "ISNS_BUS_P", "ISNS_BUS_N"],
+    **{p: [f"{n}_{p}" for n in ("SW", "PH", "HB", "HO", "GH")] + [f"ISNS_{p}_P", f"ISNS_{p}_N"]
+       for p in PH},
+    "BUCK": ["SW5", "BST5"],
+}
+NET_CLASSES.update({f"HVD_{d}": nets for d, nets in HV_DOMAINS.items()})
+# hot loop per phase: the two EPC2367 and the phase's bus caps (6 x 1210 + 2 x 0603)
+HOTLOOP = {p: [f"Q1{n}1", f"Q1{n}2"] + [f"C1{n}{k}" for k in range(4, 10)] + [f"C1{n + 1}0", f"C1{n + 1}1"]
+           for p, n in (("U", 0), ("V", 2), ("W", 4))}
+HOTLOOP_Q = {p: "(" + " Or ".join(f"InComponent('{d}')" for d in refs) + ")" for p, refs in HOTLOOP.items()}
+
+
+def part_pin_nets(pt):
+    """Pin number -> net for every pin of a generator part, stacked pins included: the
+    generator names one pin of a stack, and the others share its electrical end."""
+    at = {}
+    for key, net in pt.nets.items():
+        if not net:
+            continue
+        for _, x, y, _ in pt.pin_ends(key):
+            at[(x, y)] = net.lstrip("=~")
+    out = {}
+    for p in pt.sym.pins:
+        for _, x, y, _ in pt.pin_ends(p.number):
+            if (x, y) in at:
+                out[p.number] = at[(x, y)]
+    return out
+
+
+def hv_pad_rules():
+    """HV parts whose own pads of different domains sit closer than 0.5 mm: they get a
+    same-part exemption. Pads come from the footprint records, nets from the schematic
+    generator; gaps are edge to edge between pad boxes (rotation does not change them)."""
+    import importlib
+    import math
+    import sys
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "schgen"))
+    import footprints as F
+    from build_sheets import ALL
+    fps = {fp["footprint"]: fp for fp in F.load()}
+    fmap = {}
+    for line in Path(__file__).with_name("footprint_map.tsv").read_text(encoding="utf-8").splitlines():
+        ref, fp, *_ = line.split("\t")
+        fmap[ref] = fp
+    pins = {}
+    for name in ALL:
+        try:
+            mod = importlib.import_module(name)
+        except ModuleNotFoundError:
+            continue
+        for pt in mod.build().parts:
+            pins[pt.ref] = part_pin_nets(pt)
+    hv = set(NET_CLASSES["HV"])
+    dom = {n: d for d, nets in HV_DOMAINS.items() for n in nets}
+    out = []
+    for ref, fpname in sorted(fmap.items()):
+        nets = pins.get(ref, {})
+        if not any(n in hv for n in nets.values()):
+            continue
+        pads = [(p, nets.get(p["name"])) for p in fps[fpname]["pads"] if p["name"]]
+        best = None
+        for i in range(len(pads)):
+            for j in range(i + 1, len(pads)):
+                (pa, na), (pb, nb) = pads[i], pads[j]
+                if na == nb or not (na in hv or nb in hv):
+                    continue
+                if na in dom and dom.get(na) == dom.get(nb):
+                    continue
+                a, b = F.pad_box(pa), F.pad_box(pb)
+                dx = max(a[0] - b[2], b[0] - a[2], 0)
+                dy = max(a[1] - b[3], b[1] - a[3], 0)
+                g = math.hypot(dx, dy)
+                best = g if best is None else min(best, g)
+        if best is not None and best < 0.5 - 1e-9:
+            out.append((ref, best))
+    return out
+
+
+HV_PARTS = hv_pad_rules()
+
 # project rules, added in this order (last added = highest priority of its kind)
 RULES = [
     # clearance: HV copper (non-pad objects) 0.25 mm = 2x IPC-2221B B4 (masked external)
@@ -91,6 +179,23 @@ RULES = [
      "HV copper to other nets: 0.25 mm (D-021)"),
     ("GJD_Clr_HV_b", "clearance", f"InNetClass('HV') And {NONPAD}", "All", {"gap": 0.25},
      "HV copper to other nets: 0.25 mm (D-021)"),
+    # HV pads (Q-011 option (a), D-025): 0.5 mm (IPC-2221B A6, 51-100 V uncoated leads)
+    # between an HV pad and any pad of another net, then, at higher priority:
+    #   * same voltage domain (nets within ~15 V of each other): the board default;
+    #   * each phase's hot loop (its two EPC2367 and their bus caps): 0.25 mm, so the GaN
+    #     power loop stays as small as the EPC layout asks (the approved exception);
+    #   * pads inside one HV part whose own different-domain gaps are under 0.5 mm: the
+    #     part's own spacing (computed from the land patterns, see hv_pad_rules()).
+    ("GJD_Clr_HV_pads", "clearance", "InNetClass('HV') And IsPad", "IsPad", {"gap": 0.50},
+     "HV pad to another net's pad: 0.5 mm, IPC-2221B A6 (D-025)"),
+    *[(f"GJD_Clr_HVD_{d}", "clearance", f"InNetClass('HVD_{d}')", f"InNetClass('HVD_{d}')",
+       {"gap": 0.15}, f"Same voltage domain {d}: board default (D-025)") for d in HV_DOMAINS],
+    *[(f"GJD_Clr_HV_hotloop_{ph}", "clearance", f"{q} And IsPad", f"{q} And IsPad", {"gap": 0.25},
+       f"Phase {ph} GaN power loop: 0.25 mm (D-025, Q-011 exception)")
+      for ph, q in HOTLOOP_Q.items()],
+    *[(f"GJD_Clr_HV_part_{d}", "clearance", f"InComponent('{d}') And IsPad", f"InComponent('{d}') And IsPad",
+       {"gap": 0.15}, f"{d}: HV pads at the part's own spacing ({g:.2f} mm) (D-025)")
+      for d, g in HV_PARTS],
     ("GJD_Clr_ExposedPads", "clearance", f"{EXPOSED_Q} And IsPad", "All", {"gap": 0.60},
      "Unmasked plated holes for wires: IPC-2221B B2 0.6 mm (D-021)"),
     # EtherCAT barrier, written with priority instead of a negated scope: the 2 mm
@@ -233,7 +338,11 @@ def setters(kind, v):
     return out
 
 
-def emit():
+def emit(only=None):
+    """only=None: everything (apply_rules.pas). only="clearance": the classes and the GJD
+    clearance rules only (apply_rules_clearance.pas), removed and re-added in order, so their
+    priorities come out as with the full script; the other rules are left alone."""
+    rules = [r for r in RULES if only is None or r[1] == only]
     L = ["// Generated by tools/pcb/rules.py: do not edit by hand.",
          "var", "    Board, It, O, R, C : IDispatch;", "    Victims : TInterfaceList;", "    i, nR, nC : Integer;",
          "    Ours : TStringList;", "",
@@ -255,7 +364,9 @@ def emit():
           "Victims := TInterfaceList.Create;", "It := Board.BoardIterator_Create;",
           "It.AddFilter_ObjectSet(MkSet(eRuleObject, eClassObject));", "It.AddFilter_LayerSet(AllLayers);",
           "It.AddFilter_Method(eProcessAll);", "O := It.FirstPCBObject;", "while O <> nil do", "begin",
-          "    if (O.ObjectId = eRuleObject) and (Copy(O.Name, 1, 4) = 'GJD_') then Victims.Add(O);",
+          ("    if (O.ObjectId = eRuleObject) and (Copy(O.Name, 1, 8) = 'GJD_Clr_') then Victims.Add(O);"
+           if only == "clearance" else
+           "    if (O.ObjectId = eRuleObject) and (Copy(O.Name, 1, 4) = 'GJD_') then Victims.Add(O);"),
           "    if (O.ObjectId = eClassObject) and (Ours.IndexOf(O.Name) >= 0) then Victims.Add(O);",
           "    O := It.NextPCBObject;", "end;", "Board.BoardIterator_Destroy(It);",
           "for i := 0 to Victims.Count - 1 do", "begin", "    O := Victims.Items[i];",
@@ -275,14 +386,14 @@ def emit():
         L += ["Board.AddPCBObject(C);", "nC := nC + 1;"]
     L.append("SandboxLog('classes');")
     # default edits
-    for name, kind, v in DEFAULT_EDITS:
+    for name, kind, v in (DEFAULT_EDITS if only is None else []):
         L += [f"R := FindRule({q(name)});", "if R <> nil then", "begin",
               "    PCBServer.SendMessageToRobots(R.I_ObjectAddress, c_Broadcast, PCBM_BeginModify, c_NoEventData);"]
         L += ["    " + s for s in setters(kind, v)]
         L += ["    PCBServer.SendMessageToRobots(R.I_ObjectAddress, c_Broadcast, PCBM_EndModify, c_NoEventData);",
               "end", f"else SandboxLog('missing default {name}');", f"SandboxLog('edited {name}');"]
     # project rules
-    for name, kind, s1, s2, v, comment in RULES:
+    for name, kind, s1, s2, v, comment in rules:
         L += [f"R := PCBServer.PCBRuleFactory({factory(kind)});", f"R.Name := {q(name)};",
               f"R.Scope1Expression := {q(s1)};"]
         if s2:
@@ -293,10 +404,12 @@ def emit():
     L += ["PCBServer.PostProcess;", "Ours.Free;",
           "SaveDoc('C:\\Users\\Public\\Documents\\Altium\\GaN_Joint_Drive\\GaN_Joint_Drive.PcbDoc');",
           "ResultText := 'classes=' + IntToStr(nC) + ' rules added=' + IntToStr(nR);"]
-    OUT.write_text("\n".join(L) + "\n", encoding="utf-8")
-    print(f"{OUT.name}: {len(NET_CLASSES)} net classes, {len(DIFF_PAIRS)} diff-pair classes, "
-          f"{len(DEFAULT_EDITS)} default edits, {len(RULES)} project rules, {len(L)} lines")
+    out = OUT if only is None else OUT.with_name(f"apply_rules_{only}.pas")
+    out.write_text("\n".join(L) + "\n", encoding="utf-8")
+    print(f"{out.name}: {len(NET_CLASSES)} net classes, {len(DIFF_PAIRS)} diff-pair classes, "
+          f"{len(DEFAULT_EDITS) if only is None else 0} default edits, {len(rules)} project rules, {len(L)} lines")
 
 
 if __name__ == "__main__":
     emit()
+    emit("clearance")
