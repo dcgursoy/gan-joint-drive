@@ -289,6 +289,12 @@ MANUAL.update({
     # and U601's courtyards: the PD loop to Q601 drops from about 17 mm to about 5 mm (TPS4800-Q1
     # 8.4.1: FET gates close to PU/PD; M5, D-042). Q602's R612 stays below, by its own gate pin
     "R611": (-22.75, 16.15, 180, "top"),
+    # the inrush-slew RC (R610 10 ohm + C605 8.2 nF, GATE_PROT to GND) beside the FET gates, below
+    # Q601: R610's GATE pad on the GATE_PROT via that feeds R612. The auto-placer had put R610 by
+    # U601 and C605 25 mm away past the EtherCAT zone, with no free 0805 spot within 9 mm of
+    # R610 (M5, D-042). C605's GND pad sits on the south-east flank of the VIN_RAW input pour.
+    "R610": (-22.85, 8.85, 270, "top"),
+    "C605": (-24.85, 8.85, 0, "top"),
     "R613": (-12.0, 12.8, 0, "top"),
     # bus amplifier west of the VBUS_FILT channel below the bus shunt (D-036): its IN+ pin sits
     # right under the shunt's P sense pad; its cap C204 between it and the channel

@@ -2529,6 +2529,102 @@ Still open:
   BRK_DRV and the brake's GND closed; connections 414 down to 393.
 - **Left:** BRAKE_PWM to the MCU (M7/M8).
 
+### D-042 (M5): the input protection controller U601 (TPS4800-Q1), 2026-12-07
+
+Layout basis: the TPS4800-Q1 datasheet (SLUSEZ1B) §8.4.1 guideline list, read in TI's HTML
+viewer. I did not see its layout-example figure. The list asks for:
+
+- Kelvin connections for the VDS sense pins.
+- At least 0.1 µF on VS, with an optional series RC.
+- The FETs close to PU/PD, with a short gate loop and a placeholder for a gate resistor.
+- A TVS at the input (D601, placed in Phase 4).
+- The BST capacitor close to BST and SRC, in a very short loop.
+- The controller's grounds tied together, then taken to system ground at one point.
+
+- **New width rule `GJD_W_ProtSense`:** VIN_RAW and SRC_PROT tracks may be 0.2 mm wide
+  (0.25 mm preferred); before this the POWER_HC class asked 0.5 mm.
+  - The power path of both nets is pour, so the only tracks on them are U601's sense and bias
+    taps.
+  - U601's pins are 0.3 mm wide at a 0.5 mm pitch, and a pin's neighbours are on other HV
+    domains. A track leaving a pin has 0.2 mm left once both 0.25 mm gaps are kept.
+  - `check_rules` shows 75 of 75 rules as specified.
+- **Placement changes** (`placement.py`; the incremental placer moved nothing else and reports
+  no overlaps):
+  - R611, Q601's 0 Ω gate resistor, moved onto Q601's gate pin, at (-22.75, 16.15) rotated
+    180°, in the 1.1 mm strip between Q601's and U601's courtyards. The PD-to-gate loop drops
+    from about 17 mm to about 5 mm.
+  - U601 moved 0.05 mm north to make room for R611; C601, R603 and R604 moved with it.
+  - **The inrush-slew RC was split across the board.** R610 (10 Ω) and C605 (8.2 nF, GATE_PROT
+    to GND) set the 0.5 A inrush. The auto-placer had put R610 beside U601 and C605 about 25 mm
+    away, past the EtherCAT cable-side zone. RC_G would have been a long HV run across the
+    board's middle.
+    - A fit search found no free 0805 spot within 9 mm of R610. Within 13 mm of U601 there
+      were only two areas: the strip below Q601, and the input pour west of Q601 at the board
+      edge.
+    - R610 now stands at (-22.85, 8.85), rotated 270°. Its GATE pad sits 0.05 mm from the
+      GATE_PROT via that feeds R612 (Q602's gate). C605 sits beside it at (-24.85, 8.85), and
+      RC_G is a 1.3 mm L1 link. The whole RC now sits beside the FET gates.
+    - Cost: C605's GND pad and its GND via at (-26.65, 8.85) fall inside the VIN_RAW pour's
+      outline, on its south-east flank below the east half of Q601's drain pad.
+    - The L1 pour gets two holes (the pad and the via) and the L6 copy one (the via). Both stay
+      one region each. The L6 pour and Q601's 16 drain vias carry the input current alongside
+      the L1 pour there.
+- **Gate drive:**
+  - PD (pin 14) runs to R611 on L1 at 0.3 mm under U601's body; R611 to Q601's gate is 0.4 mm.
+  - GATE_PROT reaches R612 on L3, from a via at (-22.25, 15.35) to a via at (-22.25, 9.45);
+    R612 to Q602's gate is 0.4 mm.
+  - PU (pin 15) goes to R609 (100 kΩ) by L1, then L3 at x = -22.2. R609's GATE_PROT end
+    rejoins at the via at (-22.25, 15.35) by an L6 lane at x = -19.3.
+- **Kelvin sense for the VDS short-circuit trip** (ISCP, measured across Q601):
+  - CS- (pin 17) runs L1, then a via, then L3 at x = -22.85, into a via in Q601's source pad 3.
+  - CS+ (pin 18) runs L1, then a via, then L3 at x = -24.3, into a via in Q601's drain pad at
+    (-25.55, 14.3).
+  - Neither track carries load current.
+- **VS:**
+  - Pin 20 to C601 (100 nF 100 V) on L1, 0.2 mm wide and about 3 mm long.
+  - Pin 20 to R601 (100 Ω) under the body and north (about 7.5 mm).
+  - R601's VIN_RAW end has its own via at (-23.75, 24.85) and an L6 run at x = -23.75 into the
+    same drain-pad via. VS current therefore never flows in the CS+ trace.
+  - The first plan, tapping R601 into CS+ on L1, did not fit: R604 and the VS track leave
+    0.52 mm, and the tap needs 0.6 mm.
+- **VIN_RAW taps:**
+  - R602 (UVLO/OV divider top) by a via at (-28.65, 21.45) and L6 into the VIN_RAW L6 pour.
+  - R605 (INP top) by a 0.4 mm L1 stub into the L1 pour.
+- **SRC and BST:**
+  - SRC (pin 13) goes into the SRC_PROT L1 pour and to C604 (22 nF).
+  - BST (pin 12) goes by L3 at x = -21.0 to C603 (330 nF). C603's SRC end returns by L3 at
+    x = -21.6 to pin 13's track.
+  - C603 sits about 5.5 mm north of the pins (Phase 4), so the loop is two parallel L3 runs
+    0.6 mm apart, about 6 mm long, between the L2 and L4 planes. That is longer than §8.4.1's
+    "very short".
+  - U601 switches the FETs only at start-up and on a fault retry, not every PWM cycle, so this
+    loop sees a few edges, not 100 kHz. Logged as a deviation, not moved.
+- **Controller ground (§8.4.1):** one L1 spine at x = -25.4, in the free 0.9 mm strip west of
+  U601's pins, collects:
+  - U601's GND (pin 6), and CS_SEL (pin 7) and SCP_TEST (pin 10), which the schematic straps
+    to GND.
+  - The grounds of the threshold parts: C602 (TMR), R608 (ISCP), R606 (INP bottom) and R604
+    (OV bottom).
+
+  One GND via at (-25.4, 18.05) takes the spine to the L2/L4 planes. The decoupling caps C601,
+  C604 and C605 have their own GND vias by their pads.
+- **Found and fixed:**
+  - C603's SRC via moved 0.15 mm north to (-21.6, 22.5), so the VS track below it keeps 0.25 mm.
+  - R601's via first landed 0.1 mm from R607's +3V3 pad. At (-23.75, 24.85), 0.55 mm across,
+    it keeps 0.256 mm to R607 and to TP604.
+  - C601's GND via first landed 0.225 mm from U601's VS pin (HV rule 0.25 mm). It moved to
+    y = 22.48, which gives 0.255 mm.
+  - 32 zero-length stubs left by the router were removed.
+- **Checks:**
+  - Copper DRC over x = -34 to -14, y = 5 to 31 (four boxes, 303 objects, 20,486 pairs): no
+    violations.
+  - Every pour is one region after a full repour.
+  - VS_TPS, VIN_RAW, SRC_PROT, GATE_PROT, G_Q601, G_Q602, PU_TPS, BST_TPS, RC_G and U601's
+    grounds are closed.
+  - Connections went from 393 to 364.
+- **Left:** U601's low-voltage nets (EN_UV, OV_SNS, INP_TPS, PWR_FLT_GD, PWR_FLT_N, ISCP, TMR)
+  for the M8 Situs pass; R607's +3V3 pull-up for M7.
+
 ### Open questions from M5
 
 | ID | Question | Recommendation |
@@ -2578,6 +2674,20 @@ Still open:
 | ID | Question | Recommendation |
 |---|---|---|
 | Q-021 | **R630's value (the brake's gate resistor).** (a) Keep 0 Ω for Rev A. The option is DNP, so if the V_GS overshoot comes near the EPC2367's gate rating at bring-up, fit a few ohms in R630; no layout change is needed. (b) Set a damping value in the schematic now, from the EPC2367's gate charge and an estimate of the loop inductance. (c) Re-place R630 beside U604's OUT pin to shorten the loop. That needs a fit-check of an area holding U604's caps, R632, the +5V run and J605's keep-out, so it belongs with the Rev B brake move | (a); asked at the Phase 5 review |
+
+### Found while routing U601 (2026-12-07)
+
+- **TP403, the ECAT_SYNC1 test pad, is far from its net.**
+  - The auto-placer left it at (-20.95, 8.05).
+  - ECAT_SYNC1 runs between U401 pin 18 at about (-3.25, 9.05), R406 (the SYNC1 pull-down) at
+    (-7.9, 7.2) and the MCU's pin 43 at about (11, 9.5). TP403 sits 13 mm west of R406.
+  - A fit search with the power keep-outs honoured found no free spot within 9 mm of
+    (-4, 8). That area holds the LAN9252, its caps and the VBUS_FILT channel. TP403 stays
+    where it is for now.
+
+| ID | Question | Recommendation |
+|---|---|---|
+| Q-022 | **TP403 (ECAT_SYNC1 test pad).** (a) Keep it and route SYNC1 to it as a 13 mm stub in M7/M8. SYNC1 is a low-rate sync pulse, and a 13 mm stub is electrically short. (b) Move it beside the SYNC1 route in M7 if M6/M7 leave a spot near R406. (c) Remove it from the schematic and probe SYNC1 at R406's pad | (b), falling back to (a); asked at the Phase 5 review |
 
 ### Answers to the M5 questions (2026-12-07)
 
