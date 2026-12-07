@@ -18,12 +18,13 @@ objs.append(("track", {"L1", "L3", "L5", "L6"}, "__KEEPOUT__", "J301", box(19.9,
 objs.append(("track", {"L1"}, "__KEEPOUT__", "U401", box(-4.0, 9.5, 4.0, 17.5), "U401 body"))
 BASE = len(objs)
 REGIONS = []
+DELETES = []
 
 
 def find(term, net):
     if term.startswith("pt:"):
         x, y, L = term[3:].split(",")
-        return ("pt", {L}, net, "", Point(float(x), float(y)).buffer(0.12, 8), term)
+        return ("pt", {L}, net, "", Point(float(x), float(y)).buffer(0.02, 8), term)   # one grid cell
     for o in objs:
         if o[0] == "pad" and o[5].rstrip("*") == term:
             return o
@@ -34,7 +35,8 @@ def find(term, net):
 
 def grid_for(geoms, margin=2.5):
     b = unary_union(geoms).bounds
-    return Grid((b[0] - margin, b[1] - margin, b[2] + margin, b[3] + margin), 0.05)
+    q = lambda v, f: round(f((v) / 0.05) * 0.05, 4)      # grid on 0.05 mm multiples, so waypoints are cells
+    return Grid((q(b[0] - margin, math.floor), q(b[1] - margin, math.floor), q(b[2] + margin, math.ceil), q(b[3] + margin, math.ceil)), 0.05)
 
 
 def add_path(net, path, g, w, vd):
@@ -50,7 +52,7 @@ def add_path(net, path, g, w, vd):
 def via_pad(net, term, d):
     o = find(term, net)
     c = o[4].centroid
-    g = grid_for([o[4]], 1.5)
+    g = grid_for([o[4]], 3.0)
     _, vb = blocked_masks(g, objs, ZONES, gap_needed, net, 0.2, d, layers=LAYERS)
     i, j = g.idx(c.x, c.y)
     if not vb[i, j]:
@@ -60,7 +62,7 @@ def via_pad(net, term, d):
     tb, vb = blocked_masks(g, objs, ZONES, gap_needed, net, 0.3, d, layers=LAYERS)
     tm = {L: np.zeros((g.nx, g.ny), bool) for L in LAYERS}
     tm["L1"] = ~vb & ~tb["L1"]
-    src = [("L1", int(a), int(b)) for a, b in np.argwhere(g.mask(o[4]) & ~tb["L1"])]
+    src = [("L1", int(a), int(b), 4.0 * math.dist(g.pt(int(a), int(b)), (c.x, c.y))) for a, b in np.argwhere(g.mask(o[4]) & ~tb["L1"])]
     p = astar(g, tb, np.ones_like(vb), src, tm, layers=LAYERS)
     if p is None:
         return None
@@ -74,19 +76,27 @@ def via_pad(net, term, d):
 def connect(net, terms, layers, w, vd=0.45):
     t0 = find(terms[0], net)
     tree = [(t0[4], set(t0[1]))]          # copper known connected: (geometry, the layers it is on)
+    pad_idx = {0} if t0[0] == "pad" else set()
     log = []
+    last_pt = None
     for t in terms[1:]:
         to = find(t, net)
         g = grid_for([gm for gm, _ in tree] + [to[4]])
         tb, vb = blocked_masks(g, objs, ZONES, gap_needed, net, w, vd, layers=LAYERS, allowed_layers=layers)
         src = []
-        for geom, gl in tree:
+        for k, (geom, gl) in enumerate([last_pt] if last_pt else tree):
             m = g.mask(geom)
+            is_pad = (k in pad_idx) and not last_pt
+            c = geom.centroid
             for L in gl & set(layers):
-                src += [(L, int(a), int(b)) for a, b in np.argwhere(m & ~tb[L])[::2]]
+                cells = np.argwhere(m & ~tb[L])
+                if is_pad:                    # leave a pad from its centre line: start cost 4x the offset
+                    src += [(L, int(a), int(b), 4.0 * math.dist(g.pt(int(a), int(b)), (c.x, c.y))) for a, b in cells]
+                else:
+                    src += [(L, int(a), int(b)) for a, b in cells[::2]]
         tm = {L: np.zeros((g.nx, g.ny), bool) for L in LAYERS}
         for L in to[1] & set(layers):
-            tm[L] = g.mask(to[4].buffer(-0.03)) & ~tb[L]
+            tm[L] = g.mask(to[4] if to[0] == "pt" else to[4].buffer(-0.03)) & ~tb[L]
         p = astar(g, tb, vb, src, tm, layers=LAYERS)
         if p is None:
             log.append((t, "NO PATH"))
@@ -95,7 +105,12 @@ def connect(net, terms, layers, w, vd=0.45):
         segs = add_path(net, p, g, w, vd)
         tree += [(o[4], set(o[1])) for o in objs[n0:]]
         if to[0] != "pt":                 # a waypoint is a target, not copper
+            if to[0] == "pad":
+                pad_idx.add(len(tree))
             tree.append((to[4], set(to[1])))
+            last_pt = None
+        else:
+            last_pt = (to[4], set(to[1]))
         log.append((t, round(sum(math.dist(a, b) for s in segs if s[0] == "trk" for a, b in zip(s[2], s[2][1:])), 2),
                     sum(1 for s in segs if s[0] == "via")))
     return log
@@ -110,6 +125,27 @@ for t in ns["TASKS"]:
         BASE = len(objs)
         part(ref, x, y, rot, pads)
         print("moved", ref)
+    elif t[0] == "delete":
+        _, net, lay, bx = t
+        bb = box(*bx)
+        before = len(objs)
+        objs[:] = [o for o in objs if not (o[0] == "track" and o[2] == net and o[1] == {lay} and bb.contains(o[4]))]
+        BASE = len(objs)
+        DELETES.append((net, lay, bx))
+        print("deleted", before - len(objs), net, lay)
+    elif t[0] == "drop_keepout":
+        gone = [k for k, o in enumerate(objs) if o[2] == "__KEEPOUT__" and o[3] == t[1]]
+        BASE -= sum(1 for k in gone if k < BASE)      # keep BASE on the first new object
+        objs[:] = [o for k, o in enumerate(objs) if k not in gone]
+        print("dropped keep-out", t[1])
+    elif t[0] == "trk":                   # hand-placed copper (exact; check() still judges it)
+        _, net, lay, pts, w = t
+        trk(net, lay, pts, w)
+        print("trk", net, lay, len(pts) - 1, "segments")
+    elif t[0] == "via":
+        _, net, x, y, d = t
+        via(net, x, y, d, 0.2 if d < 0.5 else 0.3)
+        print("via", net, x, y)
     elif t[0] == "via_pad":
         print("via", t[2], via_pad(t[1], t[2], t[3]))
     elif t[0] == "connect":
@@ -125,7 +161,7 @@ print(len(bad), "violations")
 if "gen" in sys.argv:
     from gen_pas import generate
     out = sys.argv[sys.argv.index("gen") + 1]
-    print("script:", generate(PLAN, out))
+    print("script:", generate(PLAN, out, DELETES))
     json.dump([[r[1], r[2], r[3]] for r in REGIONS], open(out + ".regions.json", "w"))
 
 if "plot" in sys.argv:

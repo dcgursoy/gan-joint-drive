@@ -3,7 +3,7 @@ LAY = {"L1": "eTopLayer", "L3": "eMidLayer2", "L6": "eBottomLayer"}
 
 HEAD = r"""var
     Board, It, O, T, V : IDispatch;
-    OX, OY, nT, nV : Integer;
+    OX, OY, nT, nV, nD : Integer;
     NetNames : TStringList;
     NetObjs : TInterfaceList;
 
@@ -25,6 +25,30 @@ begin
     nT := nT + 1;
 end;
 
+procedure DelIn(N : String; L : Integer; X1, Y1, X2, Y2 : Double);
+var It2, O2 : IDispatch; Lst : TInterfaceList; k : Integer;
+begin
+    Lst := TInterfaceList.Create;
+    It2 := Board.BoardIterator_Create;
+    It2.AddFilter_ObjectSet(MkSet(eTrackObject));
+    It2.AddFilter_LayerSet(MkSet(L));
+    It2.AddFilter_Method(eProcessAll);
+    O2 := It2.FirstPCBObject;
+    while O2 <> nil do
+    begin
+        if O2.Net <> nil then
+            if (O2.Net.Name = N) and (O2.X1 >= OX + MM(X1)) and (O2.X1 <= OX + MM(X2)) and (O2.X2 >= OX + MM(X1)) and (O2.X2 <= OX + MM(X2))
+               and (O2.Y1 >= OY + MM(Y1)) and (O2.Y1 <= OY + MM(Y2)) and (O2.Y2 >= OY + MM(Y1)) and (O2.Y2 <= OY + MM(Y2)) then
+                Lst.Add(O2);
+        O2 := It2.NextPCBObject;
+    end;
+    Board.BoardIterator_Destroy(It2);
+    for k := 0 to Lst.Count - 1 do
+        Board.RemovePCBObject(Lst.Items[k]);
+    nD := nD + Lst.Count;
+    Lst.Free;
+end;
+
 procedure Via(N : String; X, Y, D, H : Double);
 begin
     V := PCBServer.PCBObjectFactory(eViaObject, eNoDimension, eCreate_Default);
@@ -36,7 +60,7 @@ begin
 end;
 
 Board := PCBServer.GetCurrentPCBBoard;
-OX := Board.XOrigin; OY := Board.YOrigin; nT := 0; nV := 0;
+OX := Board.XOrigin; OY := Board.YOrigin; nT := 0; nV := 0; nD := 0;
 NetNames := TStringList.Create; NetObjs := TInterfaceList.Create;
 It := Board.BoardIterator_Create;
 It.AddFilter_ObjectSet(MkSet(eNetObject));
@@ -57,13 +81,15 @@ def fmt(v):
     return f"{v:.4f}".rstrip("0").rstrip(".") if isinstance(v, float) else str(v)
 
 
-def generate(plan, path):
+def generate(plan, path, deletes=()):
     nets = sorted({p[1] for p in plan})
     out = [HEAD]
     for n in nets:
         out.append(f"if NetNames.IndexOf('{n}') < 0 then S1 := S1 + '{n} ';")
     out += ["if S1 <> '' then", "begin", "    ResultText := 'missing nets: ' + S1;", "    NetNames.Free; NetObjs.Free;", "    Exit;", "end;",
             "PCBServer.PreProcess;"]
+    for n, lay, (x1, y1, x2, y2) in deletes:
+        out.append(f"DelIn('{n}', {LAY[lay]}, {x1}, {y1}, {x2}, {y2});")
     nt = nv = 0
     for p in plan:
         if p[0] == "via":
@@ -78,6 +104,6 @@ def generate(plan, path):
                 out.append(f"Trk('{n}', {fmt(float(xa))}, {fmt(float(ya))}, {fmt(float(xb))}, {fmt(float(yb))}, {fmt(float(w))}, {LAY[lay]});")
                 nt += 1
     out += ["PCBServer.PostProcess;", "Board.ViewManager_FullUpdate;", "NetNames.Free; NetObjs.Free;",
-            "ResultText := 'tracks ' + IntToStr(nT) + ', vias ' + IntToStr(nV);"]
+            "ResultText := 'deleted ' + IntToStr(nD) + ', tracks ' + IntToStr(nT) + ', vias ' + IntToStr(nV);"]
     open(path, "w", encoding="utf-8").write("\n".join(out))
     return nt, nv

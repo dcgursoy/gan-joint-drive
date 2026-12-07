@@ -2801,6 +2801,72 @@ Phase 2. The pair rules come from Phase 3: 100 Ω stripline on L3 (ECAT-4), L1 f
     - VDDCR, VDD12TX, VDD33BIAS and OSCVDD12 are closed.
     - Connections went from 332 to 317.
 
+- **(6/n) +3V3 and GND around the LAN9252, and the oscillator corner** (RC614955: each VDDIO /
+  VDD33 cap with a short connection to its pin and a via to each plane):
+  - **+3V3 pins to their caps on L1** (0.3 mm, lengths from the pin's centre): pin 14 to C409
+    1.8 mm, pin 20 to C410 1.2 mm, pin 32 to C411 1.2 mm, pin 37 to C412 1.4 mm, pin 47 to
+    C413 1.4 mm, pin 5 to C408 3.4 mm (by hand, below). The oscillator's supply pad (Y401-4)
+    runs 2.9 mm to C422.
+  - **+3V3 vias to the L5 plane (0.45 mm):**
+    - Who gets one: each cap above, C424, the bulk cap C401, the three beads' inputs (FB401-403)
+      and pin 7, which has no cap of its own.
+    - Where: in the pad where a via fits, otherwise beside it on a short stub.
+  - **GND:**
+    - Each cap's GND pad gets a 0.55 mm GND via, in the pad where it fits.
+    - C408's GND pad sits over the VBUS_FILT pours on L5/L6, where a GND via cannot keep the
+      0.25 mm HV gap. It joins C407's GND via through a 1.25 mm L1 link instead.
+    - C401's GND pad sits over the same pours. Its via is beside it, 2 mm away at (-6.35, 7.8).
+  - **U401's GND pins** (4, 8, 9, 10 and 41) run straight under the body into the exposed pad,
+    each a 0.25 mm stub 1.45 mm long from the pin's centre. The exposed pad already has 36
+    vias.
+  - **The oscillator corner** (Y401, C408, C421, between U401 pins 1-5 and the VBUS_FILT pours):
+    - **Y401's GND pad** is inside the band of the PHY pairs' L3 lanes. Its via went beside it,
+      between the oscillator and U401 pins 1-2, at (-5.45, 17.35).
+    - **ECAT_CLK** therefore runs round the oscillator's north side on L1: 4.7 mm, 0.2 mm wide.
+      It is over L2 GND all the way, since the cable-side voids start at y = 19.8.
+    - **C408 had no way to pin 5 and no via spot.**
+      - The pin-to-cap lane between Y401 (bottom edge y = 16.3) and C407 with its VDDCR via
+        (top y = 15.25) is 1.05 mm.
+      - OSCVDD12 (0.3 mm, from 5/n) and a 0.3 mm +3V3 trace need exactly that, with no
+        margin.
+      - A via in C408's +3V3 pad would sit over the VBUS_FILT pours.
+    - **Fix:** OSCVDD12 was re-laid on L1 at 0.2 mm, the `GJD_W_LANSupply` minimum. It now
+      hugs Y401 at 0.17 mm and is 4.8 mm long (4.4 mm before).
+      - Pin 5's +3V3 trace runs in the freed lane at y = 15.59, 0.19 mm from each side.
+      - C408's +3V3 via sits on that trace beside the cap, 0.275 mm from the VBUS_FILT L5/L6
+        pours (rule 0.25 mm).
+    - **Considered and dropped:** moving OSCVDD12 to L6 through two vias. That puts two vias
+      and a longer return loop (L6 over the L5 +3V3 plane) into the oscillator supply's
+      decoupling. A narrower trace on L1 costs less.
+    - **OSC_OE's via is reserved** in Y401-1's pad. That pad is boxed in on L1 by the other three
+      oscillator pads, OSCVDD12 and U401's pins. The net goes to R402, 10 mm west, on L6 in M7.
+  - **Router changes** (`tools/pcb/m6_strip/`):
+    - New tasks: delete (a net's tracks in a box, in the model and in the script), fixed
+      tracks and fixed vias.
+    - The grid sits on 0.05 mm multiples, so a waypoint is one cell and legs meet exactly
+      there.
+    - A route leaves a pad from its centre line. Before, some stubs ran up to 0.15 mm off
+      centre and passed the neighbouring pin at exactly 0.15 mm.
+  - **Found and fixed before placing:** dropping a keep-out (the U401 body, for the GND pin
+    stubs) shifted the offline checker's start index by one.
+    - So the first new object after it was never checked: here, the hand-laid OSCVDD12 trace.
+    - I saw it because the plot drew that trace as existing copper.
+    - Fixed, and confirmed by nudging the trace into Y401: the checker then reported both
+      pads.
+    - (4/n) and (5/n) did not drop a keep-out, so they were not affected.
+  - **Checks:**
+    - Offline checker: 0 violations.
+    - Board script: 4 OSCVDD12 tracks removed, 48 tracks and 23 vias added.
+    - The 9 pours in the area repoured as one region each.
+    - Copper DRC over x = -12.5 to 12.8, y = 6.5 to 19.6 (493 objects): no violations.
+    - ECAT_CLK and OSCVDD12 are closed.
+    - Connections went from 317 to 282.
+  - **Still open near the chip:**
+    - OSC_OE and R402's +3V3 (M7).
+    - The VDD33TXRX caps' GND pads: C402, C403, C418, C419, C425, C427 ((7/n)).
+    - The LINK straps R409 and R410 (with LINK0/1).
+    - R405, R406 and C423, on ECAT_SYNC0/1 and ECAT_RST_N (M7).
+
 ### Found while routing the EtherCAT pairs (2026-12-07)
 
 - **The 49.9 Ω PHY pull-ups sit far from the pairs** (Phase 4 auto-placement; no spot was free

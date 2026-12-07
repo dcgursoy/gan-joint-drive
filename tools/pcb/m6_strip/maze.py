@@ -65,6 +65,13 @@ def blocked_masks(grid, objs, zones, gap_fn, net, w, via_d, layers=LAYERS, allow
             m[:] = True
         trk_block[L] = m
     vg = [g for L in layers for g in per_layer_v[L]] + [z.buffer(0.15 + via_d / 2, 8) for z in zones]
+    # hole to hole (0.25 mm between drill edges) against every via, same net included
+    h_new = 0.3 if via_d >= 0.55 else (0.25 if via_d >= 0.5 else 0.2)
+    for o in objs:
+        if o[0] == "via" and o[4].intersects(region):
+            d_o = 2 * math.sqrt(o[4].area / math.pi)
+            h_o = 0.3 if d_o >= 0.545 else (0.25 if d_o >= 0.495 else 0.2)
+            vg.append(o[4].centroid.buffer(0.25 + h_o / 2 + h_new / 2, 16))
     via_block = grid.mask(unary_union(vg))
     return trk_block, via_block
 
@@ -84,12 +91,14 @@ def astar(grid, trk_block, via_block, sources, target_mask, via_cost=1.5, layers
     def heur(i, j):
         return math.hypot(i - tx, j - ty) * grid.res * 0.9
 
-    for (L, i, j) in sources:
+    for s in sources:                     # (L, i, j) or (L, i, j, start_cost)
+        L, i, j = s[:3]
+        c0 = s[3] if len(s) > 3 else 0.0
         li = layers.index(L)
-        if trk_block[L][i, j]:
+        if trk_block[L][i, j] or c0 >= dist[li, i, j]:
             continue
-        dist[li, i, j] = 0.0
-        heapq.heappush(h, (heur(i, j), 0.0, li, i, j, -1))
+        dist[li, i, j] = c0
+        heapq.heappush(h, (c0 + heur(i, j), c0, li, i, j, -1))
     while h:
         f, d, li, i, j, pdir = heapq.heappop(h)
         if d > dist[li, i, j]:
