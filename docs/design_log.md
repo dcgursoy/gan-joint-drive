@@ -2363,6 +2363,47 @@ Still open:
   NRST (M7).
 - Checks: copper DRC 0 around the buck; SW3 closed; connections 476 down to 467.
 
+### D-038 (M5): the 5 V buck (LM5163) and its VBUS_FILT feed (2026-12-07)
+
+- **Power loops** (LM5163 datasheet §7.4.1, items 1-5):
+  - **Input:** VIN (pin 2) runs 0.6 mm straight into C607's VBUS_FILT pad. C607 and C608
+    are joined pad to pad on L1, on both nets.
+  - **Input return:** the caps' GND pads face the rim beyond VIN (D-029), so the return
+    goes through L2. Three vias sit in each cap's GND pad, and 12 thermal vias sit in the
+    exposed pad. GND (pin 1) is tied into the exposed pad on L1 (item 4).
+  - **SW:** a 1.2 mm track runs from pin 8 straight into L602's SW pad (0.85 mm). The BST
+    cap C609 sits between BST and SW, with short ties to both.
+  - **Output:** L602's +5V pad overlaps C610's +5V pad on L1. C610's GND pad drops into the
+    GND_CAPS band. CA (C611) is tied across VOUT at C610 (Type 3, §7.2.2.6).
+- **Feedback** (item 8):
+  - R619, CB (C622) and R618 sit in a straight line from FB (pin 5). C622 was turned 180° so
+    its RA5 pad faces away from the FB node.
+  - The VOUT sense comes from C611/C610 on L5, under the L4 GND plane (as item 8 asks), to
+    R618's +5V pad.
+  - RON (R617) ties into the exposed pad. R619 and the EN divider's R616 (turned 180°) each
+    have their own GND via (item 6).
+- **Ripple network, as placed** (Q-019 (a), risk R-19):
+  - SW5 runs from a via in L602's SW pad to RA (R620) on L3: about 14 mm between the L2/L4
+    planes, at least 0.5 mm from other L3 copper.
+  - The RA node runs from RA to CB through a 0.45 / 0.20 mm via in C622's pad (the pad is
+    boxed in by R618, R412 and R413), and from RA down to CA, on L5: about 19 mm.
+  - The +5V sense and RA5 lanes on L5 are 0.8 mm apart.
+- **VBUS_FILT feed to U602** (POWER_HC: 0.5 mm, 0.6 / 0.3 mm vias):
+  - A via in the VBUS_FILT pours by L601, at (-7.3, 3.0), takes the feed to L3.
+  - It runs along y = 3.0 above L601's crescent vias, then drops to y = 0.3, south of the
+    MCU's +3V3 L3 run and the comparators' vias.
+  - It continues east and ends in a via in C608's VBUS_FILT pad: about 41 mm in all. At the
+    buck's roughly 0.15 A input current, that is about 12 mV and 2 mW.
+  - The EN divider's top (R615) joins the same via through a short L5 hop. On L1 the EN
+    track and R615's own EN pad cut it off from C607.
+- **Found and fixed:**
+  - C609's SW tie first ended 0.025 mm short of pin 8 (connectivity check).
+  - RA5's first south via landed 0.11 mm from LED D303's pad; it moved 0.35 mm.
+  - The R618 +5V stub was first drawn at 0.25 mm, below SUPPLY's 0.30 mm minimum, so the
+    route was taken back.
+- **Checks:** copper DRC clean over the whole top half, every pour one region; all LM5163
+  nets and VBUS_FILT closed; connections 467 down to 440.
+
 ### Open questions from M5
 
 | ID | Question | Recommendation |
@@ -2393,3 +2434,4 @@ Still open:
 |---|---|---|
 | Q-017 | (b): re-place the input chain's small parts | D-036 part 1 |
 | Q-018 | Parts (1) and (2) now. L602 is not moved: R-18 stays open for Rev B | D-036 |
+| Q-019 | You left it to me. My choice is (a): route as placed for Rev A. There is no free area for L602, and (b) would reshuffle the whole right side after Phase 4's approval. New risk **R-19**: the LM5163's RA sits 10 mm from its SW pin and CA 19 mm from RA. SW5 to RA and the RA node to CA run on L3 between the L2/L4 GND planes, at least 0.5 mm from other L3 copper. Bring-up: 5 V ripple and FB ripple on a scope, the switching frequency's jitter, and the ADC noise floor with the buck loaded. Rev B: re-place the cluster together with R-18 | M5 (U602) |

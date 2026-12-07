@@ -780,7 +780,7 @@
 "designator": "C622",
 "x": 978.35,
 "y": 541.34,
-"rotation": 90,
+"rotation": 270,
 "layer": "top"
 },
 {
@@ -1655,7 +1655,7 @@
 "designator": "R616",
 "x": 1190.94,
 "y": 474.41,
-"rotation": 90,
+"rotation": 270,
 "layer": "top"
 },
 {

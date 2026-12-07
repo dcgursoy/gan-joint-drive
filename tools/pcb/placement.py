@@ -308,6 +308,11 @@ MANUAL.update({
     "C615": (9.6, -4.9, 180, "top"),
     "C215": (9.5, -11.6, 0, "top"),
     "FB601": (7.55, -12.3, 90, "top"),
+    # LM5163 (M5 routing, D-038): CB turned 180 so the FB node is one straight line R619 -> C622
+    # -> R618 with the ripple node on its far side; the EN divider's R616 turned 180 so its GND
+    # pad faces free board for the plane via
+    "C622": (24.85, 13.75, 270, "top"),
+    "R616": (30.25, 12.05, 270, "top"),
     "U601": (-22.0, 19.5, 0, "top"),
     "C606": (-16.6, 0.0, 0, "top"),
     # input filter inductor in the centre: VBUS drops straight onto the DC-link row below
