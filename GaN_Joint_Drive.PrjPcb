@@ -1062,7 +1062,7 @@ ClassGenCCAutoRoomEnabled=0
 ClassGenNCAutoScope=None
 DItemRevisionGUID=
 GenerateClassCluster=0
-DocumentUniqueId=
+DocumentUniqueId=BXWDDRHU
 
 [Document3]
 DocumentPath=02_Current_Sensing.SchDoc
@@ -1079,7 +1079,7 @@ ClassGenCCAutoRoomEnabled=0
 ClassGenNCAutoScope=None
 DItemRevisionGUID=
 GenerateClassCluster=0
-DocumentUniqueId=
+DocumentUniqueId=QLXUFTZY
 
 [Document4]
 DocumentPath=03_Controller.SchDoc
@@ -1096,7 +1096,7 @@ ClassGenCCAutoRoomEnabled=0
 ClassGenNCAutoScope=None
 DItemRevisionGUID=
 GenerateClassCluster=0
-DocumentUniqueId=
+DocumentUniqueId=VQCUECUW
 
 [Document5]
 DocumentPath=04_EtherCAT.SchDoc
@@ -1113,7 +1113,7 @@ ClassGenCCAutoRoomEnabled=0
 ClassGenNCAutoScope=None
 DItemRevisionGUID=
 GenerateClassCluster=0
-DocumentUniqueId=
+DocumentUniqueId=PIUZKNQE
 
 [Document6]
 DocumentPath=05_Position_Sensing.SchDoc
@@ -1130,7 +1130,7 @@ ClassGenCCAutoRoomEnabled=0
 ClassGenNCAutoScope=None
 DItemRevisionGUID=
 GenerateClassCluster=0
-DocumentUniqueId=
+DocumentUniqueId=JVLZVLWI
 
 [Document7]
 DocumentPath=06_Power_Protection.SchDoc
@@ -1147,7 +1147,7 @@ ClassGenCCAutoRoomEnabled=0
 ClassGenNCAutoScope=None
 DItemRevisionGUID=
 GenerateClassCluster=0
-DocumentUniqueId=
+DocumentUniqueId=MJXOUHZV
 
 [Document8]
 DocumentPath=GaN_Joint_Drive.SchLib
@@ -1165,6 +1165,23 @@ ClassGenNCAutoScope=None
 DItemRevisionGUID=
 GenerateClassCluster=0
 DocumentUniqueId=RAYRRBTS
+
+[Document9]
+DocumentPath=GaN_Joint_Drive.PcbDoc
+AnnotationEnabled=1
+AnnotateStartValue=1
+AnnotationIndexControlEnabled=0
+AnnotateSuffix=
+AnnotateScope=All
+AnnotateOrder=-1
+DoLibraryUpdate=1
+DoDatabaseUpdate=1
+ClassGenCCAutoEnabled=1
+ClassGenCCAutoRoomEnabled=0
+ClassGenNCAutoScope=None
+DItemRevisionGUID=
+GenerateClassCluster=0
+DocumentUniqueId=IJDWBYFQ
 
 [LibraryUpdateOptions]
 SelectedOnly=0

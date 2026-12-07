@@ -39,3 +39,35 @@ from `tools/schgen/` (one Python file per sheet) and drawn in Altium through the
 
 Verification evidence: `../erc/phase2_erc_final.json` (0 errors), `../design_log.md` D-014 to
 D-019 and C-006 to C-008, and pin tables P1 to P5 in `../part_verification/phase2/`.
+
+## Phase 3: stackup and design rules (2026-12-06)
+
+No parts are placed yet, so this phase's evidence is the board setup and proof that the rules
+catch what they are for. The rules are data (`tools/pcb/rules.py`), generated into Altium, and
+checked against the board after every change: `tools/pcb/check_rules.py` reported 40 rules
+generated, 40 on the board, 0 differences.
+
+| Figure | What it shows | Talking point |
+|---|---|---|
+| `../figures/p3_stackup.png` | JLCPCB JLC061621-3313: 6 layers, 1.56 mm, 2 oz outer, with each layer's job | The 0.092 mm prepreg puts the GaN power-loop return right under the FETs. L3 sits between two GND layers, a stripline for 100 Ω EtherCAT. JLCPCB's solver gives 0.145/0.203 mm; my closed-form check gives 105.9 Ω, inside its ±10 % |
+| `../figures/p3_altium_board.png` | The 68 mm round board in Altium, with the six named layers | The DRC's edge rule measures the hidden layer-stack region, not the drawn outline. The first test flagged the whole upper half of the board because that region was still the template's rectangle |
+| `../figures/p3_drc_coupon.png` | Test copper the rules must catch or allow, with Altium's verdict on each case | Every rule was tested before any part exists: 17 cases, each flagged or passed as designed. The figure is drawn from Altium's own DRC reports, and its script stops if a report disagrees with the expected result |
+
+What the design review of the rules found (all fixed in this phase):
+- **The isolation barrier was only two-dimensional.** Altium's clearance rules measure in one
+  plane. A GND plane 0.092 mm under a cable-side trace breaks a 1500 VAC barrier, and no
+  clearance rule sees it.
+  - The fix voids every layer under the EtherCAT cable side and keeps those nets on L1.
+  - A chassis plane can't help either, because CHASSIS is tied to GND on this board.
+- **The barrier missed pads.** A cable-side pin next to another part's GND pad got only
+  0.15 mm. It is now 2.0 mm, with exemptions for pad pairs inside the parts that straddle the
+  barrier: the transformers, the Bob-Smith capacitors and the connectors.
+- **The via ring rule would have passed a thin-ringed wire pad.** JLCPCB asks for 0.254 mm on
+  2 oz plated holes, so a separate rule now covers pads with holes.
+- **A wrong diagnosis, corrected.** I first blamed Altium's parsing of `Not` for a false
+  violation. A reload disproved it: objects created by script are judged on stale scope data
+  until the board is reloaded. The log records both the mistake and the fix.
+
+Evidence: `../design_log.md` D-020 to D-023 and C-009 to C-011; fab data in
+`../part_verification/phase3/F1_jlcpcb_fab.md`; DRC reports and the stackup readback in
+`../drc/`; calculations in `../../analysis/stackup_rules.py`.

@@ -1,0 +1,302 @@
+"""Phase 3 board rules as data: net classes, differential-pair classes and
+design rules for GaN_Joint_Drive.PcbDoc. Values and reasons: design log D-020
+to D-023, C-009 to C-011; fab limits: docs/part_verification/phase3/F1_jlcpcb_fab.md.
+
+Run from tools/pcb:  python rules.py
+It writes apply_rules.pas, a script body for the Altium MCP run_altium_script
+sandbox. The script is idempotent:
+  * net classes and differential-pair classes named here are removed and
+    re-created, with members added by name. Nets arrive with the Phase 4 netlist
+    import; Altium binds class members by name, so the classes are ready now;
+  * Altium's default rules are edited in place (they keep their names);
+  * every project rule is prefixed GJD_ and removed before being re-added. A
+    rule added by script becomes priority 1 of its kind, so rules are added from
+    the least to the most specific, and the last one added wins.
+Distances are in mm.
+"""
+
+from pathlib import Path
+
+OUT = Path(__file__).with_name("apply_rules.pas")
+LAYERS = {"L1": "eTopLayer", "L2": "eMidLayer1", "L3": "eMidLayer2", "L4": "eMidLayer3",
+          "L5": "eMidLayer4", "L6": "eBottomLayer"}
+OUTER, INNER = ("L1", "L6"), ("L2", "L3", "L4", "L5")
+
+# --------------------------------------------------------------- net classes
+PH = ["U", "V", "W"]
+NET_CLASSES = {
+    # can sit above 30 V to GND (bus, phase, high-side gate drive, bus-referenced sense)
+    "HV": ["VIN_RAW", "SRC_PROT", "VBUS_IN", "VBUS_FILT", "VBUS", "VS_TPS", "G_Q601", "G_Q602",
+           "GATE_PROT", "PU_TPS", "BST_TPS", "RC_G", "SW5", "BST5", "BRAKE_SW", "VBUS_MID",
+           "ISNS_BUS_P", "ISNS_BUS_N"]
+          + [f"{n}_{p}" for p in PH for n in ("SW", "PH", "HB", "HO", "GH", "BST")]
+          + [f"ISNS_{p}_{s}" for p in PH for s in ("P", "N")],
+    # phase and bus current paths (C-009: >= 6 mm on L1 and L6, plus L5)
+    "POWER_HC": ["VIN_RAW", "SRC_PROT", "VBUS_IN", "VBUS_FILT", "VBUS", "BRAKE_SW"]
+                + [f"{n}_{p}" for p in PH for n in ("SW", "PH")],
+    # gate-drive loops: short, wide, no vias where avoidable
+    "GATE": ["G_Q601", "G_Q602", "GATE_PROT", "BRK_DRV", "BRK_GATE"]
+            + [f"{n}_{p}" for p in PH for n in ("GH", "GL", "HO", "LO", "HB", "BST")],
+    "SUPPLY": ["+5V", "+3V3", "+3V3A", "SW3", "VDD33TXRX1", "VDD33TXRX2", "VDD33BIAS",
+               "VDD12TX", "VDDCR", "OSCVDD12"],
+    # EtherCAT cable side of the magnetics: the IEEE 802.3 isolation barrier
+    "ECAT_ISO": [f"ECAT_{d}_{x}{s}" for d in ("IN", "OUT") for x in ("TX", "RX") for s in "+-"]
+                + [f"{x}{p}_{s}" for p in "AB" for x in ("TX", "RX") for s in ("CP", "CN", "CT2")]
+                + ["BS_A", "BS_B"],
+    # PHY side of the magnetics (100 ohm pairs, board-referenced)
+    "ECAT_PHY": [f"{x}{s}{p}" for p in "AB" for x in ("TX", "RX") for s in "PN"],
+}
+# differential pairs: name -> (positive net, negative net); objects are created in Phase 4
+DIFF_PAIRS = {
+    "ECAT_100R": {
+        "PA_TX": ("TXPA", "TXNA"), "PA_RX": ("RXPA", "RXNA"),
+        "PB_TX": ("TXPB", "TXNB"), "PB_RX": ("RXPB", "RXNB"),
+        "PA_TX_CM": ("TXA_CP", "TXA_CN"), "PA_RX_CM": ("RXA_CP", "RXA_CN"),
+        "PB_TX_CM": ("TXB_CP", "TXB_CN"), "PB_RX_CM": ("RXB_CP", "RXB_CN"),
+        "IN_TX": ("ECAT_IN_TX+", "ECAT_IN_TX-"), "IN_RX": ("ECAT_IN_RX+", "ECAT_IN_RX-"),
+        "OUT_TX": ("ECAT_OUT_TX+", "ECAT_OUT_TX-"), "OUT_RX": ("ECAT_OUT_RX+", "ECAT_OUT_RX-"),
+    },
+    "KELVIN": {f"KS_{p}": (f"ISNS_{p}_P", f"ISNS_{p}_N") for p in PH + ["BUS"]},
+}
+
+# --------------------------------------------------------------- rules
+NONPAD = "(IsTrack Or IsArc Or IsVia Or IsFill Or IsRegion Or InPolygon)"
+EXPOSED = ["J601", "J602", "J101", "J121", "J141", "J604", "J605"]
+EXPOSED_Q = "(" + " Or ".join(f"InComponent('{j}')" for j in EXPOSED) + ")"
+# parts whose pads sit on both sides of the EtherCAT barrier (sheet 04)
+BARRIER_PARTS = ["T401", "T402", "T403", "T404", "C426", "C428", "J401", "J402"]
+
+# default rules edited in place: (name, kind, {property: value})
+DEFAULT_EDITS = [
+    ("Clearance", "clearance", {"gap": 0.15}),
+    ("Width", "width", {"layers": {**{l: (0.15, 0.25, 15.0) for l in OUTER},
+                                   **{l: (0.14, 0.20, 10.0) for l in INNER}}}),
+    ("RoutingVias", "via", {"hole": (0.20, 0.25, 0.40), "dia": (0.45, 0.50, 0.80)}),
+    ("HoleSize", "hole", {"min": 0.15, "max": 6.30}),
+    ("SolderMaskExpansion", "mask", {"expansion": 0.05}),
+    ("MinimumSolderMaskSliver", "sliver", {"gap": 0.10}),
+    ("SilkToSolderMaskClearance", "silkmask", {"gap": 0.15}),
+    ("PolygonConnect", "polyconnect", {"style": "relief", "conductor": 0.25, "gap": 0.25, "entries": 4}),
+    ("DiffPairsRouting", "diffpair", {"layers": {l: (0.15, 0.20, 0.30, 0.15, 0.20, 0.40) for l in LAYERS},
+                                      "uncoupled": 6.0}),
+    ("RoutingLayers", "layers", {"off": ["L2", "L4"]}),
+    ("Height", "height", {"min": 0.0, "pref": 6.0, "max": 12.0}),
+]
+
+# project rules, added in this order (last added = highest priority of its kind)
+RULES = [
+    # clearance: HV copper (non-pad objects) 0.25 mm = 2x IPC-2221B B4 (masked external)
+    # and 2.5x B1 (internal); pads of a footprint keep the part's own spacing
+    ("GJD_Clr_HV_a", "clearance", "InNetClass('HV')", NONPAD, {"gap": 0.25},
+     "HV copper to other nets: 0.25 mm (D-021)"),
+    ("GJD_Clr_HV_b", "clearance", f"InNetClass('HV') And {NONPAD}", "All", {"gap": 0.25},
+     "HV copper to other nets: 0.25 mm (D-021)"),
+    ("GJD_Clr_ExposedPads", "clearance", f"{EXPOSED_Q} And IsPad", "All", {"gap": 0.60},
+     "Unmasked plated holes for wires: IPC-2221B B2 0.6 mm (D-021)"),
+    # EtherCAT barrier, written with priority instead of a negated scope: the 2 mm
+    # rules cover class to anything, and GJD_Clr_ISO_within, added after them
+    # (higher priority), returns pairs wholly inside the class to the board
+    # default. Same intent as "ISO to Not ISO", nothing to negate.
+    # Process rule learned on the coupon (2026-12-06): objects and nets created
+    # by script are judged on stale scope data until the board is reloaded (a
+    # negated class test matched ECAT tracks, and the batch DRC flagged
+    # ECAT_IN_TX+ to ECAT_IN_TX- at 2 mm). Save and reload before any DRC that
+    # counts.
+    ("GJD_Clr_ISO_a", "clearance", "InNetClass('ECAT_ISO')", NONPAD,
+     {"gap": 2.0}, "EtherCAT isolation barrier: 2.0 mm on all layers (D-022)"),
+    ("GJD_Clr_ISO_b", "clearance", f"InNetClass('ECAT_ISO') And {NONPAD}", "All",
+     {"gap": 2.0}, "EtherCAT isolation barrier: 2.0 mm on all layers (D-022)"),
+    # pads: an ISO pad is 2.0 mm from a pad of any other net, except pad pairs
+    # inside one of the parts that straddle the barrier (transformer cable vs PHY
+    # pins, Bob-Smith cap BS vs CHASSIS, connector pins vs its no-net anchors).
+    # Altium's "ignore pad to pad within a footprint" flag
+    # (IGNOREPADTOPADCLEARANCEINFOOTPRINT in the saved rule) is not reachable from
+    # scripts, so each barrier part gets its own same-part exemption.
+    ("GJD_Clr_ISO_pads", "clearance", "InNetClass('ECAT_ISO') And IsPad", "IsPad",
+     {"gap": 2.0}, "EtherCAT isolation barrier, pad to pad (D-022)"),
+    *[(f"GJD_Clr_ISO_part_{d}", "clearance", f"InComponent('{d}') And IsPad", f"InComponent('{d}') And IsPad",
+       {"gap": 0.15}, f"{d} straddles the barrier: its own pad spacing (D-022)") for d in BARRIER_PARTS],
+    ("GJD_Clr_ISO_within", "clearance", "InNetClass('ECAT_ISO')", "InNetClass('ECAT_ISO')",
+     {"gap": 0.15}, "Cable side to cable side: board default (D-022)"),
+    # width
+    ("GJD_W_Supply", "width", "InNetClass('SUPPLY')", "", {"all": (0.30, 0.50, 5.0)}, "Supply rails"),
+    ("GJD_W_Gate", "width", "InNetClass('GATE')", "", {"all": (0.30, 0.40, 2.0)}, "Gate-drive loops"),
+    ("GJD_W_Power", "width", "InNetClass('POWER_HC')", "", {"all": (0.50, 6.0, 30.0)},
+     "Phase and bus paths: 6 mm preferred (C-009); pours preferred"),
+    # vias
+    ("GJD_Via_Power", "via", "InNetClass('POWER_HC') Or InNet('GND')", "",
+     {"hole": (0.30, 0.30, 0.40), "dia": (0.55, 0.60, 0.80)},
+     "Power vias 0.3/0.6 mm: about 1 A each at 20 C rise (C-011)"),
+    ("GJD_AnnularRing", "annular", "All", "", {"min": 0.125}, "Via 0.25/0.5 leaves 0.125 mm"),
+    # plated through-hole pads on 2 oz outer copper: JLCPCB asks >= 0.254 mm (F1 sec. 3);
+    # HoleSize > 0 keeps SMD pads out (checked on test pads, 2026-12-06)
+    ("GJD_AnnularRing_PTH", "annular", "IsPad And (HoleSize > 0)", "", {"min": 0.254},
+     "PTH pads, 2 oz outer: 0.254 mm min (JLCPCB)"),
+    # polygon connect
+    ("GJD_Poly_Power", "polyconnect", "InNetClass('POWER_HC')", "All", {"style": "direct"},
+     "Direct connect on the current paths"),
+    # differential pairs
+    ("GJD_DP_Kelvin", "diffpair", "InDifferentialPairClass('KELVIN')", "",
+     {"layers": {l: (0.15, 0.20, 0.30, 0.15, 0.20, 0.30) for l in LAYERS}, "uncoupled": 3.0},
+     "Shunt Kelvin sense pairs: tightly coupled, not impedance controlled"),
+    ("GJD_DP_ECAT", "diffpair", "InDifferentialPairClass('ECAT_100R')", "",
+     {"layers": {"L3": (0.13, 0.1445, 0.16, 0.19, 0.2032, 0.22),
+                 **{l: (0.15, 0.15, 0.20, 0.20, 0.20, 0.30) for l in ("L1", "L2", "L4", "L5", "L6")}},
+      "uncoupled": 3.0},
+     "100 ohm on L3 (JLCPCB solver, JLC061621-3313); L1/L6 breakout only"),
+    # routing layers: PHY-side pairs on L1 (breakout) and L3 (100 ohm stripline);
+    # cable-side nets on L1 only, because every other layer is voided under the
+    # cable-side zone (D-022: the clearance rule is in-plane only)
+    ("GJD_Layers_ECAT", "layers", "InNetClass('ECAT_PHY')", "",
+     {"off": ["L2", "L4", "L5", "L6"]}, "Controlled impedance only on L3 (ECAT-4)"),
+    ("GJD_Layers_ECAT_ISO", "layers", "InNetClass('ECAT_ISO')", "",
+     {"off": ["L2", "L3", "L4", "L5", "L6"]}, "Cable side on L1 only, inner layers voided (D-022)"),
+    # board edge
+    ("GJD_Outline", "outline", "All", "", {"gap": 0.5}, "Copper to board edge 0.5 mm (fab 0.2 mm)"),
+    # bottom-side height (MEC-5)
+    ("GJD_Height_Bottom", "height", "IsComponent And OnLayer('L6_BOT')", "", {"min": 0.0, "pref": 1.0, "max": 1.5},
+     "Motor-side face: 1.5 mm max (MEC-5)"),
+]
+# intra-pair length matching, one rule per EtherCAT pair (ECAT-5: <= 0.5 mm)
+for name, (p, n) in DIFF_PAIRS["ECAT_100R"].items():
+    RULES.append((f"GJD_Match_{name}", "matched", f"InNet('{p}') Or InNet('{n}')", "",
+                  {"tol": 0.5}, f"ECAT-5 intra-pair skew <= 0.5 mm ({name})"))
+
+
+# --------------------------------------------------------------- emitter
+def q(s):
+    return "'" + s.replace("'", "''") + "'"
+
+
+def factory(kind):
+    return {"clearance": "eRule_Clearance", "width": "eRule_MaxMinWidth", "via": "eRule_RoutingViaStyle",
+            "hole": "eRule_MaxMinHoleSize", "mask": "eRule_SolderMaskExpansion",
+            "sliver": "eRule_MinimumSolderMaskSliver", "silkmask": "eRule_SilkToSolderMaskClearance",
+            "polyconnect": "eRule_PolygonConnectStyle", "diffpair": "eRule_DifferentialPairsRouting",
+            "layers": "eRule_RoutingLayers", "outline": "eRule_BoardOutlineClearance",
+            "annular": "eRule_MinimumAnnularRing", "matched": "eRule_MatchedLengths",
+            "height": "eRule_MaxMinHeight"}[kind]
+
+
+def setters(kind, v):
+    out = []
+    if kind == "clearance":
+        out.append(f"R.Gap := MM({v['gap']});")
+    elif kind == "width":
+        per = v.get("layers") or {l: v["all"] for l in LAYERS}
+        for l, (mn, pf, mx) in per.items():
+            L = LAYERS[l]
+            out += [f"R.MinWidth({L}) := MM({mn});", f"R.MaxWidth({L}) := MM({mx});",
+                    f"R.FavoredWidth({L}) := MM({pf});"]
+    elif kind == "via":
+        (hmn, hpf, hmx), (dmn, dpf, dmx) = v["hole"], v["dia"]
+        out += [f"R.MinHoleWidth := MM({hmn});", f"R.MaxHoleWidth := MM({hmx});",
+                f"R.PreferedHoleWidth := MM({hpf});", f"R.MinWidth := MM({dmn});",
+                f"R.MaxWidth := MM({dmx});", f"R.PreferedWidth := MM({dpf});"]
+    elif kind == "hole":
+        out += [f"R.MinLimit := MM({v['min']});", f"R.MaxLimit := MM({v['max']});"]
+    elif kind == "mask":
+        out.append(f"R.Expansion := MM({v['expansion']});")
+    elif kind == "sliver":
+        out.append(f"R.MinSolderMaskSliver := MM({v['gap']});")
+    elif kind == "silkmask":
+        out.append(f"R.SilkToMaskGap := MM({v['gap']});")
+    elif kind == "polyconnect":
+        if v["style"] == "direct":
+            out.append("R.ConnectStyle := eDirectConnectToPlane;")
+        else:
+            out += ["R.ConnectStyle := eReliefConnectToPlane;",
+                    f"R.ReliefConductorWidth := MM({v['conductor']});",
+                    f"R.ReliefAirGap := MM({v['gap']});", f"R.ReliefEntries := {v['entries']};"]
+    elif kind == "diffpair":
+        for l, (wmn, wpf, wmx, gmn, gpf, gmx) in v["layers"].items():
+            L = LAYERS[l]
+            out += [f"R.MinWidth({L}) := MM({wmn});", f"R.MaxWidth({L}) := MM({wmx});",
+                    f"R.PreferedWidth({L}) := MM({wpf});", f"R.MinGap({L}) := MM({gmn});",
+                    f"R.MaxGap({L}) := MM({gmx});", f"R.PreferedGap({L}) := MM({gpf});"]
+        out.append(f"R.MaxUncoupledLength := MM({v['uncoupled']});")
+    elif kind == "layers":
+        for l, L in LAYERS.items():
+            out.append(f"R.RoutingLayers({L}) := {'False' if l in v['off'] else 'True'};")
+    elif kind == "outline":
+        # this rule keeps a per-object table; the generic Gap alone is not used
+        for obj in ("Track", "Arc", "Via", "Fill", "Region", "SMDPad", "THPad"):
+            out.append(f"R.SetClearance(eObjectClearanceID_{obj}, eObjectClearanceID_OutlineEdge, MM({v['gap']}));")
+        out.append(f"R.Gap := MM({v['gap']});")
+    elif kind == "annular":
+        out.append(f"R.Minimum := MM({v['min']});")
+    elif kind == "matched":
+        out.append(f"R.Tolerance := MM({v['tol']});")
+    elif kind == "height":
+        out += [f"R.MinHeight := MM({v['min']});", f"R.MaxHeight := MM({v['max']});",
+                f"R.PreferedHeight := MM({v['pref']});"]
+    return out
+
+
+def emit():
+    L = ["// Generated by tools/pcb/rules.py: do not edit by hand.",
+         "var", "    Board, It, O, R, C : IDispatch;", "    Victims : TInterfaceList;", "    i, nR, nC : Integer;",
+         "    Ours : TStringList;", "",
+         "function FindRule(Name : String) : IDispatch;", "var", "    It2, O2 : IDispatch;", "begin",
+         "    Result := nil;", "    It2 := Board.BoardIterator_Create;",
+         "    It2.AddFilter_ObjectSet(MkSet(eRuleObject));", "    It2.AddFilter_LayerSet(AllLayers);",
+         "    It2.AddFilter_Method(eProcessAll);", "    O2 := It2.FirstPCBObject;",
+         "    while O2 <> nil do", "    begin", "        if O2.Name = Name then Result := O2;",
+         "        O2 := It2.NextPCBObject;", "    end;", "    Board.BoardIterator_Destroy(It2);", "end;", "",
+         "procedure AddR(Rr : IDispatch);", "begin", "    Board.AddPCBObject(Rr);",
+         "    PCBServer.SendMessageToRobots(Board.I_ObjectAddress, c_Broadcast, PCBM_BoardRegisteration, Rr.I_ObjectAddress);",
+         "    nR := nR + 1;", "end;", "",
+         "Board := PCBServer.GetPCBBoardByPath('C:\\Users\\Public\\Documents\\Altium\\GaN_Joint_Drive\\GaN_Joint_Drive.PcbDoc');",
+         "nR := 0;", "nC := 0;", "Ours := TStringList.Create;"]
+    for c in list(NET_CLASSES) + list(DIFF_PAIRS):
+        L.append(f"Ours.Add({q(c)});")
+    L += ["PCBServer.PreProcess;",
+          "// remove our previous rules and classes",
+          "Victims := TInterfaceList.Create;", "It := Board.BoardIterator_Create;",
+          "It.AddFilter_ObjectSet(MkSet(eRuleObject, eClassObject));", "It.AddFilter_LayerSet(AllLayers);",
+          "It.AddFilter_Method(eProcessAll);", "O := It.FirstPCBObject;", "while O <> nil do", "begin",
+          "    if (O.ObjectId = eRuleObject) and (Copy(O.Name, 1, 4) = 'GJD_') then Victims.Add(O);",
+          "    if (O.ObjectId = eClassObject) and (Ours.IndexOf(O.Name) >= 0) then Victims.Add(O);",
+          "    O := It.NextPCBObject;", "end;", "Board.BoardIterator_Destroy(It);",
+          "for i := 0 to Victims.Count - 1 do", "begin", "    O := Victims.Items[i];",
+          "    Board.RemovePCBObject(O);",
+          "    PCBServer.SendMessageToRobots(Board.I_ObjectAddress, c_Broadcast, PCBM_BoardRegisteration, O.I_ObjectAddress);",
+          "end;", "Victims.Free;", "SandboxLog('removed old');"]
+    # classes
+    for name, members in NET_CLASSES.items():
+        L += ["C := PCBServer.PCBClassFactoryByClassMember(eClassMemberKind_Net);", "C.SuperClass := False;",
+              f"C.Name := {q(name)};"]
+        L += [f"C.AddMemberByName({q(m)});" for m in dict.fromkeys(members)]
+        L += ["Board.AddPCBObject(C);", "nC := nC + 1;"]
+    for name, pairs in DIFF_PAIRS.items():
+        L += ["C := PCBServer.PCBClassFactoryByClassMember(eClassMemberKind_DifferentialPair);",
+              "C.SuperClass := False;", f"C.Name := {q(name)};"]
+        L += [f"C.AddMemberByName({q(p)});" for p in pairs]
+        L += ["Board.AddPCBObject(C);", "nC := nC + 1;"]
+    L.append("SandboxLog('classes');")
+    # default edits
+    for name, kind, v in DEFAULT_EDITS:
+        L += [f"R := FindRule({q(name)});", "if R <> nil then", "begin",
+              "    PCBServer.SendMessageToRobots(R.I_ObjectAddress, c_Broadcast, PCBM_BeginModify, c_NoEventData);"]
+        L += ["    " + s for s in setters(kind, v)]
+        L += ["    PCBServer.SendMessageToRobots(R.I_ObjectAddress, c_Broadcast, PCBM_EndModify, c_NoEventData);",
+              "end", f"else SandboxLog('missing default {name}');", f"SandboxLog('edited {name}');"]
+    # project rules
+    for name, kind, s1, s2, v, comment in RULES:
+        L += [f"R := PCBServer.PCBRuleFactory({factory(kind)});", f"R.Name := {q(name)};",
+              f"R.Scope1Expression := {q(s1)};"]
+        if s2:
+            L.append(f"R.Scope2Expression := {q(s2)};")
+        L.append(f"R.Comment := {q(comment)};")
+        L += setters(kind, v)
+        L += ["AddR(R);", f"SandboxLog('added {name}');"]
+    L += ["PCBServer.PostProcess;", "Ours.Free;",
+          "SaveDoc('C:\\Users\\Public\\Documents\\Altium\\GaN_Joint_Drive\\GaN_Joint_Drive.PcbDoc');",
+          "ResultText := 'classes=' + IntToStr(nC) + ' rules added=' + IntToStr(nR);"]
+    OUT.write_text("\n".join(L) + "\n", encoding="utf-8")
+    print(f"{OUT.name}: {len(NET_CLASSES)} net classes, {len(DIFF_PAIRS)} diff-pair classes, "
+          f"{len(DEFAULT_EDITS)} default edits, {len(RULES)} project rules, {len(L)} lines")
+
+
+if __name__ == "__main__":
+    emit()

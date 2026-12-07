@@ -1,0 +1,40 @@
+GJD_Clr_ISO_within	1	InNetClass('ECAT_ISO')	InNetClass('ECAT_ISO')	1
+GJD_Clr_ISO_part_J402	2	InComponent('J402') And IsPad	InComponent('J402') And IsPad	1
+GJD_Clr_ISO_part_J401	3	InComponent('J401') And IsPad	InComponent('J401') And IsPad	1
+GJD_Clr_ISO_part_C428	4	InComponent('C428') And IsPad	InComponent('C428') And IsPad	1
+GJD_Clr_ISO_part_C426	5	InComponent('C426') And IsPad	InComponent('C426') And IsPad	1
+GJD_Clr_ISO_part_T404	6	InComponent('T404') And IsPad	InComponent('T404') And IsPad	1
+GJD_Clr_ISO_part_T403	7	InComponent('T403') And IsPad	InComponent('T403') And IsPad	1
+GJD_Clr_ISO_part_T402	8	InComponent('T402') And IsPad	InComponent('T402') And IsPad	1
+GJD_Clr_ISO_part_T401	9	InComponent('T401') And IsPad	InComponent('T401') And IsPad	1
+GJD_Clr_ISO_pads	10	InNetClass('ECAT_ISO') And IsPad	IsPad	1
+GJD_Layers_ECAT_ISO	1	InNetClass('ECAT_ISO')	All	1
+GJD_AnnularRing_PTH	1	IsPad And (HoleSize > 0)	All	1
+GJD_Clr_ISO_b	11	InNetClass('ECAT_ISO') And (IsTrack Or IsArc Or IsVia Or IsFill Or IsRegion Or InPolygon)	All	1
+GJD_Clr_ISO_a	12	InNetClass('ECAT_ISO')	(IsTrack Or IsArc Or IsVia Or IsFill Or IsRegion Or InPolygon)	1
+GJD_DP_ECAT	1	InDifferentialPairClass('ECAT_100R')	All	1
+GJD_Outline	1	All	All	1
+GJD_Match_OUT_RX	1	InNet('ECAT_OUT_RX+') Or InNet('ECAT_OUT_RX-')	All	1
+GJD_Match_OUT_TX	2	InNet('ECAT_OUT_TX+') Or InNet('ECAT_OUT_TX-')	All	1
+GJD_Match_IN_RX	3	InNet('ECAT_IN_RX+') Or InNet('ECAT_IN_RX-')	All	1
+GJD_Match_IN_TX	4	InNet('ECAT_IN_TX+') Or InNet('ECAT_IN_TX-')	All	1
+GJD_Match_PB_RX_CM	5	InNet('RXB_CP') Or InNet('RXB_CN')	All	1
+GJD_Match_PB_TX_CM	6	InNet('TXB_CP') Or InNet('TXB_CN')	All	1
+GJD_Match_PA_RX_CM	7	InNet('RXA_CP') Or InNet('RXA_CN')	All	1
+GJD_Match_PA_TX_CM	8	InNet('TXA_CP') Or InNet('TXA_CN')	All	1
+GJD_Match_PB_RX	9	InNet('RXPB') Or InNet('RXNB')	All	1
+GJD_Match_PB_TX	10	InNet('TXPB') Or InNet('TXNB')	All	1
+GJD_Match_PA_RX	11	InNet('RXPA') Or InNet('RXNA')	All	1
+GJD_Match_PA_TX	12	InNet('TXPA') Or InNet('TXNA')	All	1
+GJD_Height_Bottom	1	IsComponent And OnLayer('L6_BOT')	All	1
+GJD_Layers_ECAT	2	InNetClass('ECAT_PHY')	All	1
+GJD_DP_Kelvin	2	InDifferentialPairClass('KELVIN')	All	1
+GJD_Poly_Power	1	InNetClass('POWER_HC')	All	1
+GJD_AnnularRing	2	All	All	1
+GJD_Via_Power	1	InNetClass('POWER_HC') Or InNet('GND')	All	1
+GJD_W_Power	1	InNetClass('POWER_HC')	All	1
+GJD_W_Gate	2	InNetClass('GATE')	All	1
+GJD_W_Supply	3	InNetClass('SUPPLY')	All	1
+GJD_Clr_ExposedPads	13	(InComponent('J601') Or InComponent('J602') Or InComponent('J101') Or InComponent('J121') Or InComponent('J141') Or InComponent('J604') Or InComponent('J605')) And IsPad	All	1
+GJD_Clr_HV_b	14	InNetClass('HV') And (IsTrack Or IsArc Or IsVia Or IsFill Or IsRegion Or InPolygon)	All	1
+GJD_Clr_HV_a	15	InNetClass('HV')	(IsTrack Or IsArc Or IsVia Or IsFill Or IsRegion Or InPolygon)	1

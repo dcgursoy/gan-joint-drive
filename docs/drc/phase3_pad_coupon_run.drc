@@ -1,0 +1,156 @@
+Protel Design System Design Rule Check
+PCB File : C:\Users\Public\Documents\Altium\GaN_Joint_Drive\GaN_Joint_Drive.PcbDoc
+Date     : 12/6/2026
+Time     : 8:11:01 PM
+
+Processing Rule : Clearance Constraint (Gap=9.842mil) (InNetClass('HV')),((IsTrack Or IsArc Or IsVia Or IsFill Or IsRegion Or InPolygon))
+Rule Violations :0
+
+Processing Rule : Clearance Constraint (Gap=78.74mil) (InNetClass('ECAT_ISO') And (IsTrack Or IsArc Or IsVia Or IsFill Or IsRegion Or InPolygon)),(All)
+Rule Violations :0
+
+Processing Rule : Clearance Constraint (Gap=5.906mil) (InComponent('T401') And IsPad),(InComponent('T401') And IsPad)
+Rule Violations :0
+
+Processing Rule : Clearance Constraint (Gap=78.74mil) (InNetClass('ECAT_ISO') And IsPad),(IsPad)
+   Violation between Clearance Constraint: (39.37mil < 78.74mil) Between Pad Free-P1(0mil,0mil) on L1_TOP And Pad Free-P2(62.992mil,0mil) on L1_TOP 
+   Violation between Clearance Constraint: (48.652mil < 78.74mil) Between Pad Free-P2(62.992mil,0mil) on L1_TOP And Pad Free-P3(0mil,-35.433mil) on L1_TOP 
+Rule Violations :2
+
+Processing Rule : Clearance Constraint (Gap=23.622mil) ((InComponent('J601') Or InComponent('J602') Or InComponent('J101') Or InComponent('J121') Or InComponent('J141') Or InComponent('J604') Or InComponent('J605')) And IsPad),(All)
+Rule Violations :0
+
+Processing Rule : Clearance Constraint (Gap=5.906mil) (All),(All)
+Rule Violations :0
+
+Processing Rule : Clearance Constraint (Gap=78.74mil) (InNetClass('ECAT_ISO')),((IsTrack Or IsArc Or IsVia Or IsFill Or IsRegion Or InPolygon))
+Rule Violations :0
+
+Processing Rule : Clearance Constraint (Gap=9.842mil) (InNetClass('HV') And (IsTrack Or IsArc Or IsVia Or IsFill Or IsRegion Or InPolygon)),(All)
+Rule Violations :0
+
+Processing Rule : Clearance Constraint (Gap=5.906mil) (InComponent('J401') And IsPad),(InComponent('J401') And IsPad)
+Rule Violations :0
+
+Processing Rule : Clearance Constraint (Gap=5.906mil) (InComponent('C428') And IsPad),(InComponent('C428') And IsPad)
+Rule Violations :0
+
+Processing Rule : Clearance Constraint (Gap=5.906mil) (InComponent('J402') And IsPad),(InComponent('J402') And IsPad)
+Rule Violations :0
+
+Processing Rule : Clearance Constraint (Gap=5.906mil) (InNetClass('ECAT_ISO')),(InNetClass('ECAT_ISO'))
+Rule Violations :0
+
+Processing Rule : Clearance Constraint (Gap=5.906mil) (InComponent('T402') And IsPad),(InComponent('T402') And IsPad)
+Rule Violations :0
+
+Processing Rule : Clearance Constraint (Gap=5.906mil) (InComponent('T403') And IsPad),(InComponent('T403') And IsPad)
+Rule Violations :0
+
+Processing Rule : Clearance Constraint (Gap=5.906mil) (InComponent('C426') And IsPad),(InComponent('C426') And IsPad)
+Rule Violations :0
+
+Processing Rule : Clearance Constraint (Gap=5.906mil) (InComponent('T404') And IsPad),(InComponent('T404') And IsPad)
+Rule Violations :0
+
+Processing Rule : Short-Circuit Constraint (Allowed=No) (All),(All)
+Rule Violations :0
+
+Processing Rule : Un-Routed Net Constraint ( (All) )
+   Violation between Un-Routed Net Constraint: Net GND Between Pad Free-P4(0mil,118.11mil) on L1_TOP And Pad Free-P2(62.992mil,0mil) on L1_TOP 
+Rule Violations :1
+
+Processing Rule : Modified Polygon (Allow modified: No), (Allow shelved: No)
+Rule Violations :0
+
+Processing Rule : Width Constraint (Min=5.512mil) (Max=590.551mil) (Preferred=7.874mil) (All)
+Rule Violations :0
+
+Processing Rule : Width Constraint (Min=19.685mil) (Max=1181.102mil) (Preferred=236.22mil) (InNetClass('POWER_HC'))
+Rule Violations :0
+
+Processing Rule : Width Constraint (Min=11.811mil) (Max=196.85mil) (Preferred=19.685mil) (InNetClass('SUPPLY'))
+Rule Violations :0
+
+Processing Rule : Width Constraint (Min=11.811mil) (Max=78.74mil) (Preferred=15.748mil) (InNetClass('GATE'))
+Rule Violations :0
+
+Processing Rule : Routing Topology Rule(Topology=Shortest) (All)
+Rule Violations :0
+
+Processing Rule : Power Plane Connect Rule(Relief Connect )(Expansion=20mil) (Conductor Width=10mil) (Air Gap=10mil) (Entries=4) (All)
+Rule Violations :0
+
+Processing Rule : Minimum Annular Ring (Minimum=4.921mil) (All)
+Rule Violations :0
+
+Processing Rule : Minimum Annular Ring (Minimum=10mil) (IsPad And (HoleSize > 0))
+Rule Violations :0
+
+Processing Rule : Hole Size Constraint (Min=5.906mil) (Max=248.031mil) (All)
+Rule Violations :0
+
+Processing Rule : Hole To Hole Clearance (Gap=10mil) (All),(All)
+Rule Violations :0
+
+Processing Rule : Minimum Solder Mask Sliver (Gap=3.937mil) (All),(All)
+Rule Violations :0
+
+Processing Rule : Silk To Solder Mask (Clearance=5.906mil) (IsPad),(All)
+Rule Violations :0
+
+Processing Rule : Silk to Silk (Clearance=10mil) (All),(All)
+Rule Violations :0
+
+Processing Rule : Net Antennae (Tolerance=0mil) (All)
+Rule Violations :0
+
+Processing Rule : Board Clearance Constraint (Gap=0mil) (All)
+Rule Violations :0
+
+Processing Rule : Matched Lengths(Tolerance=19.685mil) (InNet('RXB_CP') Or InNet('RXB_CN'))
+Rule Violations :0
+
+Processing Rule : Matched Lengths(Tolerance=19.685mil) (InNet('TXB_CP') Or InNet('TXB_CN'))
+Rule Violations :0
+
+Processing Rule : Matched Lengths(Tolerance=19.685mil) (InNet('RXA_CP') Or InNet('RXA_CN'))
+Rule Violations :0
+
+Processing Rule : Matched Lengths(Tolerance=19.685mil) (InNet('ECAT_IN_TX+') Or InNet('ECAT_IN_TX-'))
+Rule Violations :0
+
+Processing Rule : Matched Lengths(Tolerance=19.685mil) (InNet('ECAT_OUT_RX+') Or InNet('ECAT_OUT_RX-'))
+Rule Violations :0
+
+Processing Rule : Matched Lengths(Tolerance=19.685mil) (InNet('ECAT_OUT_TX+') Or InNet('ECAT_OUT_TX-'))
+Rule Violations :0
+
+Processing Rule : Matched Lengths(Tolerance=19.685mil) (InNet('ECAT_IN_RX+') Or InNet('ECAT_IN_RX-'))
+Rule Violations :0
+
+Processing Rule : Matched Lengths(Tolerance=19.685mil) (InNet('RXPA') Or InNet('RXNA'))
+Rule Violations :0
+
+Processing Rule : Matched Lengths(Tolerance=19.685mil) (InNet('TXPA') Or InNet('TXNA'))
+Rule Violations :0
+
+Processing Rule : Matched Lengths(Tolerance=19.685mil) (InNet('TXPB') Or InNet('TXNB'))
+Rule Violations :0
+
+Processing Rule : Matched Lengths(Tolerance=19.685mil) (InNet('TXA_CP') Or InNet('TXA_CN'))
+Rule Violations :0
+
+Processing Rule : Matched Lengths(Tolerance=19.685mil) (InNet('RXPB') Or InNet('RXNB'))
+Rule Violations :0
+
+Processing Rule : Height Constraint (Min=0mil) (Max=472.441mil) (Prefered=236.22mil) (All)
+Rule Violations :0
+
+Processing Rule : Height Constraint (Min=0mil) (Max=59.055mil) (Prefered=39.37mil) (IsComponent And OnLayer('L6_BOT'))
+Rule Violations :0
+
+
+Violations Detected : 3
+Waived Violations : 0
+Time Elapsed        : 00:00:01

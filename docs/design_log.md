@@ -1022,3 +1022,291 @@ Still open:
 - **Q-008:** the maximum supply voltage, which sets the overvoltage trip. If it changes, the fix
   is one resistor (R214), so it does not block Phase 3.
 - Q-004 (motor parameters) and Q-007 (where commits are pushed).
+
+## Phase 3: stackup and design rules (started 2026-12-06)
+
+### How the stackup and rules are produced (method)
+
+- **Fab evidence:** JLCPCB's own stackup, capability and impedance pages, read on 2026-12-06 and
+  copied into `docs/part_verification/phase3/F1_jlcpcb_fab.md`.
+- **Calculations:** `analysis/stackup_rules.py` (C-009 to C-011; run with `uv run`). It also
+  draws `docs/figures/p3_stackup.png`.
+- **Rules as data:** `tools/pcb/rules.py` holds every net class, differential-pair class and
+  rule, with its reason. It writes `tools/pcb/apply_rules.pas`, an idempotent script that
+  removes and re-adds every `GJD_` rule and edits Altium's default rules in place.
+  - Rules added by script take priority 1 of their kind, so the generator adds them from least
+    to most specific.
+- **Board shape:** `tools/pcb/board_shape.pas` makes the layer-stack region match the round
+  outline (see the board-shape lesson under the DRC coupons).
+- **Proof:**
+  - `tools/pcb/drc_coupon.pas` and `drc_coupon_pads.pas` place throwaway copper that the rules
+    must catch or allow. The board is reloaded, the DRC runs, and the board is rolled back.
+  - `tools/pcb/dump_rules.pas` with `tools/pcb/check_rules.py` confirms that the board holds
+    exactly the generated rules: scopes, priority within each kind, all enabled.
+
+### D-020: stackup, JLCPCB JLC061621-3313 (6 layers, 1.56 mm, 2 oz outer, 1 oz inner)
+
+MEC-2 fixed the class: 6 layers, 1.6 mm, 2 oz outer. ECAT-4 puts the 100 Ω pairs on an inner
+layer. This build is JLCPCB's standard one for that class (F1 §1), with these roles:
+
+| Layer | Cu | Dielectric below | Role |
+|---|---|---|---|
+| L1_TOP | 70 µm | PP 3313, 0.092 mm, Dk 4.1 | All parts. Power-stage pours (VBUS, SW, GND); phase and bus paths |
+| L2_GND | 30 µm | Core 0.45 mm, Dk 4.6 | Solid GND. Power-loop return 0.092 mm under L1; reference for L1 and L3 |
+| L3_SIG | 30 µm | PP 2116 × 2, 0.218 mm, Dk 4.16 | Signals: 100 Ω EtherCAT stripline, SPI, analog |
+| L4_GND | 30 µm | Core 0.45 mm, Dk 4.6 | Solid GND. Reference for L3 and L5 |
+| L5_PWR | 30 µm | PP 3313, 0.092 mm, Dk 4.1 | VBUS and supply pours; parallel copper for phase and bus paths |
+| L6_BOT | 70 µm | — | Gap-pad face: heat spreading, phase and bus paths, encoder (centre pocket only, MEC-5) |
+
+- **Why this build:**
+  - The thin L1–L2 prepreg (0.092 mm) puts the GaN power-loop return directly under the
+    devices, which keeps the loop area small. That is the layout EPC recommends: the return on
+    the first inner layer under the FETs. Phase 4 checks it against the EPC2367 datasheet
+    layout figure.
+  - L3 sits between two solid GND layers, a symmetric stripline for ECAT-4.
+  - 2 oz outer copper carries the current (C-009).
+- **Rejected:**
+  - JLC061621-7628: L1–L2 is 0.203 mm, more than twice the loop height.
+  - 0.5 oz inner builds: less copper in L5 for the parallel current paths.
+  - 4 layers: no inner signal layer between two references, and less copper.
+- **Impedance:**
+  - JLCPCB solver: 0.1445 mm traces at 0.2032 mm spacing on L3 give 100 Ω.
+  - Closed-form cross-check (C-010): 105.9 Ω, within the formula's ±10 %.
+  - The fab confirms the final width on its engineering questionnaire at order time.
+- **In the PcbDoc:** six signal layers named as above, with the dielectrics entered from F1.
+  - L2 and L4 are signal layers carrying GND pours, not negative planes. An earlier attempt to
+    insert plane layers put them below the signal layers and was rolled back.
+  - The default routing-layers rule switches L2 and L4 off.
+
+### D-021: clearances for the 60 V copper
+
+- **Basis:** IPC-2221B Table 6-1, 51–100 V row, taken from a secondary source (UNVERIFIED: the
+  standard is paywalled):
+
+  | Column | Case | Spacing |
+  |---|---|---|
+  | B1 | Internal | 0.1 mm |
+  | B2 | External, uncoated | 0.6 mm |
+  | B4 | External, permanent polymer coating (solder mask) | 0.13 mm |
+  | A6 | External component lead, uncoated | 0.5 mm |
+
+- **Net class HV** (42 nets): every net that can sit above 30 V to GND. That covers:
+  - the input chain, VBUS, the switch nodes, the phase outputs;
+  - high-side gate drive and bootstrap;
+  - the bus-referenced shunt sense nets.
+- **Rules:**
+  - `GJD_Clr_HV_a/b`: 0.25 mm from HV copper (tracks, arcs, vias, fills, regions, pours) to any
+    other net, on every layer. That is about 2 × B4 on masked outer copper and 2.5 × B1 inside.
+  - `GJD_Clr_ExposedPads`: 0.6 mm (B2) around the plated holes for the power wires
+    (J101/J121/J141 phases, J601/J602 VIN, J604/J605 brake). These pads are large, unmasked and
+    carry wire strands.
+  - Pads inside one footprint keep the part's own spacing (the EPC2367, LMG1210 and every other
+    part rated ≥ 100 V).
+  - Default clearance 0.15 mm: the fab minimum for 2 oz copper (F1 §3).
+- **Not covered yet:** an HV pad next to another component's pad of a different net falls to
+  the 0.15 mm default. A6 asks 0.5 mm for that case. This is **Q-011**.
+
+### D-022: EtherCAT isolation barrier
+
+- **Net class ECAT_ISO** (22 nets): the cable side of the two transformers. That is the
+  ECAT_IN/OUT pairs, the cable-side centre taps and common-mode nets, and the Bob-Smith nodes
+  BS_A/BS_B.
+- **In-plane rule:** 2.0 mm from cable-side copper to anything else, on every layer.
+  - This is an engineering choice, not a cited standard (UNVERIFIED). The transformers' hipot
+    rating is 1500 VAC, and the board should not be the weaker part of the barrier.
+- **How the rules are written** (lowest to highest priority):
+  - `GJD_Clr_ISO_a/b`: 2.0 mm from cable-side copper (tracks, arcs, vias, fills, regions,
+    pours) to anything.
+  - `GJD_Clr_ISO_pads`: 2.0 mm from a cable-side pad to any other pad. Added in this phase's
+    review: without it, a cable-side pin next to another part's GND pad fell to the 0.15 mm
+    default.
+  - `GJD_Clr_ISO_part_<ref>`, one per part that straddles the barrier: T401–T404 (cable pins
+    vs PHY pins), C426/C428 (Bob-Smith 1 nF 2 kV, BS vs CHASSIS), J401/J402 (signal pins vs the
+    no-net anchors). Pad pairs inside that one part keep the part's own spacing. A pad of one
+    barrier part next to a pad of another still needs 2 mm.
+    - Altium has a "ignore pad to pad clearances within a footprint" flag (saved in the rule
+      as `IGNOREPADTOPADCLEARANCEINFOOTPRINT`), but scripts cannot reach it under any name I
+      tried. Per-part rules keep everything generated.
+  - `GJD_Clr_ISO_within`: pairs wholly inside the class return to the default, so a 0.2 mm
+    pair gap is legal.
+  - There is no negated scope ("ISO to Not ISO"). See the stale-scope lesson under the DRC
+    coupons.
+- **Through the board (added in this phase's review):** Altium's clearance rules measure in one
+  plane only. A GND pour on L2 sits just 0.092 mm under a cable-side trace on L1, and no
+  clearance rule sees it. So:
+  - **every layer except L1 is voided under the cable-side zone**, the area from the JST GH
+    connectors to the transformers, with a 2 mm margin;
+  - `GJD_Layers_ECAT_ISO` keeps cable-side nets on L1 only. The JST GH pin order (TX+, TX−,
+    RX+, RX−) needs no crossings;
+  - no chassis plane goes under the zone either: CHASSIS is tied to GND through R460 (0 Ω), so
+    a chassis plane would be a GND plane.
+  - Phase 4 adds the void cut-outs and checks them by query: no non-ECAT_ISO copper inside the
+    zone on any layer.
+- **Price:** the cable-side traces lose their reference plane, so their impedance is not
+  controlled. Phase 4 keeps them short; the length is reported there, not assumed here.
+- PHY-side pairs (ECAT_PHY) stay on L3 as 100 Ω stripline, with L1 for pin breakout only
+  (`GJD_Layers_ECAT`).
+
+### D-023: routing rules
+
+| Rule | Value | Reason |
+|---|---|---|
+| Width, default | Outer 0.15 / 0.25 / 15 mm; inner 0.14 / 0.20 / 10 mm (min / preferred / max) | 2 oz minimum 0.15 mm; inner 1 oz allows 0.09 but 0.14 keeps etch margin |
+| `GJD_W_Power` (POWER_HC) | 0.5 / 6.0 / 30 mm | C-009: ≥ 6 mm on L1 and L6 plus L5; pours preferred |
+| `GJD_W_Supply`, `GJD_W_Gate` | 0.3 / 0.5 / 5 mm; 0.3 / 0.4 / 2 mm | Rails; short, wide gate loops |
+| Vias, default | 0.25 / 0.5 mm (hole / diameter); range 0.2–0.4 / 0.45–0.8 | JLCPCB's preferred minimum hole is 0.2 mm; diameter ≥ 0.45 avoids the surcharge |
+| `GJD_Via_Power` (POWER_HC, GND) | 0.3 / 0.6 mm | C-011: about 1 A each; ≥ 32 per layer change on a 28.3 A path |
+| `GJD_AnnularRing` | 0.125 mm | 0.25 / 0.5 via |
+| `GJD_AnnularRing_PTH` (pads with a hole) | 0.254 mm | JLCPCB: PTH ring ≥ 0.254 mm on 2 oz outer copper (F1 §3). Added in this phase's review: the via rule alone would pass a thin-ringed wire pad |
+| Hole size | 0.15–6.3 mm | Fab drill range |
+| Solder-mask expansion / sliver | 0.05 mm / 0.10 mm | 1:1 LDI mask; 2 oz needs ≥ 0.20 mm pad gap for a mask bridge (R-9) |
+| Silk to mask | 0.15 mm | Fab legend rule |
+| `GJD_Poly_Power` | Direct connect for POWER_HC | No thermal-relief spokes on the current paths |
+| Polygon connect, default | Relief 0.25 / 0.25 mm, 4 spokes | Solderable small parts |
+| `GJD_DP_ECAT` | L3: width 0.13 / 0.1445 / 0.16, gap 0.19 / 0.2032 / 0.22 mm; other layers 0.15 / 0.20; 3 mm uncoupled max | JLCPCB solver, ±10 % tolerance on width |
+| `GJD_DP_Kelvin` | 0.15 / 0.20 / 0.30 mm width and gap, 3 mm uncoupled | Shunt Kelvin pairs: tight coupling, no impedance target |
+| `GJD_Match_*` (12) | 0.5 mm within each pair | ECAT-5 |
+| `GJD_Outline` | 0.5 mm copper to the edge | Fab needs 0.2 mm; margin for routing the round edge |
+| Height | ≤ 12 mm; bottom ≤ 1.5 mm (`GJD_Height_Bottom`) | MEC-5 |
+| Routing layers | L2 and L4 off; ECAT_PHY on L1 and L3; ECAT_ISO on L1 only | D-020, D-022 |
+
+### C-009: copper for the high-current paths (`analysis/stackup_rules.py`)
+
+- **Method:** the IPC-2221 conductor relation (I = k·ΔT^0.44·A^0.725), with the current
+  shared by cross-section between L1 and L6 (70 µm each) and L5 (30 µm).
+  - It is the older, conservative chart. IPC-2152 usually allows more, but I could not obtain
+    it (UNVERIFIED that it would change the answer).
+  - The 2 s overload is treated adiabatically: all I²R heat stays in the copper.
+- **Results:**
+
+  | Path width | ΔT at 28.3 A DC (PWR-4), L1/L6 | L5 | 56.6 A × 2 s adiabatic ΔT (PWR-5) |
+  |---|---|---|---|
+  | 4 mm | 11.9 °C | 33.8 °C | 91 K |
+  | 5 mm | 8.2 °C | 23.4 °C | 58 K |
+  | **6 mm** | **6.1 °C** | **17.3 °C** | **40 K** |
+  | 8 mm | 3.8 °C | 10.8 °C | 23 K |
+
+- **Decision:** phase and bus paths ≥ 6 mm on L1 and L6, plus L5 where free. Pours are
+  preferred over tracks.
+  - At 6 mm the path is 0.222 mΩ per 10 mm, 0.18 W per 10 mm at 28.3 A (100 °C copper).
+
+### C-010: impedance cross-check
+
+- Closed-form offset stripline (IPC-2141 form, edge-coupled correction) with a
+  thickness-weighted εr of 4.46: Z0 ≈ 63.1 Ω, **Zdiff ≈ 105.9 Ω**.
+- JLCPCB's field solver gives 100 Ω for the same geometry. The 6 % gap is inside the
+  closed form's ±10 %, so the solver value stands.
+
+### C-011: via current and count
+
+- IPC-2221 internal relation applied to the barrel cross-section, with JLCPCB's 18 µm average
+  plating:
+
+  | Drill | Barrel | Current at 20 °C rise | Resistance through 1.56 mm |
+  |---|---|---|---|
+  | 0.25 mm | 0.0152 mm² | 0.88 A | 1.77 mΩ |
+  | 0.30 mm | 0.0180 mm² | 1.00 A | 1.50 mΩ |
+  | 0.40 mm | 0.0236 mm² | 1.22 A | 1.14 mΩ |
+
+- **Decision:** 0.30 / 0.60 mm power vias, at least 2 per amp: ≥ 32 per layer change on a
+  28.3 A path (28 would be the bare minimum).
+
+### DRC test coupons (2026-12-06)
+
+Rules are only as good as what they catch, so each one was tested on throwaway copper before
+any part exists. Coordinates are in mm from the board centre; the board is a 34 mm radius
+circle.
+
+| Case | Copper | Must | Result after reload |
+|---|---|---|---|
+| 1 | L1 VBUS 1.0 mm to GND, gap 0.20 | Flag (HV 0.25) | Flagged |
+| 2 | L1 GND to +3V3, gap 0.16 | Pass (default 0.15) | Pass |
+| 3a / 3b | L1 GND to ECAT_IN_TX+ / TX−, gaps 1.50 / 1.85 | Flag (ISO 2.0) | Both flagged |
+| 3c | ECAT_IN_TX+ to ECAT_IN_TX−, gap 0.20 | Pass (ISO_within) | Pass |
+| 4 | VBUS track 1.0 mm wide | Pass (POWER_HC min 0.5) | Pass |
+| 5 | L1 GND 0.24 mm from the top edge | Flag (outline 0.5) | Flagged, the only outline hit |
+| 6 | VBUS track 0.3 mm wide | Flag (POWER_HC min 0.5) | Flagged |
+| 7 | L3 VBUS to GND, gap 0.20 | Flag (HV on inner layers) | Flagged |
+| 8 | L1 GND 0.54 mm from the bottom edge | Pass | Pass |
+| R1 | TH pad 1.4 / 1.0 mm, ring 0.20 | Flag (PTH 0.254) | Flagged |
+| R2 | TH pad 1.6 / 1.0 mm, ring 0.30 | Pass | Pass |
+| R3 | SMD pad 0.25 × 0.8 mm | Ignored by the PTH rule | Ignored |
+| R4 | Via 0.25 / 0.5 mm, ring 0.125 | Pass | Pass |
+| P1–P2 | L1 pads ECAT_IN_TX+ to GND, gap 1.0 | Flag (ISO pads 2.0) | Flagged |
+| P2–P3 | GND to ECAT_IN_TX− pad, gap 1.24 (diagonal) | Flag (ISO pads 2.0) | Flagged |
+| P1–P3 | ECAT_IN_TX+ to TX− pads, gap 0.3 | Pass (ISO_within) | Pass |
+| P1–P4 | ECAT_IN_TX+ to GND pads, gap 2.4 | Pass | Pass |
+
+- **Reports:** `docs/drc/phase3_coupon_run.drc`, `phase3_ring_coupon_run.drc` and
+  `phase3_pad_coupon_run.drc`. The other entries in those reports are the coupons' own
+  unrouted-net and net-antenna hits.
+- **Not tested yet:** the `GJD_Clr_ISO_part_*` exemptions match by component, so they are
+  tested in Phase 4 once the footprints are on the board.
+- **The board was rolled back after each coupon.** It holds no copper.
+
+What the coupons taught:
+
+1. **Board shape.** The DRC's outline rule measures against the layer-stack region (Kind 3 on
+   the Multi Layer), not against the drawn BoardOutline. The new PcbDoc kept the template's
+   rectangle there, and the first coupon run flagged the whole upper half of the board.
+   `board_shape.pas` sets the region to a 720-point circle of the 34 mm outline (chord error
+   0.3 µm). Reopened and re-checked: 720 points.
+2. **Stale scope data.** Nets and objects created by script are judged on stale scope data
+   until the board is reloaded.
+   - Before a reload, a query with a negated class test matched ECAT tracks inside the class,
+     and the batch DRC flagged case 3c at 2 mm.
+   - After closing and reopening the PcbDoc, every query and the DRC were right.
+   - In this phase I first blamed the bracketing of `Not` and rewrote the rule. Reloading
+     disproved that: both bracket forms are correct after a reload. The earlier "re-run the
+     DRC" habit only worked when a reload happened in between.
+   - **Rule from now on:** save and reload the board before any DRC that counts. The
+     priority-based ISO rules were kept anyway, because they need no negation.
+3. **Rule-object details:**
+   - `SetClearance` for each object kind on the outline rule; its generic Gap stays 0.
+   - Differential-pair widths and gaps must be set on every layer, or the unset layers keep
+     Altium's 15 mil.
+
+### Risks found in Phase 3
+
+| # | Risk | Mitigation |
+|---|---|---|
+| R-8 | Through-board breach of the EtherCAT barrier: the in-plane rule cannot see planes under the cable side | D-022: void every layer but L1 in the zone; Phase 4 query check |
+| R-9 | 2 oz outer copper with fine pitch: 0.15 mm minimum space, and a mask bridge needs ≥ 0.20 mm between pads | Phase 4: measure the pad gaps of every fine-pitch land pattern (EPC2367, LMG1210, LAN9252, STM32G474 LQFP48, AS5047U) before placing |
+| R-10 | HV pad-to-pad spacing between different components is below IPC A6 | Q-011 |
+| R-11 | Copper sizing rests on IPC-2221, not IPC-2152 | Conservative direction; the locked-rotor heat run (PWR-4) is the real check |
+
+### UNVERIFIED (Phase 3 additions)
+
+- The IPC-2221B Table 6-1 values come from a secondary source.
+- The 2.0 mm EtherCAT barrier is an engineering choice; no standard is cited.
+- IPC-2152 was not available. C-009 uses IPC-2221 and errs high.
+- PCBWay was not evaluated (MFG-1 allows either fab).
+- The final impedance width is confirmed on the fab's engineering questionnaire.
+- The EPC power-loop layout guidance is cited from memory of EPC's recommendation. Phase 4
+  checks it against the EPC2367 datasheet before placing the stage.
+
+### Phase 3 summary (2026-12-06)
+
+- **Stackup:** JLCPCB JLC061621-3313, built in the PcbDoc with six named layers and the fab's
+  dielectrics.
+- **Board:** a 68 mm circle, with the DRC's board region matching the outline.
+- **Rules:** 6 net classes, 2 differential-pair classes, 11 default-rule edits and 40 `GJD_`
+  rules, all generated from `tools/pcb/rules.py`.
+  - `check_rules.py`: 40 generated, 40 on the board, 0 differences.
+- **Coupons:** 17 cases. Every rule fired where it must and stayed quiet where it must.
+- **Changed during review:**
+  - the EtherCAT barrier now covers the third dimension (voided layers; cable side on L1);
+  - the barrier now covers pads (ISO pad rule, with per-part exemptions);
+  - a PTH annular-ring rule was added;
+  - the ISO rules use priority instead of negation.
+- **Figures:** `docs/figures/p3_*.png`, captioned in `docs/portfolio/README.md`.
+
+### Open questions for the Phase 3 review
+
+| ID | Question | Recommendation |
+|---|---|---|
+| Q-011 | **HV pad to another component's pad.** IPC-2221B A6 (51–100 V, uncoated leads) gives 0.5 mm. The rules give such pads only 0.15 mm, and HV copper 0.25 mm. Options: (a) add a 0.5 mm rule between HV pads and pads of other components (pads inside one footprint keep the part's pitch); (b) keep 0.25 / 0.15 and rely on 60 V max and a clean ENIG board; (c) conformally coat the assembly, after which A7 (0.13 mm) applies to the existing rules | (a), with the power-loop decoupling caps next to each EPC2367 as the only named exception. Their spacing is set by the GaN layout guidance to keep the loop small. Built like the barrier's pad rule: one 0.5 mm HV-pad rule plus same-part exemptions for every HV part. Decided before placement in Phase 4 |
+| Q-012 | **Board-level isolation claim.** D-022 builds the board to keep the transformers' 1500 VAC barrier intact (2 mm in-plane, voided layers). Should Rev A claim it, i.e. hipot the cable side on the bench? Or is the barrier only for ground-loop robustness inside the robot? | Build it as designed (it costs little area); decide the hipot test in the Phase 6 bring-up plan |
+| Q-008 | (still open) Maximum supply voltage, which sets the OV trip (R214) | Does not block Phase 4 |
+| Q-004 | (still open) Motor parameters | Needed for CTL-2 and dead-time tuning |
+| Q-007 | (still open) Where to push commits | Phase 3 is committed locally only |

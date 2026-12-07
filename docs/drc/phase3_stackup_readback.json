@@ -1,0 +1,16 @@
+{
+  "_note": "get_pcb_layer_stackup readback of GaN_Joint_Drive.PcbDoc, 2026-12-06 (Phase 3). Compare with docs/part_verification/phase3/F1_jlcpcb_fab.md section 1.",
+  "total_layers": 6,
+  "total_thickness_mm": 1.58199582,
+  "thickness_without_soldermask_mm": 1.56199586,
+  "top_surface_dielectric": {"material": "LPI solder mask", "height_um": 9.99998, "dielectric_constant": 3.8},
+  "bottom_surface_dielectric": {"material": "LPI solder mask", "height_um": 9.99998, "dielectric_constant": 3.8},
+  "layers": [
+    {"layer_name": "L1_TOP", "layer_id": "Top Layer", "copper_thickness_um": 69.99986, "dielectric_type": "PrePreg", "dielectric_material": "3313 RC57% x1", "dielectric_height_um": 91.9988, "dielectric_constant": 4.1},
+    {"layer_name": "L2_GND", "layer_id": "Mid Layer 1", "copper_thickness_um": 29.99994, "dielectric_type": "Core", "dielectric_material": "FR-4 core 0.45 mm 1/1 oz", "dielectric_height_um": 449.9991, "dielectric_constant": 4.6},
+    {"layer_name": "L3_SIG", "layer_id": "Mid Layer 2", "copper_thickness_um": 29.99994, "dielectric_type": "PrePreg", "dielectric_material": "2116 RC54% x2", "dielectric_height_um": 218.00058, "dielectric_constant": 4.16},
+    {"layer_name": "L4_GND", "layer_id": "Mid Layer 3", "copper_thickness_um": 29.99994, "dielectric_type": "Core", "dielectric_material": "FR-4 core 0.45 mm 1/1 oz", "dielectric_height_um": 449.9991, "dielectric_constant": 4.6},
+    {"layer_name": "L5_PWR", "layer_id": "Mid Layer 4", "copper_thickness_um": 29.99994, "dielectric_type": "PrePreg", "dielectric_material": "3313 RC57% x1", "dielectric_height_um": 91.9988, "dielectric_constant": 4.1},
+    {"layer_name": "L6_BOT", "layer_id": "Bottom Layer", "copper_thickness_um": 69.99986, "dielectric_type": "No Dielectric"}
+  ]
+}
