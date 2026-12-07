@@ -2370,6 +2370,23 @@ Still open:
 | Q-017 | **R613's VBUS_FILT exit.** (a) Keep the placement: about 17-21 vias around and in R613's VBUS_FILT pad, 1.0-1.24 A per via at 1 kW continuous (about 20-33 °C local rise by C-011), after moving D402, C406, FB402 and C422. (b) Re-place the input chain's small parts: U204 and its cap move west, so VBUS_FILT gets an L1 neck east of the shunt and a wide L1/L6/L5 channel south to C606/L601 with vias along it | (b), as part of Q-018 |
 | Q-018 | **A targeted re-placement pass before M5-M7 go on** (D-036): (1) the input chain around R613/U204 (Q-017 b); (2) U603's feedback network, with the comparator filter caps and test pads beside it, so the divider sits at the FB pin; (3) optionally L602, away from the MCU's analog side (R-18). The power loops placed by hand in D-029 stay as they are. Cost: re-routing parts of M4 (U204, maybe U205/U206). The alternative is patching each spot in place and logging the compromises | Do (1) and (2) now. (3) only if you want R-18 closed in Rev A rather than Rev B |
 
+### Found while routing the 5 V buck (2026-12-07)
+
+- **The LM5163's Type-3 ripple network is spread out** (a Phase 4 miss: D-029 hand-placed the
+  converter caps, not this network).
+  - RA (R620, 0805, SW5 to RA5) sits 9.7 mm from the SW pin.
+  - CA (C611, RA5 to +5V) sits by the output cap, 18.6 mm from RA.
+  - CB (C622, RA5 to FB5) sits by the FB pin, 3.2 mm from RA.
+  - TI: RA and CA form an RC network across SW and VOUT (datasheet §7.2.2.6), placed by the
+    inductor in the layout example (Figure 7-19). Keep the FB node short (§7.4.1 item 8).
+  - A search found no free spot for R620 or C611 within 9 mm of the SW node. The board's
+    right side (U602, L602, the STM32's VDDA/VREF+ caps, the status LEDs, J603) is full.
+    This is the same cluster as R-18.
+
+| ID | Question | Recommendation |
+|---|---|---|
+| Q-019 | **The LM5163's ripple network.** (a) Route it as placed for Rev A. SW5 runs from pin 8 to RA on L3 between the L2/L4 GND planes (about 10 mm, HV clearance), and the RA node runs to CA on L3 (about 19 mm; about 120 Ω through CA at the switching frequency). Both stay away from the +3V3A/ADC runs. Log it as risk R-19, with bring-up checks (FB ripple, 5 V jitter, ADC noise floor), and fix it with R-18 in Rev B. (b) Re-place the cluster now (Q-018 part 3 after all). L602 moves off the MCU's right side, which frees room for RA and CA by the inductor and CB at the FB pin. Cost: re-placing and re-routing the MCU's right-side caps (C301, C306-C309), the LEDs and parts of M4. There is no free area for L602 today, so this is a wide reshuffle, planned and fit-checked before anything moves | (a) for Rev A, with the cluster rework in Rev B |
+
 ### Answers to the M5 questions (2026-12-07)
 
 | ID | Answer | Done in |
