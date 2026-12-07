@@ -1,0 +1,659 @@
+[
+ {
+  "footprint": "BOURNS_SM453229_LAN_XFMR_7PAD",
+  "parts": [
+   "SM453229-381N7Y"
+  ],
+  "refs": [
+   "T401",
+   "T402",
+   "T403",
+   "T404"
+  ],
+  "symbol": "XFMR_SM453229",
+  "source": {
+   "doc": "Bourns 'SM453229-381N7Y - 10/100/1000 Base-T Chip LAN Transformer' datasheet",
+   "rev": "REV. 02/22 (printed p.3); PDF created 2022-02-16, modified 2026-05-16",
+   "url": "https://www.bourns.com/docs/product-datasheets/sm453229-381n7y.pdf",
+   "land_pattern_page": "p.2 'Recommended Pad Layout'",
+   "outline_page": "p.1 'Product Dimensions' (body 4.70x3.30x2.90 max; terminal TOP VIEW); p.1 'Electrical Schematic' TOP VIEW for pin positions"
+  },
+  "land_pattern_status": "MANUFACTURER",
+  "pads": [
+   {
+    "name": "4",
+    "x": -2.05,
+    "y": 1.4225,
+    "w": 0.9,
+    "h": 0.385,
+    "shape": "rect",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "3",
+    "x": -2.05,
+    "y": 1.0375,
+    "w": 0.9,
+    "h": 0.385,
+    "shape": "rect",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "2",
+    "x": -2.075,
+    "y": -0.835,
+    "w": 0.85,
+    "h": 0.28,
+    "shape": "rect",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "1",
+    "x": -2.02,
+    "y": -1.48,
+    "w": 0.96,
+    "h": 0.27,
+    "shape": "rect",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "7",
+    "x": 2.015,
+    "y": 1.45,
+    "w": 0.97,
+    "h": 0.33,
+    "shape": "rect",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "6",
+    "x": 2.075,
+    "y": 0.665,
+    "w": 0.85,
+    "h": 0.34,
+    "shape": "rect",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "5",
+    "x": 2.025,
+    "y": -1.365,
+    "w": 0.95,
+    "h": 0.5,
+    "shape": "rect",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   }
+  ],
+  "paste": null,
+  "mask": "Not specified by Bourns. Default 1:1 / NSMD per board rules. Pads 3 and 4 form one 0.90 x 0.77 copper block: give them one common mask opening (no mask sliver between them).",
+  "thermal_vias": null,
+  "body": {
+   "x": 4.9,
+   "y": 3.5,
+   "h_max": 2.9
+  },
+  "pin1": "Bottom-left pad (-2.02, -1.48) in the Bourns top view (left column top-to-bottom 4,3,2,1; right column 7,6,5). The datasheet shows no pin-1 mark on the body; add a silkscreen dot by pad 1.",
+  "min_pad_gap_mm": 0.0,
+  "flags": [
+   "Pads 3 and 4 abut (0 mm gap): Bourns draws them as one 0.90 x 0.77 block split by a line, because 3-4 must be shorted (all specs 'short 3-4'). The schematic stacks hidden pin 4 on pin 3 (tools/schgen/symbols_ic.py XFMR), so both should land on net <TX|RX><port>_CT2. Confirm in the PCB netlist; a no-net pad 4 would be a short.",
+   "Smallest gap between pads that are not meant to be shorted: 0.37 mm (pads 1-2). Next: 0.45 mm (6-7). No pad gap below 0.15 or 0.20 mm apart from the intended 3-4 short.",
+   "Isolation barrier: cable side = pads 3,4,6,7 (top half, y >= +0.495); PHY side = pads 1,2,5 (bottom half, y <= -0.695). Smallest cable-to-PHY copper gap 1.54 mm (pad 3 to pad 2, left); 1.61 mm (pad 6 to pad 5, right). A straight horizontal keep-out band clear of all pads is only 1.19 mm wide (y -0.695 to +0.495); a stepped band keeps 1.54 mm. Both are below the 2.0 mm D-022 ECAT_ISO rule, which the per-part rule GJD_Clr_ISO_part_T40x already exempts.",
+   "The barrier line runs horizontally (along x) through the part: cable side on +y, PHY side on -y. Each centre-tap pad (3/4 top-left, 5 bottom-right) is on its own winding's side of that line, so no centre-tap trace has to cross it. phase2/P4_ethercat.md 'Layout consequence' assumed a left/right split, where they would cross.",
+   "Land pattern is not exactly the terminal footprint: pads 3/4 block is 0.77 tall vs terminals 4+gap+3 = 0.41+0.14+0.30 = 0.85; pads extend 0.15 mm outside the 4.70 body in x and stop 0.19-0.30 mm short of the terminals' inner edges. Used as Bourns gives it."
+  ],
+  "unverified": [
+   "Bourns does not label the 'Recommended Pad Layout' as top view; it is taken as top view because its pad order and the large pad 5 match the p.1 drawings marked TOP VIEW.",
+   "Alignment of the land-pattern centre with the body centre is assumed (pattern symmetric: 5.00 wide about the centre line, 3.23 tall about the datum). The p.1 terminal stack adds to 3.25 on the left vs 3.30 on the right, so terminal positions are known only to about 0.05 mm.",
+   "No solder-paste or solder-mask recommendation in the datasheet.",
+   "Page headers on p.2-3 read 'SM453229-3811N7Y' (extra '1', Bourns typo); p.1 title and PDF title read SM453229-381N7Y."
+  ]
+ },
+ {
+  "footprint": "BOURNS_SRF2012A_CMC_2012_4PAD",
+  "parts": [
+   "SRF2012A-801Y"
+  ],
+  "refs": [
+   "L401",
+   "L402",
+   "L403",
+   "L404"
+  ],
+  "symbol": "CMC_SRF2012A",
+  "source": {
+   "doc": "Bourns 'SRF2012A Series - Common Mode Chip Inductors' (SRF2012A-801Y sheet)",
+   "rev": "REV. 06/24 (printed p.2); PDF created 2024-06-07, modified 2026-05-16",
+   "url": "https://www.bourns.com/docs/product-datasheets/srf2012a-801y.pdf",
+   "land_pattern_page": "p.1 'Recommended Layout'",
+   "outline_page": "p.1 'Product Dimensions'"
+  },
+  "land_pattern_status": "MANUFACTURER",
+  "pads": [
+   {
+    "name": "1",
+    "x": -0.9625,
+    "y": 0.4625,
+    "w": 0.675,
+    "h": 0.475,
+    "shape": "rect",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "2",
+    "x": 0.9625,
+    "y": 0.4625,
+    "w": 0.675,
+    "h": 0.475,
+    "shape": "rect",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "3",
+    "x": 0.9625,
+    "y": -0.4625,
+    "w": 0.675,
+    "h": 0.475,
+    "shape": "rect",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "4",
+    "x": -0.9625,
+    "y": -0.4625,
+    "w": 0.675,
+    "h": 0.475,
+    "shape": "rect",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   }
+  ],
+  "paste": null,
+  "mask": "Not specified by Bourns.",
+  "thermal_vias": null,
+  "body": {
+   "x": 2.2,
+   "y": 1.4,
+   "h_max": 1.4
+  },
+  "pin1": "Top-left pad (-0.9625, +0.4625). Pads: 1 top-left, 2 top-right, 3 bottom-right, 4 bottom-left; line 1 = 1-2, line 2 = 4-3, dots at 1 and 4. No pin-1 mark on the body in the datasheet; add silkscreen.",
+  "min_pad_gap_mm": 0.45,
+  "flags": [
+   "Smallest gap 0.45 mm (pad 1-4 and 2-3, between the two lines of one differential pair). No fab-rule conflict."
+  ],
+  "unverified": [
+   "Bourns does not say whether the 'Recommended Layout' is a top view. It uses the same pad numbering as the 'Product Dimensions' drawing. A mirror image would only reverse both lines together or swap the two identical lines, so the choke works either way.",
+   "Pad sizes are derived from the four given dimensions (2.60, 1.25, 1.40, 0.45): pad = (2.60-1.25)/2 x (1.40-0.45)/2 = 0.675 x 0.475. Bourns does not dimension the pad directly.",
+   "No solder-paste or solder-mask recommendation in the datasheet."
+  ]
+ },
+ {
+  "footprint": "JST_GH_SM04B-GHS-TB_1x4_P1.25_RA_SMD",
+  "parts": [
+   "SM04B-GHS-TB(LF)(SN)"
+  ],
+  "refs": [
+   "J401",
+   "J402"
+  ],
+  "symbol": "CONN_GH4",
+  "source": {
+   "doc": "JST 'GH Connector' catalog (eGH.pdf), 1.25 mm pitch wire-to-board, crimp style",
+   "rev": "No document number, revision or date printed; PDF created/modified 2026-04-10 (metadata)",
+   "url": "https://www.jst-mfg.com/product/pdf/eng/eGH.pdf",
+   "land_pattern_page": "p.2 'PC board layout and Assembly layout', 'Side entry type' (viewed from the connector mounting surface)",
+   "outline_page": "p.3 'Header', 'Side entry type' (front view; side view 4.05 deep + 0.8 contact tail, 4.25 high + 0.1) and A/B table; p.2 mated side view (7.15) x (4.35)"
+  },
+  "land_pattern_status": "MANUFACTURER",
+  "pads": [
+   {
+    "name": "1",
+    "x": -1.875,
+    "y": 2.275,
+    "w": 0.6,
+    "h": 1.7,
+    "shape": "rect",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "2",
+    "x": -0.625,
+    "y": 2.275,
+    "w": 0.6,
+    "h": 1.7,
+    "shape": "rect",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "3",
+    "x": 0.625,
+    "y": 2.275,
+    "w": 0.6,
+    "h": 1.7,
+    "shape": "rect",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "4",
+    "x": 1.875,
+    "y": 2.275,
+    "w": 0.6,
+    "h": 1.7,
+    "shape": "rect",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "MP1",
+    "x": -3.725,
+    "y": -0.925,
+    "w": 1.0,
+    "h": 2.7,
+    "shape": "rect",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "MP2",
+    "x": 3.725,
+    "y": -0.925,
+    "w": 1.0,
+    "h": 2.7,
+    "shape": "rect",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   }
+  ],
+  "paste": null,
+  "mask": "Not specified by JST.",
+  "thermal_vias": null,
+  "body": {
+   "x": 8.25,
+   "y": 4.05,
+   "h_max": 4.35
+  },
+  "pin1": "Pad 1 = 'No. 1 circuit' = left-most contact (x = -1.875) in the land-pattern view and in the p.3 front view looking into the mating face (consistent with a top view, mating face at -y). JST shows no pin-1 mark on the body; add silkscreen. MP1 proposed on the pin-1 side (-x), MP2 on +x.",
+  "min_pad_gap_mm": 0.65,
+  "flags": [
+   "Mating face = the -y edge of the body, at y = -2.025 (header outline front edge). Place the footprint with -y toward the board edge. MP pads protrude 0.25 mm past the mating face (front edge y = -2.275); the signal pads are at the rear (+y).",
+   "Body overhang: none at the front; the body sits 0.25 mm behind the MP pad front edges, so the mating face cannot be flush with the board edge. With JLCPCB copper-to-edge >= 0.2 mm, the mating face sits >= 0.45 mm inside the board edge.",
+   "At the rear the contact tails stick out 0.8 mm behind the body (to y = +2.825) and the signal pads to y = +3.125. Overall land-pattern depth 5.4 mm (y -2.275 to +3.125).",
+   "Mated plug (GHR-04V-S, B = 6.25) extends (7.15) - 4.05 = 3.10 mm in front of the mating face (to y = -5.125) and sits at board level in JST's mated drawing: keep that area free of parts or let it overhang the board edge. Mated height (4.35) mm.",
+   "Smallest pad gap 0.65 mm (adjacent signal pads, 1.25 - 0.6). No fab-rule conflict.",
+   "Isolation (J401/J402 are cable side, ECAT_ISO): signal pad to no-net MP pad gap 1.45 mm (pad 1-MP1, pad 4-MP2, diagonal: dx 1.05, dy 1.00) is below the 2.0 mm D-022 rule; covered by the per-part rule GJD_Clr_ISO_part_J40x."
+  ],
+  "unverified": [
+   "JST: 'The above dimensions are reference values. Please contact JST for details.' Body dimensions carry no tolerances; h_max 4.35 = 4.25 body + 0.1 below the body (p.3 side view), equal to the mated height (4.35) on p.2.",
+   "Header outline front edge 0.25 mm behind the MP pad front edges is a reference dimension '(0.25)'; the rear edge (y = +2.025) is derived from the 4.05 depth on p.3 and checks against the drawing scale (measured 4.03).",
+   "MP1/MP2 naming is a proposal (the catalog does not name the reinforcement pads). The catalog gives them no electrical function; schematic leaves them unconnected.",
+   "No solder-paste or solder-mask recommendation in the catalog. PCB pattern pitch tolerance +/-0.05 non-accumulating (p.2 note 2)."
+  ]
+ },
+ {
+  "footprint": "JST_GH_SM02B-GHS-TB_1x2_P1.25_RA_SMD",
+  "parts": [
+   "SM02B-GHS-TB(LF)(SN)"
+  ],
+  "refs": [
+   "J603"
+  ],
+  "symbol": "CONN_GH2",
+  "source": {
+   "doc": "JST 'GH Connector' catalog (eGH.pdf), 1.25 mm pitch wire-to-board, crimp style",
+   "rev": "No document number, revision or date printed; PDF created/modified 2026-04-10 (metadata)",
+   "url": "https://www.jst-mfg.com/product/pdf/eng/eGH.pdf",
+   "land_pattern_page": "p.2 'PC board layout and Assembly layout', 'Side entry type' (viewed from the connector mounting surface)",
+   "outline_page": "p.3 'Header', 'Side entry type' (front view; side view 4.05 deep + 0.8 contact tail, 4.25 high + 0.1) and A/B table; p.2 mated side view (7.15) x (4.35)"
+  },
+  "land_pattern_status": "MANUFACTURER",
+  "pads": [
+   {
+    "name": "1",
+    "x": -0.625,
+    "y": 2.275,
+    "w": 0.6,
+    "h": 1.7,
+    "shape": "rect",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "2",
+    "x": 0.625,
+    "y": 2.275,
+    "w": 0.6,
+    "h": 1.7,
+    "shape": "rect",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "MP1",
+    "x": -2.475,
+    "y": -0.925,
+    "w": 1.0,
+    "h": 2.7,
+    "shape": "rect",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "MP2",
+    "x": 2.475,
+    "y": -0.925,
+    "w": 1.0,
+    "h": 2.7,
+    "shape": "rect",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   }
+  ],
+  "paste": null,
+  "mask": "Not specified by JST.",
+  "thermal_vias": null,
+  "body": {
+   "x": 5.75,
+   "y": 4.05,
+   "h_max": 4.35
+  },
+  "pin1": "Pad 1 = 'No. 1 circuit' = left-most contact (x = -0.625) in the land-pattern view and in the p.3 front view looking into the mating face (consistent with a top view, mating face at -y). JST shows no pin-1 mark on the body; add silkscreen. MP1 proposed on the pin-1 side (-x), MP2 on +x.",
+  "min_pad_gap_mm": 0.65,
+  "flags": [
+   "Mating face = the -y edge of the body, at y = -2.025 (header outline front edge). Place the footprint with -y toward the board edge. MP pads protrude 0.25 mm past the mating face (front edge y = -2.275); the signal pads are at the rear (+y).",
+   "Body overhang: none at the front; the body sits 0.25 mm behind the MP pad front edges, so the mating face cannot be flush with the board edge. With JLCPCB copper-to-edge >= 0.2 mm, the mating face sits >= 0.45 mm inside the board edge.",
+   "At the rear the contact tails stick out 0.8 mm behind the body (to y = +2.825) and the signal pads to y = +3.125. Overall land-pattern depth 5.4 mm (y -2.275 to +3.125).",
+   "Mated plug (GHR-02V-S, B = 3.75) extends (7.15) - 4.05 = 3.10 mm in front of the mating face (to y = -5.125) and sits at board level in JST's mated drawing: keep that area free of parts or let it overhang the board edge. Mated height (4.35) mm.",
+   "Smallest pad gap 0.65 mm (adjacent signal pads, 1.25 - 0.6). No fab-rule conflict."
+  ],
+  "unverified": [
+   "JST: 'The above dimensions are reference values. Please contact JST for details.' Body dimensions carry no tolerances; h_max 4.35 = 4.25 body + 0.1 below the body (p.3 side view), equal to the mated height (4.35) on p.2.",
+   "Header outline front edge 0.25 mm behind the MP pad front edges is a reference dimension '(0.25)'; the rear edge (y = +2.025) is derived from the 4.05 depth on p.3 and checks against the drawing scale (measured 4.03).",
+   "MP1/MP2 naming is a proposal (the catalog does not name the reinforcement pads). The catalog gives them no electrical function; schematic leaves them unconnected.",
+   "No solder-paste or solder-mask recommendation in the catalog. PCB pattern pitch tolerance +/-0.05 non-accumulating (p.2 note 2)."
+  ]
+ },
+ {
+  "footprint": "TAGCONNECT_TC2030-IDC-NL_2x3_P1.27",
+  "parts": [
+   "TC2030-IDC-NL"
+  ],
+  "refs": [
+   "J301"
+  ],
+  "symbol": "TC2030_NL",
+  "source": {
+   "doc": "Tag-Connect 'Footprint for TC2030-IDC-NL Plug-of-Nails(TM) cable', DWG TC2030-IDC-NL-FP (TC2030-IDC-NL datasheet, 3 sheets)",
+   "rev": "Rev B, 12/05/19 (sheet 1); cable drawing sheet 2 dated 6/7/11",
+   "url": "https://www.tag-connect.com/wp-content/uploads/bsk-pdf-manager/2019/12/TC2030-IDC-NL-Datasheet-Rev-B.pdf",
+   "land_pattern_page": "sheet 1 'PCB TOP LAYER' + Notes 1-5; sheet 3 'Layout Problems to Avoid'",
+   "outline_page": "sheet 2 plug drawing: plug face 0.39 in (9.906) x 0.240 in (6.096)"
+  },
+  "land_pattern_status": "MANUFACTURER",
+  "pads": [
+   {
+    "name": "1",
+    "x": -1.27,
+    "y": -0.635,
+    "w": 0.787,
+    "h": 0.787,
+    "shape": "round",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "2",
+    "x": -1.27,
+    "y": 0.635,
+    "w": 0.787,
+    "h": 0.787,
+    "shape": "round",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "3",
+    "x": 0.0,
+    "y": -0.635,
+    "w": 0.787,
+    "h": 0.787,
+    "shape": "round",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "4",
+    "x": 0.0,
+    "y": 0.635,
+    "w": 0.787,
+    "h": 0.787,
+    "shape": "round",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "5",
+    "x": 1.27,
+    "y": -0.635,
+    "w": 0.787,
+    "h": 0.787,
+    "shape": "round",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "6",
+    "x": 1.27,
+    "y": 0.635,
+    "w": 0.787,
+    "h": 0.787,
+    "shape": "round",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "NP1",
+    "x": -2.54,
+    "y": 0.0,
+    "w": 0.991,
+    "h": 0.991,
+    "shape": "round",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "multi",
+    "hole": {
+     "d": 0.991,
+     "plated": false,
+     "slot_len": null
+    }
+   },
+   {
+    "name": "NP2",
+    "x": 2.54,
+    "y": 1.016,
+    "w": 0.991,
+    "h": 0.991,
+    "shape": "round",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "multi",
+    "hole": {
+     "d": 0.991,
+     "plated": false,
+     "slot_len": null
+    }
+   },
+   {
+    "name": "NP3",
+    "x": 2.54,
+    "y": -1.016,
+    "w": 0.991,
+    "h": 0.991,
+    "shape": "round",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "multi",
+    "hole": {
+     "d": 0.991,
+     "plated": false,
+     "slot_len": null
+    }
+   }
+  ],
+  "paste": [],
+  "mask": "Not specified (contact pads must be exposed copper). Note 3: NO solder paste on the contact pads; no openings in the paste layer (paste = [] means no apertures at all).",
+  "thermal_vias": null,
+  "body": {
+   "x": 9.906,
+   "y": 6.096,
+   "h_max": 0.0
+  },
+  "pin1": "Pad 1 = bottom-left (-1.27, -0.635) on the 'PCB TOP LAYER' view: row y=-0.635 holds 1,3,5 left to right, row y=+0.635 holds 2,4,6. The single alignment hole is on the pin-1/2 end (-x), the two holes on the 5/6 end (+x); this asymmetry keys the plug. No component body; mark pin 1 in silkscreen.",
+  "min_pad_gap_mm": 0.483,
+  "flags": [
+   "KEEP-OUT (Note 1): no tracks or vias in the shaded area = rectangle between the pad centres, x -1.27..+1.27, y -0.635..+0.635 (2.54 x 1.27 mm). Vias are banned there on every layer; tracks at least on the top layer.",
+   "Note 2: no other track or signal within 0.020 in (0.508 mm) of any contact pad (stricter than the 0.15 mm default; needs a footprint-level keep-out or rule).",
+   "Note 3: no solder paste on the contact pads (if that is impossible, make them PTH with finished hole <= 0.008 in). Note 4: specify DNL in the BOM.",
+   "Holes NP1-NP3: Tag-Connect alignment-pin holes, NON-PLATED, dia 0.991 +/-0.076 mm (0.039 +/-0.003 in); NP1 at (-2.54, 0), NP2 at (+2.54, +1.016), NP3 at (+2.54, -1.016). Names NP1-NP3 are proposals (no symbol pin); a blank designator is also usual for NPTH in Altium.",
+   "Note 5: the TC2030-CLIP board attaches from underneath through the three alignment holes: keep the bottom side around the holes clear (clip outline not in this drawing).",
+   "Smallest copper gap between contact pads 0.483 mm (1.27 - 0.787). Smallest contact pad to NPTH edge 0.4369 mm (pads 5/6 to NP3/NP2). No fab-rule conflict.",
+   "Body = plug face 9.906 x 6.096 mm (sheet 2) for a placement courtyard; the drawing shows it roughly centred on the pad array but does not dimension its position. Nothing is mounted (h_max 0).",
+   "Q-009: SWO (pad 6) has no MCU pin on this board; leave pad 6 in place unconnected."
+  ],
+  "unverified": [
+   "Middle pads 3 and 4 are not labelled on the drawing (only 1, 2, 5, 6). Numbering 3 = bottom-middle, 4 = top-middle follows the sheet 2 table (TAG pin n = IDC pin n) and the IDC connector's row numbering (1,3,5 / 2,4,6); Tag-Connect does not state it explicitly.",
+   "Mask expansion and NPTH fab tolerance are not given by Tag-Connect."
+  ]
+ },
+ {
+  "footprint": "WIRE_PAD_14AWG_PTH_H2.30_D4.00",
+  "parts": [
+   "none (wire soldered in; sized for 14 AWG stranded, ref. Alpha Wire 3079)"
+  ],
+  "refs": [
+   "J101",
+   "J121",
+   "J141",
+   "J601",
+   "J602",
+   "J604",
+   "J605"
+  ],
+  "symbol": "WIRE_PAD",
+  "source": {
+   "doc": "Conductor: Alpha Wire Customer Specification PART NO. 3079, p.2 'Construction' (14 (41/30) AWG tinned copper, conductor 0.074 in; insulation 0.032 in wall PVC, 0.138 +/-0.004 in). Hole/land rules: MIL-STD-275E 'Printed Wiring for Electronic Equipment' (cancelled, superseded by IPC-2221/2222) section 5.5 and 5.2.1.2 + Table II",
+   "rev": "Alpha Wire spec generated 2026-12-07 (UTC), no revision printed; MIL-STD-275E dated 31 December 1984",
+   "url": "https://www.alphawire.com/disteAPI/SpecPDF/DownloadProductSpecPdf?productPartNumber=3079 ; https://pcb.mit.edu/media/resources/mil-std-275e.pdf (everyspec.com copy)",
+   "land_pattern_page": "MIL-STD-275E printed p.14 (PDF p.18) section 5.5 'Plated-through holes'; printed p.10-11 (PDF p.14-15) section 5.2.1.2 and Table II",
+   "outline_page": "Alpha Wire 3079 spec p.2 'Construction'"
+  },
+  "land_pattern_status": "DERIVED (UNVERIFIED source)",
+  "pads": [
+   {
+    "name": "1",
+    "x": 0.0,
+    "y": 0.0,
+    "w": 4.0,
+    "h": 4.0,
+    "shape": "round",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "multi",
+    "hole": {
+     "d": 2.3,
+     "plated": true,
+     "slot_len": null
+    }
+   }
+  ],
+  "paste": null,
+  "mask": "Open (unmasked) pad, both sides; GJD_Clr_ExposedPads gives 0.6 mm clearance around these pads.",
+  "thermal_vias": null,
+  "body": {
+   "x": 4.0,
+   "y": 4.0,
+   "h_max": 0.0
+  },
+  "pin1": "Single pad '1' at the origin.",
+  "min_pad_gap_mm": null,
+  "flags": [
+   "Hole 2.30 mm finished (plated). Arithmetic: nominal conductor 0.074 in = 1.880 mm. With fab tolerance +0.13/-0.08 the finished hole is 2.22-2.43 mm. MIL-STD-275E 5.5 window = lead + 0.15 .. lead + 0.71 = 2.03-2.59 mm: met. IPC-2222 Level A (secondary quote) lead + 0.25 = 2.13 mm min: met (2.22). D-013's 'about 2.2 mm' would fall to 2.12 mm at -0.08, just under that Level A figure, hence 2.30.",
+   "Pad 4.00 mm round, all layers. Annular ring (4.00 - 2.30)/2 = 0.850 mm nominal, 0.785 mm at max hole: meets the board's 0.254 mm PTH rule.",
+   "MIL-STD-275E 5.2.1.2 minimum land = a + 2b + c with a = max drilled hole ~ 2.43 + 2 x 0.025 plating = 2.48, b = 0.254 (board rule; MIL's own external PTH minimum is only 0.002 in), c = Table II (<= 12 in board) + 0.002 in for 2 oz: standard 0.559 -> 3.55 mm; preferred 0.762 -> 3.75 mm. 4.00 mm is above both. Board rule alone needs 2.808 mm; IPC Level A (secondary: min hole + 2 x 0.05 + 0.6) needs 2.92 mm.",
+   "Hole 2.30 is inside the fab drill range 0.15-6.3 mm. Insulation OD 0.138 in (3.51 mm) is smaller than the 4.00 mm pad, so the insulation can rest on the pad.",
+   "Hand-soldering a 14 AWG wire into a hole tied to 2 oz pours needs thermal relief or a big iron (MIL-STD-275E 5.2.5 requires relief for soldered holes in planes); a layout decision, not part of the footprint."
+  ],
+  "unverified": [
+   "Land pattern DERIVED: no source gives a hole/pad for a 14 AWG stranded wire directly.",
+   "Alpha Wire gives the conductor diameter as a single value (0.074 in) with no tolerance; the hole rules want the maximum lead diameter. 2.30 mm keeps IPC Level A margin for a lead up to 2.22 - 0.25 = 1.97 mm (+0.09 mm over nominal). Other 14 AWG constructions (19/27, 65/34, fine-strand silicone) were not checked.",
+   "IPC-2222 / IPC-2221 hole and land rules (Level A/B/C: lead + 0.25/0.20/0.15; fabrication allowance 0.6/0.5/0.4) come from a secondary tutorial (pcb-3d.com); the IPC standards are paywalled and the ANSI preview returned 403.",
+   "MIL-STD-275E is cancelled (superseded by IPC-2221/2222); it is used as the only primary published rule found. Its footnote 1/ (+0.002 in per extra oz of copper) is marked on the 'Reduced producibility' column; it was added to all columns here as margin.",
+   "Rules are written for component leads; a stranded wire's effective diameter depends on pre-tinning/twisting."
+  ]
+ }
+]

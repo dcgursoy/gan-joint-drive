@@ -1,0 +1,1415 @@
+[
+ {
+  "footprint": "TI_DDF0008A_SOT23THIN8",
+  "parts": [
+   "INA241A1IDDFR"
+  ],
+  "refs": [
+   "U201",
+   "U202",
+   "U203",
+   "U204"
+  ],
+  "symbol": "INA241_DDF",
+  "source": {
+   "doc": "TI INA241A/INA241B datasheet, 'INA241x -5V to 110V, Bidirectional, Ultra-Precise Current Sense Amplifier With Enhanced PWM Rejection', SBOSA30D",
+   "rev": "Rev. D, March 2022, revised December 2024; package drawing DDF0008A 4222047/E 07/2024",
+   "url": "https://www.ti.com/lit/ds/symlink/ina241a.pdf",
+   "land_pattern_page": "p.36 EXAMPLE BOARD LAYOUT DDF0008A, 'Land Pattern Example' (scale 15X); stencil p.37",
+   "outline_page": "p.35 PACKAGE OUTLINE DDF0008A SOT-23-THIN; pinout p.2 Figure 5-1 and Table 5-1 (p.2-3)"
+  },
+  "land_pattern_status": "MANUFACTURER",
+  "pads": [
+   {
+    "name": "1",
+    "x": -1.3,
+    "y": 0.975,
+    "w": 1.05,
+    "h": 0.45,
+    "shape": "roundrect",
+    "corner_pct": 22,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "2",
+    "x": -1.3,
+    "y": 0.325,
+    "w": 1.05,
+    "h": 0.45,
+    "shape": "roundrect",
+    "corner_pct": 22,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "3",
+    "x": -1.3,
+    "y": -0.325,
+    "w": 1.05,
+    "h": 0.45,
+    "shape": "roundrect",
+    "corner_pct": 22,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "4",
+    "x": -1.3,
+    "y": -0.975,
+    "w": 1.05,
+    "h": 0.45,
+    "shape": "roundrect",
+    "corner_pct": 22,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "5",
+    "x": 1.3,
+    "y": -0.975,
+    "w": 1.05,
+    "h": 0.45,
+    "shape": "roundrect",
+    "corner_pct": 22,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "6",
+    "x": 1.3,
+    "y": -0.325,
+    "w": 1.05,
+    "h": 0.45,
+    "shape": "roundrect",
+    "corner_pct": 22,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "7",
+    "x": 1.3,
+    "y": 0.325,
+    "w": 1.05,
+    "h": 0.45,
+    "shape": "roundrect",
+    "corner_pct": 22,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "8",
+    "x": 1.3,
+    "y": 0.975,
+    "w": 1.05,
+    "h": 0.45,
+    "shape": "roundrect",
+    "corner_pct": 22,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   }
+  ],
+  "paste": [
+   {
+    "x": -1.3,
+    "y": 0.975,
+    "w": 1.05,
+    "h": 0.45
+   },
+   {
+    "x": -1.3,
+    "y": 0.325,
+    "w": 1.05,
+    "h": 0.45
+   },
+   {
+    "x": -1.3,
+    "y": -0.325,
+    "w": 1.05,
+    "h": 0.45
+   },
+   {
+    "x": -1.3,
+    "y": -0.975,
+    "w": 1.05,
+    "h": 0.45
+   },
+   {
+    "x": 1.3,
+    "y": -0.975,
+    "w": 1.05,
+    "h": 0.45
+   },
+   {
+    "x": 1.3,
+    "y": -0.325,
+    "w": 1.05,
+    "h": 0.45
+   },
+   {
+    "x": 1.3,
+    "y": 0.325,
+    "w": 1.05,
+    "h": 0.45
+   },
+   {
+    "x": 1.3,
+    "y": 0.975,
+    "w": 1.05,
+    "h": 0.45
+   }
+  ],
+  "mask": "TI p.36 shows both NSMD (opening 0.05 max all around) and SMD (0.05 min) with no preference; NSMD with the board's 0.05 mm expansion fits. Paste (p.37): apertures equal to the pads, 1.05 x 0.45 R0.05, 0.125 mm stencil.",
+  "thermal_vias": null,
+  "body": {
+   "x": 1.65,
+   "y": 2.95,
+   "h_max": 1.1
+  },
+  "pin1": "Pad 1 at (-1.3, +0.975), top of the left column. Package: 'PIN 1 ID AREA' in the top-left corner of the top surface (p.35).",
+  "min_pad_gap_mm": 0.2,
+  "flags": [
+   "Min pad gap 0.20 mm (adjacent pins at 0.65 pitch, 0.45 pads): meets the 0.15 mm 2 oz minimum and equals the 0.20 mm mask-bridge limit exactly (0.10 mm mask sliver with 0.05 expansion = the sliver rule; no margin).",
+   "HV: IN- (1) and IN+ (8) sit on the phase/bus shunt nets (HV class, 0-60 V common mode). Inside the footprint they are 0.20 mm from GND (2) and REF1 (7), below the 0.25 mm GJD_Clr_HV clearance, so the footprint needs the same-part exemption (inputs rated -20 to 120 V common mode, SBOSA30D p.4 §6.1). IN- to IN+ across the body: 1.55 mm."
+  ],
+  "unverified": []
+ },
+ {
+  "footprint": "TI_RTE0016C_WQFN16",
+  "parts": [
+   "TLV9024RTER"
+  ],
+  "refs": [
+   "U205",
+   "U206"
+  ],
+  "symbol": "TLV9024_RTE",
+  "source": {
+   "doc": "TI 'TLV902x and TLV903x Precision Comparator Family' datasheet, SNOSDA3H",
+   "rev": "Rev. H, June 2020, revised November 2025; package drawing RTE0016C 4219117/B 04/2022",
+   "url": "https://www.ti.com/lit/ds/symlink/tlv9024.pdf",
+   "land_pattern_page": "p.80 EXAMPLE BOARD LAYOUT RTE0016C, 'Land Pattern Example' (scale 20X); stencil p.81",
+   "outline_page": "p.79 PACKAGE OUTLINE RTE0016C WQFN 3x3; pinout p.5 Figure 4-7 and Table 4-3 (p.5-6)"
+  },
+  "land_pattern_status": "MANUFACTURER",
+  "pads": [
+   {
+    "name": "1",
+    "x": -1.4,
+    "y": 0.75,
+    "w": 0.6,
+    "h": 0.24,
+    "shape": "roundrect",
+    "corner_pct": 42,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "2",
+    "x": -1.4,
+    "y": 0.25,
+    "w": 0.6,
+    "h": 0.24,
+    "shape": "roundrect",
+    "corner_pct": 42,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "3",
+    "x": -1.4,
+    "y": -0.25,
+    "w": 0.6,
+    "h": 0.24,
+    "shape": "roundrect",
+    "corner_pct": 42,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "4",
+    "x": -1.4,
+    "y": -0.75,
+    "w": 0.6,
+    "h": 0.24,
+    "shape": "roundrect",
+    "corner_pct": 42,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "5",
+    "x": -0.75,
+    "y": -1.4,
+    "w": 0.24,
+    "h": 0.6,
+    "shape": "roundrect",
+    "corner_pct": 42,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "6",
+    "x": -0.25,
+    "y": -1.4,
+    "w": 0.24,
+    "h": 0.6,
+    "shape": "roundrect",
+    "corner_pct": 42,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "7",
+    "x": 0.25,
+    "y": -1.4,
+    "w": 0.24,
+    "h": 0.6,
+    "shape": "roundrect",
+    "corner_pct": 42,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "8",
+    "x": 0.75,
+    "y": -1.4,
+    "w": 0.24,
+    "h": 0.6,
+    "shape": "roundrect",
+    "corner_pct": 42,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "9",
+    "x": 1.4,
+    "y": -0.75,
+    "w": 0.6,
+    "h": 0.24,
+    "shape": "roundrect",
+    "corner_pct": 42,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "10",
+    "x": 1.4,
+    "y": -0.25,
+    "w": 0.6,
+    "h": 0.24,
+    "shape": "roundrect",
+    "corner_pct": 42,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "11",
+    "x": 1.4,
+    "y": 0.25,
+    "w": 0.6,
+    "h": 0.24,
+    "shape": "roundrect",
+    "corner_pct": 42,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "12",
+    "x": 1.4,
+    "y": 0.75,
+    "w": 0.6,
+    "h": 0.24,
+    "shape": "roundrect",
+    "corner_pct": 42,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "13",
+    "x": 0.75,
+    "y": 1.4,
+    "w": 0.24,
+    "h": 0.6,
+    "shape": "roundrect",
+    "corner_pct": 42,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "14",
+    "x": 0.25,
+    "y": 1.4,
+    "w": 0.24,
+    "h": 0.6,
+    "shape": "roundrect",
+    "corner_pct": 42,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "15",
+    "x": -0.25,
+    "y": 1.4,
+    "w": 0.24,
+    "h": 0.6,
+    "shape": "roundrect",
+    "corner_pct": 42,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "16",
+    "x": -0.75,
+    "y": 1.4,
+    "w": 0.24,
+    "h": 0.6,
+    "shape": "roundrect",
+    "corner_pct": 42,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "17",
+    "x": 0.0,
+    "y": 0.0,
+    "w": 1.68,
+    "h": 1.68,
+    "shape": "roundrect",
+    "corner_pct": 6,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   }
+  ],
+  "paste": [
+   {
+    "x": -1.4,
+    "y": 0.75,
+    "w": 0.6,
+    "h": 0.24
+   },
+   {
+    "x": -1.4,
+    "y": 0.25,
+    "w": 0.6,
+    "h": 0.24
+   },
+   {
+    "x": -1.4,
+    "y": -0.25,
+    "w": 0.6,
+    "h": 0.24
+   },
+   {
+    "x": -1.4,
+    "y": -0.75,
+    "w": 0.6,
+    "h": 0.24
+   },
+   {
+    "x": -0.75,
+    "y": -1.4,
+    "w": 0.24,
+    "h": 0.6
+   },
+   {
+    "x": -0.25,
+    "y": -1.4,
+    "w": 0.24,
+    "h": 0.6
+   },
+   {
+    "x": 0.25,
+    "y": -1.4,
+    "w": 0.24,
+    "h": 0.6
+   },
+   {
+    "x": 0.75,
+    "y": -1.4,
+    "w": 0.24,
+    "h": 0.6
+   },
+   {
+    "x": 1.4,
+    "y": -0.75,
+    "w": 0.6,
+    "h": 0.24
+   },
+   {
+    "x": 1.4,
+    "y": -0.25,
+    "w": 0.6,
+    "h": 0.24
+   },
+   {
+    "x": 1.4,
+    "y": 0.25,
+    "w": 0.6,
+    "h": 0.24
+   },
+   {
+    "x": 1.4,
+    "y": 0.75,
+    "w": 0.6,
+    "h": 0.24
+   },
+   {
+    "x": 0.75,
+    "y": 1.4,
+    "w": 0.24,
+    "h": 0.6
+   },
+   {
+    "x": 0.25,
+    "y": 1.4,
+    "w": 0.24,
+    "h": 0.6
+   },
+   {
+    "x": -0.25,
+    "y": 1.4,
+    "w": 0.24,
+    "h": 0.6
+   },
+   {
+    "x": -0.75,
+    "y": 1.4,
+    "w": 0.24,
+    "h": 0.6
+   },
+   {
+    "x": 0.0,
+    "y": 0.0,
+    "w": 1.55,
+    "h": 1.55
+   }
+  ],
+  "mask": "NSMD preferred (opening 0.07 max all around), SMD alternative (0.07 min) (p.80). Paste (p.81): signal apertures equal to the pads (0.6 x 0.24 R0.05); EP one 1.55 x 1.55 aperture = 85 % coverage; 0.125 mm stencil.",
+  "thermal_vias": "Optional (note 5, p.80): 5 vias, Ø0.2 drill, at (0,0) and (±0.58, ±0.58) inside pad 17; TI recommends vias under paste be filled, plugged or tented. Ø0.2 is inside the board's 0.2-0.4 mm via range.",
+  "body": {
+   "x": 3.1,
+   "y": 3.1,
+   "h_max": 0.8
+  },
+  "pin1": "Pad 1 at (-1.4, +0.75), top of the left column (pins run counter-clockwise: 1-4 left, 5-8 bottom, 9-12 right, 13-16 top). Package: 'PIN 1 INDEX AREA' top-left on the top surface; optional pin-1 chamfer on the package's exposed pad (p.79).",
+  "min_pad_gap_mm": 0.26,
+  "flags": [
+   "Pad 17 (symbol 'PAD') has no internal function and must be tied to V- (pin 12) on the board (SNOSDA3H Table 4-3, p.6)."
+  ],
+  "unverified": []
+ },
+ {
+  "footprint": "TI_DGX0019A_VSSOP19",
+  "parts": [
+   "TPS48000QDGXRQ1"
+  ],
+  "refs": [
+   "U601"
+  ],
+  "symbol": "TPS48000_DGX",
+  "source": {
+   "doc": "TI 'TPS4800-Q1 100V Automotive Low IQ High Side Driver With Reverse Polarity Protection, Short-Circuit Protection and Diagnostics' datasheet, SLUSEZ1B",
+   "rev": "Rev. B, December 2023, revised March 2026; package drawing DGX0019A 4226944/A 07/2021",
+   "url": "https://www.ti.com/lit/ds/symlink/tps4800-q1.pdf",
+   "land_pattern_page": "p.36 EXAMPLE BOARD LAYOUT DGX0019A, 'Land Pattern Example' (scale 16X); stencil p.37",
+   "outline_page": "p.35 PACKAGE OUTLINE DGX0019A VSSOP; pinout p.3 Figure 4-1 (19-pin, top view) and Table 4-1 (p.3-4)"
+  },
+  "land_pattern_status": "MANUFACTURER",
+  "pads": [
+   {
+    "name": "1",
+    "x": -2.2,
+    "y": 2.25,
+    "w": 1.45,
+    "h": 0.3,
+    "shape": "roundrect",
+    "corner_pct": 33,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "2",
+    "x": -2.2,
+    "y": 1.75,
+    "w": 1.45,
+    "h": 0.3,
+    "shape": "roundrect",
+    "corner_pct": 33,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "3",
+    "x": -2.2,
+    "y": 1.25,
+    "w": 1.45,
+    "h": 0.3,
+    "shape": "roundrect",
+    "corner_pct": 33,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "4",
+    "x": -2.2,
+    "y": 0.75,
+    "w": 1.45,
+    "h": 0.3,
+    "shape": "roundrect",
+    "corner_pct": 33,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "5",
+    "x": -2.2,
+    "y": 0.25,
+    "w": 1.45,
+    "h": 0.3,
+    "shape": "roundrect",
+    "corner_pct": 33,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "6",
+    "x": -2.2,
+    "y": -0.25,
+    "w": 1.45,
+    "h": 0.3,
+    "shape": "roundrect",
+    "corner_pct": 33,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "7",
+    "x": -2.2,
+    "y": -0.75,
+    "w": 1.45,
+    "h": 0.3,
+    "shape": "roundrect",
+    "corner_pct": 33,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "8",
+    "x": -2.2,
+    "y": -1.25,
+    "w": 1.45,
+    "h": 0.3,
+    "shape": "roundrect",
+    "corner_pct": 33,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "9",
+    "x": -2.2,
+    "y": -1.75,
+    "w": 1.45,
+    "h": 0.3,
+    "shape": "roundrect",
+    "corner_pct": 33,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "10",
+    "x": -2.2,
+    "y": -2.25,
+    "w": 1.45,
+    "h": 0.3,
+    "shape": "roundrect",
+    "corner_pct": 33,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "11",
+    "x": 2.2,
+    "y": -2.25,
+    "w": 1.45,
+    "h": 0.3,
+    "shape": "roundrect",
+    "corner_pct": 33,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "12",
+    "x": 2.2,
+    "y": -1.75,
+    "w": 1.45,
+    "h": 0.3,
+    "shape": "roundrect",
+    "corner_pct": 33,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "13",
+    "x": 2.2,
+    "y": -1.25,
+    "w": 1.45,
+    "h": 0.3,
+    "shape": "roundrect",
+    "corner_pct": 33,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "14",
+    "x": 2.2,
+    "y": -0.75,
+    "w": 1.45,
+    "h": 0.3,
+    "shape": "roundrect",
+    "corner_pct": 33,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "15",
+    "x": 2.2,
+    "y": -0.25,
+    "w": 1.45,
+    "h": 0.3,
+    "shape": "roundrect",
+    "corner_pct": 33,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "17",
+    "x": 2.2,
+    "y": 0.75,
+    "w": 1.45,
+    "h": 0.3,
+    "shape": "roundrect",
+    "corner_pct": 33,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "18",
+    "x": 2.2,
+    "y": 1.25,
+    "w": 1.45,
+    "h": 0.3,
+    "shape": "roundrect",
+    "corner_pct": 33,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "19",
+    "x": 2.2,
+    "y": 1.75,
+    "w": 1.45,
+    "h": 0.3,
+    "shape": "roundrect",
+    "corner_pct": 33,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "20",
+    "x": 2.2,
+    "y": 2.25,
+    "w": 1.45,
+    "h": 0.3,
+    "shape": "roundrect",
+    "corner_pct": 33,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   }
+  ],
+  "paste": [
+   {
+    "x": -2.2,
+    "y": 2.25,
+    "w": 1.45,
+    "h": 0.3
+   },
+   {
+    "x": -2.2,
+    "y": 1.75,
+    "w": 1.45,
+    "h": 0.3
+   },
+   {
+    "x": -2.2,
+    "y": 1.25,
+    "w": 1.45,
+    "h": 0.3
+   },
+   {
+    "x": -2.2,
+    "y": 0.75,
+    "w": 1.45,
+    "h": 0.3
+   },
+   {
+    "x": -2.2,
+    "y": 0.25,
+    "w": 1.45,
+    "h": 0.3
+   },
+   {
+    "x": -2.2,
+    "y": -0.25,
+    "w": 1.45,
+    "h": 0.3
+   },
+   {
+    "x": -2.2,
+    "y": -0.75,
+    "w": 1.45,
+    "h": 0.3
+   },
+   {
+    "x": -2.2,
+    "y": -1.25,
+    "w": 1.45,
+    "h": 0.3
+   },
+   {
+    "x": -2.2,
+    "y": -1.75,
+    "w": 1.45,
+    "h": 0.3
+   },
+   {
+    "x": -2.2,
+    "y": -2.25,
+    "w": 1.45,
+    "h": 0.3
+   },
+   {
+    "x": 2.2,
+    "y": -2.25,
+    "w": 1.45,
+    "h": 0.3
+   },
+   {
+    "x": 2.2,
+    "y": -1.75,
+    "w": 1.45,
+    "h": 0.3
+   },
+   {
+    "x": 2.2,
+    "y": -1.25,
+    "w": 1.45,
+    "h": 0.3
+   },
+   {
+    "x": 2.2,
+    "y": -0.75,
+    "w": 1.45,
+    "h": 0.3
+   },
+   {
+    "x": 2.2,
+    "y": -0.25,
+    "w": 1.45,
+    "h": 0.3
+   },
+   {
+    "x": 2.2,
+    "y": 0.75,
+    "w": 1.45,
+    "h": 0.3
+   },
+   {
+    "x": 2.2,
+    "y": 1.25,
+    "w": 1.45,
+    "h": 0.3
+   },
+   {
+    "x": 2.2,
+    "y": 1.75,
+    "w": 1.45,
+    "h": 0.3
+   },
+   {
+    "x": 2.2,
+    "y": 2.25,
+    "w": 1.45,
+    "h": 0.3
+   }
+  ],
+  "mask": "NSMD preferred (opening 0.05 max all around), SMD alternative (p.36). No exposed pad. Paste (p.37): apertures equal to the pads (1.45 x 0.3 R0.05), 0.125 mm stencil.",
+  "thermal_vias": null,
+  "body": {
+   "x": 3.1,
+   "y": 5.2,
+   "h_max": 1.1
+  },
+  "pin1": "Pad 1 at (-2.2, +2.25), top of the left column. Package: 'PIN 1 INDEX AREA' top-left (p.35); Figure 4-1 shows a dot by pin 1. Counter-clockwise numbering: 1-10 down the left, 11-15 up the right from the bottom, position 16 empty, 17-20.",
+  "min_pad_gap_mm": 0.2,
+  "flags": [
+   "DGX confirmed: 19 pins on a 20-position, 0.5 mm pitch frame; position 16 (right column, 5th from the top, opposite pin 5, y = +0.25) has no lead and no pad (p.3 Figure 4-1, p.35 outline, p.36 land pattern). Pin numbers keep the 20-position count, so 17-20 are not renumbered.",
+   "Min pad gap 0.20 mm (adjacent pins, 0.3 pads at 0.5 pitch): meets 0.15 mm and equals the 0.20 mm mask-bridge limit exactly (no margin).",
+   "HV: the whole right column is at bus potential in this design: VS (20, via 100 Ohm RVS), N.C (19), CS+ (18, Q1 drain = input bus), CS- (17, Q1 source = SRC), PU (15), PD (14), SRC (13), BST (12, SRC + up to 13.9 V = 73.9 V), N.C (11). Gaps 20-19, 19-18, 18-17, 15-14, 14-13, 13-12, 12-11 are 0.20 mm; 17-15 is 0.70 mm (position 16 empty). The largest voltage across a 0.20 mm gap is CS+ to CS- (18-17): the full Q1 VDS, up to the bus voltage when the FETs are off (CS+ to CS- abs max 100 V, p.5 §5.1). All are below the 0.25 mm GJD_Clr_HV clearance, so the footprint needs the same-part exemption.",
+   "HV vs LV: the left column (1-10) is low voltage (EN/UVLO and INP are divider taps, at most 10.8 V and 24.3 V at the 97 V TVS clamp; OV about 1 V). The nearest HV-to-LV spacing inside the footprint is the 2.95 mm gap between the columns (4.4 - 1.45).",
+   "N.C pads 11 and 19 sit 0.20 mm from HV pads. If they stay unconnected (no net) the clearance rules see them as a separate net: tie them to a neighbouring HV net or cover them with the same-part exemption.",
+   "TI note 9 (p.36): 'Size of metal pad may vary due to creepage requirement'. Land pattern used as drawn."
+  ],
+  "unverified": [
+   "TI's callouts read '20X (1.45)' and '20X (0.3)' although only 19 pads are drawn; the drawing and Figure 4-1 both show 19, so this is taken as a label quirk."
+  ]
+ },
+ {
+  "footprint": "TI_DDA0008B_SOPowerPAD8",
+  "parts": [
+   "LM5163DDAR"
+  ],
+  "refs": [
+   "U602"
+  ],
+  "symbol": "LM5163_DDA",
+  "source": {
+   "doc": "TI 'LM5163 100V Input, 0.5A Synchronous Buck DC/DC Converter With Ultra-low IQ' datasheet, SNVSBB3A",
+   "rev": "Rev. A, October 2019, revised April 2024; package drawing DDA0008B 4214849/B 09/2025 (the PDF served today carries the newer drawing)",
+   "url": "https://www.ti.com/lit/ds/symlink/lm5163.pdf",
+   "land_pattern_page": "p.37 EXAMPLE BOARD LAYOUT DDA0008B, 'Land Pattern Example' (scale 10X); stencil p.38",
+   "outline_page": "p.36 PACKAGE OUTLINE DDA0008B PowerPAD SOIC; pinout p.3 Figure 4-1 and Table 4-1"
+  },
+  "land_pattern_status": "MANUFACTURER",
+  "pads": [
+   {
+    "name": "1",
+    "x": -2.7,
+    "y": 1.905,
+    "w": 1.55,
+    "h": 0.6,
+    "shape": "roundrect",
+    "corner_pct": 17,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "2",
+    "x": -2.7,
+    "y": 0.635,
+    "w": 1.55,
+    "h": 0.6,
+    "shape": "roundrect",
+    "corner_pct": 17,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "3",
+    "x": -2.7,
+    "y": -0.635,
+    "w": 1.55,
+    "h": 0.6,
+    "shape": "roundrect",
+    "corner_pct": 17,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "4",
+    "x": -2.7,
+    "y": -1.905,
+    "w": 1.55,
+    "h": 0.6,
+    "shape": "roundrect",
+    "corner_pct": 17,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "5",
+    "x": 2.7,
+    "y": -1.905,
+    "w": 1.55,
+    "h": 0.6,
+    "shape": "roundrect",
+    "corner_pct": 17,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "6",
+    "x": 2.7,
+    "y": -0.635,
+    "w": 1.55,
+    "h": 0.6,
+    "shape": "roundrect",
+    "corner_pct": 17,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "7",
+    "x": 2.7,
+    "y": 0.635,
+    "w": 1.55,
+    "h": 0.6,
+    "shape": "roundrect",
+    "corner_pct": 17,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "8",
+    "x": 2.7,
+    "y": 1.905,
+    "w": 1.55,
+    "h": 0.6,
+    "shape": "roundrect",
+    "corner_pct": 17,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "EP",
+    "x": 0.0,
+    "y": 0.0,
+    "w": 2.95,
+    "h": 4.9,
+    "shape": "rect",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   }
+  ],
+  "paste": [
+   {
+    "x": -2.7,
+    "y": 1.905,
+    "w": 1.55,
+    "h": 0.6
+   },
+   {
+    "x": -2.7,
+    "y": 0.635,
+    "w": 1.55,
+    "h": 0.6
+   },
+   {
+    "x": -2.7,
+    "y": -0.635,
+    "w": 1.55,
+    "h": 0.6
+   },
+   {
+    "x": -2.7,
+    "y": -1.905,
+    "w": 1.55,
+    "h": 0.6
+   },
+   {
+    "x": 2.7,
+    "y": -1.905,
+    "w": 1.55,
+    "h": 0.6
+   },
+   {
+    "x": 2.7,
+    "y": -0.635,
+    "w": 1.55,
+    "h": 0.6
+   },
+   {
+    "x": 2.7,
+    "y": 0.635,
+    "w": 1.55,
+    "h": 0.6
+   },
+   {
+    "x": 2.7,
+    "y": 1.905,
+    "w": 1.55,
+    "h": 0.6
+   },
+   {
+    "x": 0.0,
+    "y": 0.0,
+    "w": 2.71,
+    "h": 3.4
+   }
+  ],
+  "mask": "Pads 1-8: NSMD (0.07 max) or SMD (0.07 min), no preference stated (p.37). EP: solder-mask-defined; copper 2.95 x 4.9 (note 9: may vary for creepage), mask opening 2.71 x 3.40 centred; the rest of the EP copper is covered by mask. Altium pad mask expansion is uniform, so build EP as copper 2.95 x 4.9 plus an explicit 2.71 x 3.40 mask opening (or a 2.71 x 3.40 pad plus a 2.95 x 4.9 copper region on the EP net). Paste (p.38): pads 1.55 x 0.6 R0.05; EP 2.71 x 3.40 for a 0.125 mm stencil (100 % of the mask opening); other thicknesses: 0.1 -> 3.03 x 3.80, 0.150 -> 2.47 x 3.10, 0.175 -> 2.29 x 2.87.",
+  "thermal_vias": "8 vias, Ø0.2 drill, on a 1.3 mm TYP grid: x = ±0.65; y = ±0.65 (inside the mask opening, under paste: fill, plug or tent, note 10) and y = ±1.95 (under the solder mask on the extended EP copper). TI marks vias optional (note 10) but §7.4.1 item 10 (p.25) asks for an array of thermal vias to the inner ground planes. Ø0.2 is inside the board's 0.2-0.4 mm via range.",
+  "body": {
+   "x": 4.0,
+   "y": 5.0,
+   "h_max": 1.7
+  },
+  "pin1": "Pad 1 (GND) at (-2.7, +1.905), top of the left column. Package: 'PIN 1 ID AREA' top-left (p.36).",
+  "min_pad_gap_mm": 0.45,
+  "flags": [
+   "HV: VIN (2) is at bus voltage (60 V max, about 97 V at the TVS clamp); SW (8) switches 0-60 V; BST (7) = SW + up to 5.5 V (abs max BST-SW 5.5 V, p.4). EN/UVLO (3) is a divider tap in this design (8.5 V at 60 V) unless tied to VIN. FB, RON, PGOOD and GND are low voltage.",
+   "HV gaps: VIN-GND(1) 0.67 mm, VIN-EN/UVLO(3) 0.67 mm, BST-PGOOD(6) 0.67 mm, SW-BST 0.67 mm (5.5 V max between them), and VIN, BST and SW each 0.45 mm from the EP copper (EP is GND by layout). All exceed the 0.25 mm GJD_Clr_HV clearance; the 0.45 mm EP gaps are below IPC A6's 0.5 mm, which the same-part exemption covers. TI note 9 lets the EP metal shrink for creepage: a 2.71 mm wide EP (the mask-opening width) would give 0.57 mm.",
+   "EP (TI pad 9, symbol 'EP') has no internal connection; datasheet asks to solder it to GND (pin 1) and the ground plane (Table 4-1; §7.4.1 item 10)."
+  ],
+  "unverified": [
+   "The outer via rows at y = ±1.95 are not dimensioned on their own: placed from the '(1.3) TYP' via pitch and checked by scaling the 10X drawing (p.37 and p.38 agree)."
+  ]
+ },
+ {
+  "footprint": "TI_DLC0008B_VSONHR8",
+  "parts": [
+   "TPS62821DLCR"
+  ],
+  "refs": [
+   "U603"
+  ],
+  "symbol": "TPS62821_DLC",
+  "source": {
+   "doc": "TI 'TPS6282x 5.5-V, 1-A, 2-A, 3-A Step-Down Converter Family' datasheet (TPS62821/2/3), SLVSDV6C",
+   "rev": "Rev. C, November 2017, revised November 2019; package drawing DLC0008B 4224310/A 05/2018",
+   "url": "https://www.ti.com/lit/ds/symlink/tps62821.pdf",
+   "land_pattern_page": "p.30 EXAMPLE BOARD LAYOUT DLC0008B, 'Land Pattern Example' (scale 30X); stencil p.31",
+   "outline_page": "p.29 PACKAGE OUTLINE DLC0008B VSON-HR; pinout p.3 (DLC package, top view, Pin Functions)"
+  },
+  "land_pattern_status": "MANUFACTURER",
+  "pads": [
+   {
+    "name": "1",
+    "x": -0.65,
+    "y": 0.75,
+    "w": 0.6,
+    "h": 0.25,
+    "shape": "roundrect",
+    "corner_pct": 40,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "2",
+    "x": -0.65,
+    "y": 0.25,
+    "w": 0.6,
+    "h": 0.25,
+    "shape": "roundrect",
+    "corner_pct": 40,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "3",
+    "x": -0.65,
+    "y": -0.25,
+    "w": 0.6,
+    "h": 0.25,
+    "shape": "roundrect",
+    "corner_pct": 40,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "4",
+    "x": -0.65,
+    "y": -0.75,
+    "w": 0.6,
+    "h": 0.25,
+    "shape": "roundrect",
+    "corner_pct": 40,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "5",
+    "x": 0.65,
+    "y": -0.75,
+    "w": 0.6,
+    "h": 0.25,
+    "shape": "roundrect",
+    "corner_pct": 40,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "6",
+    "x": 0.65,
+    "y": -0.25,
+    "w": 0.6,
+    "h": 0.25,
+    "shape": "roundrect",
+    "corner_pct": 40,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "7",
+    "x": 0.65,
+    "y": 0.25,
+    "w": 0.6,
+    "h": 0.25,
+    "shape": "roundrect",
+    "corner_pct": 40,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "8",
+    "x": 0.65,
+    "y": 0.75,
+    "w": 0.6,
+    "h": 0.25,
+    "shape": "roundrect",
+    "corner_pct": 40,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   }
+  ],
+  "paste": [
+   {
+    "x": -0.65,
+    "y": 0.75,
+    "w": 0.6,
+    "h": 0.25
+   },
+   {
+    "x": -0.65,
+    "y": 0.25,
+    "w": 0.6,
+    "h": 0.25
+   },
+   {
+    "x": -0.65,
+    "y": -0.25,
+    "w": 0.6,
+    "h": 0.25
+   },
+   {
+    "x": -0.65,
+    "y": -0.75,
+    "w": 0.6,
+    "h": 0.25
+   },
+   {
+    "x": 0.65,
+    "y": -0.75,
+    "w": 0.6,
+    "h": 0.25
+   },
+   {
+    "x": 0.65,
+    "y": -0.25,
+    "w": 0.6,
+    "h": 0.25
+   },
+   {
+    "x": 0.65,
+    "y": 0.25,
+    "w": 0.6,
+    "h": 0.25
+   },
+   {
+    "x": 0.65,
+    "y": 0.75,
+    "w": 0.6,
+    "h": 0.25
+   }
+  ],
+  "mask": "NSMD preferred (opening 0.05 max all around), SMD alternative (p.30). No exposed pad. Paste (p.31): apertures equal to the pads (0.6 x 0.25 R0.05), 0.1 mm stencil.",
+  "thermal_vias": null,
+  "body": {
+   "x": 1.6,
+   "y": 2.1,
+   "h_max": 1.0
+  },
+  "pin1": "Pad 1 (EN) at (-0.65, +0.75), top of the left column. Package: 'PIN 1 INDEX AREA' top-left on the top surface; on the bottom, pin 1's terminal is square-ended while pins 2-8 are rounded (p.29).",
+  "min_pad_gap_mm": 0.25,
+  "flags": [],
+  "unverified": []
+ },
+ {
+  "footprint": "TI_DBV0005A_SOT23_5",
+  "parts": [
+   "UCC27517ADBVR"
+  ],
+  "refs": [
+   "U604"
+  ],
+  "symbol": "UCC27517A_DBV",
+  "source": {
+   "doc": "TI 'UCC27517A Single-Channel High-Speed Low-Side Gate Driver with Negative Input Voltage Capability (with 4-A Peak Source and Sink)' datasheet, SLUSBQ0C",
+   "rev": "Rev. C, August 2013, revised August 2015; package drawing DBV0005A 4214839/K 08/2024",
+   "url": "https://www.ti.com/lit/ds/symlink/ucc27517a.pdf",
+   "land_pattern_page": "p.30 EXAMPLE BOARD LAYOUT DBV0005A, 'Land Pattern Example' (scale 15X); stencil p.31",
+   "outline_page": "p.29 PACKAGE OUTLINE DBV0005A SOT-23; pinout p.4 (DBV package, top view, Pin Functions)"
+  },
+  "land_pattern_status": "MANUFACTURER",
+  "pads": [
+   {
+    "name": "1",
+    "x": -1.3,
+    "y": 0.95,
+    "w": 1.1,
+    "h": 0.6,
+    "shape": "roundrect",
+    "corner_pct": 17,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "2",
+    "x": -1.3,
+    "y": 0.0,
+    "w": 1.1,
+    "h": 0.6,
+    "shape": "roundrect",
+    "corner_pct": 17,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "3",
+    "x": -1.3,
+    "y": -0.95,
+    "w": 1.1,
+    "h": 0.6,
+    "shape": "roundrect",
+    "corner_pct": 17,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "4",
+    "x": 1.3,
+    "y": -0.95,
+    "w": 1.1,
+    "h": 0.6,
+    "shape": "roundrect",
+    "corner_pct": 17,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "5",
+    "x": 1.3,
+    "y": 0.95,
+    "w": 1.1,
+    "h": 0.6,
+    "shape": "roundrect",
+    "corner_pct": 17,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   }
+  ],
+  "paste": [
+   {
+    "x": -1.3,
+    "y": 0.95,
+    "w": 1.1,
+    "h": 0.6
+   },
+   {
+    "x": -1.3,
+    "y": 0.0,
+    "w": 1.1,
+    "h": 0.6
+   },
+   {
+    "x": -1.3,
+    "y": -0.95,
+    "w": 1.1,
+    "h": 0.6
+   },
+   {
+    "x": 1.3,
+    "y": -0.95,
+    "w": 1.1,
+    "h": 0.6
+   },
+   {
+    "x": 1.3,
+    "y": 0.95,
+    "w": 1.1,
+    "h": 0.6
+   }
+  ],
+  "mask": "NSMD preferred (opening 0.07 max all around), SMD alternative (p.30). Paste (p.31): apertures equal to the pads (1.1 x 0.6 R0.05), 0.125 mm stencil.",
+  "thermal_vias": null,
+  "body": {
+   "x": 1.75,
+   "y": 3.05,
+   "h_max": 1.45
+  },
+  "pin1": "Pad 1 (VDD) at (-1.3, +0.95), top of the left column. Package: 'PIN 1 INDEX AREA' top-left (p.29).",
+  "min_pad_gap_mm": 0.35,
+  "flags": [
+   "Part is DNP on this board; land pattern provided anyway.",
+   "Outline note 5 (p.29): a small 'support pin' stub may protrude (about 0.1 mm) from the middle of the right side, between pins 4 and 5; it has no pad and none is needed."
+  ],
+  "unverified": []
+ }
+]

@@ -1,0 +1,1005 @@
+[
+ {
+  "footprint": "EPC_EPC2367_3p3x3p3_5T",
+  "parts": [
+   "EPC2367"
+  ],
+  "refs": [
+   "Q101",
+   "Q102",
+   "Q121",
+   "Q122",
+   "Q141",
+   "Q142",
+   "Q603"
+  ],
+  "symbol": "EPC2367",
+  "source": {
+   "doc": "EPC2367 eGaN FET datasheet (EPC)",
+   "rev": "Version 2.2, 'Revised June 12, 2026' (p1; p13 status table: 2.2 'Updated Figure 11', 12 June 2026). PDF created 2026-07-21, downloaded from epc-co.com 2026-12-06",
+   "url": "https://epc-co.com/epc/Portals/0/epc/documents/datasheets/EPC2367_datasheet.pdf",
+   "land_pattern_page": "p.9 'RECOMMENDED COPPER DRAWING' (copper = pads) and p.9 'RECOMMENDED LAND PATTERN' ('Land pattern is solder mask defined' = mask openings); p.8 'RECOMMENDED STENCIL DRAWING' (paste); p.8 'TRANSPARENT VIEW' + 'PIN Description' table (pad numbers); p.12 Fig. 16/17 ('Solder mask defined pads are recommended for best reliability')",
+   "outline_page": "p.7 package drawing (Top/Side/Bottom view + dimension table, N = 5); p.5 Part Marking ('Die orientation dot, Gate Pad is under this corner'); p.10 Fig. 13 (Kelvin source connection)"
+  },
+  "land_pattern_status": "MANUFACTURER",
+  "pads": [
+   {
+    "name": "1",
+    "x": -1.429,
+    "y": 1.285,
+    "w": 0.992,
+    "h": 1.28,
+    "shape": "roundrect",
+    "corner_pct": 10.1,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "2",
+    "x": -1.429,
+    "y": -0.73,
+    "w": 0.992,
+    "h": 2.39,
+    "shape": "roundrect",
+    "corner_pct": 10.1,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "3",
+    "x": -0.415,
+    "y": 0.0,
+    "w": 0.621,
+    "h": 3.85,
+    "shape": "roundrect",
+    "corner_pct": 16.1,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "4",
+    "x": 0.415,
+    "y": 0.0,
+    "w": 0.621,
+    "h": 3.85,
+    "shape": "roundrect",
+    "corner_pct": 16.1,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "5",
+    "x": 1.429,
+    "y": 0.0,
+    "w": 0.992,
+    "h": 3.85,
+    "shape": "roundrect",
+    "corner_pct": 10.1,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   }
+  ],
+  "paste": [
+   {
+    "x": -1.235,
+    "y": 1.252,
+    "w": 0.55,
+    "h": 1.196
+   },
+   {
+    "x": -1.815,
+    "y": 0.892,
+    "w": 0.25,
+    "h": 0.45
+   },
+   {
+    "x": -1.22,
+    "y": -0.698,
+    "w": 0.55,
+    "h": 2.305
+   },
+   {
+    "x": -1.803,
+    "y": -0.325,
+    "w": 0.275,
+    "h": 0.38
+   },
+   {
+    "x": -1.803,
+    "y": -0.975,
+    "w": 0.275,
+    "h": 0.38
+   },
+   {
+    "x": -0.415,
+    "y": 0.975,
+    "w": 0.4,
+    "h": 1.751
+   },
+   {
+    "x": -0.415,
+    "y": -0.975,
+    "w": 0.4,
+    "h": 1.751
+   },
+   {
+    "x": 0.415,
+    "y": 0.975,
+    "w": 0.4,
+    "h": 1.751
+   },
+   {
+    "x": 0.415,
+    "y": -0.975,
+    "w": 0.4,
+    "h": 1.751
+   },
+   {
+    "x": 1.24,
+    "y": 0.975,
+    "w": 0.49,
+    "h": 1.751
+   },
+   {
+    "x": 1.24,
+    "y": -0.975,
+    "w": 0.49,
+    "h": 1.751
+   },
+   {
+    "x": 1.803,
+    "y": 0.975,
+    "w": 0.275,
+    "h": 0.38
+   },
+   {
+    "x": 1.803,
+    "y": 0.325,
+    "w": 0.275,
+    "h": 0.38
+   },
+   {
+    "x": 1.803,
+    "y": -0.325,
+    "w": 0.275,
+    "h": 0.38
+   },
+   {
+    "x": 1.803,
+    "y": -0.975,
+    "w": 0.275,
+    "h": 0.38
+   }
+  ],
+  "mask": "SOLDER-MASK-DEFINED (EPC p9: 'Land pattern is solder mask defined'; p12: SMD recommended). Copper = p9 copper drawing (the 'pads' list, R0.050 corners). Mask openings = p9 land pattern, which are polygons, listed as rectangles in the extra key 'mask_openings' (union per pad). Opening convex corners R0.075 (labelled); concave fillet at the neck steps (x 1.395 -> 1.500 at |y| = 1.500) drawn ~R0.10, not labelled. Mask covers copper by >= 0.075 everywhere (e.g. pad 1: copper y 0.645..1.925 vs opening 0.730..1.850). Mask web between openings: 0.350 (pad 1 to pad 2), 0.530 (between columns). Pad mask expansion cannot make these shapes: draw them as top solder-mask regions and give the pads no own mask opening.",
+  "mask_openings": [
+   {
+    "pad": "1",
+    "part": "body",
+    "x": -1.2975,
+    "y": 1.115,
+    "w": 0.405,
+    "h": 0.77
+   },
+   {
+    "pad": "1",
+    "part": "neck to top end",
+    "x": -1.245,
+    "y": 1.675,
+    "w": 0.3,
+    "h": 0.35
+   },
+   {
+    "pad": "1",
+    "part": "finger (centre y 0.880)",
+    "x": -1.675,
+    "y": 0.88,
+    "w": 0.35,
+    "h": 0.3
+   },
+   {
+    "pad": "2",
+    "part": "body",
+    "x": -1.2975,
+    "y": -0.56,
+    "w": 0.405,
+    "h": 1.88
+   },
+   {
+    "pad": "2",
+    "part": "neck to bottom end",
+    "x": -1.245,
+    "y": -1.675,
+    "w": 0.3,
+    "h": 0.35
+   },
+   {
+    "pad": "2",
+    "part": "finger (centre y -0.325)",
+    "x": -1.675,
+    "y": -0.325,
+    "w": 0.35,
+    "h": 0.3
+   },
+   {
+    "pad": "2",
+    "part": "finger (centre y -0.975)",
+    "x": -1.675,
+    "y": -0.975,
+    "w": 0.35,
+    "h": 0.3
+   },
+   {
+    "pad": "3",
+    "part": "bar 0.30x3.70",
+    "x": -0.415,
+    "y": 0.0,
+    "w": 0.3,
+    "h": 3.7
+   },
+   {
+    "pad": "4",
+    "part": "bar 0.30x3.70",
+    "x": 0.415,
+    "y": 0.0,
+    "w": 0.3,
+    "h": 3.7
+   },
+   {
+    "pad": "5",
+    "part": "body",
+    "x": 1.2975,
+    "y": 0.0,
+    "w": 0.405,
+    "h": 3.0
+   },
+   {
+    "pad": "5",
+    "part": "neck to top end",
+    "x": 1.245,
+    "y": 1.675,
+    "w": 0.3,
+    "h": 0.35
+   },
+   {
+    "pad": "5",
+    "part": "neck to bottom end",
+    "x": 1.245,
+    "y": -1.675,
+    "w": 0.3,
+    "h": 0.35
+   },
+   {
+    "pad": "5",
+    "part": "finger (centre y 0.975)",
+    "x": 1.675,
+    "y": 0.975,
+    "w": 0.35,
+    "h": 0.3
+   },
+   {
+    "pad": "5",
+    "part": "finger (centre y 0.325)",
+    "x": 1.675,
+    "y": 0.325,
+    "w": 0.35,
+    "h": 0.3
+   },
+   {
+    "pad": "5",
+    "part": "finger (centre y -0.325)",
+    "x": 1.675,
+    "y": -0.325,
+    "w": 0.35,
+    "h": 0.3
+   },
+   {
+    "pad": "5",
+    "part": "finger (centre y -0.975)",
+    "x": 1.675,
+    "y": -0.975,
+    "w": 0.35,
+    "h": 0.3
+   }
+  ],
+  "thermal_vias": "None specified for this footprint. p10 (Layout Considerations, Fig. 13): 'a via next to the source pad closest to the gate pad is used as Kelvin connection for the gate driver return path' - shown at the gate-side (upper) end of pad 2; position and size not dimensioned. p10: first inner layer is the power-loop return and the gate-loop reference. p11: top-side cooling; the exposed die is at source potential, so the TIM must isolate in a half-bridge.",
+  "body": {
+   "x": 3.4,
+   "y": 3.4,
+   "h_max": 0.65
+  },
+  "pin1": "Pad 1 (gate) is the upper-left pad (copper centre x -1.429, y +1.285), same orientation as p8 transparent view and p9 drawings. Package: laser 'Die orientation dot' on the top face, 'Gate Pad is under this corner' (p5); 'Gate identifier' in p7 top view. Kelvin source pad = pad 2 (lower-left, directly below the gate pad).",
+  "min_pad_gap_mm": 0.18,
+  "flags": [
+   "Copper gap pad 1 (G) to pad 2 (S, Kelvin) = 0.180 mm (p9 copper drawing '0.180'): passes the 0.15 mm 2 oz rule but is below 0.20 mm. The mask does not bridge in this gap: with SMD openings the mask web is 0.350 mm wide and sits on copper (0.085 mm overlap each side), so the 0.20 mm NSMD bridge rule does not apply directly. Still confirm the fab can etch 0.18 mm on 2 oz.",
+   "Copper gaps between columns are 0.208 mm (p9 '0.208 (3x)'; computed 0.2075 / 0.209 / 0.2075): just above 0.20 mm. That includes drain-to-source spacing (pin 3 vs pin 4), which relies on the mask web under the part.",
+   "Copper (x +/-1.925) and mask-opening fingers (x +/-1.850) extend past the package body (3.30 nom / 3.40 max = +/-1.70 max): the courtyard and silkscreen must clear the pads, not just the body.",
+   "SMD footprint needs custom mask and paste regions (polygon openings, split paste apertures). Plain pad mask/paste expansion will not reproduce EPC's pattern.",
+   "EPC's stencil apertures are larger than its SMD mask openings, so some paste prints onto the mask web. Gate aperture x -1.510..-0.960 vs opening -1.500..-1.095. Finger apertures are 0.38 tall vs 0.30 openings and reach x +/-1.941, which is 0.016 mm past the copper edge (+/-1.925). This is as drawn by EPC: keep it, but the assembler should know."
+  ],
+  "unverified": [
+   "Stencil, pad-2 main aperture: label reads '0.55x2.305' but the drawn outline measures 0.510 x 2.306 mm from the PDF vector geometry (every other aperture matches its label within 0.002 mm). Its x-centre label is truncated to '220'; the drawn centre is x = -1.220. JSON uses the label size 0.55 x 2.305 at (-1.220, -0.698). Confirm against EPC's Altium library (p12 link, not downloaded: it is a zip, outside this PDF-only task) or with EPC.",
+   "Stencil, pad-2 finger apertures: x-centre not labelled on the left side. JSON uses -1.803 (mirror of the labelled +1.803); the drawing places them at -1.793 (0.01 mm inboard).",
+   "Stencil corner radii: callout '0.070' (no 'R' prefix) points at a finger-aperture corner; vector geometry confirms ~0.07 mm there. Larger apertures are drawn with ~0.14 mm radius, not labelled.",
+   "Kelvin via on pad 2: location and drill not dimensioned (p10 Fig. 13 shows it only as a star at the gate-side end of pad 2).",
+   "Concave fillet radius at the mask-opening neck steps not labelled (drawn ~0.10 mm)."
+  ]
+ },
+ {
+  "footprint": "TI_RVR0019A_WQFN19_4x3",
+  "parts": [
+   "LMG1210RVRR"
+  ],
+  "refs": [
+   "U101",
+   "U121",
+   "U141"
+  ],
+  "symbol": "LMG1210_RVR",
+  "source": {
+   "doc": "TI LMG1210 datasheet SNOSD12D, package drawing RVR0019A (4222723/B 04/2016)",
+   "rev": "SNOSD12D, 'NOVEMBER 2018 - REVISED JANUARY 2019' (PDF title '(Rev. D)', PDF built 2026-02-07; package option addendum dated 6-Feb-2026). Downloaded from ti.com 2026-12-06",
+   "url": "https://www.ti.com/lit/ds/symlink/lmg1210.pdf",
+   "land_pattern_page": "p.24 'EXAMPLE BOARD LAYOUT - LAND PATTERN EXAMPLE' + 'SOLDER MASK DETAILS'; p.25 'EXAMPLE STENCIL DESIGN - SOLDER PASTE EXAMPLE' (0.125 mm stencil)",
+   "outline_page": "p.23 'PACKAGE OUTLINE' RVR0019A (WQFN, 0.8 mm max height); p.3 pin configuration (top view) and Pin Functions table (pad 20 = Thermal Pad (VSS), 21 = Thermal Pad (HS))"
+  },
+  "land_pattern_status": "MANUFACTURER",
+  "pads": [
+   {
+    "name": "1",
+    "x": -1.9,
+    "y": 1.0,
+    "w": 0.6,
+    "h": 0.25,
+    "shape": "roundrect",
+    "corner_pct": 40.0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "2",
+    "x": -1.9,
+    "y": 0.5,
+    "w": 0.6,
+    "h": 0.25,
+    "shape": "roundrect",
+    "corner_pct": 40.0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "3",
+    "x": -1.9,
+    "y": 0.0,
+    "w": 0.6,
+    "h": 0.25,
+    "shape": "roundrect",
+    "corner_pct": 40.0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "4",
+    "x": -1.9,
+    "y": -0.5,
+    "w": 0.6,
+    "h": 0.25,
+    "shape": "roundrect",
+    "corner_pct": 40.0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "5",
+    "x": -1.9,
+    "y": -1.0,
+    "w": 0.6,
+    "h": 0.25,
+    "shape": "roundrect",
+    "corner_pct": 40.0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "6",
+    "x": -1.25,
+    "y": -1.4,
+    "w": 0.25,
+    "h": 0.6,
+    "shape": "roundrect",
+    "corner_pct": 40.0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "7",
+    "x": -0.75,
+    "y": -1.4,
+    "w": 0.25,
+    "h": 0.6,
+    "shape": "roundrect",
+    "corner_pct": 40.0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "8",
+    "x": -0.25,
+    "y": -1.4,
+    "w": 0.25,
+    "h": 0.6,
+    "shape": "roundrect",
+    "corner_pct": 40.0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "9",
+    "x": 0.75,
+    "y": -1.4,
+    "w": 0.25,
+    "h": 0.6,
+    "shape": "roundrect",
+    "corner_pct": 40.0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "10",
+    "x": 1.25,
+    "y": -1.4,
+    "w": 0.25,
+    "h": 0.6,
+    "shape": "roundrect",
+    "corner_pct": 40.0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "11",
+    "x": 1.9,
+    "y": -1.0,
+    "w": 0.6,
+    "h": 0.25,
+    "shape": "roundrect",
+    "corner_pct": 40.0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "12",
+    "x": 1.9,
+    "y": -0.5,
+    "w": 0.6,
+    "h": 0.25,
+    "shape": "roundrect",
+    "corner_pct": 40.0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "13",
+    "x": 1.9,
+    "y": 0.0,
+    "w": 0.6,
+    "h": 0.25,
+    "shape": "roundrect",
+    "corner_pct": 40.0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "14",
+    "x": 1.9,
+    "y": 0.5,
+    "w": 0.6,
+    "h": 0.25,
+    "shape": "roundrect",
+    "corner_pct": 40.0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "15",
+    "x": 1.9,
+    "y": 1.0,
+    "w": 0.6,
+    "h": 0.25,
+    "shape": "roundrect",
+    "corner_pct": 40.0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "16",
+    "x": 1.25,
+    "y": 1.4,
+    "w": 0.25,
+    "h": 0.6,
+    "shape": "roundrect",
+    "corner_pct": 40.0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "17",
+    "x": -0.25,
+    "y": 1.4,
+    "w": 0.25,
+    "h": 0.6,
+    "shape": "roundrect",
+    "corner_pct": 40.0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "18",
+    "x": -0.75,
+    "y": 1.4,
+    "w": 0.25,
+    "h": 0.6,
+    "shape": "roundrect",
+    "corner_pct": 40.0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "19",
+    "x": -1.25,
+    "y": 1.4,
+    "w": 0.25,
+    "h": 0.6,
+    "shape": "roundrect",
+    "corner_pct": 40.0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "20",
+    "x": -0.75,
+    "y": 0.0,
+    "w": 1.2,
+    "h": 1.7,
+    "shape": "roundrect",
+    "corner_pct": 8.3,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "21",
+    "x": 0.975,
+    "y": 0.0,
+    "w": 0.75,
+    "h": 1.7,
+    "shape": "roundrect",
+    "corner_pct": 13.3,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   }
+  ],
+  "paste": [
+   {
+    "x": -1.9,
+    "y": 1.0,
+    "w": 0.6,
+    "h": 0.25
+   },
+   {
+    "x": -1.9,
+    "y": 0.5,
+    "w": 0.6,
+    "h": 0.25
+   },
+   {
+    "x": -1.9,
+    "y": 0.0,
+    "w": 0.6,
+    "h": 0.25
+   },
+   {
+    "x": -1.9,
+    "y": -0.5,
+    "w": 0.6,
+    "h": 0.25
+   },
+   {
+    "x": -1.9,
+    "y": -1.0,
+    "w": 0.6,
+    "h": 0.25
+   },
+   {
+    "x": -1.25,
+    "y": -1.4,
+    "w": 0.25,
+    "h": 0.6
+   },
+   {
+    "x": -0.75,
+    "y": -1.4,
+    "w": 0.25,
+    "h": 0.6
+   },
+   {
+    "x": -0.25,
+    "y": -1.4,
+    "w": 0.25,
+    "h": 0.6
+   },
+   {
+    "x": 0.75,
+    "y": -1.4,
+    "w": 0.25,
+    "h": 0.6
+   },
+   {
+    "x": 1.25,
+    "y": -1.4,
+    "w": 0.25,
+    "h": 0.6
+   },
+   {
+    "x": 1.9,
+    "y": -1.0,
+    "w": 0.6,
+    "h": 0.25
+   },
+   {
+    "x": 1.9,
+    "y": -0.5,
+    "w": 0.6,
+    "h": 0.25
+   },
+   {
+    "x": 1.9,
+    "y": 0.0,
+    "w": 0.6,
+    "h": 0.25
+   },
+   {
+    "x": 1.9,
+    "y": 0.5,
+    "w": 0.6,
+    "h": 0.25
+   },
+   {
+    "x": 1.9,
+    "y": 1.0,
+    "w": 0.6,
+    "h": 0.25
+   },
+   {
+    "x": 1.25,
+    "y": 1.4,
+    "w": 0.25,
+    "h": 0.6
+   },
+   {
+    "x": -0.25,
+    "y": 1.4,
+    "w": 0.25,
+    "h": 0.6
+   },
+   {
+    "x": -0.75,
+    "y": 1.4,
+    "w": 0.25,
+    "h": 0.6
+   },
+   {
+    "x": -1.25,
+    "y": 1.4,
+    "w": 0.25,
+    "h": 0.6
+   },
+   {
+    "x": -0.75,
+    "y": 0.475,
+    "w": 1.13,
+    "h": 0.75
+   },
+   {
+    "x": -0.75,
+    "y": -0.475,
+    "w": 1.13,
+    "h": 0.75
+   },
+   {
+    "x": 0.975,
+    "y": 0.475,
+    "w": 0.71,
+    "h": 0.75
+   },
+   {
+    "x": 0.975,
+    "y": -0.475,
+    "w": 0.71,
+    "h": 0.75
+   }
+  ],
+  "mask": "NSMD preferred (p24 'NON SOLDER MASK DEFINED (PREFERRED)': mask opening 0.05 MAX all around the metal). SMD alternative: metal under mask 0.05 MIN all around. With 0.05 expansion the mask web is 0.15 mm between adjacent signal pads and ~0.13 mm at the corner pairs.",
+  "thermal_vias": "p24: optional vias, (Ø0.2) TYP, 4X: two per exposed pad on the pad's vertical centre line (x -0.75 for pad 20, x +0.975 for pad 21) at y = +/-0.6 (4X (0.6) from the SYMM line). Note 5: 'Vias are optional depending on application ... It is recommended that vias under paste be filled, plugged or tented.' Note 4: thermal pad design per SLUA271. p23 note 3: thermal pad must be soldered.",
+  "body": {
+   "x": 4.1,
+   "y": 3.1,
+   "h_max": 0.8
+  },
+  "pin1": "Pin 1 (NC) is the top pad of the left column (x -1.9, y +1.0), as in the p24 land pattern. Package: 'PIN 1 INDEX AREA' at that corner of the top face (p23 top view); optional pin-1 chamfer on exposed pad 20 (bottom).",
+  "min_pad_gap_mm": 0.225,
+  "flags": [
+   "TI's optional thermal vias (Ø0.2 at y = +/-0.6) leave only 0.15 mm of exposed-pad copper between the hole edge and the pad edge (|y| = 0.85). This board's 0.254 mm annular ring would need a Ø0.708 land, which sticks 0.104 mm past the EP edge and comes 0.146 mm from pins 18 and 7 (EP20 vias; below the 0.15 mm rule) and 0.156 mm from pin 9 (EP21). Either treat them as filled via-in-pad with no separate land or move them to |y| <= 0.496. To be decided.",
+   "Corner pad pairs (1/19, 5/6, 10/11, 15/16) are 0.225 mm apart with square corners (0.233 mm with the R0.05 corners). Adjacent pads are 0.25 mm apart. Both pass the 0.15 and 0.20 mm rules. With TI's 0.05 mm NSMD expansion the mask web is only 0.15 / ~0.13 mm: check the fab's minimum mask web on 2 oz."
+  ],
+  "unverified": [
+   "All p24/p25 land-pattern dimensions are in parentheses, which TI defines as reference only (p23 note 1). TI titles the page 'EXAMPLE BOARD LAYOUT'.",
+   "The p23-p25 drawings are embedded raster images (612 x 792 px), so values were read from the printed dimension text. Pixel geometry was used only to check positions (e.g. via offset 0.6 and paste centres 0.475).",
+   "The '(R0.05) TYP' corner radius is called out on a signal pad. Applying it to the exposed pads and the paste apertures is an assumption."
+  ]
+ },
+ {
+  "footprint": "NXP_SOD323F_SC-90",
+  "parts": [
+   "BAT46WJ,115"
+  ],
+  "refs": [
+   "D101",
+   "D121",
+   "D141"
+  ],
+  "symbol": "DIODE_SCHOTTKY",
+  "source": {
+   "doc": "Nexperia BAT46WJ Schottky barrier diode, Product data sheet (contains Fig. 12 package outline SC-90 (SOD323F) and Fig. 13 reflow soldering footprint 'sod323f_fr')",
+   "rev": "BAT46WJ v.3, 1 October 2022 (p9 revision history). PDF metadata: Author 'Nexperia BV', created 2022-09-13. NOT fetched from nexperia.com (HTTP 403 to automated fetches, 2026-12-06); copy is the distributor mirror (store.comet.bg) saved in phase 2, SHA-256 3db497f9978753c3518ce9c35773f73ca68b763473930f0d0c475102fcaef87d",
+   "url": "https://assets.nexperia.com/documents/data-sheet/BAT46WJ.pdf (official URL, 403 to automated fetches); content verified from the store.comet.bg mirror copy",
+   "land_pattern_page": "p.8 Fig. 13 'Reflow soldering footprint for SC-90 (SOD323F)' (sod323f_fr)",
+   "outline_page": "p.7 Fig. 12 'Package outline SC-90 (SOD323F)' (04-09-13); p.2 Table 2 pinning (1 = K, marking bar = cathode), Table 4 marking 'JK'"
+  },
+  "land_pattern_status": "MANUFACTURER",
+  "pads": [
+   {
+    "name": "1",
+    "x": -1.1,
+    "y": 0.0,
+    "w": 0.6,
+    "h": 0.6,
+    "shape": "rect",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "2",
+    "x": 1.1,
+    "y": 0.0,
+    "w": 0.6,
+    "h": 0.6,
+    "shape": "rect",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   }
+  ],
+  "paste": [
+   {
+    "x": -1.1,
+    "y": 0.0,
+    "w": 0.5,
+    "h": 0.5
+   },
+   {
+    "x": 1.1,
+    "y": 0.0,
+    "w": 0.5,
+    "h": 0.5
+   }
+  ],
+  "mask": "Fig. 13 draws a 'solder resist' opening around each land but gives no dimension. Measured from the vector drawing: ~0.73 x 0.74 mm, centred on the land (~0.07 mm per side), i.e. NSMD. Occupied area: 3.05 x 0.95 over the pads, 2.1 x 1.65 over the body.",
+  "thermal_vias": null,
+  "body": {
+   "x": 1.8,
+   "y": 1.35,
+   "h_max": 0.8
+  },
+  "pin1": "Pin 1 = K (cathode) placed on the left (x -1.10). Fig. 13 does not number its lands; Fig. 12 draws the part vertically with pin 1 at the top, so this is Fig. 12 turned 90 deg counter-clockwise. Package marks the cathode with a marking bar (p2 Table 2 note [1]); marking code 'JK'.",
+  "min_pad_gap_mm": 1.6,
+  "flags": [],
+  "unverified": [
+   "Source PDF is a distributor mirror, not a nexperia.com download (403). Content is Nexperia's own (header, footer, copyright, metadata). Also unverified: whether v.3 2022-10-01 is still the latest revision.",
+   "Solder-resist opening size not dimensioned (measured ~0.73 x 0.74 mm).",
+   "Pad numbering on the footprint drawing is not given; K/A side assignment taken from Fig. 12 (pin 1 = K) with the orientation choice stated in pin1."
+  ]
+ },
+ {
+  "footprint": "VISHAY_WSK1216_4T",
+  "parts": [
+   "WSK12161L000FEA"
+  ],
+  "refs": [
+   "R105",
+   "R125",
+   "R145",
+   "R613"
+  ],
+  "symbol": "SHUNT_4T",
+  "source": {
+   "doc": "Vishay Dale WSK1216 Power Metal Strip Resistors, Low Value, High Power, Surface-Mount, 4-Terminal, Document Number 30189",
+   "rev": "Revision: 20-Nov-2026 (PDF created 2026-11-23). Downloaded from vishay.com 2026-12-06",
+   "url": "https://www.vishay.com/docs/30189/wsk1216.pdf",
+   "land_pattern_page": "p.2 'SOLDER PAD DIMENSIONS' table (a, b, c, d, w) + isometric pad drawing under 'DIMENSIONS'",
+   "outline_page": "p.2 'DIMENSIONS' isometric drawing + table (W, L, H, R, S, U, N)"
+  },
+  "land_pattern_status": "MANUFACTURER",
+  "pads": [
+   {
+    "name": "1",
+    "x": -1.0525,
+    "y": 0.6,
+    "w": 1.495,
+    "h": 2.95,
+    "shape": "rect",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "2",
+    "x": 1.0525,
+    "y": 0.6,
+    "w": 1.495,
+    "h": 2.95,
+    "shape": "rect",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "3",
+    "x": -1.0525,
+    "y": -1.725,
+    "w": 1.495,
+    "h": 0.7,
+    "shape": "rect",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "4",
+    "x": 1.0525,
+    "y": -1.725,
+    "w": 1.495,
+    "h": 0.7,
+    "shape": "rect",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   }
+  ],
+  "paste": null,
+  "mask": null,
+  "thermal_vias": "No pattern given. p1 note: full power rating depends on the board; Vishay recommends 'large pad surfaces, thermal vias, heavier copper weights, internal layers'. Rth 13.5 C/W for 1 mOhm (p2).",
+  "body": {
+   "x": 3.1,
+   "y": 4.11,
+   "h_max": 1.9
+  },
+  "pin1": "No polarity. Orientation: F1 (pad 1) and S1 (pad 3) are the left terminal (x < 0), F2/S2 the right terminal. The sense pads sit at the -y end, each 0.50 mm from, and in line with, the force pad of its own terminal. Current flows in x across the 0.61 mm gap between F1 and F2.",
+  "min_pad_gap_mm": 0.5,
+  "flags": [
+   "F1-to-S1 and F2-to-S2 gap is 0.50 mm (dimension c). These are separate nets (Kelvin sense vs force), so keep them as separate pads with no copper joining them.",
+   "The pattern spans 4.15 mm in y against a 3.81 mm nominal body (4.11 mm max), so the courtyard must cover the pads."
+  ],
+  "unverified": [
+   "Vishay numbers no terminals and does not write which pads are force and which are sense. Force = the two large pads (a), sense = the two small pads (d), and S1 belongs to F1 (same side): this is read from the drawing and the part construction (the slot splits each copper terminal into a 0.5 mm tab, S, and the main terminal, R = 2.70). Confirm with Vishay (ww2bresistors@vishay.com) if it must be in writing.",
+   "Force-pad width (1.495) and force-to-force gap (0.61) are not dimensioned. They are taken equal to the sense pads because the drawing draws each force pad the same width as, and in line with, its sense pad. The drawing is not to scale: scaled from a = 2.95 it would give w = 2.98 and d = 0.42 against the table's 3.60 and 0.70.",
+   "The pad pattern's position relative to the body is not given; it is assumed centred on the body. From S/N/R on the outline, the offset would be within about +/-0.03 mm along y.",
+   "Body: W '0.122 - 0.014 (3.1 - 0.35)' and H '0.075 - 0.014 (1.9 - 0.35)' are read as maximum 3.1 / 1.9 with a -0.35 tolerance; L = 3.81 +/- 0.3."
+  ]
+ },
+ {
+  "footprint": "DIODES_PowerDI-5",
+  "parts": [
+   "PDS5100-13"
+  ],
+  "refs": [
+   "D603"
+  ],
+  "symbol": "DIODE_SCHOTTKY",
+  "source": {
+   "doc": "Diodes Inc 'PowerDI-5 Package Information' (Suggested Pad Layout + Package Outline Dimensions); cross-checked with PDS5100 datasheet DS30483",
+   "rev": "Package Information Rev. 2026-02-06 (February 2026); datasheet DS30483 Rev. 13-2, October 2015. The datasheet points to the online package database for the latest pad layout (its AP02001 link now says AP02001 is obsolete). Both downloaded from diodes.com 2026-12-06",
+   "url": "https://www.diodes.com/assets/Package-Files/PowerDI-5.pdf ; https://www.diodes.com/assets/Datasheets/ds30483.pdf",
+   "land_pattern_page": "Package Information p.1 'Suggested Pad Layout' (C, G, X, X1, X2, Y, Y1); datasheet p.5 'Suggested Pad Layout' (same values drawn rotated 90 deg, no X2)",
+   "outline_page": "Package Information p.1 'Package Outline Dimensions' (= datasheet p.5); datasheet p.1 polarity diagram ('LEFT PIN', 'RIGHT PIN' -> diode -> 'BOTTOMSIDE HEAT SINK') and marking 'S5100'"
+  },
+  "land_pattern_status": "MANUFACTURER",
+  "pads": [
+   {
+    "name": "2",
+    "x": -2.862,
+    "y": 0.92,
+    "w": 1.4,
+    "h": 1.39,
+    "shape": "rect",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "2",
+    "x": -2.862,
+    "y": -0.92,
+    "w": 1.4,
+    "h": 1.39,
+    "shape": "rect",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "1",
+    "x": 1.12,
+    "y": 0.0,
+    "w": 4.86,
+    "h": 3.36,
+    "shape": "rect",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   }
+  ],
+  "paste": null,
+  "mask": null,
+  "thermal_vias": "None given. Datasheet p2: RthJA 90 C/W (note 5: FR-4, 2 oz, minimum recommended pad), 70 C/W (note 6, polyimide, minimum pad), 50 C/W (note 7: polyimide, 2 oz, cathode pad 9.4 x 7.2 mm, anode pad 2.7 x 1.6 mm).",
+  "body": {
+   "x": 5.45,
+   "y": 4.05,
+   "h_max": 1.15
+  },
+  "pin1": "Pad 1 = K (cathode) = the large right-hand pad (the bottom-side heat sink + tab). Both small left pads are pad 2 = A (the two side leads). Orientation as in the Diodes pad-layout and outline top view (leads on the left). No polarity band; the part is identified by the two small leads vs. the wide tab; marking 'S5100'.",
+  "min_pad_gap_mm": 0.852,
+  "flags": [
+   "Both anode pads carry designator 2. The datasheet (p1) says 'Pins Left & Right must be electrically connected at the printed circuit board': join them in copper (they are 0.45 mm apart, edge to edge).",
+   "Body 5.45 x 4.05 mm max is the molded body. With the leads and tab the part is 6.60 mm max long (E), and the pads span 7.11 mm."
+  ],
+  "unverified": [
+   "Pad corner radius, solder-mask and paste recommendations are not given (pads taken as plain rectangles, paste = pad).",
+   "X2 (cathode-pad left edge to the centre mark) appears only in the 2026 package-information sheet, not in the 2015 datasheet. It makes the pattern symmetric about the body centre (-3.562 .. +3.550), which is consistent."
+  ]
+ }
+]

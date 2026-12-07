@@ -1,0 +1,561 @@
+[
+ {
+  "footprint": "INF_PG-TSON-8-3_SuperSO8FL",
+  "parts": [
+   "ISC022N10NM6ATMA1"
+  ],
+  "refs": [
+   "Q601",
+   "Q602"
+  ],
+  "symbol": "NMOS_TSON8",
+  "source": {
+   "doc": "Land pattern: Infineon package page PG-TSON-8-3 ('SuperSO8 FL'), image 'PG-TSON-8-3_Footprint Drawing' (infineon-pg-tson-8-3-fpd-png-footprint-en.png). Outline: Infineon ISC022N10NM6 Final Data Sheet, Figure 1 'Outline PG-TSON-8' (drawing Z8B00187559 rev 01, issue 14.12.2017); package page outline image (infineon-pg-tson-8-3-spo-png-package-en.png) as cross-check",
+   "rev": "Footprint image: no document number or revision printed (retrieved 2026-12-06). Datasheet Rev. 2.1, 2023-02-14 (byte-identical to the file infineon.com serves on 2026-12-06)",
+   "url": "https://www.infineon.com/package/PG-TSON-8-3 ; https://assets.infineon.com/is/image/infineon/infineon-pg-tson-8-3-fpd-png-footprint-en.png ; https://www.infineon.com/assets/row/public/documents/24/49/infineon-isc022n10nm6-datasheet-en.pdf",
+   "land_pattern_page": "Package page PG-TSON-8-3, Image Gallery 'Image of the package mounting footprint' (copper A/B/C, solder mask, stencil apertures D-H)",
+   "outline_page": "Datasheet p.10 Figure 1 'Outline PG-TSON-8' (package code on p.1: PG-TSON-8-3)"
+  },
+  "land_pattern_status": "MANUFACTURER",
+  "pads": [
+   {
+    "name": "EP",
+    "x": 0.0,
+    "y": 0.685,
+    "w": 4.45,
+    "h": 3.67,
+    "shape": "rect",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "8",
+    "x": -1.905,
+    "y": 2.835,
+    "w": 0.54,
+    "h": 0.83,
+    "shape": "rect",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "7",
+    "x": -0.635,
+    "y": 2.835,
+    "w": 0.54,
+    "h": 0.83,
+    "shape": "rect",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "6",
+    "x": 0.635,
+    "y": 2.835,
+    "w": 0.54,
+    "h": 0.83,
+    "shape": "rect",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "5",
+    "x": 1.905,
+    "y": 2.835,
+    "w": 0.54,
+    "h": 0.83,
+    "shape": "rect",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "1",
+    "x": -1.905,
+    "y": -2.75,
+    "w": 0.54,
+    "h": 1.0,
+    "shape": "rect",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "2",
+    "x": -0.635,
+    "y": -2.75,
+    "w": 0.54,
+    "h": 1.0,
+    "shape": "rect",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "3",
+    "x": 0.635,
+    "y": -2.75,
+    "w": 0.54,
+    "h": 1.0,
+    "shape": "rect",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "2",
+    "x": -1.27,
+    "y": -2.525,
+    "w": 0.83,
+    "h": 0.55,
+    "shape": "rect",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "2",
+    "x": 0.0,
+    "y": -2.525,
+    "w": 0.83,
+    "h": 0.55,
+    "shape": "rect",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "4",
+    "x": 1.905,
+    "y": -2.75,
+    "w": 0.54,
+    "h": 1.0,
+    "shape": "rect",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   }
+  ],
+  "paste": [
+   {
+    "x": -0.85,
+    "y": 1.425,
+    "w": 1.5,
+    "h": 1.5
+   },
+   {
+    "x": 0.85,
+    "y": 1.425,
+    "w": 1.5,
+    "h": 1.5
+   },
+   {
+    "x": -0.85,
+    "y": -0.275,
+    "w": 1.5,
+    "h": 1.5
+   },
+   {
+    "x": 0.85,
+    "y": -0.275,
+    "w": 1.5,
+    "h": 1.5
+   },
+   {
+    "x": -1.905,
+    "y": 2.79,
+    "w": 0.44,
+    "h": 0.82
+   },
+   {
+    "x": -0.635,
+    "y": 2.79,
+    "w": 0.44,
+    "h": 0.82
+   },
+   {
+    "x": 0.635,
+    "y": 2.79,
+    "w": 0.44,
+    "h": 0.82
+   },
+   {
+    "x": 1.905,
+    "y": 2.79,
+    "w": 0.44,
+    "h": 0.82
+   },
+   {
+    "x": -1.905,
+    "y": -2.75,
+    "w": 0.44,
+    "h": 0.9
+   },
+   {
+    "x": -0.635,
+    "y": -2.75,
+    "w": 0.44,
+    "h": 0.9
+   },
+   {
+    "x": 0.635,
+    "y": -2.75,
+    "w": 0.44,
+    "h": 0.9
+   },
+   {
+    "x": -1.27,
+    "y": -2.525,
+    "w": 0.43,
+    "h": 0.45
+   },
+   {
+    "x": 0.0,
+    "y": -2.525,
+    "w": 0.43,
+    "h": 0.45
+   },
+   {
+    "x": 1.905,
+    "y": -2.81,
+    "w": 0.44,
+    "h": 0.78
+   }
+  ],
+  "mask": "Infineon: 'All pads are solder mask defined'. The pads listed are the exposed (mask-opening) shapes: a comb for drain (EP + fingers 5-8) and a comb for source (fingers 1-3 + two bridges). Use mask expansion 0 on every pad. Infineon's COPPER is the full rectangles: drain 4.45 x 4.40 centred (0, 1.05); source 3.08 x 1.00 centred (-0.635, -2.75); gate 0.54 x 1.00. So copper (no mask opening) also fills the drain notches (3 x 0.73 x 0.73 at x=-1.27/0/+1.27, y 2.52..3.25, plus 0.05 x 0.73 strips at x 2.175..2.225 both sides) and the source notches (2 x 0.73 x 0.45 at x=-1.27/0, y -3.25..-2.80). Add these as same-net copper regions or let the D/S pours supply them. Drain fingers were lengthened 0.10 mm into EP and bridges widened 0.05 mm per side into the source fingers; these overlaps are inside other openings, so the union equals Infineon's shapes.",
+  "thermal_vias": null,
+  "body": {
+   "x": 5.1,
+   "y": 6.1,
+   "h_max": 1.1
+  },
+  "pin1": "Lower-left: pad 1 at (-1.905, -2.75). Package: circular 'INDEX MARKING' / 'Pin1 marking' dimple in the lower-left corner of the top face (datasheet p.10, package-page outline).",
+  "min_pad_gap_mm": 0.73,
+  "flags": [
+   "Smallest different-net copper gap 0.73 mm (between pads 3 and 4: source pad 3 to gate pad 4); D-to-S and D-to-G 1.10 mm. No fab-rule conflict.",
+   "Paste is NOT the pad shape: suppress pad paste and draw Infineon's apertures (paste list; D 4x1.5x1.5 on EP gives about 55 % coverage of the 4.45 x 3.67 EP opening).",
+   "Pads with designators EP/5/6/7/8 overlap (all net D); two bridge pads named '2' overlap pads 1/2/3 (all net S). Intended: they model one comb-shaped land each.",
+   "Copper extends 0.20 mm past the body max outline (y = +/-3.05) at both lead rows (pads reach y = +/-3.25).",
+   "Thermal vias: Infineon's footprint drawing gives none; choosing a via pattern under EP is a design decision (not from the manufacturer)."
+  ],
+  "unverified": [
+   "Footprint drawing revision: the Infineon image carries no document number, revision or date.",
+   "Reading of the drawing that copper fills the notches under the mask comes from the grey fill and the mask hatching entering the notches; the exposed (soldered) shapes are unambiguous."
+  ]
+ },
+ {
+  "footprint": "LF_DO-214AB_SMC",
+  "parts": [
+   "SMDJ60CA"
+  ],
+  "refs": [
+   "D601"
+  ],
+  "symbol": "TVS_BIDIR",
+  "source": {
+   "doc": "Littelfuse 'TVS Diodes, Surface Mount - 3000W > SMDJ series' datasheet",
+   "rev": "Current: Revised JC.02/27/25 v.2 (littelfuse.com, read in the browser 2026-12-06: dimension and solder-pad tables text-extracted). Figure rendered and viewed from the older LCSC-hosted copy Revised JC.10/29/20, whose tables are identical.",
+   "url": "https://www.littelfuse.com/assetdocs/tvs-diodes-smdj-datasheet?assetguid=2d9772b3-822b-4362-914d-b74e0a706638",
+   "land_pattern_page": "Physical Specifications page, 'Dimensions' table rows I, J, K, L and figure 'Solder Pads' (p.5 of 6 in the JC.10/29/20 copy)",
+   "outline_page": "Same page, 'DO-214AB (SMC J-Bend)' figure, rows A-H"
+  },
+  "land_pattern_status": "MANUFACTURER",
+  "pads": [
+   {
+    "name": "1",
+    "x": -3.3,
+    "y": 0.0,
+    "w": 2.4,
+    "h": 3.3,
+    "shape": "rect",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "2",
+    "x": 3.3,
+    "y": 0.0,
+    "w": 2.4,
+    "h": 3.3,
+    "shape": "rect",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   }
+  ],
+  "paste": null,
+  "mask": null,
+  "thermal_vias": null,
+  "body": {
+   "x": 8.13,
+   "y": 6.22,
+   "h_max": 2.62
+  },
+  "pin1": "No polarity (bidirectional, 'CA'); no cathode band on bidirectional parts (band is 'for uni-directional products only'). Pad 1 = left (-x) as drawn, pad 2 = right.",
+  "min_pad_gap_mm": 4.2,
+  "flags": [
+   "Littelfuse gives I, J, L as minimums and K as a maximum (no nominal); the pattern uses exactly I=3.30, J=L=2.40, K=4.20. No fab-rule conflict."
+  ],
+  "unverified": [
+   "The JC.02/27/25 v.2 figure itself was not rendered (littelfuse.com blocks automated PDF download; only its text was read in the browser). Its I/J/K/L and A-H values match the JC.10/29/20 copy that was rendered."
+  ]
+ },
+ {
+  "footprint": "WE_WCAP-HSG5_D10_L10.5",
+  "parts": [
+   "875575957003"
+  ],
+  "refs": [
+   "C606"
+  ],
+  "symbol": "CAP_POL",
+  "source": {
+   "doc": "Wurth Elektronik datasheet 875575957003, WCAP-HSG5 Aluminum Hybrid Polymer Capacitors",
+   "rev": "001.002, 2023-03-24 (byte-identical to the file we-online.com serves on 2026-12-06)",
+   "url": "https://www.we-online.com/components/products/datasheet/875575957003.pdf",
+   "land_pattern_page": "p.1/9 'Recommended Land Pattern: [mm]'",
+   "outline_page": "p.1/9 'Dimensions: [mm]'"
+  },
+  "land_pattern_status": "MANUFACTURER",
+  "pads": [
+   {
+    "name": "1",
+    "x": 4.35,
+    "y": 0.0,
+    "w": 4.4,
+    "h": 1.9,
+    "shape": "rect",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "2",
+    "x": -4.35,
+    "y": 0.0,
+    "w": 4.4,
+    "h": 1.9,
+    "shape": "rect",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   }
+  ],
+  "paste": null,
+  "mask": null,
+  "thermal_vias": null,
+  "body": {
+   "x": 11.2,
+   "y": 10.5,
+   "h_max": 10.8
+  },
+  "pin1": "Pad 1 (+) on the RIGHT (+x): the seat plate's chamfered corners are on the + side in both the dimension drawing ('+' label) and the land-pattern outline. The can top carries a black band on the NEGATIVE half (left in the top view).",
+  "min_pad_gap_mm": 4.3,
+  "flags": [
+   "Height 10.5 +/-0.3 = 10.8 mm max; fits the 12 mm top limit with 1.2 mm margin.",
+   "Land pattern spans 13.1 mm (pads 4.4 mm long reach 1.0 mm past the terminal tips); large on a 68 mm board. No fab-rule conflict."
+  ],
+  "unverified": [
+   "body.x 11.2 = seat plate 10.3+0.2 plus 2 x 0.35 terminal overhang (dimension '0,35 -0,05' between seat-plate edge and terminal tip); symmetric overhang assumed."
+  ]
+ },
+ {
+  "footprint": "WE_WE-HCC_1090",
+  "parts": [
+   "7443330047"
+  ],
+  "refs": [
+   "L601"
+  ],
+  "symbol": "IND",
+  "source": {
+   "doc": "Wurth Elektronik datasheet 7443330047, WE-HCC SMT High Current Cube Inductor, size 1090",
+   "rev": "006.001, 2025-10-05 (byte-identical to the file we-online.com serves on 2026-12-06)",
+   "url": "https://www.we-online.com/components/products/datasheet/7443330047.pdf",
+   "land_pattern_page": "p.1/7 'Recommended Land Pattern: [mm]'",
+   "outline_page": "p.1/7 'Dimensions: [mm]'"
+  },
+  "land_pattern_status": "MANUFACTURER",
+  "pads": [
+   {
+    "name": "1",
+    "x": -4.6,
+    "y": 0.0,
+    "w": 2.3,
+    "h": 3.6,
+    "shape": "rect",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "2",
+    "x": 4.6,
+    "y": 0.0,
+    "w": 2.3,
+    "h": 3.6,
+    "shape": "rect",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   }
+  ],
+  "paste": null,
+  "mask": null,
+  "thermal_vias": null,
+  "body": {
+   "x": 11.3,
+   "y": 10.4,
+   "h_max": 9.7
+  },
+  "pin1": "Not polarised; no pin-1 mark (top marking is L-code 'R47' and date code). Pad 1 = left (-x).",
+  "min_pad_gap_mm": 6.9,
+  "flags": [
+   "Height 9.3 +/-0.4 = 9.7 mm max (< 12 mm). No fab-rule conflict."
+  ],
+  "unverified": []
+ },
+ {
+  "footprint": "TDK_SPM7054VC-D",
+  "parts": [
+   "SPM7054VC-470M-D"
+  ],
+  "refs": [
+   "L602"
+  ],
+  "symbol": "IND",
+  "source": {
+   "doc": "TDK catalog 'Inductors for power circuits, Wound metal, SPM-VC-D series (for automotive), SPM7054VC-D type' (inductor_automotive_power_spm7054vc-d_en.pdf); TDK Product Center page SPM7054VC-470M-D",
+   "rev": "Catalog date code 20260420 (PDF created 2026-04-20; 311,831 bytes, SHA-256 1340487a...ab8); product page read 2026-12-06",
+   "url": "https://product.tdk.com/system/files/dam/doc/product/inductor/inductor/smd/catalog/inductor_automotive_power_spm7054vc-d_en.pdf",
+   "land_pattern_page": "Catalog p.3/4 'RECOMMENDED LAND PATTERN' (8.8 overall, 3.1 gap, 3.3 high); product page 'Recommended Land Pattern (A) 2.85 / (B) 3.10 / (C) 3.30 mm Nom.'",
+   "outline_page": "Catalog p.3/4 'SHAPE & DIMENSIONS'"
+  },
+  "land_pattern_status": "MANUFACTURER",
+  "pads": [
+   {
+    "name": "1",
+    "x": -2.975,
+    "y": 0.0,
+    "w": 2.85,
+    "h": 3.3,
+    "shape": "rect",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "2",
+    "x": 2.975,
+    "y": 0.0,
+    "w": 2.85,
+    "h": 3.3,
+    "shape": "rect",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   }
+  ],
+  "paste": null,
+  "mask": null,
+  "thermal_vias": null,
+  "body": {
+   "x": 7.9,
+   "y": 7.4,
+   "h_max": 5.4
+  },
+  "pin1": "Not polarised; no pin-1 mark. Terminals on the 7.5 mm (x) ends. Pad 1 = left (-x).",
+  "min_pad_gap_mm": 3.1,
+  "flags": [
+   "No fab-rule conflict."
+  ],
+  "unverified": [
+   "The TDK PDF could not be saved locally (product.tdk.com returns 403 to curl). It was fetched inside the browser and page 3 was viewed through a minimal in-page re-render of its vector content (screenshots saved); all numbers agree with the product-page text."
+  ]
+ },
+ {
+  "footprint": "MURATA_DFE201610E_2016",
+  "parts": [
+   "DFE201610E-R47M=P2"
+  ],
+  "refs": [
+   "L603"
+  ],
+  "symbol": "IND",
+  "source": {
+   "doc": "Murata Reference Specifications, Type DFE201610E, chip coil (chip inductor) for consumer equipment",
+   "rev": "Spec No. J(E)TE243A-0001E-01 (PDF dated 2024-10-21; byte-identical to the 'Specifications Sheet' pim.murata.com serves on 2026-12-06, lastModified 2025-07-08)",
+   "url": "https://pim.murata.com/asset/pim4/inductor/J(E)TE243A-0001_PDF_INDUCTOR?lastModifiedDatetime=20250708072022",
+   "land_pattern_page": "p.5/10 'Recommended PCB pattern'",
+   "outline_page": "p.1/10 'Physical Dimensions'"
+  },
+  "land_pattern_status": "MANUFACTURER",
+  "pads": [
+   {
+    "name": "1",
+    "x": -0.8,
+    "y": 0.0,
+    "w": 0.8,
+    "h": 1.8,
+    "shape": "rect",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   },
+   {
+    "name": "2",
+    "x": 0.8,
+    "y": 0.0,
+    "w": 0.8,
+    "h": 1.8,
+    "shape": "rect",
+    "corner_pct": 0,
+    "rot": 0,
+    "layer": "top",
+    "hole": null
+   }
+  ],
+  "paste": null,
+  "mask": null,
+  "thermal_vias": null,
+  "body": {
+   "x": 2.2,
+   "y": 1.8,
+   "h_max": 1.0
+  },
+  "pin1": "Not polarised; 'No Marking' on the body. Pad 1 = left (-x).",
+  "min_pad_gap_mm": 0.8,
+  "flags": [
+   "Murata p.7/10 Notice 2a: no through-holes and no copper under the coil except the electrode pattern (core has low insulation resistance). Needs a via/copper keep-out between and around the pads on the top layer.",
+   "No fab-rule conflict."
+  ],
+  "unverified": [
+   "Pad length 0.8 mm is (2.4 - 0.8)/2 from Murata's two dimensions; the drawing is not to scale (pads are drawn narrower than the gap)."
+  ]
+ }
+]
