@@ -3156,8 +3156,38 @@ recommendations:
 - **Q-021: (a).** R630 stays 0 Ω; fit a few ohms at bring-up if V_GS overshoots (bring-up plan 4.6).
 - **Q-022: (b), falling back to (a).** TP403 moves beside the SYNC1 route in M8 if a spot is free,
   else SYNC1 runs to it as a short stub.
-- Still open, and only the reviewer can answer: **Q-004** (motor parameters) and **Q-008**
-  (maximum supply voltage, which sets the OV trip). Neither blocks the layout.
+- **Q-004** and **Q-008** answered by the reviewer on 2026-12-08: see D-046.
+
+### D-046: overvoltage trip for a 58 V maximum supply (Q-008 answered, 2026-12-08)
+
+- **Answers from the reviewer:** the supply is 48 V nominal and never above 58 V (Q-008); the
+  motor is not chosen yet (Q-004: the motor-dependent bring-up tests wait for it).
+- **The old trip was too low.** R214 2.49k / R215 7.5k from +3V3A against the bus divider
+  (2 × 49.9k over 4.53k, ratio 0.04342) gives 57.4 V nominal, so a legitimate 58 V supply
+  would trip the bridge.
+- **The Phase 2 fix (2.15k, 59.4 V) was not enough either.** Its 57.1-57.4 V spread counted only
+  the rail. With all five divider resistors at their tolerance, the +3V3A range (3.285-3.351 V,
+  TPS62821) and ±5 mV comparator offset, 2.15k gives 58.6-60.2 V even with 0.1 % parts:
+  0.55 V above the supply, too little for the regen limit and the brake to fit between.
+- **Chosen: R214 = 2.05k, 0.1 %** (Yageo RT0402BRD072K05L). The five divider and threshold
+  resistors were already specified 0.1 % thin film (R214, R215, R219 0402; R217, R218 0805
+  150 V). Trip 60.0 V nominal, 59.16-60.87 V worst case (`python` check in this entry's session:
+  every tolerance corner).
+- **Ladder:** supply ≤ 58 V < firmware regen limit 58.3 V < brake on at 58.6 V (holds ≤ 59 V,
+  about 174 W into 20 Ω) < hardware trip ≥ 59.16 V. The worst-case top, 60.9 V, is reached only
+  if the firmware limit and the brake both fail. It is 0.9 V over the 60 V figure, 4.7 V under
+  the TPS48000's OV opening (65.6 V minimum) and 39 V under the 100 V part ratings.
+  PRT-3 and the bring-up plan (5.2, 7.9) are amended to match.
+- **Part availability:** the four 0.1 % parts (RT0402BRD072K05L, RT0402BRD077K5L,
+  RT0402BRD074K53L, RT0805BRD0749K9L) have Digi-Key listings (regional pages: 2,850-12,951 in
+  stock on 2026-12-08); RT0402BRD074K53L is also at LCSC (C852818). US Digi-Key/Mouser stock
+  is confirmed with the whole BOM at freeze.
+- **Also found while doing this (audit):** the per-part descriptions the generator writes
+  (tolerance, voltage, dielectric, e.g. "RES 49.9k 0.1% 0805 150V") had never reached the
+  schematic: every part showed its symbol's generic text. Written to all 313 parts from
+  `build_sheets.py` (`tools/schgen/apply_part_params.pas`, `part_params.txt`), after checking
+  that all 313 generator values equal the schematic's. Manufacturer, part number (94 parts) and
+  Fitted (10 DNP options) were already there.
 
 ### Found while routing the EtherCAT pairs (2026-12-07)
 

@@ -107,7 +107,7 @@ The gate drive and dead time are proven at 12 V before the bus voltage rises.
 | # | Step | Pass | Req |
 |---|---|---|---|
 | 5.1 | Reverse polarity: −60 V from a current-limited supply, 1 min | No input current beyond leakage; board works afterwards | PRT-4 |
-| 5.2 | Overvoltage comparator: raise the bus slowly with the bridge enabled | FAULT_N (TP205) falls at 57 V ±1 V; bridge off | PRT-3 |
+| 5.2 | Overvoltage comparator: raise the bus slowly with the bridge enabled | FAULT_N (TP205) falls between 59.2 and 60.9 V (60.0 V nominal, D-046); bridge off | PRT-3 |
 | 5.3 | Overcurrent: ramp the current into a locked rotor (or the double-pulse inductor) | FAULT_N falls at about 66 A ±10 %, both polarities, each phase and the bus channel | PRT-1 |
 | 5.4 | Reaction time: current crossing to every gate low (scope TP201 and a SW node) | ≤ 2 µs | PRT-2 |
 | 5.5 | Hot-plug 58 V through 1 m of cable, bridge disabled | Bus peak < 75 V (TP601) | PRT-5 |
@@ -127,19 +127,20 @@ The gate drive and dead time are proven at 12 V before the bus voltage rises.
 ## 10. Stage 7: motor and thermal
 
 Motor on the locked-rotor fixture, the board on its gap pad against the housing, housing held at
-60 °C for the heat runs.
+60 °C for the heat runs. The motor is not chosen yet (Q-004): this stage waits for it, and the
+dead-time and loop tuning use its R, L and pole count.
 
 | # | Step | Pass | Req |
 |---|---|---|---|
 | 7.1 | Current loop: rate and CPU load (GPIO toggle per loop, scope) | 20-50 kHz; ≤ 60 % load at 50 kHz | CTL-1 |
-| 7.2 | Current-loop frequency response, locked rotor | ≥ 2 kHz (−3 dB) at 20 kHz loop rate; stretch ≥ 4 kHz at 50 kHz | CTL-2 |
+| 7.2 | Current-loop frequency response, locked rotor (pending: the motor is not chosen yet, Q-004) | ≥ 2 kHz (−3 dB) at 20 kHz loop rate; stretch ≥ 4 kHz at 50 kHz | CTL-2 |
 | 7.3 | Rotating heat run: 20 A RMS until steady state, housing 60 °C | Steady state reached; hottest junction ≤ 115 °C (NTC model + thermal camera) | PWR-3, THM-2 |
 | 7.4 | Standstill heat run: 28.3 A DC in the worst phase until steady state | Same limits; thermal camera on the DC-link and phase via fields | PWR-4, THM-2 |
 | 7.5 | Overload from steady state: 56.6 A DC for 2 s at standstill, and 40 A RMS rotating | No trip, no damage; temperatures logged | PWR-5 |
 | 7.6 | Output and efficiency at 48 V, 20 A RMS, full modulation (power analyzer) | ≥ 1.1 kVA; half bridges ≥ 99.0 %, whole board ≥ 98.5 % | PWR-6, PWR-9 |
 | 7.7 | NTC against a thermocouple on the hottest half bridge, 25 to 125 °C | ±3 °C | SNS-8 |
 | 7.8 | Encoder immunity: rotor locked, 56.6 A DC through the phases, angle reading logged | Shift ≤ 0.1° | ENC-3 |
-| 7.9 | Regen into the supply with the firmware limit at about 55 V (and the brake if fitted) | Bus never above 56 V with the brake, never reaches 60 V | PRT-3 |
+| 7.9 | Regen into the supply with the firmware limit at 58.3 V (and the brake at 58.6 V if fitted) | Bus never above 59 V with the brake; never above 61 V | PRT-3 |
 | 7.10 | Idle input power: EtherCAT in OP, bridge disabled, 48 V | ≤ 3 W | SUP-4 |
 
 ## 11. Stage 8: EtherCAT isolation (Q-012)
