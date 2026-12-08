@@ -3171,8 +3171,8 @@ recommendations:
   0.55 V above the supply, too little for the regen limit and the brake to fit between.
 - **Chosen: R214 = 2.05k, 0.1 %** (Yageo RT0402BRD072K05L). The five divider and threshold
   resistors were already specified 0.1 % thin film (R214, R215, R219 0402; R217, R218 0805
-  150 V). Trip 60.0 V nominal, 59.16-60.87 V worst case (`python` check in this entry's session:
-  every tolerance corner).
+  150 V). Trip 60.0 V nominal, 59.16-60.87 V worst case over every tolerance corner
+  (`uv run analysis/ov_trip_tolerance.py`).
 - **Ladder:** supply ≤ 58 V < firmware regen limit 58.3 V < brake on at 58.6 V (holds ≤ 59 V,
   about 174 W into 20 Ω) < hardware trip ≥ 59.16 V. The worst-case top, 60.9 V, is reached only
   if the firmware limit and the brake both fail. It is 0.9 V over the 60 V figure, 4.7 V under
