@@ -3128,6 +3128,37 @@ Phase 2. The pair rules come from Phase 3: 100 Ω stripline on L3 (ECAT-4), L1 f
   for the six nets whose Altium ratsnest went stale in (9/n).
 - Figure: `docs/figures/p5_m6_cable_side.png`.
 
+### Phase 5 audit (2026-12-08)
+
+The reviewer saw "Out of board" markers on the board that I had not raised with them. I had
+counted them on 2026-12-07 ((9/n): "board edge 45, all M9 items") without saying what they were
+or checking whether the other counts hid real faults. This audit goes through every category.
+
+| Check | Result | Action |
+|---|---|---|
+| Copper DRC, whole board (`check_objects_drc`, Altium's own rule test, six areas, 2,792 copper objects, about 185,000 pairs: clearance, short circuit, hole-to-hole, width) | 0 violations | None |
+| Annular ring (`GJD_AnnularRing`, 140 markers) | False alarm. The smallest via the via rule allows (0.2 / 0.45 mm), and the 0.25/0.5 and 0.3/0.55 vias, leave exactly the 0.125 mm minimum; Altium measures 0.12499 mm after unit rounding | Minimum set to 0.120 mm in `rules.py` and on the board (5 µm below nominal) |
+| Board edge (`GJD_Outline`, 45 markers, "Out of board") | Silkscreen only: designator text of 45 parts near the rim hangs past the outline. No copper | 12 re-placed inside the outline (1.0 mm text, 0.15 mm stroke); the rest in the silkscreen pass |
+| Silkscreen (`check_silkscreen`, Altium's own rule test) | 308 of 313 designators need work: 1,900 silk-to-silk, 1,615 silk-to-mask, 33 over the edge. The designators are still where the footprints put them in Phase 4 (large text over the parts) | Whole-board silkscreen pass in Phase 6, after routing (new vias would undo an earlier pass) |
+| Footprints: same-net pads nearly touching but not joined (the fault found on the SM453229, D-045), and different-net pads closer than 0.15 mm | None on any part | None |
+| Diff-pair uncoupled length | ECAT: 8 (the PHY pull-up stubs of Q-023 (a) and pin escapes); Kelvin: 4 (Q-016) | ECAT: waivers in M9. Kelvin: Q-016 decided below |
+| ERC | 0 errors, the same 64 warnings as after D-044 (IO pins meeting ports; nets fed only by passives) | None |
+| Schematic vs PCB (`preview_eco`) | No differences | None |
+| Rules (`check_rules.py`) | 88 generated, 88 on the board, 0 differences | None |
+| Connectivity (offline, whole board) | 90 nets open: the routing still to do (M7, M8), and the supply/GND pads that need plane vias | M7, M8 |
+| Altium's ratsnest | Stale connection objects on 10 cable-side nets (pre-D-044 pins) and none on the six nets of (9/n) | Deleted and checked in M9 before the un-routed-net DRC |
+| Altium's online DRC markers | Not a census: two reads seconds apart disagreed (online DRC re-checks only what changed) | Counts in this log come from the checks above |
+| Batch DRC | Stops at 500 violations (the silkscreen fills it) and returned an identical report after rule changes, so it was not used for this census | Re-run in M9 once the silkscreen is done |
+
+Open questions decided under the reviewer's instruction of 2026-12-07 to proceed on my
+recommendations:
+- **Q-016: (a).** `GJD_DP_Kelvin`'s uncoupled limit is 15 mm (was 3 mm); width and gap unchanged.
+- **Q-021: (a).** R630 stays 0 Ω; fit a few ohms at bring-up if V_GS overshoots (bring-up plan 4.6).
+- **Q-022: (b), falling back to (a).** TP403 moves beside the SYNC1 route in M8 if a spot is free,
+  else SYNC1 runs to it as a short stub.
+- Still open, and only the reviewer can answer: **Q-004** (motor parameters) and **Q-008**
+  (maximum supply voltage, which sets the OV trip). Neither blocks the layout.
+
 ### Found while routing the EtherCAT pairs (2026-12-07)
 
 - **The 49.9 Ω PHY pull-ups sit far from the pairs** (Phase 4 auto-placement; no spot was free

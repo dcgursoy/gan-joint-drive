@@ -304,7 +304,9 @@ RULES = [
     ("GJD_Via_Power", "via", "InNetClass('POWER_HC') Or InNet('GND')", "",
      {"hole": (0.30, 0.30, 0.40), "dia": (0.55, 0.60, 0.80)},
      "Power vias 0.3/0.6 mm: about 1 A each at 20 C rise (C-011)"),
-    ("GJD_AnnularRing", "annular", "All", "", {"min": 0.125}, "Via 0.25/0.5 leaves 0.125 mm"),
+    # the smallest via the via rule allows (0.2 / 0.45) leaves exactly 0.125 mm; Altium measures it as 0.12499 after
+    # unit rounding and flagged every such via (140), so the limit sits 5 um below nominal (Phase 5 audit, 2026-12-08)
+    ("GJD_AnnularRing", "annular", "All", "", {"min": 0.120}, "Via 0.2/0.45 leaves 0.125 mm nominal; 0.120 absorbs unit rounding"),
     # plated through-hole pads on 2 oz outer copper: JLCPCB asks >= 0.254 mm (F1 sec. 3);
     # HoleSize > 0 keeps SMD pads out (checked on test pads, 2026-12-06)
     ("GJD_AnnularRing_PTH", "annular", "IsPad And (HoleSize > 0)", "", {"min": 0.254},
@@ -329,8 +331,8 @@ RULES = [
      {"style": "direct"}, "LAN PHY supply mini-plane vias: direct connect"),
     # differential pairs
     ("GJD_DP_Kelvin", "diffpair", "InDifferentialPairClass('KELVIN')", "",
-     {"layers": {l: (0.15, 0.20, 0.30, 0.15, 0.20, 0.30) for l in LAYERS}, "uncoupled": 3.0},
-     "Shunt Kelvin sense pairs: tightly coupled, not impedance controlled"),
+     {"layers": {l: (0.15, 0.20, 0.30, 0.15, 0.20, 0.30) for l in LAYERS}, "uncoupled": 15.0},
+     "Shunt Kelvin sense pairs: tightly coupled, not impedance controlled; 15 mm uncoupled (Q-016 (a))"),
     ("GJD_DP_ECAT", "diffpair", "InDifferentialPairClass('ECAT_100R')", "",
      {"layers": {"L3": (0.13, 0.1445, 0.16, 0.19, 0.2032, 0.22),
                  **{l: (0.15, 0.15, 0.20, 0.20, 0.20, 0.30) for l in ("L1", "L2", "L4", "L5", "L6")}},
