@@ -1,0 +1,511 @@
+01_Power_Stage.SchDoc|C101|Description|CAP 0.47uF 16V X7R 0402 (bootstrap)
+01_Power_Stage.SchDoc|C102|Description|CAP 4.7uF 10V X7R 0603 (VDD, >=5x CBST)
+01_Power_Stage.SchDoc|C103|Description|CAP 100nF 16V X7R 0402 (VDD HF)
+01_Power_Stage.SchDoc|C104|Description|CAP 4.7uF 100V X7R 1210 (1.77 uF at 48 V)
+01_Power_Stage.SchDoc|C104|Manufacturer|Samsung
+01_Power_Stage.SchDoc|C104|Manufacturer Part Number|CL32B475KCIZNWE
+01_Power_Stage.SchDoc|C105|Description|CAP 4.7uF 100V X7R 1210 (1.77 uF at 48 V)
+01_Power_Stage.SchDoc|C105|Manufacturer|Samsung
+01_Power_Stage.SchDoc|C105|Manufacturer Part Number|CL32B475KCIZNWE
+01_Power_Stage.SchDoc|C106|Description|CAP 4.7uF 100V X7R 1210 (1.77 uF at 48 V)
+01_Power_Stage.SchDoc|C106|Manufacturer|Samsung
+01_Power_Stage.SchDoc|C106|Manufacturer Part Number|CL32B475KCIZNWE
+01_Power_Stage.SchDoc|C107|Description|CAP 4.7uF 100V X7R 1210 (1.77 uF at 48 V)
+01_Power_Stage.SchDoc|C107|Manufacturer|Samsung
+01_Power_Stage.SchDoc|C107|Manufacturer Part Number|CL32B475KCIZNWE
+01_Power_Stage.SchDoc|C108|Description|CAP 4.7uF 100V X7R 1210 (1.77 uF at 48 V)
+01_Power_Stage.SchDoc|C108|Manufacturer|Samsung
+01_Power_Stage.SchDoc|C108|Manufacturer Part Number|CL32B475KCIZNWE
+01_Power_Stage.SchDoc|C109|Description|CAP 4.7uF 100V X7R 1210 (1.77 uF at 48 V)
+01_Power_Stage.SchDoc|C109|Manufacturer|Samsung
+01_Power_Stage.SchDoc|C109|Manufacturer Part Number|CL32B475KCIZNWE
+01_Power_Stage.SchDoc|C110|Description|CAP 100nF 100V X7R 0603 (HF loop)
+01_Power_Stage.SchDoc|C110|Manufacturer|Murata
+01_Power_Stage.SchDoc|C110|Manufacturer Part Number|GRM188R72A104KA35D
+01_Power_Stage.SchDoc|C111|Description|CAP 10nF 100V X7R 0603 (HF loop)
+01_Power_Stage.SchDoc|C111|Manufacturer|Samsung
+01_Power_Stage.SchDoc|C111|Manufacturer Part Number|CL10B103KC8NNNC
+01_Power_Stage.SchDoc|C121|Description|CAP 0.47uF 16V X7R 0402 (bootstrap)
+01_Power_Stage.SchDoc|C122|Description|CAP 4.7uF 10V X7R 0603 (VDD, >=5x CBST)
+01_Power_Stage.SchDoc|C123|Description|CAP 100nF 16V X7R 0402 (VDD HF)
+01_Power_Stage.SchDoc|C124|Description|CAP 4.7uF 100V X7R 1210 (1.77 uF at 48 V)
+01_Power_Stage.SchDoc|C124|Manufacturer|Samsung
+01_Power_Stage.SchDoc|C124|Manufacturer Part Number|CL32B475KCIZNWE
+01_Power_Stage.SchDoc|C125|Description|CAP 4.7uF 100V X7R 1210 (1.77 uF at 48 V)
+01_Power_Stage.SchDoc|C125|Manufacturer|Samsung
+01_Power_Stage.SchDoc|C125|Manufacturer Part Number|CL32B475KCIZNWE
+01_Power_Stage.SchDoc|C126|Description|CAP 4.7uF 100V X7R 1210 (1.77 uF at 48 V)
+01_Power_Stage.SchDoc|C126|Manufacturer|Samsung
+01_Power_Stage.SchDoc|C126|Manufacturer Part Number|CL32B475KCIZNWE
+01_Power_Stage.SchDoc|C127|Description|CAP 4.7uF 100V X7R 1210 (1.77 uF at 48 V)
+01_Power_Stage.SchDoc|C127|Manufacturer|Samsung
+01_Power_Stage.SchDoc|C127|Manufacturer Part Number|CL32B475KCIZNWE
+01_Power_Stage.SchDoc|C128|Description|CAP 4.7uF 100V X7R 1210 (1.77 uF at 48 V)
+01_Power_Stage.SchDoc|C128|Manufacturer|Samsung
+01_Power_Stage.SchDoc|C128|Manufacturer Part Number|CL32B475KCIZNWE
+01_Power_Stage.SchDoc|C129|Description|CAP 4.7uF 100V X7R 1210 (1.77 uF at 48 V)
+01_Power_Stage.SchDoc|C129|Manufacturer|Samsung
+01_Power_Stage.SchDoc|C129|Manufacturer Part Number|CL32B475KCIZNWE
+01_Power_Stage.SchDoc|C130|Description|CAP 100nF 100V X7R 0603 (HF loop)
+01_Power_Stage.SchDoc|C130|Manufacturer|Murata
+01_Power_Stage.SchDoc|C130|Manufacturer Part Number|GRM188R72A104KA35D
+01_Power_Stage.SchDoc|C131|Description|CAP 10nF 100V X7R 0603 (HF loop)
+01_Power_Stage.SchDoc|C131|Manufacturer|Samsung
+01_Power_Stage.SchDoc|C131|Manufacturer Part Number|CL10B103KC8NNNC
+01_Power_Stage.SchDoc|C141|Description|CAP 0.47uF 16V X7R 0402 (bootstrap)
+01_Power_Stage.SchDoc|C142|Description|CAP 4.7uF 10V X7R 0603 (VDD, >=5x CBST)
+01_Power_Stage.SchDoc|C143|Description|CAP 100nF 16V X7R 0402 (VDD HF)
+01_Power_Stage.SchDoc|C144|Description|CAP 4.7uF 100V X7R 1210 (1.77 uF at 48 V)
+01_Power_Stage.SchDoc|C144|Manufacturer|Samsung
+01_Power_Stage.SchDoc|C144|Manufacturer Part Number|CL32B475KCIZNWE
+01_Power_Stage.SchDoc|C145|Description|CAP 4.7uF 100V X7R 1210 (1.77 uF at 48 V)
+01_Power_Stage.SchDoc|C145|Manufacturer|Samsung
+01_Power_Stage.SchDoc|C145|Manufacturer Part Number|CL32B475KCIZNWE
+01_Power_Stage.SchDoc|C146|Description|CAP 4.7uF 100V X7R 1210 (1.77 uF at 48 V)
+01_Power_Stage.SchDoc|C146|Manufacturer|Samsung
+01_Power_Stage.SchDoc|C146|Manufacturer Part Number|CL32B475KCIZNWE
+01_Power_Stage.SchDoc|C147|Description|CAP 4.7uF 100V X7R 1210 (1.77 uF at 48 V)
+01_Power_Stage.SchDoc|C147|Manufacturer|Samsung
+01_Power_Stage.SchDoc|C147|Manufacturer Part Number|CL32B475KCIZNWE
+01_Power_Stage.SchDoc|C148|Description|CAP 4.7uF 100V X7R 1210 (1.77 uF at 48 V)
+01_Power_Stage.SchDoc|C148|Manufacturer|Samsung
+01_Power_Stage.SchDoc|C148|Manufacturer Part Number|CL32B475KCIZNWE
+01_Power_Stage.SchDoc|C149|Description|CAP 4.7uF 100V X7R 1210 (1.77 uF at 48 V)
+01_Power_Stage.SchDoc|C149|Manufacturer|Samsung
+01_Power_Stage.SchDoc|C149|Manufacturer Part Number|CL32B475KCIZNWE
+01_Power_Stage.SchDoc|C150|Description|CAP 100nF 100V X7R 0603 (HF loop)
+01_Power_Stage.SchDoc|C150|Manufacturer|Murata
+01_Power_Stage.SchDoc|C150|Manufacturer Part Number|GRM188R72A104KA35D
+01_Power_Stage.SchDoc|C151|Description|CAP 10nF 100V X7R 0603 (HF loop)
+01_Power_Stage.SchDoc|C151|Manufacturer|Samsung
+01_Power_Stage.SchDoc|C151|Manufacturer Part Number|CL10B103KC8NNNC
+01_Power_Stage.SchDoc|D101|Manufacturer|Nexperia
+01_Power_Stage.SchDoc|D101|Manufacturer Part Number|BAT46WJ,115
+01_Power_Stage.SchDoc|D101|Description|Schottky 100 V 250 mA SOD-323F, bootstrap
+01_Power_Stage.SchDoc|D121|Manufacturer|Nexperia
+01_Power_Stage.SchDoc|D121|Manufacturer Part Number|BAT46WJ,115
+01_Power_Stage.SchDoc|D121|Description|Schottky 100 V 250 mA SOD-323F, bootstrap
+01_Power_Stage.SchDoc|D141|Manufacturer|Nexperia
+01_Power_Stage.SchDoc|D141|Manufacturer Part Number|BAT46WJ,115
+01_Power_Stage.SchDoc|D141|Description|Schottky 100 V 250 mA SOD-323F, bootstrap
+01_Power_Stage.SchDoc|J101|Description|Motor phase wire, plated hole for AWG14
+01_Power_Stage.SchDoc|J121|Description|Motor phase wire, plated hole for AWG14
+01_Power_Stage.SchDoc|J141|Description|Motor phase wire, plated hole for AWG14
+01_Power_Stage.SchDoc|Q101|Manufacturer|EPC
+01_Power_Stage.SchDoc|Q101|Manufacturer Part Number|EPC2367
+01_Power_Stage.SchDoc|Q101|Description|100 V eGaN FET, phase U high side
+01_Power_Stage.SchDoc|Q102|Manufacturer|EPC
+01_Power_Stage.SchDoc|Q102|Manufacturer Part Number|EPC2367
+01_Power_Stage.SchDoc|Q102|Description|100 V eGaN FET, phase U low side
+01_Power_Stage.SchDoc|Q121|Manufacturer|EPC
+01_Power_Stage.SchDoc|Q121|Manufacturer Part Number|EPC2367
+01_Power_Stage.SchDoc|Q121|Description|100 V eGaN FET, phase V high side
+01_Power_Stage.SchDoc|Q122|Manufacturer|EPC
+01_Power_Stage.SchDoc|Q122|Manufacturer Part Number|EPC2367
+01_Power_Stage.SchDoc|Q122|Description|100 V eGaN FET, phase V low side
+01_Power_Stage.SchDoc|Q141|Manufacturer|EPC
+01_Power_Stage.SchDoc|Q141|Manufacturer Part Number|EPC2367
+01_Power_Stage.SchDoc|Q141|Description|100 V eGaN FET, phase W high side
+01_Power_Stage.SchDoc|Q142|Manufacturer|EPC
+01_Power_Stage.SchDoc|Q142|Manufacturer Part Number|EPC2367
+01_Power_Stage.SchDoc|Q142|Description|100 V eGaN FET, phase W low side
+01_Power_Stage.SchDoc|R101|Description|RES 34.8k 1% 0402 (DHL, 15 ns)
+01_Power_Stage.SchDoc|R102|Description|RES 34.8k 1% 0402 (DLH, 15 ns)
+01_Power_Stage.SchDoc|R103|Description|RES 0R 0402 (high-side gate, tune on DPT)
+01_Power_Stage.SchDoc|R104|Description|RES 0R 0402 (low-side gate, tune on DPT)
+01_Power_Stage.SchDoc|R105|Manufacturer|Vishay Dale
+01_Power_Stage.SchDoc|R105|Manufacturer Part Number|WSK12161L000FEA
+01_Power_Stage.SchDoc|R105|Description|Shunt 1 mOhm 1% 3 W 4-terminal 1216
+01_Power_Stage.SchDoc|R121|Description|RES 34.8k 1% 0402 (DHL, 15 ns)
+01_Power_Stage.SchDoc|R122|Description|RES 34.8k 1% 0402 (DLH, 15 ns)
+01_Power_Stage.SchDoc|R123|Description|RES 0R 0402 (high-side gate, tune on DPT)
+01_Power_Stage.SchDoc|R124|Description|RES 0R 0402 (low-side gate, tune on DPT)
+01_Power_Stage.SchDoc|R125|Manufacturer|Vishay Dale
+01_Power_Stage.SchDoc|R125|Manufacturer Part Number|WSK12161L000FEA
+01_Power_Stage.SchDoc|R125|Description|Shunt 1 mOhm 1% 3 W 4-terminal 1216
+01_Power_Stage.SchDoc|R141|Description|RES 34.8k 1% 0402 (DHL, 15 ns)
+01_Power_Stage.SchDoc|R142|Description|RES 34.8k 1% 0402 (DLH, 15 ns)
+01_Power_Stage.SchDoc|R143|Description|RES 0R 0402 (high-side gate, tune on DPT)
+01_Power_Stage.SchDoc|R144|Description|RES 0R 0402 (low-side gate, tune on DPT)
+01_Power_Stage.SchDoc|R145|Manufacturer|Vishay Dale
+01_Power_Stage.SchDoc|R145|Manufacturer Part Number|WSK12161L000FEA
+01_Power_Stage.SchDoc|R145|Description|Shunt 1 mOhm 1% 3 W 4-terminal 1216
+01_Power_Stage.SchDoc|TP101|Description|Test pad 1.0 mm, phase U voltage
+01_Power_Stage.SchDoc|TP121|Description|Test pad 1.0 mm, phase V voltage
+01_Power_Stage.SchDoc|TP141|Description|Test pad 1.0 mm, phase W voltage
+01_Power_Stage.SchDoc|U101|Manufacturer|Texas Instruments
+01_Power_Stage.SchDoc|U101|Manufacturer Part Number|LMG1210RVRR
+01_Power_Stage.SchDoc|U101|Description|Half-bridge GaN driver, phase U, PWM mode
+01_Power_Stage.SchDoc|U121|Manufacturer|Texas Instruments
+01_Power_Stage.SchDoc|U121|Manufacturer Part Number|LMG1210RVRR
+01_Power_Stage.SchDoc|U121|Description|Half-bridge GaN driver, phase V, PWM mode
+01_Power_Stage.SchDoc|U141|Manufacturer|Texas Instruments
+01_Power_Stage.SchDoc|U141|Manufacturer Part Number|LMG1210RVRR
+01_Power_Stage.SchDoc|U141|Description|Half-bridge GaN driver, phase W, PWM mode
+02_Current_Sensing.SchDoc|C201|Description|CAP 100nF 16V X7R 0402
+02_Current_Sensing.SchDoc|C202|Description|CAP 100nF 16V X7R 0402
+02_Current_Sensing.SchDoc|C203|Description|CAP 100nF 16V X7R 0402
+02_Current_Sensing.SchDoc|C204|Description|CAP 100nF 16V X7R 0402
+02_Current_Sensing.SchDoc|C205|Description|CAP 2.2nF 50V C0G 0402
+02_Current_Sensing.SchDoc|C206|Description|CAP 2.2nF 50V C0G 0402
+02_Current_Sensing.SchDoc|C207|Description|CAP 2.2nF 50V C0G 0402
+02_Current_Sensing.SchDoc|C208|Description|CAP 2.2nF 50V C0G 0402
+02_Current_Sensing.SchDoc|C209|Description|CAP 100nF 16V X7R 0402
+02_Current_Sensing.SchDoc|C210|Description|CAP 100nF 16V X7R 0402
+02_Current_Sensing.SchDoc|C211|Description|CAP 100nF 16V X7R 0402
+02_Current_Sensing.SchDoc|C212|Description|CAP 100nF 16V X7R 0402
+02_Current_Sensing.SchDoc|C213|Description|CAP 100nF 16V X7R 0402
+02_Current_Sensing.SchDoc|C214|Description|CAP 100nF 16V X7R 0402
+02_Current_Sensing.SchDoc|C215|Description|CAP 1nF 50V C0G 0402
+02_Current_Sensing.SchDoc|R201|Description|RES 150R 1% 0402
+02_Current_Sensing.SchDoc|R202|Description|RES 150R 1% 0402
+02_Current_Sensing.SchDoc|R203|Description|RES 150R 1% 0402
+02_Current_Sensing.SchDoc|R204|Description|RES 150R 1% 0402
+02_Current_Sensing.SchDoc|R209|Description|RES 7.5k 0.1% 0402
+02_Current_Sensing.SchDoc|R210|Description|RES 10k 0.1% 0402
+02_Current_Sensing.SchDoc|R211|Description|RES 7.5k 0.1% 0402
+02_Current_Sensing.SchDoc|R212|Description|RES 10k 0.1% 0402
+02_Current_Sensing.SchDoc|R213|Description|RES 20k 0.1% 0402
+02_Current_Sensing.SchDoc|R214|Description|RES 2.05k 0.1% 0402
+02_Current_Sensing.SchDoc|R215|Description|RES 7.5k 0.1% 0402
+02_Current_Sensing.SchDoc|R216|Description|RES 4.7k 1% 0402
+02_Current_Sensing.SchDoc|R217|Description|RES 49.9k 0.1% 0805 150V
+02_Current_Sensing.SchDoc|R218|Description|RES 49.9k 0.1% 0805 150V
+02_Current_Sensing.SchDoc|R219|Description|RES 4.53k 0.1% 0402
+02_Current_Sensing.SchDoc|R220|Description|RES 0R 0402 (VBUS_SNS to ADC)
+02_Current_Sensing.SchDoc|TP201|Description|Test pad 1.0 mm, ADC_IU
+02_Current_Sensing.SchDoc|TP202|Description|Test pad 1.0 mm, ADC_IV
+02_Current_Sensing.SchDoc|TP203|Description|Test pad 1.0 mm, ADC_IW
+02_Current_Sensing.SchDoc|TP204|Description|Test pad 1.0 mm, ADC_IBUS
+02_Current_Sensing.SchDoc|TP205|Description|Test pad 1.0 mm
+02_Current_Sensing.SchDoc|U201|Manufacturer|Texas Instruments
+02_Current_Sensing.SchDoc|U201|Manufacturer Part Number|INA241A1IDDFR
+02_Current_Sensing.SchDoc|U201|Description|Current-sense amp 10 V/V, phase U
+02_Current_Sensing.SchDoc|U202|Manufacturer|Texas Instruments
+02_Current_Sensing.SchDoc|U202|Manufacturer Part Number|INA241A1IDDFR
+02_Current_Sensing.SchDoc|U202|Description|Current-sense amp 10 V/V, phase V
+02_Current_Sensing.SchDoc|U203|Manufacturer|Texas Instruments
+02_Current_Sensing.SchDoc|U203|Manufacturer Part Number|INA241A1IDDFR
+02_Current_Sensing.SchDoc|U203|Description|Current-sense amp 10 V/V, phase W
+02_Current_Sensing.SchDoc|U204|Manufacturer|Texas Instruments
+02_Current_Sensing.SchDoc|U204|Manufacturer Part Number|INA241A1IDDFR
+02_Current_Sensing.SchDoc|U204|Description|Current-sense amp 10 V/V, phase BUS
+02_Current_Sensing.SchDoc|U205|Manufacturer|Texas Instruments
+02_Current_Sensing.SchDoc|U205|Manufacturer Part Number|TLV9024RTER
+02_Current_Sensing.SchDoc|U205|Description|Quad comparator, open-drain: phase U and V windows
+02_Current_Sensing.SchDoc|U206|Manufacturer|Texas Instruments
+02_Current_Sensing.SchDoc|U206|Manufacturer Part Number|TLV9024RTER
+02_Current_Sensing.SchDoc|U206|Description|Quad comparator, open-drain: phase W window, bus OC, bus OV
+03_Controller.SchDoc|C301|Description|CAP 100nF 16V X7R 0402 (VDD pin 24)
+03_Controller.SchDoc|C302|Description|CAP 100nF 16V X7R 0402 (VDD pin 36)
+03_Controller.SchDoc|C303|Description|CAP 100nF 16V X7R 0402 (VDD pin 48)
+03_Controller.SchDoc|C304|Description|CAP 4.7uF 10V X7R 0603 (VDD bulk)
+03_Controller.SchDoc|C305|Description|CAP 100nF 16V X7R 0402 (VBAT)
+03_Controller.SchDoc|C306|Description|CAP 1uF 10V X7R 0402 (VDDA)
+03_Controller.SchDoc|C307|Description|CAP 100nF 16V X7R 0402 (VDDA)
+03_Controller.SchDoc|C308|Description|CAP 1uF 10V X7R 0402 (VREF+)
+03_Controller.SchDoc|C309|Description|CAP 100nF 16V X7R 0402 (VREF+)
+03_Controller.SchDoc|C310|Description|CAP 100nF 16V X7R 0402 (NRST)
+03_Controller.SchDoc|C311|Description|CAP 10pF 50V C0G 0402 (HSE load)
+03_Controller.SchDoc|C312|Description|CAP 10pF 50V C0G 0402 (HSE load)
+03_Controller.SchDoc|D301|Description|LED Green 0603, STATUS
+03_Controller.SchDoc|D302|Description|LED Red 0603, FAULT
+03_Controller.SchDoc|D303|Description|LED Red 0603, ECAT ERR
+03_Controller.SchDoc|J301|Manufacturer|Tag-Connect
+03_Controller.SchDoc|J301|Manufacturer Part Number|TC2030-IDC-NL (footprint only)
+03_Controller.SchDoc|J301|Description|SWD programming pads
+03_Controller.SchDoc|R301|Description|RES 10k 1% 0402 (BOOT0 pull-down: boot from Flash)
+03_Controller.SchDoc|R302|Description|RES 1k 1% 0402 (LED)
+03_Controller.SchDoc|R303|Description|RES 1k 1% 0402 (LED)
+03_Controller.SchDoc|R304|Description|RES 1k 1% 0402 (LED)
+03_Controller.SchDoc|R305|Description|RES 3.3k 1% 0402 (DRV_EN to EN net)
+03_Controller.SchDoc|R306|Description|RES 100k 1% 0402 (EN default low)
+03_Controller.SchDoc|TP301|Description|Test pad 1.0 mm
+03_Controller.SchDoc|TP302|Description|Test pad 1.0 mm
+03_Controller.SchDoc|TP303|Description|Test pad 1.0 mm
+03_Controller.SchDoc|TP304|Description|Test pad 1.0 mm
+03_Controller.SchDoc|TP305|Description|Test pad 1.0 mm
+03_Controller.SchDoc|TP306|Description|Test pad 1.0 mm
+03_Controller.SchDoc|TP307|Description|Test pad 1.0 mm
+03_Controller.SchDoc|TP308|Description|Test pad 1.0 mm
+03_Controller.SchDoc|TP309|Description|Test pad 1.0 mm
+03_Controller.SchDoc|TP310|Description|Test pad 1.0 mm
+03_Controller.SchDoc|TP311|Description|Test pad 1.0 mm
+03_Controller.SchDoc|TP312|Description|Test pad 1.0 mm
+03_Controller.SchDoc|TP313|Description|Test pad 1.0 mm
+03_Controller.SchDoc|U301|Manufacturer|STMicroelectronics
+03_Controller.SchDoc|U301|Manufacturer Part Number|STM32G474CET6
+03_Controller.SchDoc|U301|Description|MCU Cortex-M4F 170 MHz 512 KB, HRTIM, LQFP48
+03_Controller.SchDoc|Y301|Manufacturer|NDK
+03_Controller.SchDoc|Y301|Manufacturer Part Number|NX2016SA-24M-EXS00A-CS08664
+03_Controller.SchDoc|Y301|Description|Crystal 24 MHz 8 pF 2016
+04_EtherCAT.SchDoc|C401|Description|CAP 10uF 10V X7R 0805 (3V3 feed bulk)
+04_EtherCAT.SchDoc|C402|Description|CAP 1uF 10V X7R 0402 (bead output)
+04_EtherCAT.SchDoc|C403|Description|CAP 1uF 10V X7R 0402 (bead output)
+04_EtherCAT.SchDoc|C404|Description|CAP 1uF 10V X7R 0402 (bead output)
+04_EtherCAT.SchDoc|C405|Description|CAP 1uF 10V X7R 0402 (bead output)
+04_EtherCAT.SchDoc|C406|Description|CAP 1uF 10V X7R 0603 low ESR (VDDCR pin 6)
+04_EtherCAT.SchDoc|C407|Description|CAP 470pF 50V C0G 0402 (VDDCR pin 6)
+04_EtherCAT.SchDoc|C408|Description|CAP 10nF 16V X7R 0402 (VDD33 p5)
+04_EtherCAT.SchDoc|C409|Description|CAP 10nF 16V X7R 0402 (VDDIO p14)
+04_EtherCAT.SchDoc|C410|Description|CAP 10nF 16V X7R 0402 (VDDIO p20)
+04_EtherCAT.SchDoc|C411|Description|CAP 10nF 16V X7R 0402 (VDDIO p32)
+04_EtherCAT.SchDoc|C412|Description|CAP 10nF 16V X7R 0402 (VDDIO p37)
+04_EtherCAT.SchDoc|C413|Description|CAP 10nF 16V X7R 0402 (VDDIO p47)
+04_EtherCAT.SchDoc|C414|Description|CAP 10nF 16V X7R 0402 (VDDCR p24)
+04_EtherCAT.SchDoc|C415|Description|CAP 10nF 16V X7R 0402 (VDDCR p38)
+04_EtherCAT.SchDoc|C416|Description|CAP 10nF 16V X7R 0402 (VDD12TX p56)
+04_EtherCAT.SchDoc|C417|Description|CAP 10nF 16V X7R 0402 (VDD12TX p59)
+04_EtherCAT.SchDoc|C418|Description|CAP 10nF 16V X7R 0402 (VDD33TXRX1 p51)
+04_EtherCAT.SchDoc|C419|Description|CAP 10nF 16V X7R 0402 (VDD33TXRX2 p64)
+04_EtherCAT.SchDoc|C420|Description|CAP 10nF 16V X7R 0402 (VDD33BIAS p58)
+04_EtherCAT.SchDoc|C421|Description|CAP 10nF 16V X7R 0402 (OSCVDD12 p3)
+04_EtherCAT.SchDoc|C422|Description|CAP 100nF 16V X7R 0402 (oscillator)
+04_EtherCAT.SchDoc|C423|Description|CAP 100nF 16V X7R 0402 (RST#)
+04_EtherCAT.SchDoc|C424|Description|CAP 100nF 16V X7R 0402 (EEPROM)
+04_EtherCAT.SchDoc|C425|Description|CAP 22nF 50V X7R 0402 (RX centre tap)
+04_EtherCAT.SchDoc|C426|Description|CAP 1nF 2kV X7R 1206 (Bob-Smith)
+04_EtherCAT.SchDoc|C427|Description|CAP 22nF 50V X7R 0402 (RX centre tap)
+04_EtherCAT.SchDoc|C428|Description|CAP 1nF 2kV X7R 1206 (Bob-Smith)
+04_EtherCAT.SchDoc|D401|Description|LED green 0603, EtherCAT RUN
+04_EtherCAT.SchDoc|D402|Description|LED yellow 0603, port A link/activity
+04_EtherCAT.SchDoc|D403|Description|LED yellow 0603, port B link/activity
+04_EtherCAT.SchDoc|FB401|Manufacturer|Murata
+04_EtherCAT.SchDoc|FB401|Manufacturer Part Number|BLM18EG221SN1D
+04_EtherCAT.SchDoc|FB401|Description|Ferrite bead 220R 2A 0603
+04_EtherCAT.SchDoc|FB402|Manufacturer|Murata
+04_EtherCAT.SchDoc|FB402|Manufacturer Part Number|BLM18EG221SN1D
+04_EtherCAT.SchDoc|FB402|Description|Ferrite bead 220R 2A 0603
+04_EtherCAT.SchDoc|FB403|Manufacturer|Murata
+04_EtherCAT.SchDoc|FB403|Manufacturer Part Number|BLM18EG221SN1D
+04_EtherCAT.SchDoc|FB403|Description|Ferrite bead 220R 2A 0603
+04_EtherCAT.SchDoc|FB404|Manufacturer|Murata
+04_EtherCAT.SchDoc|FB404|Manufacturer Part Number|BLM18EG221SN1D
+04_EtherCAT.SchDoc|FB404|Description|Ferrite bead 220R 2A 0603
+04_EtherCAT.SchDoc|J401|Manufacturer|JST
+04_EtherCAT.SchDoc|J401|Manufacturer Part Number|SM04B-GHS-TB(LF)(SN)
+04_EtherCAT.SchDoc|J401|Description|EtherCAT IN: 1 RX+, 2 RX-, 3 TX+, 4 TX- (mirror of OUT, D-044)
+04_EtherCAT.SchDoc|J402|Manufacturer|JST
+04_EtherCAT.SchDoc|J402|Manufacturer Part Number|SM04B-GHS-TB(LF)(SN)
+04_EtherCAT.SchDoc|J402|Description|EtherCAT OUT: 1 TX+, 2 TX-, 3 RX+, 4 RX-
+04_EtherCAT.SchDoc|L401|Manufacturer|Bourns
+04_EtherCAT.SchDoc|L401|Manufacturer Part Number|SRF2012A-801Y
+04_EtherCAT.SchDoc|L401|Description|Common-mode choke, port A TX
+04_EtherCAT.SchDoc|L402|Manufacturer|Bourns
+04_EtherCAT.SchDoc|L402|Manufacturer Part Number|SRF2012A-801Y
+04_EtherCAT.SchDoc|L402|Description|Common-mode choke, port A RX
+04_EtherCAT.SchDoc|L403|Manufacturer|Bourns
+04_EtherCAT.SchDoc|L403|Manufacturer Part Number|SRF2012A-801Y
+04_EtherCAT.SchDoc|L403|Description|Common-mode choke, port B TX
+04_EtherCAT.SchDoc|L404|Manufacturer|Bourns
+04_EtherCAT.SchDoc|L404|Manufacturer Part Number|SRF2012A-801Y
+04_EtherCAT.SchDoc|L404|Description|Common-mode choke, port B RX
+04_EtherCAT.SchDoc|R401|Description|RES 12.1k 1% 0402 (RBIAS)
+04_EtherCAT.SchDoc|R402|Description|RES 10k 1% 0402 (OE pull-up)
+04_EtherCAT.SchDoc|R403|Description|RES 10k 1% 0402 (RST# pull-up)
+04_EtherCAT.SchDoc|R404|Description|RES 10k 1% 0402 (IRQ pull-up, open-drain default)
+04_EtherCAT.SchDoc|R405|Description|RES 10k 1% 0402 (SYNC0 pull-down)
+04_EtherCAT.SchDoc|R406|Description|RES 10k 1% 0402 (SYNC1 pull-down)
+04_EtherCAT.SchDoc|R407|Description|RES 10k 1% 0402 (E2PSIZE = 1: 32 Kbit EEPROM)
+04_EtherCAT.SchDoc|R408|Description|RES 270R 1% 0402 (RUN LED)
+04_EtherCAT.SchDoc|R409|Description|RES 10k 1% 0402 (CHIP_MODE = 0: 2-port)
+04_EtherCAT.SchDoc|R410|Description|RES 10k 1% 0402 (CHIP_MODE = 0: 2-port)
+04_EtherCAT.SchDoc|R411|Description|RES 1k 1% 0402 (link LED)
+04_EtherCAT.SchDoc|R412|Description|RES 1k 1% 0402 (link LED)
+04_EtherCAT.SchDoc|R413|Description|RES 4.7k 1% 0402 (EESDA pull-up)
+04_EtherCAT.SchDoc|R414|Description|RES 4.7k 1% 0402 (EESCL pull-up)
+04_EtherCAT.SchDoc|R420|Description|RES 49.9R 1% 0402 (PHY pull-up)
+04_EtherCAT.SchDoc|R421|Description|RES 49.9R 1% 0402 (PHY pull-up)
+04_EtherCAT.SchDoc|R422|Description|RES 49.9R 1% 0402 (PHY pull-up)
+04_EtherCAT.SchDoc|R423|Description|RES 49.9R 1% 0402 (PHY pull-up)
+04_EtherCAT.SchDoc|R424|Description|RES 75R 1% 0603 (Bob-Smith)
+04_EtherCAT.SchDoc|R425|Description|RES 75R 1% 0603 (Bob-Smith)
+04_EtherCAT.SchDoc|R440|Description|RES 49.9R 1% 0402 (PHY pull-up)
+04_EtherCAT.SchDoc|R441|Description|RES 49.9R 1% 0402 (PHY pull-up)
+04_EtherCAT.SchDoc|R442|Description|RES 49.9R 1% 0402 (PHY pull-up)
+04_EtherCAT.SchDoc|R443|Description|RES 49.9R 1% 0402 (PHY pull-up)
+04_EtherCAT.SchDoc|R444|Description|RES 75R 1% 0603 (Bob-Smith)
+04_EtherCAT.SchDoc|R445|Description|RES 75R 1% 0603 (Bob-Smith)
+04_EtherCAT.SchDoc|R460|Description|RES 0R 1210 (CHASSIS to GND, EMI tuning)
+04_EtherCAT.SchDoc|RN401|Manufacturer|Yageo
+04_EtherCAT.SchDoc|RN401|Manufacturer Part Number|YC124-JR-0710KL
+04_EtherCAT.SchDoc|RN401|Description|Resistor array 4 x 10k 0804 (unused GPIO pull-downs)
+04_EtherCAT.SchDoc|RN402|Manufacturer|Yageo
+04_EtherCAT.SchDoc|RN402|Manufacturer Part Number|YC124-JR-0710KL
+04_EtherCAT.SchDoc|RN402|Description|Resistor array 4 x 10k 0804 (unused GPIO pull-downs)
+04_EtherCAT.SchDoc|RN403|Manufacturer|Yageo
+04_EtherCAT.SchDoc|RN403|Manufacturer Part Number|YC124-JR-0710KL
+04_EtherCAT.SchDoc|RN403|Description|Resistor array 4 x 10k 0804 (unused GPIO pull-downs)
+04_EtherCAT.SchDoc|RN404|Manufacturer|Yageo
+04_EtherCAT.SchDoc|RN404|Manufacturer Part Number|YC124-JR-0710KL
+04_EtherCAT.SchDoc|RN404|Description|Resistor array 4 x 10k 0804 (unused GPIO pull-downs)
+04_EtherCAT.SchDoc|T401|Manufacturer|Bourns
+04_EtherCAT.SchDoc|T401|Manufacturer Part Number|SM453229-381N7Y
+04_EtherCAT.SchDoc|T401|Description|LAN transformer, port A TX
+04_EtherCAT.SchDoc|T402|Manufacturer|Bourns
+04_EtherCAT.SchDoc|T402|Manufacturer Part Number|SM453229-381N7Y
+04_EtherCAT.SchDoc|T402|Description|LAN transformer, port A RX
+04_EtherCAT.SchDoc|T403|Manufacturer|Bourns
+04_EtherCAT.SchDoc|T403|Manufacturer Part Number|SM453229-381N7Y
+04_EtherCAT.SchDoc|T403|Description|LAN transformer, port B TX
+04_EtherCAT.SchDoc|T404|Manufacturer|Bourns
+04_EtherCAT.SchDoc|T404|Manufacturer Part Number|SM453229-381N7Y
+04_EtherCAT.SchDoc|T404|Description|LAN transformer, port B RX
+04_EtherCAT.SchDoc|TP401|Description|Test pad 1.0 mm
+04_EtherCAT.SchDoc|TP402|Description|Test pad 1.0 mm
+04_EtherCAT.SchDoc|TP403|Description|Test pad 1.0 mm
+04_EtherCAT.SchDoc|U401|Manufacturer|Microchip
+04_EtherCAT.SchDoc|U401|Manufacturer Part Number|LAN9252I/ML
+04_EtherCAT.SchDoc|U401|Description|2-port EtherCAT slave controller, SPI PDI, 64-QFN, -40..85 C
+04_EtherCAT.SchDoc|U402|Manufacturer|Microchip
+04_EtherCAT.SchDoc|U402|Manufacturer Part Number|24LC32AT-I/OT
+04_EtherCAT.SchDoc|U402|Description|32 Kbit I2C EEPROM, EtherCAT SII
+04_EtherCAT.SchDoc|Y401|Manufacturer|SiTime
+04_EtherCAT.SchDoc|Y401|Manufacturer Part Number|SiT1602BI-71-33E-25.000000
+04_EtherCAT.SchDoc|Y401|Description|Oscillator 25 MHz 3.3 V +/-20 ppm incl. aging, -40..85 C
+05_Position_Sensing.SchDoc|C501|Description|CAP 100nF 16V X7R 0402
+05_Position_Sensing.SchDoc|C502|Description|CAP 1uF 10V X7R 0402 (VDD3V3)
+05_Position_Sensing.SchDoc|R501|Description|RES 10k 1% 0402 (CSn pull-up)
+05_Position_Sensing.SchDoc|U501|Manufacturer|ams OSRAM / Infineon
+05_Position_Sensing.SchDoc|U501|Manufacturer Part Number|AS5047U-HTSM-TSSOP14
+05_Position_Sensing.SchDoc|U501|Description|14-bit magnetic rotary encoder, SPI with CRC, on axis
+06_Power_Protection.SchDoc|C601|Description|CAP 100nF 100V X7R 0805 (VS)
+06_Power_Protection.SchDoc|C602|Description|CAP 3.9nF 50V C0G 0402 (TMR: 49 us, 88 ms retry)
+06_Power_Protection.SchDoc|C603|Description|CAP 330nF 50V X7R 0603 (BST-SRC)
+06_Power_Protection.SchDoc|C604|Description|CAP 22nF 100V X7R 0603 (SRC, ROC minimum)
+06_Power_Protection.SchDoc|C605|Description|CAP 8.2nF 250V X7R 0805 (gate slew, 0.5 A inrush)
+06_Power_Protection.SchDoc|C606|Manufacturer|Wurth Elektronik
+06_Power_Protection.SchDoc|C606|Manufacturer Part Number|875575957003
+06_Power_Protection.SchDoc|C606|Description|Hybrid polymer 22 uF 100 V 10x10.5 mm, 1.5 A ripple (bulk, damping)
+06_Power_Protection.SchDoc|C607|Description|CAP 2.2uF 100V X7R 1210 (CIN)
+06_Power_Protection.SchDoc|C607|Manufacturer|TDK
+06_Power_Protection.SchDoc|C607|Manufacturer Part Number|CGA6N3X7R2A225K230AB
+06_Power_Protection.SchDoc|C608|Description|CAP 2.2uF 100V X7R 1210 (CIN)
+06_Power_Protection.SchDoc|C608|Manufacturer|TDK
+06_Power_Protection.SchDoc|C608|Manufacturer Part Number|CGA6N3X7R2A225K230AB
+06_Power_Protection.SchDoc|C609|Description|CAP 2.2nF 50V X7R 0402 (BST, required)
+06_Power_Protection.SchDoc|C610|Description|CAP 22uF 16V X7R 1210 (COUT)
+06_Power_Protection.SchDoc|C611|Description|CAP 1nF 50V X7R 0402 (ripple CA)
+06_Power_Protection.SchDoc|C612|Description|CAP 10uF 10V X7R 0603 (CIN)
+06_Power_Protection.SchDoc|C612|Manufacturer|Murata
+06_Power_Protection.SchDoc|C612|Manufacturer Part Number|GRM188Z71A106MA73D
+06_Power_Protection.SchDoc|C613|Description|CAP 10uF 10V X7R 0603 (COUT)
+06_Power_Protection.SchDoc|C613|Manufacturer|Murata
+06_Power_Protection.SchDoc|C613|Manufacturer Part Number|GRM188Z71A106MA73D
+06_Power_Protection.SchDoc|C614|Description|CAP 10uF 10V X7R 0603 (COUT)
+06_Power_Protection.SchDoc|C614|Manufacturer|Murata
+06_Power_Protection.SchDoc|C614|Manufacturer Part Number|GRM188Z71A106MA73D
+06_Power_Protection.SchDoc|C615|Description|CAP 120pF 50V C0G 0603 (feed-forward)
+06_Power_Protection.SchDoc|C615|Manufacturer|Murata
+06_Power_Protection.SchDoc|C615|Manufacturer Part Number|GRM1885C1H121JA01D
+06_Power_Protection.SchDoc|C616|Description|CAP 4.7uF 10V X7R 0603 (+3V3A)
+06_Power_Protection.SchDoc|C617|Description|CAP 100nF 16V X7R 0402 (+3V3A)
+06_Power_Protection.SchDoc|C618|Description|CAP 100nF 16V X7R 0402 (NTC filter)
+06_Power_Protection.SchDoc|C619|Description|CAP 100nF 16V X7R 0402 (motor NTC filter)
+06_Power_Protection.SchDoc|C620|Description|DNP: CAP 100nF 16V X7R 0402 (driver VDD)
+06_Power_Protection.SchDoc|C620|Fitted|DNP (brake chopper option, D-004)
+06_Power_Protection.SchDoc|C621|Description|DNP: CAP 4.7uF 10V X7R 0603 (driver VDD)
+06_Power_Protection.SchDoc|C621|Fitted|DNP (brake chopper option, D-004)
+06_Power_Protection.SchDoc|C622|Description|CAP 56pF 50V C0G 0402 (ripple CB)
+06_Power_Protection.SchDoc|D601|Manufacturer|Littelfuse
+06_Power_Protection.SchDoc|D601|Manufacturer Part Number|SMDJ60CA
+06_Power_Protection.SchDoc|D601|Description|TVS 3 kW bidirectional, VRWM 60 V, VC 96.8 V @ 31 A (fallback SMCJ60CA)
+06_Power_Protection.SchDoc|D602|Manufacturer|Wurth Elektronik
+06_Power_Protection.SchDoc|D602|Manufacturer Part Number|150060GS75000
+06_Power_Protection.SchDoc|D602|Description|LED green 0603, power
+06_Power_Protection.SchDoc|D603|Manufacturer|Diodes Inc
+06_Power_Protection.SchDoc|D603|Manufacturer Part Number|PDS5100-13
+06_Power_Protection.SchDoc|D603|Description|DNP: Schottky 100 V 5 A PowerDI-5, freewheel across brake resistor
+06_Power_Protection.SchDoc|D603|Fitted|DNP (brake chopper option, D-004)
+06_Power_Protection.SchDoc|FB601|Manufacturer|Murata
+06_Power_Protection.SchDoc|FB601|Manufacturer Part Number|BLM18KG601SN1D
+06_Power_Protection.SchDoc|FB601|Description|Ferrite bead 600R 1.3 A 0603 (+3V3A for INA241, ADC, NTC)
+06_Power_Protection.SchDoc|J601|Description|48 V input wire, plated hole for AWG14
+06_Power_Protection.SchDoc|J602|Description|Input ground wire, plated hole for AWG14
+06_Power_Protection.SchDoc|J603|Manufacturer|JST
+06_Power_Protection.SchDoc|J603|Manufacturer Part Number|SM02B-GHS-TB(LF)(SN)
+06_Power_Protection.SchDoc|J603|Description|Motor winding sensor (10k NTC default; PT1000/KTY84 by resistor change)
+06_Power_Protection.SchDoc|J604|Description|DNP: external brake resistor +, plated hole
+06_Power_Protection.SchDoc|J604|Fitted|DNP (brake chopper option, D-004)
+06_Power_Protection.SchDoc|J605|Description|DNP: external brake resistor -, plated hole
+06_Power_Protection.SchDoc|J605|Fitted|DNP (brake chopper option, D-004)
+06_Power_Protection.SchDoc|L601|Manufacturer|Wurth Elektronik
+06_Power_Protection.SchDoc|L601|Manufacturer Part Number|7443330047
+06_Power_Protection.SchDoc|L601|Description|Input filter 0.47 uH 1.85 mOhm 31.3 A (C-002)
+06_Power_Protection.SchDoc|L602|Manufacturer|TDK
+06_Power_Protection.SchDoc|L602|Manufacturer Part Number|SPM7054VC-470M-D
+06_Power_Protection.SchDoc|L602|Description|47 uH 5.2 A sat 186 mOhm 80 V shielded
+06_Power_Protection.SchDoc|L603|Manufacturer|Murata
+06_Power_Protection.SchDoc|L603|Manufacturer Part Number|DFE201610E-R47M=P2
+06_Power_Protection.SchDoc|L603|Description|0.47 uH 3.6 A 32 mOhm 2016
+06_Power_Protection.SchDoc|Q601|Manufacturer|Infineon
+06_Power_Protection.SchDoc|Q601|Manufacturer Part Number|ISC022N10NM6ATMA1
+06_Power_Protection.SchDoc|Q601|Description|100 V 2.24 mOhm, input FET (blocks reverse polarity)
+06_Power_Protection.SchDoc|Q602|Manufacturer|Infineon
+06_Power_Protection.SchDoc|Q602|Manufacturer Part Number|ISC022N10NM6ATMA1
+06_Power_Protection.SchDoc|Q602|Description|100 V 2.24 mOhm, back-to-back FET (inrush, bidirectional when on)
+06_Power_Protection.SchDoc|Q603|Manufacturer|EPC
+06_Power_Protection.SchDoc|Q603|Manufacturer Part Number|EPC2367
+06_Power_Protection.SchDoc|Q603|Description|DNP: 100 V eGaN brake switch
+06_Power_Protection.SchDoc|Q603|Fitted|DNP (brake chopper option, D-004)
+06_Power_Protection.SchDoc|R601|Description|RES 100R 1% 0603 (VS series)
+06_Power_Protection.SchDoc|R602|Description|RES 475k 1% 0805 >=100 V (UVLO/OV top)
+06_Power_Protection.SchDoc|R603|Description|RES 49.9k 1% 0402 (UVLO/OV mid)
+06_Power_Protection.SchDoc|R604|Description|RES 9.53k 1% 0402 (OV bottom: opens > 65.6 V)
+06_Power_Protection.SchDoc|R605|Description|RES 300k 1% 0805 >=100 V (INP top)
+06_Power_Protection.SchDoc|R606|Description|RES 100k 1% 0402 (INP bottom)
+06_Power_Protection.SchDoc|R607|Description|RES 10k 1% 0402 (FLT pull-up)
+06_Power_Protection.SchDoc|R608|Description|RES 140k 1% 0402 (ISCP: 75-237 A via Q601 VDS)
+06_Power_Protection.SchDoc|R609|Description|RES 100k 1% 0402 (PU to gate: inrush slew)
+06_Power_Protection.SchDoc|R610|Description|RES 10R 1% 0402 (gate RC)
+06_Power_Protection.SchDoc|R611|Description|RES 0R 0402 (Q601 gate)
+06_Power_Protection.SchDoc|R612|Description|RES 0R 0402 (Q602 gate)
+06_Power_Protection.SchDoc|R613|Manufacturer|Vishay Dale
+06_Power_Protection.SchDoc|R613|Manufacturer Part Number|WSK12161L000FEA
+06_Power_Protection.SchDoc|R613|Description|Bus shunt 1 mOhm 1% 3 W 4-terminal 1216
+06_Power_Protection.SchDoc|R614|Description|RES 10k 1% 0402 (FLT_GD pull-up)
+06_Power_Protection.SchDoc|R615|Description|RES 1M 1% 0805 (EN/UVLO top: on at 10.6 V)
+06_Power_Protection.SchDoc|R616|Description|RES 165k 1% 0402 (EN/UVLO bottom)
+06_Power_Protection.SchDoc|R617|Description|RES 24.9k 1% 0402 (RON: 502 kHz)
+06_Power_Protection.SchDoc|R618|Description|RES 453k 1% 0402 (FB top)
+06_Power_Protection.SchDoc|R619|Description|RES 143k 1% 0402 (FB bottom: 5.00 V)
+06_Power_Protection.SchDoc|R620|Description|RES 383k 1% 0805 >=100 V (ripple RA)
+06_Power_Protection.SchDoc|R622|Description|RES 100k 1% 0402 (PGOOD pull-up)
+06_Power_Protection.SchDoc|R623|Description|RES 453k 1% 0402 (FB top)
+06_Power_Protection.SchDoc|R624|Description|RES 100k 1% 0402 (FB bottom: 3.318 V)
+06_Power_Protection.SchDoc|R625|Description|RES 100k 1% 0402 (PG pull-up)
+06_Power_Protection.SchDoc|R626|Description|RES 1.1k 1% 0402 (power LED)
+06_Power_Protection.SchDoc|R627|Description|RES 4.7k 0.1% 0402 (board NTC pull-up)
+06_Power_Protection.SchDoc|R628|Description|RES 4.7k 0.1% 0402 (motor NTC pull-up)
+06_Power_Protection.SchDoc|R629|Description|RES 1k 1% 0402 (ADC input protection)
+06_Power_Protection.SchDoc|R630|Description|DNP: RES 0R 0402 (brake gate)
+06_Power_Protection.SchDoc|R630|Fitted|DNP (brake chopper option, D-004)
+06_Power_Protection.SchDoc|R631|Description|DNP: RES 10k 1% 0402 (BRAKE_PWM pull-down: off in MCU reset)
+06_Power_Protection.SchDoc|R631|Fitted|DNP (brake chopper option, D-004)
+06_Power_Protection.SchDoc|R632|Description|DNP: RES 10k 1% 0402 (brake gate pull-down)
+06_Power_Protection.SchDoc|R632|Fitted|DNP (brake chopper option, D-004)
+06_Power_Protection.SchDoc|RT601|Manufacturer|Murata
+06_Power_Protection.SchDoc|RT601|Manufacturer Part Number|NCU15XH103F60RC
+06_Power_Protection.SchDoc|RT601|Description|NTC 10k 1% B3380 0402, next to the power stage
+06_Power_Protection.SchDoc|TP601|Description|Test pad 1.0 mm, VBUS
+06_Power_Protection.SchDoc|TP602|Description|Test pad 1.0 mm, VIN_RAW
+06_Power_Protection.SchDoc|TP603|Description|Test pad 1.0 mm, PWR_FLT_N
+06_Power_Protection.SchDoc|TP604|Description|Test pad 1.0 mm, PWR_FLT_GD
+06_Power_Protection.SchDoc|TP605|Description|Test pad 1.0 mm, +5V
+06_Power_Protection.SchDoc|TP606|Description|Test pad 1.0 mm, +3V3
+06_Power_Protection.SchDoc|TP607|Description|Test pad 1.0 mm, +3V3A
+06_Power_Protection.SchDoc|TP608|Description|Test pad 1.0 mm, GND
+06_Power_Protection.SchDoc|TP609|Description|Test pad 1.0 mm, GND
+06_Power_Protection.SchDoc|U601|Manufacturer|Texas Instruments
+06_Power_Protection.SchDoc|U601|Manufacturer Part Number|TPS48000QDGXRQ1
+06_Power_Protection.SchDoc|U601|Description|Smart high-side driver: reverse polarity, inrush, short circuit
+06_Power_Protection.SchDoc|U602|Manufacturer|Texas Instruments
+06_Power_Protection.SchDoc|U602|Manufacturer Part Number|LM5163DDAR
+06_Power_Protection.SchDoc|U602|Description|100 V 0.5 A COT buck, 502 kHz (LM5164 drop-in)
+06_Power_Protection.SchDoc|U603|Manufacturer|Texas Instruments
+06_Power_Protection.SchDoc|U603|Manufacturer Part Number|TPS62821DLCR
+06_Power_Protection.SchDoc|U603|Description|5.5 V 1 A buck, 3.3 V out, enabled by LM5163 PGOOD
+06_Power_Protection.SchDoc|U604|Manufacturer|Texas Instruments
+06_Power_Protection.SchDoc|U604|Manufacturer Part Number|UCC27517ADBVR
+06_Power_Protection.SchDoc|U604|Description|DNP: 4 A low-side driver for the brake switch
+06_Power_Protection.SchDoc|U604|Fitted|DNP (brake chopper option, D-004)

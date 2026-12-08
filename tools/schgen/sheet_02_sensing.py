@@ -99,7 +99,7 @@ def build():
     (n3,) = s.vchain(17600, 10400, [r("R212", "10k", "RES 10k 0.1% 0402"), r("R213", "20k", "RES 20k 0.1% 0402")],
                      ["+3V3A", "TH_IBUS", "GND"], pitch=1000, tap=None)
     node_cap("TH_IBUS", n3[1], n3[2], "C213")
-    (n4,) = s.vchain(19600, 10400, [r("R214", "2.49k", "RES 2.49k 0.1% 0402"), r("R215", "7.5k", "RES 7.5k 0.1% 0402")],
+    (n4,) = s.vchain(19600, 10400, [r("R214", "2.05k", "RES 2.05k 0.1% 0402"), r("R215", "7.5k", "RES 7.5k 0.1% 0402")],
                      ["+3V3A", "TH_OV", "GND"], pitch=1000, tap=None)
     node_cap("TH_OV", n4[1], n4[2], "C214")
 
