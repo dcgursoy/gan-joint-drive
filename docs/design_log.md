@@ -787,7 +787,8 @@ Firmware note: set PWR_CR3.UCPD1_DBDIS at boot. PWM activity on PA9/PA10 otherwi
 
 - **Unused GPIO pins.** The 13 LAN9252 GPIO inputs without internal pull-ups, plus the unused
   pin 25, get 10 kΩ pull-down arrays (4 × Yageo YC124). No Microchip document gives a rule
-  (P4 report §1.8). Pins with internal strap pull-ups (15, 16, 29) and SIO2/SIO3 are left
+  (P4 report §1.8). **Superseded by D-054 (2026-12-11): the arrays are removed and the pins left
+  open, as on Microchip's EVB-SPI.** Pins with internal strap pull-ups (15, 16, 29) and SIO2/SIO3 are left
   open.
 - **SYNC pull-downs.** 10 kΩ on SYNC0 and SYNC1: both stay high-Z until the EEPROM loads.
 - **EMC line caps omitted.** The checklist calls the four "<22 pF" caps per port optional (DNP
@@ -3448,6 +3449,49 @@ recommendations:
   (12 mm), and the CHASSIS node (R460, C426, C428) on L1, 0.3 mm, inside the cable-side zone.
 - **Checks:** `check_objects_drc` over three boxes (about 1,250 objects): 0 violations. All 33
   pours one region.
+
+### D-054 (M8 part 2b-1): the LAN9252's GPIO pull-downs removed; its east-side fan-out (2026-12-11)
+
+- **Why.** M8 found 10 of U401's 12 east-side signal pins unable to leave the chip: the
+  decoupling caps sat 0.4 mm past the pin tips on L1, the VDDCR pour filled L3 under them, and
+  M6's supply and LINK lanes ran on L6. The trials then showed the rest of the problem:
+  - the four GPIO pull-down arrays (D-016) needed 14 long routes: RN402 sat 30 mm away, RN403
+    20 mm, RN404 in the DC-link band, and RN401 inside a pocket fenced by the SWD and RX-pair
+    routes (LAN_GP0 took 64 mm with 4 vias, LAN_GP1 found no path on the whole board);
+  - a placement search over the strip east of U401 and the whole east half found no spot for
+    an RA0804 array (courtyard 2.65 × 2.55 mm) next to the pins together with the caps.
+- **Decision: RN401-RN404 removed; the 13 unused GPIOs and pin 25 are left unconnected**
+  (amends D-016). This matches Microchip's EVB-SPI, which leaves every such pin unterminated
+  (P4 §1.8); no Microchip document asks for a termination.
+  - Risk: until the EEPROM loads (and with a blank EEPROM) the inputs float. A floating CMOS
+    input only adds supply current; it cannot be damaged by it.
+  - Requirement for the ESI EEPROM image: all GPIOs as push-pull outputs driven low, through
+    the Extended PDI Configuration register 0x0152 (direction bits; P4 §1.8). The register
+    that sets the output level is **UNVERIFIED** (to be read from DS §12 before the image is
+    written). Bring-up step 3.7 checks it.
+  - Schematic (sheet 4): the arrays, their stubs, rail wires, junctions and GND ports removed;
+    the 14 pins carry No-ERC markers, like pins 15, 16 and 29. Generator updated.
+- **East-side fan-out.** Each east signal pin drops to a 0.45 mm via just off its tip, in two
+  staggered columns (A at x = 5.3, B at x = 5.95): SYNC0 A, SDA A, SCL B, IRQ A, RUNLED_N B,
+  LINK1 A (L6 back to its strap lane), and pin 47's +3V3 via moved to B. ECAT_CS_N leaves
+  the top row along LAN_GP3's old path to a via at (6.55, 16.7).
+- **Parts moved** (board only, no ECO):
+  - C413 (pin 47, +3V3) to (7.5, 13.5), on its own vias, 4.5 mm from the pin through the L5
+    plane. This relaxes D-029 for pin 47: the pin has its own plane via at the pin.
+  - C416 (VDD12TX) to the gap between the ports' transformers, 1 mm from pin 59's via (was
+    6 mm from the pins).
+  - C418 (VDD33TXRX1) to C416's old spot, 3.5 mm from pin 51 (was 4.8 mm).
+  - R405 (SYNC0 pull-down) next to the MCU's SYNC0 input, where P4 §1.8 put it.
+- **Pours.** VDDCR_L3 cut back to the chip with one finger to C415's via; the VDD33TXRX1 tab
+  to C418's old spot removed on L5 and the +3V3 plane filled back in.
+- **Checks.** DRC over the five changed areas: 0 violations. Every pour one region. ERC 0
+  errors (64 warnings, the known set). `preview_eco`: no differences. Open nets 49 → 35 (the
+  14 GPIO nets gone). One slip found by the census and fixed: the RN404 cleanup had removed
+  R211's GND link, restored.
+- **Next.** The east-side nets now leave the chip, but the area east of U402 is a pocket fenced
+  by the SWD diagonals (L3, L6), BOOT0 and the RX pair; the pull-ups, LED resistors and test
+  pads they go to sit outside it. The south and west pins (MOSI, SCK, MISO, SYNC1, RST) need
+  the same via escape.
 
 ### Found while routing the EtherCAT pairs (2026-12-07)
 

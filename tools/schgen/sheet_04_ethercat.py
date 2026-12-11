@@ -52,7 +52,8 @@ def build():
             "62": "TXPB", "63": "TXNB", "60": "RXPB", "61": "RXNB",
             "42": "EE_SDA", "43": "EE_SCL", "45": "RUNLED_N", "48": "LINK0", "46": "LINK1",
             "16": None, "15": None, "29": None, "25": "LAN_A1"}
-    nets.update({n: f"LAN_GP{g}" for g, n in gp_pulled})
+    nets.update({n: None for g, n in gp_pulled})          # D-054: unused GPIOs left open (EEPROM sets them as outputs)
+    nets["25"] = None
     s.add(Part("U401", LAN9252, 7600, 12600, 0, "LAN9252I/ML",
                {"Manufacturer": "Microchip", "Manufacturer Part Number": "LAN9252I/ML",
                 "Description": "2-port EtherCAT slave controller, SPI PDI, 64-QFN, -40..85 C"}, nets))
@@ -132,19 +133,7 @@ def build():
     s.add(vres("R413", 10300, 8300, "4.7k", "RES 4.7k 1% 0402 (EESDA pull-up)", "+3V3", "EE_SDA"))
     s.add(vres("R414", 10900, 8300, "4.7k", "RES 4.7k 1% 0402 (EESCL pull-up)", "+3V3", "EE_SCL"))
 
-    # unused GPIO pull-downs, 4 x 10k arrays
-    gp_nets = [f"LAN_GP{g}" for g, _ in gp_pulled] + ["LAN_A1"]
-    for a in range(4):
-        sl = gp_nets[a * 4:(a + 1) * 4]
-        nets_a = {}
-        for i, (l, r) in enumerate(zip("1234", "8765")):
-            if i < len(sl):
-                nets_a[l], nets_a[r] = sl[i], "GND"
-            else:
-                nets_a[l], nets_a[r] = None, None
-        s.add(Part(f"RN{401 + a}", RNET4, 7200 + a * 1700, 5400, 0, "10k",
-                   {"Manufacturer": "Yageo", "Manufacturer Part Number": "YC124-JR-0710KL",
-                    "Description": "Resistor array 4 x 10k 0804 (unused GPIO pull-downs)"}, nets_a, stub=100))
+    # D-054: the unused-GPIO pull-down arrays RN401..RN404 (D-016) are removed; see the design log
 
     # PHY ports: A = IN (J401), B = OUT (J402)
     for k, port in enumerate("AB"):
