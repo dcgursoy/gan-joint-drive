@@ -3409,6 +3409,27 @@ recommendations:
 - **Checks:** `check_objects_drc` over two boxes (about 860 objects): 0 violations. All 33 pours
   repoured as one region each, P3V3_L5 included. Open nets: 68 before, 62 after.
 
+### D-052 (M8 part 1): GND pads to the planes; short supply joins (2026-12-11)
+
+- **GND:** 48 GND pads had no copper of their own to the L2/L4 planes.
+  - 46 got a via: 18 in the pad (filled and capped, D-032) and 28 beside it on a 0.3 mm stub.
+  - C205-1 and C310-1 join the nearest GND via on L1.
+  - C211-1 (the TH_HI filter cap) is boxed in by TH_HI, the +3V3 feed and R202. Its via sits in
+    the pad, and ADC_IU's L5 leg below it steps 0.5 mm aside.
+  - GND is now one net.
+- **+3V3:** 13 pull-ups and loads join the net on short runs (1-12 mm): R302-R304, R402, R404,
+  R407, R413, R414, R607, R614, D401, J301-1 and TP606. **+3V3A:** R628 (the motor-NTC pull-up on
+  the east rim), 18 mm.
+- **Left for part 2 (placement):** five parts sit far from their rail:
+  - R403 (ECAT_RST_N pull-up, north-west);
+  - R625 (PG3 pull-up, in the band strip, where +3V3 cannot reach);
+  - R501 (the encoder CS pull-up, in the band strip);
+  - R627 (the board-NTC pull-up, east rim);
+  - R626 (the power LED's resistor, top-left rim, 72 mm from +5V).
+- **Checks:** `check_objects_drc` over the whole board in nine boxes (about 3,700 objects):
+  0 violations. All 33 pours one region (P3V3_L5 checked with `p3split.py` before the apply).
+  Open nets: 62 before, 61 after.
+
 ### Found while routing the EtherCAT pairs (2026-12-07)
 
 - **The 49.9 Ω PHY pull-ups sit far from the pairs** (Phase 4 auto-placement; no spot was free
