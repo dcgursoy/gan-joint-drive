@@ -67,8 +67,8 @@ Bridge not driven: the MCU is blank, so every PWM pin floats and the LMG1210s st
 | # | Step | Pass | Req |
 |---|---|---|---|
 | 2.1 | Connect SWD through J301 (TC2030), read the device ID | STM32G474 found; NRST works | CTL-3 |
-| 2.2 | Flash a bring-up image: HSE on, clock out on a spare pin (TP312 or TP313) | HSE starts; frequency within the crystal's tolerance | CTL-5 |
-| 2.3 | UART console on TP302/TP303 | Prints at the set baud rate | CTL-3 |
+| 2.2 | Flash a bring-up image: HSE on, clock out (MCO) on PA8 with the gate drivers disabled (DRV_EN low); probe at U301 pin 30 (the spare test pads went in D-060) | HSE starts; frequency within the crystal's tolerance | CTL-5 |
+| 2.3 | UART console on the UART_TX / UART_RX test points (D-060) | Prints at the set baud rate | CTL-3 |
 | 2.4 | Drive LED_STATUS_N, LED_FAULT_N, LED_ECAT_ERR_N | D301-D303 light | CTL-4 |
 | 2.5 | BOOT0 (TP301) pulled high at reset | System bootloader answers on UART | CTL-3 |
 
@@ -76,16 +76,16 @@ Bridge not driven: the MCU is blank, so every PWM pin floats and the LMG1210s st
 
 | # | Step | Pass | Req |
 |---|---|---|---|
-| 3.1 | Encoder: read the AS5047U over SPI (scope TP304-TP307, D-055), with and without a magnet | Correct frame; angle follows a hand-turned magnet; read time fits a 50 kHz loop | ENC-1, ENC-2 |
+| 3.1 | Encoder: read the AS5047U over SPI (scope the ENC test points, D-060), with and without a magnet | Correct frame; angle follows a hand-turned magnet; read time fits a 50 kHz loop | ENC-1, ENC-2 |
 | 3.2 | ADC offsets: sample ADC_IU/IV/IW/IBUS (at C205-C208) with zero current, 10 000 samples each | Mid-scale offset recorded; RMS noise ≤ 100 mA equivalent (10 mV/A gain, C-005) | SNS-3 |
 | 3.3 | Bus voltage ADC against a meter at 12, 24, 48, 58 V | Within ±1 % | SNS-6 |
 | 3.4 | Board NTC (RT601) at room temperature against a thermocouple | Within ±3 °C | SNS-8 |
 | 3.5 | Motor NTC input: decade box on J603 at 10 kΩ (25 °C) and at the fitted NTC's table values for 85 °C and 125 °C | Within ±5 °C of the table temperature | SNS-9 |
-| 3.6 | LAN9252 over SPI (TP308-TP311, D-055): read the chip ID and byte-test registers. RST# is left on the internal POR (D-057): after power-up, poll the ready flag, then issue the software reset and poll again (register UNVERIFIED, see D-057) | Correct ID; test pattern reads back; the chip comes ready on its own and after a software reset | ECAT-1 |
+| 3.6 | LAN9252 over SPI (the ECAT test points, D-060): read the chip ID and byte-test registers. RST# is left on the internal POR (D-057): after power-up, poll the ready flag, then issue the software reset and poll again (register UNVERIFIED, see D-057) | Correct ID; test pattern reads back; the chip comes ready on its own and after a software reset | ECAT-1 |
 | 3.7 | Write the ESI EEPROM (U402) from the master, power-cycle, read back. The image sets every LAN9252 GPIO as a push-pull output, low (D-054: the unused GPIOs have no pull-downs) | Contents persist; GPIO pins read low; VDDIO current unchanged before and after the load | ECAT-8 |
 | 3.8 | Link: master to IN (J401), then a second board from OUT (J402) | Both links up (D402/D403), slaves reach OP | ECAT-1, ECAT-2 |
 | 3.9 | Cycle time: 1 kHz, then 4 kHz with distributed clocks | No lost frames over 10 min; jitter recorded | ECAT-6 |
-| 3.10 | SYNC1 (TP403) of two chained boards on two scope channels, with the ESI setting SYNC1 to fire with every SYNC0 pulse (D-058) | Edges within 1 µs (stretch 100 ns) | ECAT-7 |
+| 3.10 | SYNC1 (its test point, D-060) of two chained boards on two scope channels, with the ESI setting SYNC1 to fire with every SYNC0 pulse (D-058) | Edges within 1 µs (stretch 100 ns) | ECAT-7 |
 | 3.11 | Impedance: the fab's coupon report for the L3 pairs | 100 Ω ±10 % | ECAT-4 |
 | 3.12 | Pair skew: Altium length report (done at layout: worst 0.33 mm) | ≤ 0.5 mm | ECAT-5 |
 
@@ -174,7 +174,7 @@ hipot one board, after every other test has passed, as a characterization, not a
 | MFG-2 | BOM status column at freeze | Every line active and in stock |
 | MFG-3 | BOM review | No BGA, nothing below 0402 |
 | PWR-2 | BOM voltage column | Every bus or phase-node part ≥ 100 V |
-| TST-1 | Test pads (design log, Test points) | All 29 present and reachable; C205-C208 reachable for the current-amp outputs (D-050) |
+| TST-1 | Test pads and the D-060 test points (design log) | All present and reachable; C205-C208 reachable for the current-amp outputs (D-050) |
 
 ## 13. Risks to watch at bring-up
 

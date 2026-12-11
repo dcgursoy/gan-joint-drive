@@ -3388,6 +3388,8 @@ recommendations:
 | Q-026 | **The current-amp test pads (TST-1).** (a) Keep them out. Probe the four current-amp outputs at C205 to C208 (0402 pads, the same filtered nodes the pads were on); TST-1 amended. No board change. (b) Put TP201 to TP204 back on the AMP nets, next to the amplifiers, where the outputs are low-impedance and a short stub is harmless. Only U201's and U203's surroundings have a free 1.45 mm square today, so U202's and U204's pads need parts moved first. Adding parts needs an Import Changes run by hand in Altium (no script can execute an ECO) | **(a)**, applied under the instruction of 2026-12-07. A scope probe with a ground spring still fits an 0402 pad |
 | Q-027 | **The LAN9252 reset line (ECAT_RST_N).** (a) Leave RST# open on the chip's internal POR (datasheet-allowed), remove R403/C423 and the MCU link; reset over SPI. (b) Keep the MCU link: move the ADC_IV via and re-route ADC_IV off pin 28's exit, cross the SWD pair a second time, and move C417's GND via so pin 11 reaches C423 on L1. (c) Keep R403/C423 without the MCU link: still needs (b)'s C423 work and an 18 mm run to R403 | **(a)**, applied under the instruction of 2026-12-07 (D-057). Reversible in Rev B |
 | Q-028 | **The hardware sync for the control loop (ECAT-7).** SYNC0 could not reach PB7 (D-058). (a) Lock to SYNC1: already routed to PB6 (HRTIM EEV4); the ESI sets SYNC1 to fire with every SYNC0 pulse; SYNC0 to its test pad only; ECAT-7 reworded. (b) Re-place C405/FB404 and the C213/C214/R215 cluster and re-route the bus tails to open a short SYNC0 path (about half a day, not guaranteed). (c) Take the router's 94 mm, 7-via route | **Answered by the user 2026-12-11: (a)**. Done in D-058 (TP402 also dropped, see D-058) |
+| Q-029 | **The 14 unrouted test pads (TST-1).** (a) Replace them with test points on the nets' copper, no parts; (b) keep the routable ones (TP401, TP308, TP310, TP311 at 17-53 mm) and use test points for the rest; (c) keep and route all | **Answered by the user 2026-12-11: (a)**. Done in D-060 (free L1 pads, see there) |
+| Q-030 | **R404, the IRQ pull-up.** (a) Remove it: IRQ push-pull in firmware, MCU pull-up until then (EVB-SPI has none); (b) keep it and run its +3V3 on a long L1 trace | **Answered by the user 2026-12-11: (a)**. Done in D-060 |
 
 ### D-051 (M7 stage 3): the MCU's south row, the crystal, NRST, SWD and BOOT0 (2026-12-11)
 
@@ -3594,6 +3596,57 @@ recommendations:
 - **Tools.** `tools/pcb/m8_route/part2b/`: `task_d056i.py`, `d056i.plan.txt`, `merge_plan.py`
   (applies a plan to a dump copy, for plots), `plot_ov.py` (L1/L3/L6 overlay), `freespots5.py`
   (free-spot search with per-part courtyards).
+
+### D-060 (M8 part 2c): test points without parts; R404 and the spare test pads removed (2026-12-11)
+
+- **Why.** 14 test pads were still unrouted: TP302/303 (UART), TP304-307 (encoder SPI), TP308-311
+  (ECAT SPI), TP312/313 (spares), TP401 (IRQ), TP403 (SYNC1). Free top-side space exists only at
+  the rim; their stubs were 30-77 mm through the congested centre or found no path, and they took
+  the channels the remaining functional nets need (D-059).
+- **Decisions (answered by the user 2026-12-11).**
+  - **Q-029 (a):** the 14 test pads become test points with no parts, on the nets' own copper.
+    A through test via (0.6 mm) needs about 0.9 mm clear on every layer and fitted almost nowhere,
+    so each test point is a **free 0.6 mm round pad on L1** (mask open), centred on an L1 track of
+    the net, or over one of its vias; needs only L1 clearance and stays clear of component bodies
+    (Mechanical 13 outlines + 0.1 mm) so a probe reaches it. Placed with
+    `tools/pcb/m8_route/part2b/testpt.py`.
+  - **Q-030 (a):** R404 (IRQ pull-up) removed. Firmware sets the LAN9252's IRQ output to
+    push-pull; the MCU's internal pull-up on PB13 holds the line until then. Microchip's EVB-SPI has
+    no IRQ pull-up either. The IRQ configuration bit is **UNVERIFIED** (check DS §12 before the
+    driver).
+  - Spare pins PA2 and PB15 had test pads only for later use: both left open (No-ERC); PB15's
+    exit is sealed by a GND via and PA2's area is full.
+- **Test points placed:**
+
+  | Net | Test point | Position (mm) |
+  |---|---|---|
+  | ECAT_SCK | 0.6 mm L1 pad on its route | (-3.90, 6.15) |
+  | ECAT_MOSI | 0.6 mm L1 pad on its route | (-4.41, 8.39) |
+  | ECAT_MISO | 0.5 mm L1 pad over its via (0.6 does not clear) | (-5.60, 6.20) |
+  | ECAT_CS_N | 0.6 mm L1 pad on its route | (7.23, 15.07) |
+  | ECAT_IRQ | 0.6 mm L1 pad on its route (pocket) | (13.00, 14.70) |
+  | ECAT_SYNC1 | 0.6 mm L1 pad on its route | (-6.94, 6.99) |
+  | UART_TX | 0.6 mm L1 pad, 1.65 mm stub from U301-46 | (7.60, 4.25) |
+  | UART_RX | 0.6 mm L1 pad, 0.6 mm stub from U301-25 | (16.50, 10.80) |
+  | ENC_SCK/MOSI/MISO/CS_N | with the encoder routing | - |
+
+  To reach U301-46, ECAT_MOSI's tail was re-routed: its via (8.15, 4.25) sat on pin 46's exit;
+  MOSI now enters pin 42 from its staggered pin via (8.3, 6.25) and L3 (5.4 mm, 1 via).
+- **Paste.** The free pads take the board's default paste (a small solder dome, which also helps
+  probing): Altium's query language could not select them (`IsFreePrimitive` matched component
+  pads too; `Name` is the component's), and setting a pad's paste mode or a via's tenting from a
+  script crashed Altium's scripting engine (access violation; both runs rolled back). Revisit in
+  the Phase 6 outputs if wanted.
+- **Changes.** Sheet 3: TP302-TP313, their wires and labels removed; SPARE_PA2/SPARE_PB15 labels
+  removed (pins open, No-ERC). Sheet 4: R404, TP401, TP403 removed. Board: the same 15 parts
+  removed, U301-10/29 cleared, the two spare nets removed, 8 free test pads, MOSI tail re-routed,
+  UART stubs. Generators and part lists updated. **TST-1 amended**; bring-up 2.2, 2.3, 3.6, 3.10
+  and the TST-1 check updated.
+- **ERC.** UART_TX and UART_RX are now one-pin nets in the schematic by design (the MCU pin plus a
+  board test point): **2 ERC errors "Nets with only one pin", waived** (No-ERC does not suppress
+  this net-level check). All else unchanged (62 warnings). `preview_eco`: no differences.
+- **Checks.** Repour: 33 pours, one region each. `check_objects_drc` over the two boxes holding
+  every test pad and the re-route: no violations.
 
 ### D-059 (M8 part 2c, first batch): short functional nets (2026-12-11)
 

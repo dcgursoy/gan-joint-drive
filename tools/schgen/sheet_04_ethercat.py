@@ -88,12 +88,10 @@ def build():
     s.add(vcap("C422", 4300, 9700, "100nF", "CAP 100nF 16V X7R 0402 (oscillator)", "+3V3"))
     s.add(vres("R402", 4900, 9700, "10k", "RES 10k 1% 0402 (OE pull-up)", "+3V3", "OSC_OE"))
     # D-057: R403 (RST# pull-up) and C423 (RST# cap) removed; RST# open on its internal POR (DS Table 3-13)
-    s.add(vres("R404", 2200, 7400, "10k", "RES 10k 1% 0402 (IRQ pull-up, open-drain default)", "+3V3", "ECAT_IRQ"))
+    # D-060: R404 (IRQ pull-up) removed: IRQ is set push-pull in firmware, the MCU pull-up covers start-up
     # D-058: R405 (SYNC0 pull-down at the MCU input) removed: SYNC0 no longer goes to the MCU
     s.add(vres("R406", 3400, 7400, "10k", "RES 10k 1% 0402 (SYNC1 pull-down)", "ECAT_SYNC1", "GND"))
-    for i, net in ((0, "ECAT_IRQ"), (2, "ECAT_SYNC1")):  # D-058: TP402 (SYNC0) removed
-        s.add(Part(f"TP{401 + i}", TP, 4400, 7600 - i * 300, 90, "TP",
-                   {"Description": "Test pad 1.0 mm"}, {"1": net}, stub=100))
+    # D-060: TP401 (IRQ) and TP403 (SYNC1) removed; probed at test vias
 
     # straps and LEDs (EVB-LAN9252-SPI R9-R12, R3, R14; RUN active-low, links active-high).
     # Each strap node: the strap resistor from above/below, the label to the left, LED path right.

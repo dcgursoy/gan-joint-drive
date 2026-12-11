@@ -87,7 +87,7 @@ your spec (derivation in the design log), **A** = my assumption, waiting for you
 | ECAT-4 | Differential impedance | 100 Ω ±10 % differential, fab controlled, on an inner layer pair (2 oz outer copper rules out controlled impedance on the outer layers at JLCPCB) | Fab impedance coupon report | U |
 | ECAT-5 | Pair skew | ≤ 0.5 mm intra-pair length mismatch | Altium length report | D |
 | ECAT-6 | Process data cycle | 1 kHz baseline; stretch 4 kHz (250 µs) with distributed-clock sync | Master cycle statistics | A |
-| ECAT-7 | Synchronization | Control loop locked to the distributed-clock sync: SYNC1 (HRTIM EEV4), which the ESI sets to fire with every SYNC0 pulse (amended in D-058, Q-028). SYNC1 edges of two chained joints within 1 µs (stretch 100 ns) | Two-channel scope on SYNC1 (TP403) | U, A |
+| ECAT-7 | Synchronization | Control loop locked to the distributed-clock sync: SYNC1 (HRTIM EEV4), which the ESI sets to fire with every SYNC0 pulse (amended in D-058, Q-028). SYNC1 edges of two chained joints within 1 µs (stretch 100 ns) | Two-channel scope on SYNC1 (its test point, D-060) | U, A |
 | ECAT-8 | Slave configuration | ESI EEPROM on board, writable over EtherCAT | Master EEPROM write/read | U |
 
 ### 2.6 Position sensing (ENC)
@@ -127,7 +127,7 @@ your spec (derivation in the design log), **A** = my assumption, waiting for you
 | MFG-1 | Fab and assembly | Buildable and assemblable at JLCPCB or PCBWay | Quote | U |
 | MFG-2 | Part availability | Every part active and in stock at Digi-Key or Mouser when the BOM is frozen; JLCPCB/LCSC parts preferred | BOM status column | U |
 | MFG-3 | Package limits | No BGA, nothing smaller than 0402, so the board can be reworked by hand | BOM review | A |
-| TST-1 | Test points | Every rail, the three phase voltages, the four current-amp outputs (probed at their filter caps C205-C208; amended in D-050, Q-026), both SPI buses, the EtherCAT SPI/IRQ/SYNC signals and the break input | Layout check | U |
+| TST-1 | Test points | Every rail, the three phase voltages, the four current-amp outputs (probed at their filter caps C205-C208; amended in D-050, Q-026), both SPI buses, the EtherCAT SPI/IRQ/SYNC1 signals and the UART (these as free unmasked pads on L1 on the nets' own routes, no parts; amended in D-060, Q-029) and the break input | Layout check | U |
 | TST-2 | Double-pulse test | One phase can be fired alone, with pads for an external inductor | Bring-up | U |
 
 ## 3. Architecture

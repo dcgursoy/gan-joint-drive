@@ -221,18 +221,6 @@
 03_Controller.SchDoc|R305|Description|RES 3.3k 1% 0402 (DRV_EN to EN net)
 03_Controller.SchDoc|R306|Description|RES 100k 1% 0402 (EN default low)
 03_Controller.SchDoc|TP301|Description|Test pad 1.0 mm
-03_Controller.SchDoc|TP302|Description|Test pad 1.0 mm
-03_Controller.SchDoc|TP303|Description|Test pad 1.0 mm
-03_Controller.SchDoc|TP304|Description|Test pad 1.0 mm
-03_Controller.SchDoc|TP305|Description|Test pad 1.0 mm
-03_Controller.SchDoc|TP306|Description|Test pad 1.0 mm
-03_Controller.SchDoc|TP307|Description|Test pad 1.0 mm
-03_Controller.SchDoc|TP308|Description|Test pad 1.0 mm
-03_Controller.SchDoc|TP309|Description|Test pad 1.0 mm
-03_Controller.SchDoc|TP310|Description|Test pad 1.0 mm
-03_Controller.SchDoc|TP311|Description|Test pad 1.0 mm
-03_Controller.SchDoc|TP312|Description|Test pad 1.0 mm
-03_Controller.SchDoc|TP313|Description|Test pad 1.0 mm
 03_Controller.SchDoc|U301|Manufacturer|STMicroelectronics
 03_Controller.SchDoc|U301|Manufacturer Part Number|STM32G474CET6
 03_Controller.SchDoc|U301|Description|MCU Cortex-M4F 170 MHz 512 KB, HRTIM, LQFP48
@@ -301,7 +289,6 @@
 04_EtherCAT.SchDoc|L404|Description|Common-mode choke, port B RX
 04_EtherCAT.SchDoc|R401|Description|RES 12.1k 1% 0402 (RBIAS)
 04_EtherCAT.SchDoc|R402|Description|RES 10k 1% 0402 (OE pull-up)
-04_EtherCAT.SchDoc|R404|Description|RES 10k 1% 0402 (IRQ pull-up, open-drain default)
 04_EtherCAT.SchDoc|R406|Description|RES 10k 1% 0402 (SYNC1 pull-down)
 04_EtherCAT.SchDoc|R407|Description|RES 10k 1% 0402 (E2PSIZE = 1: 32 Kbit EEPROM)
 04_EtherCAT.SchDoc|R408|Description|RES 270R 1% 0402 (RUN LED)
@@ -348,8 +335,6 @@
 04_EtherCAT.SchDoc|T404|Manufacturer|Bourns
 04_EtherCAT.SchDoc|T404|Manufacturer Part Number|SM453229-381N7Y
 04_EtherCAT.SchDoc|T404|Description|LAN transformer, port B RX
-04_EtherCAT.SchDoc|TP401|Description|Test pad 1.0 mm
-04_EtherCAT.SchDoc|TP403|Description|Test pad 1.0 mm
 04_EtherCAT.SchDoc|U401|Manufacturer|Microchip
 04_EtherCAT.SchDoc|U401|Manufacturer Part Number|LAN9252I/ML
 04_EtherCAT.SchDoc|U401|Description|2-port EtherCAT slave controller, SPI PDI, 64-QFN, -40..85 C
