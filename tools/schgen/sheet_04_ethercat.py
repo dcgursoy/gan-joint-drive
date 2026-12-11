@@ -16,10 +16,9 @@ from symbols_ic import LAN9252, XFMR, CMC, CONN_GH4, EEPROM, OSC4, RNET4
 PATH = r"C:\Users\Public\Documents\Altium\GaN_Joint_Drive\04_EtherCAT.SchDoc"
 POWER = {"+3V3": "bar", "GND": "power_ground"}
 PORTS = ["ECAT_SCK", "ECAT_MOSI", "ECAT_MISO", "ECAT_CS_N", "ECAT_IRQ", "ECAT_SYNC0",
-         "ECAT_SYNC1", "ECAT_RST_N"]
+         "ECAT_SYNC1"]  # D-057: ECAT_RST_N removed (RST# left on the internal POR)
 IO = {"ECAT_SCK": "input", "ECAT_MOSI": "input", "ECAT_MISO": "output", "ECAT_CS_N": "input",
-      "ECAT_IRQ": "output", "ECAT_SYNC0": "output", "ECAT_SYNC1": "output",
-      "ECAT_RST_N": "bidirectional"}
+      "ECAT_IRQ": "output", "ECAT_SYNC0": "output", "ECAT_SYNC1": "output"}
 FB_MPN = {"Manufacturer": "Murata", "Manufacturer Part Number": "BLM18EG221SN1D"}
 
 
@@ -46,7 +45,7 @@ def build():
             "7": "+3V3", "57": "RBIAS", "41": "GND", "8": "GND", "9": "GND", "10": "GND",
             "1": "ECAT_CLK", "2": None, "4": "GND", "65": "GND",
             "50": "ECAT_CS_N", "19": "ECAT_SCK", "17": "ECAT_MOSI", "13": "ECAT_MISO",
-            "12": None, "35": None, "11": "ECAT_RST_N", "44": "ECAT_IRQ",
+            "12": None, "35": None, "11": None, "44": "ECAT_IRQ",
             "34": "ECAT_SYNC0", "18": "ECAT_SYNC1",
             "53": "TXPA", "52": "TXNA", "55": "RXPA", "54": "RXNA",
             "62": "TXPB", "63": "TXNB", "60": "RXPB", "61": "RXNB",
@@ -88,8 +87,7 @@ def build():
                {"4": "+3V3", "1": "OSC_OE", "2": "GND", "3": "ECAT_CLK"}))
     s.add(vcap("C422", 4300, 9700, "100nF", "CAP 100nF 16V X7R 0402 (oscillator)", "+3V3"))
     s.add(vres("R402", 4900, 9700, "10k", "RES 10k 1% 0402 (OE pull-up)", "+3V3", "OSC_OE"))
-    s.add(vres("R403", 1000, 7400, "10k", "RES 10k 1% 0402 (RST# pull-up)", "+3V3", "ECAT_RST_N"))
-    s.add(vcap("C423", 1600, 7400, "100nF", "CAP 100nF 16V X7R 0402 (RST#)", "ECAT_RST_N"))
+    # D-057: R403 (RST# pull-up) and C423 (RST# cap) removed; RST# open on its internal POR (DS Table 3-13)
     s.add(vres("R404", 2200, 7400, "10k", "RES 10k 1% 0402 (IRQ pull-up, open-drain default)", "+3V3", "ECAT_IRQ"))
     s.add(vres("R405", 2800, 7400, "10k", "RES 10k 1% 0402 (SYNC0 pull-down)", "ECAT_SYNC0", "GND"))
     s.add(vres("R406", 3400, 7400, "10k", "RES 10k 1% 0402 (SYNC1 pull-down)", "ECAT_SYNC1", "GND"))

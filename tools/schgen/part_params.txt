@@ -261,7 +261,6 @@
 04_EtherCAT.SchDoc|C420|Description|CAP 10nF 16V X7R 0402 (VDD33BIAS p58)
 04_EtherCAT.SchDoc|C421|Description|CAP 10nF 16V X7R 0402 (OSCVDD12 p3)
 04_EtherCAT.SchDoc|C422|Description|CAP 100nF 16V X7R 0402 (oscillator)
-04_EtherCAT.SchDoc|C423|Description|CAP 100nF 16V X7R 0402 (RST#)
 04_EtherCAT.SchDoc|C424|Description|CAP 100nF 16V X7R 0402 (EEPROM)
 04_EtherCAT.SchDoc|C425|Description|CAP 22nF 50V X7R 0402 (RX centre tap)
 04_EtherCAT.SchDoc|C426|Description|CAP 1nF 2kV X7R 1206 (Bob-Smith)
@@ -302,7 +301,6 @@
 04_EtherCAT.SchDoc|L404|Description|Common-mode choke, port B RX
 04_EtherCAT.SchDoc|R401|Description|RES 12.1k 1% 0402 (RBIAS)
 04_EtherCAT.SchDoc|R402|Description|RES 10k 1% 0402 (OE pull-up)
-04_EtherCAT.SchDoc|R403|Description|RES 10k 1% 0402 (RST# pull-up)
 04_EtherCAT.SchDoc|R404|Description|RES 10k 1% 0402 (IRQ pull-up, open-drain default)
 04_EtherCAT.SchDoc|R405|Description|RES 10k 1% 0402 (SYNC0 pull-down)
 04_EtherCAT.SchDoc|R406|Description|RES 10k 1% 0402 (SYNC1 pull-down)
