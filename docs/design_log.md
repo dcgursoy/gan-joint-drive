@@ -3189,6 +3189,89 @@ recommendations:
   that all 313 generator values equal the schematic's. Manufacturer, part number (94 parts) and
   Fitted (10 DNP options) were already there.
 
+### D-047 (M7 stage 1): the comparator corner reworked; the VBUS-plane via strip (2026-12-11)
+
+- **Why:** the offline M7 run of 2026-12-08 left 45 connections without a path. Most of them
+  started at the comparators, which had no room for vias:
+  - U205 sat over a dead-end lobe of the VBUS planes on L5/L6 (x 1.4 to 9.4, y -5.45 to -1.6);
+  - U206 sat between L601's VBUS pad (west), U205 (south) and the VBUS_FILT run on L3 (y 0.3);
+  - a +3V3 ring and trunk on L3 boxed U205 in, and two +3V3A runs on L3 crossed the band
+    (y -8.4 and y -11.62).
+- **Pours** (outlines edited in place, `tools/pcb/m7_route/stage1/mk_s1_dump.py`):
+  - VBUS on L5 and L6 loses the east lobe. It held no VBUS pad or via, so it carried no
+    current, and it lay under the comparators and the analog filter caps.
+  - P3V3_L5 takes the freed area and the encoder pocket: r 5.3 mm, 0.25 mm inside the VBUS arc.
+    The +3V3 pins of U205, C209, U501 and C501 now reach the plane through their own vias.
+- **The via strip (the M7 decision):** signal vias may pass the VBUS planes on L5/L6 only in
+  the band's south strip, below VBUS_L1 (y -14.6 to -11.0). The in-pad vias at y -11.55 were
+  already there. Signal vias may also pass the buck-input planes (VBUS_FILT on L5/L6, about
+  0.1 A); one does so far, AMP_IBUS by U204.
+  - **C-009** (`vbus_width.py`, every stage-1 via counted): the narrowest bus-plane cross-section
+    is now 7.08 mm on L5 and on L6, at x 9.7. It was 7.47 mm; the requirement is at least 6 mm.
+- **Parts moved:**
+  - U205 0.45 mm north: a staggered via row fits under its pins, above the band edge.
+  - U206 0.15 mm north: a via row fits between the two comparators, clear of VBUS_FILT on L3.
+  - C209 0.3 mm east, which makes room for TH_HI's via beside U205 pin 11.
+  - The lower halves of two dividers swap places, each now beside its filter cap: R213 + C213
+    (TH_IBUS) to the north-west, R215 + C214 (TH_OV) north of U206. This lets TH_IBUS and
+    TH_OV leave U206 without crossing.
+- **Supplies re-routed:**
+  - The +3V3 ring and trunk on L3 are gone. FB601 and R216 get +3V3 through one 0.3 mm L3 lane
+    from a plane via at (8.25, -4.95).
+  - U603's remote-sense line moves from L3 (y -5.3, the band's north edge) to L6 (y -4.75),
+    with the same two ends. Nothing else joins it.
+  - +3V3A: the y -8.4 link to U204 is replaced by a drop down the west edge (x -14.11) to U201's
+    feed. The run under the threshold resistors moves from L3 to L1 (y -12.32), and the
+    in-pad vias move from R212-2/R214-2 to R212-1/R214-1 (TH_IBUS, TH_OV).
+- **Stage 1 routing** (`stage1/task_s1*.py`, applied with `apply_plan.pas`): the comparator
+  inputs and outputs, the threshold ladder, the bus divider, AMP_U/V/W, AMP_IBUS, and FAULT_N
+  from the comparators to the MCU, R305 and R306. 395 mm of track, 54 vias.
+  - Three lanes leave U206 east on L3 under the window vias and run south below the regulator,
+    in order of destination: VBUS_SNS, TH_IBUS, TH_OV, then AMP_W outermost.
+  - TH_IBUS reaches its upper resistor round the north of U206 on L6.
+  - Still open from this group: FAULT_N to the three gate drivers, TP205 and R216 (stage 4,
+    with the PWM lines), and VBUS_MID (R217 to R218).
+- **Checks:**
+  - `check_objects_drc` over the changed area (seven boxes, about 1,850 objects) found five
+    width hits (0.25 mm +3V3 stubs; the supply class needs 0.3 mm), two hole-to-hole pairs and
+    two vias inside the SW_W switch-node region on L2. All are fixed, and the same boxes now
+    report 0 violations.
+  - The router model now has the L2 switch-node regions and the 0.254 mm hole-to-hole gap,
+    which it lacked.
+  - All 33 pours repoured as one region each. ERC: 0 errors, the same 64 warnings.
+    `preview_eco`: no differences.
+
+### D-048 (M7 stage 1): comparator channels reassigned (schematic change, 2026-12-11)
+
+- **Why:** each window comparator compares an amplifier output with TH_HI on one channel and
+  with TH_LO on another. As drawn, the four input nets of U205 alternated round the package
+  (AMP_U, TH_HI, TH_LO, AMP_U, AMP_V, TH_HI, TH_LO, AMP_V), so every pair crossed another and
+  none could join on L1.
+- **Pin roles,** from the verified symbol (TLV9024 RTE, SNOSDA3H Table 4-3): IN+ on pins 4, 6,
+  8 and 11, IN- on 2, 5, 7 and 9. The four outputs are wired-OR into FAULT_N, so a channel's
+  position does not matter. A "high" channel has IN- = AMP and IN+ = TH_HI (its output pulls
+  low when AMP > TH_HI); a "low" channel has IN- = TH_LO and IN+ = AMP (low when AMP < TH_LO).
+  Every function below keeps its polarity.
+
+| Pin | U205 before | U205 now | U206 before | U206 now |
+|---|---|---|---|---|
+| 2 (IN1-) | AMP_U | TH_LO | AMP_W | AMP_IBUS |
+| 4 (IN1+) | TH_HI | AMP_U | TH_HI | TH_IBUS |
+| 5 (IN2-) | TH_LO | AMP_U | TH_LO | VBUS_SNS |
+| 6 (IN2+) | AMP_U | TH_HI | AMP_W | TH_OV |
+| 7 (IN3-) | AMP_V | TH_LO | AMP_IBUS | TH_LO |
+| 8 (IN3+) | TH_HI | AMP_V | TH_IBUS | AMP_W |
+| 9 (IN4-) | TH_LO | AMP_V | VBUS_SNS | AMP_W |
+| 11 (IN4+) | AMP_V | TH_HI | TH_OV | TH_HI |
+
+- **Result:** U205 is now U-low, U-high, V-low, V-high. Its AMP_U pins (4, 5) and AMP_V pins
+  (8, 9) sit at adjacent corners and join on L1. U206 is bus OC, bus OV, W-low, W-high. Its
+  AMP_W pins (8, 9) share the south-east corner, TH_HI (11) faces C211, and AMP_IBUS (2) faces
+  the west side, towards U204.
+- **How:** 16 net labels on `02_Current_Sensing.SchDoc` changed in one undo step, the generator
+  (`tools/schgen/sheet_02_sensing.py`) updated to match, and the 16 pad nets set on the board.
+  ERC: 0 errors (64 warnings, as before). `preview_eco`: no differences.
+
 ### Found while routing the EtherCAT pairs (2026-12-07)
 
 - **The 49.9 Ω PHY pull-ups sit far from the pairs** (Phase 4 auto-placement; no spot was free

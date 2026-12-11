@@ -64,15 +64,17 @@ def build():
     s.add(Part("U205", TLV9024, 2200, 9600, 0, "TLV9024RTER",
                {"Manufacturer": "Texas Instruments", "Manufacturer Part Number": "TLV9024RTER",
                 "Description": "Quad comparator, open-drain: phase U and V windows"},
-               {"4": "TH_HI", "2": "AMP_U", "6": "AMP_U", "5": "TH_LO",
-                "8": "TH_HI", "7": "AMP_V", "11": "AMP_V", "9": "TH_LO",
+               # D-048: channels reassigned so each AMP pair sits on adjacent corner pins (same polarities)
+               {"4": "AMP_U", "2": "TH_LO", "6": "TH_HI", "5": "AMP_U",
+                "8": "AMP_V", "7": "TH_LO", "11": "TH_HI", "9": "AMP_V",
                 "16": "FAULT_N", "15": "FAULT_N", "14": "FAULT_N", "13": "FAULT_N",
                 "1": "+3V3", "12": "GND", "17": "GND", "3": "GND", "10": "GND"}))
     s.add(Part("U206", TLV9024, 8200, 9600, 0, "TLV9024RTER",
                {"Manufacturer": "Texas Instruments", "Manufacturer Part Number": "TLV9024RTER",
                 "Description": "Quad comparator, open-drain: phase W window, bus OC, bus OV"},
-               {"4": "TH_HI", "2": "AMP_W", "6": "AMP_W", "5": "TH_LO",
-                "8": "TH_IBUS", "7": "AMP_IBUS", "11": "TH_OV", "9": "VBUS_SNS",
+               # D-048: ch1 bus OC, ch2 bus OV, ch3 W low, ch4 W high
+               {"4": "TH_IBUS", "2": "AMP_IBUS", "6": "TH_OV", "5": "VBUS_SNS",
+                "8": "AMP_W", "7": "TH_LO", "11": "TH_HI", "9": "AMP_W",
                 "16": "FAULT_N", "15": "FAULT_N", "14": "FAULT_N", "13": "FAULT_N",
                 "1": "+3V3", "12": "GND", "17": "GND", "3": "GND", "10": "GND"}))
     s.add(cap("C209", 4100, 10100, "100nF", "CAP 100nF 16V X7R 0402", "+3V3"))
