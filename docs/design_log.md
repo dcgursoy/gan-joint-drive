@@ -3493,6 +3493,26 @@ recommendations:
   pads they go to sit outside it. The south and west pins (MOSI, SCK, MISO, SYNC1, RST) need
   the same via escape.
 
+### DRC sweep after D-054 (2026-12-11)
+
+A batch DRC (Altium stops at 500) and an offline courtyard check over every part:
+
+- **Silk To Solder Mask, 468; Board Clearance, 30.** All are designator text on the top
+  overlay: over pads (shown as "Collision" on the board) or over the board edge. None involve
+  copper. Designators are placed in the Phase 6 silkscreen pass; they stay until then.
+- **Minimum Annular Ring, 2. Fixed.** Two +3V3 vias, (2.85, −4.15) and (8.25, −4.95), were
+  0.5 mm with a 0.3 mm hole: a 0.1 mm ring against the 0.12 mm rule. The holes are now 0.25 mm
+  (ring 0.125 mm); the pads are unchanged, so no clearance moves.
+- **Courtyard overlaps (Mechanical 15), 7.** The batch DRC has no component-clearance check, so
+  these came from the offline check:
+  - C209 ran 0.1 mm into R624 and 0.01 mm² into R623. **Fixed:** C209 moved 0.1 mm west to
+    (7.8, −2.25); its +3V3 via and GND track still land on its pads.
+  - C214 overlaps R215 (0.44 mm²) and C405 (0.40 mm²); C213 overlaps L601 (0.12 mm²), R213
+    (0.04 mm²) and R215 (0.02 mm²). Open: that cluster has no slack, and moving it pushes the
+    pads into the TH_IBUS and TH_OV tracks. It sits where U401's south-side escapes go, so
+    those three parts are re-placed in that step.
+- `check_objects_drc` in both changed areas: no violations.
+
 ### Found while routing the EtherCAT pairs (2026-12-07)
 
 - **The 49.9 Ω PHY pull-ups sit far from the pairs** (Phase 4 auto-placement; no spot was free
