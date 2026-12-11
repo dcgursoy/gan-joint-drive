@@ -3525,6 +3525,13 @@ recommendations:
   ERC: 0 errors, the same 64 warnings (now naming the swapped pins).
 - **Gotcha.** After a scripted change to net-label text, Altium compiled the old netlist until
   the sheet was reloaded from disk (`reload_document`).
+- **Test pads follow the buses.** TST-1 keeps test points on both buses, and free top-side space
+  exists only at the rim (an offline search over the whole board found spots only beyond about
+  r = 28 mm). TP304–TP307 sit at the east rim, 15 mm from the encoder bus's new pins (12–15), so
+  their nets swap with TP308–TP311: TP304–307 = ENC SCK/MOSI/MISO/CS, TP308–311 = ECAT
+  SCK/MOSI/MISO/CS. 8 test-pad labels on sheet 3 and the 8 pads on the board; `preview_eco`
+  clean; bring-up steps 3.1 and 3.6 updated. TP308–311 (now ECAT) are re-placed with the ECAT
+  routing (D-056).
 
 ### DRC sweep after D-054 (2026-12-11)
 

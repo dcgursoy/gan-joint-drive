@@ -76,12 +76,12 @@ Bridge not driven: the MCU is blank, so every PWM pin floats and the LMG1210s st
 
 | # | Step | Pass | Req |
 |---|---|---|---|
-| 3.1 | Encoder: read the AS5047U over SPI (scope TP308-TP311), with and without a magnet | Correct frame; angle follows a hand-turned magnet; read time fits a 50 kHz loop | ENC-1, ENC-2 |
+| 3.1 | Encoder: read the AS5047U over SPI (scope TP304-TP307, D-055), with and without a magnet | Correct frame; angle follows a hand-turned magnet; read time fits a 50 kHz loop | ENC-1, ENC-2 |
 | 3.2 | ADC offsets: sample ADC_IU/IV/IW/IBUS (at C205-C208) with zero current, 10 000 samples each | Mid-scale offset recorded; RMS noise ≤ 100 mA equivalent (10 mV/A gain, C-005) | SNS-3 |
 | 3.3 | Bus voltage ADC against a meter at 12, 24, 48, 58 V | Within ±1 % | SNS-6 |
 | 3.4 | Board NTC (RT601) at room temperature against a thermocouple | Within ±3 °C | SNS-8 |
 | 3.5 | Motor NTC input: decade box on J603 at 10 kΩ (25 °C) and at the fitted NTC's table values for 85 °C and 125 °C | Within ±5 °C of the table temperature | SNS-9 |
-| 3.6 | LAN9252 over SPI (TP304-TP307): read the chip ID and byte-test registers | Correct ID; test pattern reads back | ECAT-1 |
+| 3.6 | LAN9252 over SPI (TP308-TP311, D-055): read the chip ID and byte-test registers | Correct ID; test pattern reads back | ECAT-1 |
 | 3.7 | Write the ESI EEPROM (U402) from the master, power-cycle, read back. The image sets every LAN9252 GPIO as a push-pull output, low (D-054: the unused GPIOs have no pull-downs) | Contents persist; GPIO pins read low; VDDIO current unchanged before and after the load | ECAT-8 |
 | 3.8 | Link: master to IN (J401), then a second board from OUT (J402) | Both links up (D402/D403), slaves reach OP | ECAT-1, ECAT-2 |
 | 3.9 | Cycle time: 1 kHz, then 4 kHz with distributed clocks | No lost frames over 10 min; jitter recorded | ECAT-6 |

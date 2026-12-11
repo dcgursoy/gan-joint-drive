@@ -104,8 +104,9 @@ def build():
     s.add(res("R305", 13200, 8400, "3.3k", "RES 3.3k 1% 0402 (DRV_EN to EN net)", "DRV_EN", "FAULT_N"))
     s.add(res("R306", 15000, 7900, "100k", "RES 100k 1% 0402 (EN default low)", "FAULT_N", "GND", rot=90))
     # test pads: UART, SPI buses, spares
-    for i, net in enumerate(["UART_TX", "UART_RX", "ECAT_SCK", "ECAT_MOSI", "ECAT_MISO", "ECAT_CS_N",
-                             "ENC_SCK", "ENC_MOSI", "ENC_MISO", "ENC_CS_N", "SPARE_PA2", "SPARE_PB15"]):
+    # D-055: TP304-307 carry the encoder bus (east rim, by its new MCU pins), TP308-311 the ECAT bus
+    for i, net in enumerate(["UART_TX", "UART_RX", "ENC_SCK", "ENC_MOSI", "ENC_MISO", "ENC_CS_N",
+                             "ECAT_SCK", "ECAT_MOSI", "ECAT_MISO", "ECAT_CS_N", "SPARE_PA2", "SPARE_PB15"]):
         s.add(tp(f"TP{302 + i}", 17400, 14400 - i * 300, net))
     # signals used more than once on this sheet (MCU pin + test pad or resistor): one port
     # each, wired to a net label, in free space; the MCU pins and test pads carry labels
