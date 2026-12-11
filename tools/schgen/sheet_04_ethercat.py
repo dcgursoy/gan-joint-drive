@@ -15,10 +15,10 @@ from symbols_ic import LAN9252, XFMR, CMC, CONN_GH4, EEPROM, OSC4, RNET4
 
 PATH = r"C:\Users\Public\Documents\Altium\GaN_Joint_Drive\04_EtherCAT.SchDoc"
 POWER = {"+3V3": "bar", "GND": "power_ground"}
-PORTS = ["ECAT_SCK", "ECAT_MOSI", "ECAT_MISO", "ECAT_CS_N", "ECAT_IRQ", "ECAT_SYNC0",
-         "ECAT_SYNC1"]  # D-057: ECAT_RST_N removed (RST# left on the internal POR)
+PORTS = ["ECAT_SCK", "ECAT_MOSI", "ECAT_MISO", "ECAT_CS_N", "ECAT_IRQ",
+         "ECAT_SYNC1"]  # D-057: ECAT_RST_N removed; D-058: ECAT_SYNC0 local (U401-34 and TP402 only)
 IO = {"ECAT_SCK": "input", "ECAT_MOSI": "input", "ECAT_MISO": "output", "ECAT_CS_N": "input",
-      "ECAT_IRQ": "output", "ECAT_SYNC0": "output", "ECAT_SYNC1": "output"}
+      "ECAT_IRQ": "output", "ECAT_SYNC1": "output"}
 FB_MPN = {"Manufacturer": "Murata", "Manufacturer Part Number": "BLM18EG221SN1D"}
 
 
@@ -46,7 +46,7 @@ def build():
             "1": "ECAT_CLK", "2": None, "4": "GND", "65": "GND",
             "50": "ECAT_CS_N", "19": "ECAT_SCK", "17": "ECAT_MOSI", "13": "ECAT_MISO",
             "12": None, "35": None, "11": None, "44": "ECAT_IRQ",
-            "34": "ECAT_SYNC0", "18": "ECAT_SYNC1",
+            "34": None, "18": "ECAT_SYNC1",  # D-058: SYNC0 open
             "53": "TXPA", "52": "TXNA", "55": "RXPA", "54": "RXNA",
             "62": "TXPB", "63": "TXNB", "60": "RXPB", "61": "RXNB",
             "42": "EE_SDA", "43": "EE_SCL", "45": "RUNLED_N", "48": "LINK0", "46": "LINK1",
@@ -89,9 +89,9 @@ def build():
     s.add(vres("R402", 4900, 9700, "10k", "RES 10k 1% 0402 (OE pull-up)", "+3V3", "OSC_OE"))
     # D-057: R403 (RST# pull-up) and C423 (RST# cap) removed; RST# open on its internal POR (DS Table 3-13)
     s.add(vres("R404", 2200, 7400, "10k", "RES 10k 1% 0402 (IRQ pull-up, open-drain default)", "+3V3", "ECAT_IRQ"))
-    s.add(vres("R405", 2800, 7400, "10k", "RES 10k 1% 0402 (SYNC0 pull-down)", "ECAT_SYNC0", "GND"))
+    # D-058: R405 (SYNC0 pull-down at the MCU input) removed: SYNC0 no longer goes to the MCU
     s.add(vres("R406", 3400, 7400, "10k", "RES 10k 1% 0402 (SYNC1 pull-down)", "ECAT_SYNC1", "GND"))
-    for i, net in enumerate(["ECAT_IRQ", "ECAT_SYNC0", "ECAT_SYNC1"]):
+    for i, net in ((0, "ECAT_IRQ"), (2, "ECAT_SYNC1")):  # D-058: TP402 (SYNC0) removed
         s.add(Part(f"TP{401 + i}", TP, 4400, 7600 - i * 300, 90, "TP",
                    {"Description": "Test pad 1.0 mm"}, {"1": net}, stub=100))
 

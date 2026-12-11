@@ -17,7 +17,7 @@ PATH = r"C:\Users\Public\Documents\Altium\GaN_Joint_Drive\03_Controller.SchDoc"
 POWER = {"+3V3": "bar", "+3V3A": "bar", "GND": "power_ground"}
 PORTS = ["PWM_U", "PWM_V", "PWM_W", "BRAKE_PWM", "FAULT_N",
          "ADC_IU", "ADC_IV", "ADC_IW", "ADC_IBUS", "ADC_VBUS", "ADC_NTC_BRD", "ADC_NTC_MOT",
-         "ECAT_SCK", "ECAT_MOSI", "ECAT_MISO", "ECAT_CS_N", "ECAT_IRQ", "ECAT_SYNC0",
+         "ECAT_SCK", "ECAT_MOSI", "ECAT_MISO", "ECAT_CS_N", "ECAT_IRQ",
          "ECAT_SYNC1", "ENC_SCK", "ENC_MOSI", "ENC_MISO", "ENC_CS_N"]
 IO = {n: "output" for n in ("PWM_U", "PWM_V", "PWM_W", "BRAKE_PWM", "ECAT_SCK", "ECAT_MOSI",
                             "ECAT_CS_N", "ENC_SCK", "ENC_MOSI", "ENC_CS_N")}
@@ -32,7 +32,8 @@ PIN_PLAN = {  # pin name -> net (D-015)
     # D-055: the two SPI buses swapped pins. ECAT on SPI3 (AF6) on the west edge, facing the
     # LAN9252; the encoder on SPI1 (AF5) on the south-east corner.
     "PA4": "ENC_CS_N", "PA5": "ENC_SCK", "PA6": "ENC_MISO", "PA7": "ENC_MOSI",
-    "PB13": "ECAT_IRQ", "PB7": "ECAT_SYNC0", "PB6": "ECAT_SYNC1", "PB14": None,  # D-057: was ECAT_RST_N
+    "PB13": "ECAT_IRQ", "PB7": None,  # D-058: was ECAT_SYNC0 (the loop locks to SYNC1 on PB6)
+    "PB6": "ECAT_SYNC1", "PB14": None,  # D-057: was ECAT_RST_N
     "PB3": "ECAT_SCK", "PB4": "ECAT_MISO", "PB5": "ECAT_MOSI", "PA15": "ECAT_CS_N",
     "PA13": "SWDIO", "PA14": "SWCLK", "PB9": "UART_TX", "PB11": "UART_RX",
     "PC13": "LED_STATUS_N", "PC14-OSC32_IN": "LED_FAULT_N", "PC15-OSC32_OUT": "LED_ECAT_ERR_N",

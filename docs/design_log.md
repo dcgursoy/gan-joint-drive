@@ -3387,6 +3387,7 @@ recommendations:
 |---|---|---|
 | Q-026 | **The current-amp test pads (TST-1).** (a) Keep them out. Probe the four current-amp outputs at C205 to C208 (0402 pads, the same filtered nodes the pads were on); TST-1 amended. No board change. (b) Put TP201 to TP204 back on the AMP nets, next to the amplifiers, where the outputs are low-impedance and a short stub is harmless. Only U201's and U203's surroundings have a free 1.45 mm square today, so U202's and U204's pads need parts moved first. Adding parts needs an Import Changes run by hand in Altium (no script can execute an ECO) | **(a)**, applied under the instruction of 2026-12-07. A scope probe with a ground spring still fits an 0402 pad |
 | Q-027 | **The LAN9252 reset line (ECAT_RST_N).** (a) Leave RST# open on the chip's internal POR (datasheet-allowed), remove R403/C423 and the MCU link; reset over SPI. (b) Keep the MCU link: move the ADC_IV via and re-route ADC_IV off pin 28's exit, cross the SWD pair a second time, and move C417's GND via so pin 11 reaches C423 on L1. (c) Keep R403/C423 without the MCU link: still needs (b)'s C423 work and an 18 mm run to R403 | **(a)**, applied under the instruction of 2026-12-07 (D-057). Reversible in Rev B |
+| Q-028 | **The hardware sync for the control loop (ECAT-7).** SYNC0 could not reach PB7 (D-058). (a) Lock to SYNC1: already routed to PB6 (HRTIM EEV4); the ESI sets SYNC1 to fire with every SYNC0 pulse; SYNC0 to its test pad only; ECAT-7 reworded. (b) Re-place C405/FB404 and the C213/C214/R215 cluster and re-route the bus tails to open a short SYNC0 path (about half a day, not guaranteed). (c) Take the router's 94 mm, 7-via route | **Answered by the user 2026-12-11: (a)**. Done in D-058 (TP402 also dropped, see D-058) |
 
 ### D-051 (M7 stage 3): the MCU's south row, the crystal, NRST, SWD and BOOT0 (2026-12-11)
 
@@ -3593,6 +3594,40 @@ recommendations:
 - **Tools.** `tools/pcb/m8_route/part2b/`: `task_d056i.py`, `d056i.plan.txt`, `merge_plan.py`
   (applies a plan to a dump copy, for plots), `plot_ov.py` (L1/L3/L6 overlay), `freespots5.py`
   (free-spot search with per-part courtyards).
+
+### D-058 (M8 part 2b-2): the control loop locks to SYNC1; SYNC0 left open (2026-12-11)
+
+- **Why.** After D-056, ECAT_SYNC0 (U401 pin 34, U401's south-east corner) could not reach its
+  MCU input, PB7 (pin 44, HRTIM EEV3). Pin 44 sits south of the ECAT bus at the MCU's west edge,
+  so SYNC0 has to cross the bus, and the corner between U401 and the MCU is full on every layer
+  (ADC_IBUS L6, the VDDCR L3 band, VDD33BIAS, FB404/C404/C405 and the VDD12TX link on L1, the
+  C213/C214/R215 threshold cluster). Router trials: no path once the bus is in; a 37 mm detour
+  round the MCU that blocks IRQ and TH_IBUS when SYNC0 goes first; 94 mm with 7 vias after the
+  dead stubs were cleared. The HRTIM external-event inputs on this package are PB3-PB9 only
+  (pin CSV), all on the west edge, so SYNC0 cannot move to a north-edge pin.
+- **Decision (Q-028, answered by the user 2026-12-11: lock to SYNC1).**
+  - The PWM locks to **SYNC1**, already routed from U401 pin 18 to PB6 (HRTIM EEV4) with its
+    10 kΩ pull-down R406. The ESI file / master sets the DC unit so that SYNC1 fires with every
+    SYNC0 pulse: per Beckhoff's ESC register description, SYNC1 Cycle Time (0x09A4) smaller than
+    the SYNC0 cycle time is a shift, so SYNC1 follows each SYNC0 pulse by that many ns. Firmware
+    still sees SYNC0 events through IRQ (AL event). **To confirm in the LAN9252 datasheet before
+    writing the ESI / driver** (one forum thread reports slaves that treat the register
+    differently).
+  - SYNC0 is left open at U401 pin 34 (No-ERC). R405 (SYNC0 pull-down, needed only at an MCU
+    input) and TP402 (SYNC0 test pad) are removed. The option as asked kept TP402; I dropped it
+    too, because its only route was 61 mm on L3 through the ECAT centre column next to the PHY
+    pairs, for a signal nothing uses now. Bring-up measures SYNC1 at TP403 instead.
+  - PB7 (pin 44) is unused (No-ERC).
+- **Also cleaned up (dead stubs from D-056's routing):** the unused inner escape vias of MOSI
+  and SCK (both leave their pads on L1) and the unused MCU pin vias of MOSI and MISO (both reach
+  their pins from inside the MCU body), with their stubs: 4 vias, 6 tracks.
+- **Changes.** Sheet 4: R405, TP402, U401-34's label and port removed, No-ERC on pin 34. Sheet 3:
+  PB7's port removed, No-ERC. Top sheet: ECAT_SYNC0 labels and both sheet entries removed. Board:
+  R405 and TP402 removed, U401-34 and U301-44 cleared, net removed, 17 SYNC0 and stub objects
+  deleted. Generators and part lists updated. **ECAT-7 amended** (locks to SYNC1 configured to
+  follow SYNC0); bring-up 3.10 measures SYNC1 at TP403.
+- **Checks.** `preview_eco`: no differences (sheets reloaded). ERC: 0 errors, 62 warnings (the
+  two SYNC0 ones gone). Parts: 2 fewer.
 
 ### D-057 (M8 part 2b-2): the LAN9252's RST# left on its internal power-on reset (2026-12-11)
 

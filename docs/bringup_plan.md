@@ -85,7 +85,7 @@ Bridge not driven: the MCU is blank, so every PWM pin floats and the LMG1210s st
 | 3.7 | Write the ESI EEPROM (U402) from the master, power-cycle, read back. The image sets every LAN9252 GPIO as a push-pull output, low (D-054: the unused GPIOs have no pull-downs) | Contents persist; GPIO pins read low; VDDIO current unchanged before and after the load | ECAT-8 |
 | 3.8 | Link: master to IN (J401), then a second board from OUT (J402) | Both links up (D402/D403), slaves reach OP | ECAT-1, ECAT-2 |
 | 3.9 | Cycle time: 1 kHz, then 4 kHz with distributed clocks | No lost frames over 10 min; jitter recorded | ECAT-6 |
-| 3.10 | SYNC0 (TP402) of two chained boards on two scope channels | Edges within 1 µs (stretch 100 ns) | ECAT-7 |
+| 3.10 | SYNC1 (TP403) of two chained boards on two scope channels, with the ESI setting SYNC1 to fire with every SYNC0 pulse (D-058) | Edges within 1 µs (stretch 100 ns) | ECAT-7 |
 | 3.11 | Impedance: the fab's coupon report for the L3 pairs | 100 Ω ±10 % | ECAT-4 |
 | 3.12 | Pair skew: Altium length report (done at layout: worst 0.33 mm) | ≤ 0.5 mm | ECAT-5 |
 

@@ -87,7 +87,7 @@ your spec (derivation in the design log), **A** = my assumption, waiting for you
 | ECAT-4 | Differential impedance | 100 Ω ±10 % differential, fab controlled, on an inner layer pair (2 oz outer copper rules out controlled impedance on the outer layers at JLCPCB) | Fab impedance coupon report | U |
 | ECAT-5 | Pair skew | ≤ 0.5 mm intra-pair length mismatch | Altium length report | D |
 | ECAT-6 | Process data cycle | 1 kHz baseline; stretch 4 kHz (250 µs) with distributed-clock sync | Master cycle statistics | A |
-| ECAT-7 | Synchronization | Control loop locked to SYNC0. SYNC0 edges of two chained joints within 1 µs (stretch 100 ns) | Two-channel scope on SYNC0 | U, A |
+| ECAT-7 | Synchronization | Control loop locked to the distributed-clock sync: SYNC1 (HRTIM EEV4), which the ESI sets to fire with every SYNC0 pulse (amended in D-058, Q-028). SYNC1 edges of two chained joints within 1 µs (stretch 100 ns) | Two-channel scope on SYNC1 (TP403) | U, A |
 | ECAT-8 | Slave configuration | ESI EEPROM on board, writable over EtherCAT | Master EEPROM write/read | U |
 
 ### 2.6 Position sensing (ENC)
@@ -155,7 +155,7 @@ How power, sensing and control connect:
   no firmware in the loop.
 - **Control.** An STM32G474 runs FOC with centre-aligned 100 kHz PWM (TIM1 or HRTIM), reads the
   on-axis AS5047U encoder over SPI, and talks to the LAN9252 EtherCAT slave controller over a
-  second SPI. The LAN9252's SYNC0 output paces the control loop.
+  second SPI. The LAN9252's SYNC1 output, set to follow SYNC0, paces the control loop (D-058).
 - **Supplies.** An LM5163 makes 5 V from the bus; that rail is also the GaN gate-drive supply.
   A TPS62821 makes 3.3 V for all logic and analog.
 

@@ -302,7 +302,6 @@
 04_EtherCAT.SchDoc|R401|Description|RES 12.1k 1% 0402 (RBIAS)
 04_EtherCAT.SchDoc|R402|Description|RES 10k 1% 0402 (OE pull-up)
 04_EtherCAT.SchDoc|R404|Description|RES 10k 1% 0402 (IRQ pull-up, open-drain default)
-04_EtherCAT.SchDoc|R405|Description|RES 10k 1% 0402 (SYNC0 pull-down)
 04_EtherCAT.SchDoc|R406|Description|RES 10k 1% 0402 (SYNC1 pull-down)
 04_EtherCAT.SchDoc|R407|Description|RES 10k 1% 0402 (E2PSIZE = 1: 32 Kbit EEPROM)
 04_EtherCAT.SchDoc|R408|Description|RES 270R 1% 0402 (RUN LED)
@@ -350,7 +349,6 @@
 04_EtherCAT.SchDoc|T404|Manufacturer Part Number|SM453229-381N7Y
 04_EtherCAT.SchDoc|T404|Description|LAN transformer, port B RX
 04_EtherCAT.SchDoc|TP401|Description|Test pad 1.0 mm
-04_EtherCAT.SchDoc|TP402|Description|Test pad 1.0 mm
 04_EtherCAT.SchDoc|TP403|Description|Test pad 1.0 mm
 04_EtherCAT.SchDoc|U401|Manufacturer|Microchip
 04_EtherCAT.SchDoc|U401|Manufacturer Part Number|LAN9252I/ML
