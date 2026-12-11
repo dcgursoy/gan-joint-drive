@@ -46,7 +46,7 @@ def build():
                    {"8": inp, "1": inn, "7": "+3V3A", "3": "GND", "6": "+3V3A", "2": "GND",
                     "4": "GND", "5": "~" + amp}))
         s.add(cap(f"C{n}", x0 - 600, y0 + 500, "100nF", "CAP 100nF 16V X7R 0402", "+3V3A"))
-        # OUT -> AMP tap (to the comparators) -> 150R isolation -> 2.2nF filter -> TP -> port
+        # OUT -> AMP tap (to the comparators) -> 150R isolation -> 2.2nF filter -> port
         # (C-005: ~480 kHz; INA241 max 1 nF direct load)
         s.add(Part(f"R{n}", RES, x0 + 1600, y0 - 300, 0, "150", {"Description": "RES 150R 1% 0402"},
                    {"1": "~" + amp, "2": "~" + adc}))
@@ -57,7 +57,7 @@ def build():
         s.wire(s.end(f"R{n}", "2"), (x0 + 2100, yo), (x0 + 2400, yo), (x0 + 2700, yo))
         s.wire(s.end(f"C{n + 4}", "2"), (x0 + 2100, yo))
         s.junction(x0 + 2100, yo)
-        s.tp_on(f"TP{n}", x0 + 2400, yo, adc, f"Test pad 1.0 mm, {adc}")
+        # D-050: the ADC test pads TP201..TP204 are gone; probe the filter cap C{n + 4} instead
         s.label(adc, x0 + 2700, yo, "R")
 
     # comparators: window per phase, bus OC, bus OV. Output low = fault.

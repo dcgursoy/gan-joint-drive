@@ -77,7 +77,7 @@ Bridge not driven: the MCU is blank, so every PWM pin floats and the LMG1210s st
 | # | Step | Pass | Req |
 |---|---|---|---|
 | 3.1 | Encoder: read the AS5047U over SPI (scope TP308-TP311), with and without a magnet | Correct frame; angle follows a hand-turned magnet; read time fits a 50 kHz loop | ENC-1, ENC-2 |
-| 3.2 | ADC offsets: sample ADC_IU/IV/IW/IBUS (TP201-TP204) with zero current, 10 000 samples each | Mid-scale offset recorded; RMS noise ≤ 100 mA equivalent (10 mV/A gain, C-005) | SNS-3 |
+| 3.2 | ADC offsets: sample ADC_IU/IV/IW/IBUS (at C205-C208) with zero current, 10 000 samples each | Mid-scale offset recorded; RMS noise ≤ 100 mA equivalent (10 mV/A gain, C-005) | SNS-3 |
 | 3.3 | Bus voltage ADC against a meter at 12, 24, 48, 58 V | Within ±1 % | SNS-6 |
 | 3.4 | Board NTC (RT601) at room temperature against a thermocouple | Within ±3 °C | SNS-8 |
 | 3.5 | Motor NTC input: decade box on J603 at 10 kΩ (25 °C) and at the fitted NTC's table values for 85 °C and 125 °C | Within ±5 °C of the table temperature | SNS-9 |
@@ -99,7 +99,7 @@ The gate drive and dead time are proven at 12 V before the bus voltage rises.
 | 4.2 | Dead time: measure both edges on each SW node, adjust the LMG1210's dead-time resistors if needed (C-003, A-006) | Each edge's dead time 10-20 ns, no third-quadrant plateau longer than needed | PWR-7 |
 | 4.3 | All three phases, centre-aligned, complementary | Correct phase relationship | PWR-7, PWR-8 |
 | 4.4 | Double-pulse test (TST-2): inductor from one phase pad (J101/J121/J141) to J604 (VBUS) or J602 (GND). 12 V, then 24 V, then 48 V; peak current up to 56.6 A | V_DS overshoot < 80 V at 48 V; ringing damps in a few cycles; turn-off dv/dt recorded | TST-2 |
-| 4.5 | During 4.4, the matching current-amp output (TP201-TP203) on a second channel | Back within ±1 % FS within 1 µs of the switching edge | SNS-5 |
+| 4.5 | During 4.4, the matching current-amp output (at C205-C207) on a second channel | Back within ±1 % FS within 1 µs of the switching edge | SNS-5 |
 | 4.6 | Brake option only (if fitted): V_GS at Q603 against its rating before any brake resistor is connected (R-5, Q-021: R630 may need a few ohms) | Overshoot below the EPC2367 V_GS maximum | PRT-3 |
 
 ## 8. Stage 5: protection
@@ -109,7 +109,7 @@ The gate drive and dead time are proven at 12 V before the bus voltage rises.
 | 5.1 | Reverse polarity: −60 V from a current-limited supply, 1 min | No input current beyond leakage; board works afterwards | PRT-4 |
 | 5.2 | Overvoltage comparator: raise the bus slowly with the bridge enabled | FAULT_N (TP205) falls between 59.2 and 60.9 V (60.0 V nominal, D-046); bridge off | PRT-3 |
 | 5.3 | Overcurrent: ramp the current into a locked rotor (or the double-pulse inductor) | FAULT_N falls at about 66 A ±10 %, both polarities, each phase and the bus channel | PRT-1 |
-| 5.4 | Reaction time: current crossing to every gate low (scope TP201 and a SW node) | ≤ 2 µs | PRT-2 |
+| 5.4 | Reaction time: current crossing to every gate low (scope C205 and a SW node) | ≤ 2 µs | PRT-2 |
 | 5.5 | Hot-plug 58 V through 1 m of cable, bridge disabled | Bus peak < 75 V (TP601) | PRT-5 |
 | 5.6 | Undervoltage: lower the input below 20 V with the bridge running | Firmware disables the bridge; the driver UVLO holds below its threshold | PRT-6 |
 | 5.7 | Overtemperature: heat the board NTC (hot air) | Firmware derates, then shuts down at the set thresholds | PRT-7 |
@@ -174,7 +174,7 @@ hipot one board, after every other test has passed, as a characterization, not a
 | MFG-2 | BOM status column at freeze | Every line active and in stock |
 | MFG-3 | BOM review | No BGA, nothing below 0402 |
 | PWR-2 | BOM voltage column | Every bus or phase-node part ≥ 100 V |
-| TST-1 | Test pads (design log, Test points) | All 33 present and reachable |
+| TST-1 | Test pads (design log, Test points) | All 29 present and reachable; C205-C208 reachable for the current-amp outputs (D-050) |
 
 ## 13. Risks to watch at bring-up
 

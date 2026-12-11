@@ -127,7 +127,7 @@ your spec (derivation in the design log), **A** = my assumption, waiting for you
 | MFG-1 | Fab and assembly | Buildable and assemblable at JLCPCB or PCBWay | Quote | U |
 | MFG-2 | Part availability | Every part active and in stock at Digi-Key or Mouser when the BOM is frozen; JLCPCB/LCSC parts preferred | BOM status column | U |
 | MFG-3 | Package limits | No BGA, nothing smaller than 0402, so the board can be reworked by hand | BOM review | A |
-| TST-1 | Test points | Every rail, the three phase voltages, the four current-amp outputs, both SPI buses, the EtherCAT SPI/IRQ/SYNC signals and the break input | Layout check | U |
+| TST-1 | Test points | Every rail, the three phase voltages, the four current-amp outputs (probed at their filter caps C205-C208; amended in D-050, Q-026), both SPI buses, the EtherCAT SPI/IRQ/SYNC signals and the break input | Layout check | U |
 | TST-2 | Double-pulse test | One phase can be fired alone, with pads for an external inductor | Bring-up | U |
 
 ## 3. Architecture

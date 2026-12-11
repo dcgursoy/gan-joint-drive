@@ -926,7 +926,7 @@ Checked against the compiled netlist:
 |---|---|
 | Rails | VBUS TP601, VIN_RAW TP602, +5V TP605, +3V3 TP606, +3V3A TP607, GND TP608/TP609 |
 | Phase voltages | PH_U TP101, PH_V TP121, PH_W TP141 |
-| Current-amp outputs (after the filter) | ADC_IU TP201, ADC_IV TP202, ADC_IW TP203, ADC_IBUS TP204 |
+| Current-amp outputs (after the filter) | ADC_IU C205, ADC_IV C206, ADC_IW C207, ADC_IBUS C208 (the filter caps' pads; TP201-TP204 removed in D-050, Q-026) |
 | EtherCAT SPI | ECAT_SCK TP304, ECAT_MOSI TP305, ECAT_MISO TP306, ECAT_CS_N TP307 |
 | Encoder SPI | ENC_SCK TP308, ENC_MOSI TP309, ENC_MISO TP310, ENC_CS_N TP311 |
 | EtherCAT IRQ / SYNC | ECAT_IRQ TP401, ECAT_SYNC0 TP402, ECAT_SYNC1 TP403 |
@@ -3326,6 +3326,65 @@ recommendations:
   - Stage 2 plan: move the ADC series resistors R201 to R203 and R220 north, beside their
     filter caps near the MCU. AMP_U/V/W and VBUS_SNS already reach the comparator corner, so
     ADC_IU/IV/IW/VBUS then need no band crossing.
+
+### D-050 (M7 stage 2): the ADC lines; the 5 V buck fed from VBUS; ADC test pads removed (2026-12-11)
+
+- **Why:** with the filter parts where Phase 4 put them, ADC_IV (R202) and ADC_VBUS (R220) had no
+  path at all, even with every planner fence dropped. Three things walled the MCU's south row
+  (PA0, PA1, PA3) and the parts south of the band:
+  - the 41 mm VBUS_FILT feed to the LM5163 on L3 (y 3.0, then y 0.3 under the MCU's south row);
+  - FAULT_N's stage-1 link to the MCU on L1, inside the south pin row and outside the east column;
+  - R202 and R220 sat in pockets south of the band whose every exit was taken.
+- **LM5163 input moved from VBUS_FILT to VBUS** (schematic change, sheet 6: three net labels;
+  generator updated):
+  - Same DC voltage. The buck's input pulses now pass L601/C606 on their way back to the input,
+    so conducted noise on the supply improves. The bus shunt R613 still measures the buck's
+    input current, and the EN/UVLO divider (R615/R616) is unchanged (R615's top is now VBUS).
+  - Board: U602-2, C607-2, C608-2 and R615-2 and ten copper pieces by U602 renamed VBUS. The L3
+    run and its west via are gone. A 0.5 mm L6 track (POWER_HC) comes up the east end of the
+    band (x 30.5) to the existing via at (30.5, 5): 11 mm for about 0.15 A.
+- **FAULT_N's MCU link** moves from L1 to L6, north of the PWM escape vias (19 mm, 2 vias), which
+  frees both sides of the MCU's south and east pin rows.
+- **R202 (AMP_V to ADC_IV) and R220 (VBUS_SNS to ADC_VBUS) move next to the MCU**, to
+  (8.0, -0.75) and (10.0, -0.35), both at 0°. AMP_V and VBUS_SNS already reach the comparator
+  corner (stage 1), so ADC_IV and ADC_VBUS now need no band crossing. The C-005 filter is
+  unchanged (150 Ω, 2.2 nF, about 480 kHz). The INA241 still sees only the trace and the
+  comparator inputs, far below its 1 nF limit.
+- **TP201 to TP204 removed** (schematic change, sheet 2; generator updated). TP201's spot is
+  where R220 now sits. TP202 to TP204 sat 13 to 17 mm from their lines, as stubs on the
+  filtered nodes. The four current-amp outputs are now probed at their filter caps C205 to C208
+  (the same nodes). **TST-1 amended** to match (requirements, bring-up plan 3.2, 4.5, 5.4 and the
+  test-point table above); see Q-026.
+- **Routes** (`tools/pcb/m7_route/stage2/`; same fences as stage 4: no signal on L3 over the L2
+  switch nodes or on L5 over the L6 phase pours):
+
+| Net | Length | Vias | Path |
+|---|---|---|---|
+| ADC_IU | 53 mm | 6 | R201 north on L5 west of PH_U; band crossing at x -2.5 (L3); C205; L5 to PA0 |
+| ADC_IV | 17 mm | 3 | R202 to PA1, then on to C206 under the MCU (L3) |
+| ADC_IW | 54 mm | 4 | R203 on L5 round the east end of the +5V run; band crossing at x 22.6 (L3); PB1; C207 |
+| ADC_VBUS | 6 mm | 0 | R220 to PA3 on L1 |
+| ADC_IBUS | 54 mm | 3 | R204 north and east on L6 and L3 to C208 and PB12 |
+| ADC_NTC_BRD | 32 mm | 0 | L1: RT601, PB0, C618, R627 |
+| ADC_NTC_MOT | 24 mm | 3 | R629, PB2, C619 |
+
+  - AMP_V reaches R202 on L6 (5.5 mm, 2 vias), and VBUS_SNS reaches R220 from its region-C lane
+    (2 mm, 1 via).
+- **Found and fixed:** the first apply split P3V3_L5 into three pieces, because ADC_IBUS ran 28 mm
+  on L5 through the +3V3 plane. ADC_IBUS and AMP_V were re-routed with the plane as an L5 track
+  obstacle (`L5_OBST=+3V3` in `board_plan.py`). The plane is one region again. ADC_IU's L5 leg
+  stays, because it does not split the plane (`stage2/p3split.py`).
+- **Checks:**
+  - `check_objects_drc` over six boxes (about 2,300 objects): 0 violations.
+  - All 33 pours repoured as one region each.
+  - ERC: 0 errors, the same 64 warnings.
+  - `preview_eco`: no differences.
+  - C-009: 7.08 mm, unchanged.
+  - Open nets: 75 before, 68 after. Every ADC and AMP net is complete.
+
+| ID | Question | Recommendation |
+|---|---|---|
+| Q-026 | **The current-amp test pads (TST-1).** (a) Keep them out. Probe the four current-amp outputs at C205 to C208 (0402 pads, the same filtered nodes the pads were on); TST-1 amended. No board change. (b) Put TP201 to TP204 back on the AMP nets, next to the amplifiers, where the outputs are low-impedance and a short stub is harmless. Only U201's and U203's surroundings have a free 1.45 mm square today, so U202's and U204's pads need parts moved first. Adding parts needs an Import Changes run by hand in Altium (no script can execute an ECO) | **(a)**, applied under the instruction of 2026-12-07. A scope probe with a ground spring still fits an 0402 pad |
 
 ### Found while routing the EtherCAT pairs (2026-12-07)
 

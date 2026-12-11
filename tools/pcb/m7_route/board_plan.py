@@ -1,3 +1,4 @@
+import os
 """Board-wide planner model (M7/M8, Phase 5), same interface as the M6 lan_plan.py: objs, via, trk, part, check,
 gap_needed, PLAN, ZONES, OPEN_VIA, OPEN_L6. Built from a full board dump (dump_board.pas, '|' separated).
 Routing layers L1, L3, L6 (L5 only for vias: its pours are planes, kept whole; L2/L4 are GND planes).
@@ -23,6 +24,8 @@ XFMR_CABLE = {"T401": "TXA_", "T402": "RXA_", "T403": "TXB_", "T404": "RXB_"}
 LAY = {"Top Layer": "L1", "Mid Layer 2": "L3", "Mid Layer 4": "L5", "Bottom Layer": "L6"}
 CU = {"L1", "L3", "L5", "L6"}
 L5_OBSTACLE_POURS = {"VBUS", "VBUS_FILT"}      # HV planes on L5 stay whole: no foreign via through them
+# extra L5 pours that tracks must not cut (comma list in L5_OBST, e.g. "+3V3"); vias still pass them
+L5_TRACK_ONLY = set(filter(None, os.environ.get("L5_OBST", "").split(",")))
 ZONES, OPEN_VIA, OPEN_L6 = [], [], []
 R_EDGE = 36.5                                  # copper inside this radius (0.5 mm edge rule, 74 mm board)
 POURS = {}                                     # (net, layer) -> [Polygon] (pour outlines, for via_in targets)
@@ -81,6 +84,8 @@ for line in list(open(DUMP, encoding="utf-8"))[1:]:
                 objs.append(("pour_v", {LAY[layer]}, net, "", g.difference(VIA_STRIP), f"pour {r[4]} {LAY[layer]} (vias)"))
             elif net == "VBUS_FILT" and LAY[layer] in ("L5", "L6"):
                 # the buck-input planes carry ~0.1 A: a signal via may pass them (its antipad pours round it)
+                objs.append(("pour_t", {LAY[layer]}, net, "", g, f"pour {r[4]} {LAY[layer]} (tracks)"))
+            elif LAY[layer] == "L5" and net in L5_TRACK_ONLY:
                 objs.append(("pour_t", {LAY[layer]}, net, "", g, f"pour {r[4]} {LAY[layer]} (tracks)"))
             elif LAY[layer] != "L5" or net in L5_OBSTACLE_POURS:
                 objs.append(("pour", {LAY[layer]}, net, "", g, f"pour {r[4]} {LAY[layer]}"))

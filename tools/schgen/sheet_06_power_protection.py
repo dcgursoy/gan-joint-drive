@@ -162,19 +162,19 @@ def build():
     s.add(Part("U602", LM5163, 3600, 8200, 0, "LM5163DDAR",
                {"Manufacturer": "Texas Instruments", "Manufacturer Part Number": "LM5163DDAR",
                 "Description": "100 V 0.5 A COT buck, 502 kHz (LM5164 drop-in)"},
-               {"2": "VBUS_FILT", "3": "EN5", "4": "RON5", "1": "GND", "EP": "GND",
+               {"2": "VBUS", "3": "EN5", "4": "RON5", "1": "GND", "EP": "GND",
                 "7": "BST5", "8": "~SW5", "5": "FB5", "6": "PG5"}))
     tdk_cin = {"Manufacturer": "TDK", "Manufacturer Part Number": "CGA6N3X7R2A225K230AB"}
-    vpart(s, cap("C607", "2.2uF", "CAP 2.2uF 100V X7R 1210 (CIN)", tdk_cin), 1000, 8800, "~VBUS_FILT", "GND")
-    vpart(s, cap("C608", "2.2uF", "CAP 2.2uF 100V X7R 1210 (CIN)", tdk_cin), 1500, 8800, "~VBUS_FILT", "GND")
+    vpart(s, cap("C607", "2.2uF", "CAP 2.2uF 100V X7R 1210 (CIN)", tdk_cin), 1000, 8800, "~VBUS", "GND")
+    vpart(s, cap("C608", "2.2uF", "CAP 2.2uF 100V X7R 1210 (CIN)", tdk_cin), 1500, 8800, "~VBUS", "GND")
     s.wire(s.end("C607", "2"), (1000, 9200), (1500, 9200), (2000, 9200))
     s.wire(s.end("C608", "2"), (1500, 9200))
     s.junction(1500, 9200)
-    s.label("VBUS_FILT", 2000, 9200, "R")
+    s.label("VBUS", 2000, 9200, "R")  # D-050: LM5163 input on VBUS (was VBUS_FILT)
     s.vchain(2000, 7600,
            [res("R615", "1M", "RES 1M 1% 0805 (EN/UVLO top: on at 10.6 V)"),
             res("R616", "165k", "RES 165k 1% 0402 (EN/UVLO bottom)")],
-           ["VBUS_FILT", "EN5", "GND"])
+           ["VBUS", "EN5", "GND"])
     vpart(s, res("R617", "24.9k", "RES 24.9k 1% 0402 (RON: 502 kHz)"), 2800, 6900, "RON5", "GND")
     # switch node, bootstrap cap, inductor
     vpart(s, cap("C609", "2.2nF", "CAP 2.2nF 50V X7R 0402 (BST, required)"), 5600, 8500, "BST5", "~SW5")
