@@ -73,7 +73,7 @@ your spec (derivation in the design log), **A** = my assumption, waiting for you
 |---|---|---|---|---|
 | CTL-1 | Current loop rate | 20 to 50 kHz (every 5 to 2 PWM periods), CPU load ≤ 60 % at 50 kHz | GPIO timing on scope | U |
 | CTL-2 | Current loop bandwidth | ≥ 2 kHz closed loop (−3 dB) at a 20 kHz loop rate; stretch ≥ 4 kHz at 50 kHz. Motor dependent (see Q-002) | Locked-rotor frequency response | A |
-| CTL-3 | Debug | SWD and NRST on a footprint-only connector (TC2030), plus a UART. No SWO: PB3 is the encoder SCK, the only SPI3 clock pin on the LQFP48 (D-015; amended at the Phase 2 review, Q-009) | Programming test | U |
+| CTL-3 | Debug | SWD and NRST on a footprint-only connector (TC2030), plus a UART. No SWO: PB3 is the ECAT SCK (D-055; the encoder SCK before), the only SPI3 clock pin on the LQFP48 (D-015; amended at the Phase 2 review, Q-009) | Programming test | U |
 | CTL-4 | Status LEDs | Power, MCU status, fault (red), plus EtherCAT RUN and ERR | Visual | U |
 | CTL-5 | Clock | External crystal on the MCU | Schematic | U |
 
