@@ -3599,6 +3599,31 @@ recommendations:
   (applies a plan to a dump copy, for plots), `plot_ov.py` (L1/L3/L6 overlay), `freespots5.py`
   (free-spot search with per-part courtyards).
 
+### D-062 (M8 part 2d): the LAN9252 indicator LEDs leave the board; EEPROM pull-ups into the pocket (2026-12-11)
+
+- **Decision (Q-031 (a), answered by the user 2026-12-11).** D401 (RUN), D402 and D403 (port A/B
+  link/activity), their resistors R408, R411, R412, and the E2PSIZE pull-up R407 are removed (7
+  parts). U401 pin 45 (RUNLED/E2PSIZE) is left open: its internal pull-up reads E2PSIZE = 1, which
+  the 24LC32A needs (DS Table 3-12, Table 7-1; `docs/part_verification/D_ethercat.md`). The LINK
+  straps R409/R410 stay. The firmware can show the EtherCAT state on the MCU LEDs (D301-D303).
+  Whether ETG.1300 requires the RUN and link/activity indicators is **UNVERIFIED** (the ETG
+  indicator specification was not accessed); Rev B can add them back with room left for them.
+- **EEPROM pull-ups** (mandatory, DS Table 3-11): R413 (EE_SDA) moves to D403's old spot (13.75,
+  16.3) r90 and R414 (EE_SCL) to the free spot beside it (15.6, 16.2) r180. They share one +3V3
+  via in R413-2's pad (13.7, 16.8) and a 0.3 mm L1 link.
+  - EE_SDA: from U402-3 on L3 to a via at (13.2, 15.5) (D403's old GND via spot), 3.7 mm, 1 via.
+  - EE_SCL: from the existing EE_SCL L3 run, through L6 under the pocket, 10.0 mm, 2 vias.
+- **Removed copper:** LINK1_A's L3 crossing and L1 run (18 objects), RUNLED_N's stub and via at
+  U401-45, D403's GND stub and via, D402's GND via, D401's +3V3 branch, and the L1 stubs that
+  joined R407 to R413 (the vias (21.1, 15.55) and (24.9, 16.25) stay: they carry +3V3 on L3 to
+  the TC2030 J301-1).
+- **Schematic** (sheet 4): the 7 parts, 13 wires, 5 labels, 4 power ports and 3 junctions removed;
+  No-ERC at U401 pin 45. Generator, part parameters, footprint map and placement list updated.
+  **Bring-up 3.8** amended (link state from the ESC registers instead of D402/D403).
+- **Checks.** `preview_eco`: no differences. ERC: 2 errors (the waived UART one-pin nets) and 62
+  warnings, unchanged. Repour: 33 pours, one region each. `check_objects_drc` over (3.5, 12)-(25.5,
+  19) and (29.5, -10)-(35.5, -5): no violations.
+
 ### D-061 (M8 part 2d): the MCU crystal Y301 turned 180°; C311/C312 swap places (2026-12-11)
 
 - **Why.** The encoder bus (SPI1, PA4-PA7 = pins 12-15) leaves the MCU at its south-east corner.

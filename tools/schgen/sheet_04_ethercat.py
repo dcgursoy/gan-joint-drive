@@ -49,7 +49,7 @@ def build():
             "34": None, "18": "ECAT_SYNC1",  # D-058: SYNC0 open
             "53": "TXPA", "52": "TXNA", "55": "RXPA", "54": "RXNA",
             "62": "TXPB", "63": "TXNB", "60": "RXPB", "61": "RXNB",
-            "42": "EE_SDA", "43": "EE_SCL", "45": "RUNLED_N", "48": "LINK0", "46": "LINK1",
+            "42": "EE_SDA", "43": "EE_SCL", "45": None, "48": "LINK0", "46": "LINK1",  # D-062: RUNLED/E2PSIZE open (internal pull-up)
             "16": None, "15": None, "29": None, "25": "LAN_A1"}
     nets.update({n: None for g, n in gp_pulled})          # D-054: unused GPIOs left open (EEPROM sets them as outputs)
     nets["25"] = None
@@ -93,32 +93,16 @@ def build():
     s.add(vres("R406", 3400, 7400, "10k", "RES 10k 1% 0402 (SYNC1 pull-down)", "ECAT_SYNC1", "GND"))
     # D-060: TP401 (IRQ) and TP403 (SYNC1) removed; probed at test vias
 
-    # straps and LEDs (EVB-LAN9252-SPI R9-R12, R3, R14; RUN active-low, links active-high).
-    # Each strap node: the strap resistor from above/below, the label to the left, LED path right.
+    # straps (EVB-LAN9252-SPI R11/R12). D-062 (Q-031): the RUN and link LEDs (D401-D403 with R408, R411, R412) and the
+    # E2PSIZE pull-up R407 are not fitted: no route out of the pocket east of U401. E2PSIZE = 1 comes from the internal
+    # pull-up (DS Table 3-12); the firmware shows the EtherCAT state on the MCU LEDs.
     x, y = 14600, 5600
-    s.add(vres("R407", x, y + 400, "10k", "RES 10k 1% 0402 (E2PSIZE = 1: 32 Kbit EEPROM)", "+3V3", "~RUNLED_N"))
-    s.add(hres("R408", x + 600, y, "270", "RES 270R 1% 0402 (RUN LED)", "~RUNLED_N", "~RUN_K"))
-    s.add(Part("D401", LED, x + 1200, y, 180, "Green", {"Description": "LED green 0603, EtherCAT RUN"},
-               {"2": "+3V3", "1": "~RUN_K"}, stub=100))
-    s.wire(s.end("R407", "1"), (x, y))
-    s.wire((x - 300, y), (x, y), s.end("R408", "1"))
-    s.junction(x, y)
-    s.label("RUNLED_N", x - 300, y, "L")
-    s.wire(s.end("R408", "2"), s.end("D401", "1"))
     for i, net in enumerate(["LINK0", "LINK1"]):
         yy = y - 1100 - i * 1300
         s.add(vres(f"R{409 + i}", x, yy - 400, "10k", "RES 10k 1% 0402 (CHIP_MODE = 0: 2-port)", "~" + net, "GND"))
-        s.add(hres(f"R{411 + i}", x + 600, yy, "1k", "RES 1k 1% 0402 (link LED)", "~" + net, f"~{net}_A"))
-        s.add(Part(f"D{402 + i}", LED, x + 1200, yy, 0, "Yellow",
-                   {"Description": f"LED yellow 0603, port {'A' if i == 0 else 'B'} link/activity"},
-                   {"2": f"~{net}_A", "1": "~GND"}, stub=100))
         s.wire(s.end(f"R{409 + i}", "2"), (x, yy))
-        s.wire((x - 300, yy), (x, yy), s.end(f"R{411 + i}", "1"))
-        s.junction(x, yy)
+        s.wire((x - 300, yy), (x, yy))
         s.label(net, x - 300, yy, "L")
-        s.wire(s.end(f"R{411 + i}", "2"), s.end(f"D{402 + i}", "2"))
-        s.wire(s.end(f"D{402 + i}", "1"), (x + 1600, yy))
-        s.label("GND", x + 1600, yy, "D")
 
     # ESI EEPROM (24LC32A, address 0x50, WP low)
     s.add(Part("U402", EEPROM, 7900, 8300, 0, "24LC32AT-I/OT",

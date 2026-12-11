@@ -254,9 +254,6 @@
 04_EtherCAT.SchDoc|C426|Description|CAP 1nF 2kV X7R 1206 (Bob-Smith)
 04_EtherCAT.SchDoc|C427|Description|CAP 22nF 50V X7R 0402 (RX centre tap)
 04_EtherCAT.SchDoc|C428|Description|CAP 1nF 2kV X7R 1206 (Bob-Smith)
-04_EtherCAT.SchDoc|D401|Description|LED green 0603, EtherCAT RUN
-04_EtherCAT.SchDoc|D402|Description|LED yellow 0603, port A link/activity
-04_EtherCAT.SchDoc|D403|Description|LED yellow 0603, port B link/activity
 04_EtherCAT.SchDoc|FB401|Manufacturer|Murata
 04_EtherCAT.SchDoc|FB401|Manufacturer Part Number|BLM18EG221SN1D
 04_EtherCAT.SchDoc|FB401|Description|Ferrite bead 220R 2A 0603
@@ -290,12 +287,8 @@
 04_EtherCAT.SchDoc|R401|Description|RES 12.1k 1% 0402 (RBIAS)
 04_EtherCAT.SchDoc|R402|Description|RES 10k 1% 0402 (OE pull-up)
 04_EtherCAT.SchDoc|R406|Description|RES 10k 1% 0402 (SYNC1 pull-down)
-04_EtherCAT.SchDoc|R407|Description|RES 10k 1% 0402 (E2PSIZE = 1: 32 Kbit EEPROM)
-04_EtherCAT.SchDoc|R408|Description|RES 270R 1% 0402 (RUN LED)
 04_EtherCAT.SchDoc|R409|Description|RES 10k 1% 0402 (CHIP_MODE = 0: 2-port)
 04_EtherCAT.SchDoc|R410|Description|RES 10k 1% 0402 (CHIP_MODE = 0: 2-port)
-04_EtherCAT.SchDoc|R411|Description|RES 1k 1% 0402 (link LED)
-04_EtherCAT.SchDoc|R412|Description|RES 1k 1% 0402 (link LED)
 04_EtherCAT.SchDoc|R413|Description|RES 4.7k 1% 0402 (EESDA pull-up)
 04_EtherCAT.SchDoc|R414|Description|RES 4.7k 1% 0402 (EESCL pull-up)
 04_EtherCAT.SchDoc|R420|Description|RES 49.9R 1% 0402 (PHY pull-up)
