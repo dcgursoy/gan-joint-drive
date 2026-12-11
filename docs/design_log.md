@@ -3534,6 +3534,66 @@ recommendations:
   clean; bring-up steps 3.1 and 3.6 updated. TP308–311 (now ECAT) are re-placed with the ECAT
   routing (D-056).
 
+### D-056 (M8 part 2b-2): the LAN9252's south-west escapes and the ECAT bus to the MCU's west edge (2026-12-11)
+
+- **Escapes.** U401's south pins 17/18/19 (MOSI, SYNC1, SCK) and west pin 13 (MISO) drop into
+  vias inside the pin ring, between the pin tips and the exposed pad (0.975 mm strip; a 0.45 mm
+  via clears both by 0.26 mm): MOSI (-3.62, 9.95), SYNC1 (-3.0, 9.9), SCK (-2.3, 9.9), MISO
+  (-3.6, 11.25). They sit inside the VDDCR L3 pour outline; the pour clears round them on repour
+  and stays one region. The vias are tented under the package (solder mask), like the EP vias.
+- **What sealed the area (found with router trials a-i and flood fills of the router's grid):**
+  1. the MCU's west pins 40-44 had no L1 approach: C303's column (pads, +3V3 via, GND via) sat
+     0.6 mm from the pin toes;
+  2. U401's south-west L6 pocket was closed by ADC_IBUS on L6 at y 6.15 with the VDDCR L3 pour
+     down to y 6.7 above it: 0.475 mm, too little for a via between them;
+  3. TH_IBUS ran an L6 loop up x 9.95 under the MCU's west pin toes and back along y 6.45;
+  4. M7's DRV_EN detour to R305 fenced the pocket north of the MCU.
+- **Changes.**
+  - C303 (VDD pin 48, 100 nF) and C305 (VBAT, 100 nF) turned to 0° and stacked at (6.85, 6.65)
+    and (6.85, 5.5): +3V3 pads joined on L1 (x 7.35) to one via (7.35, 7.2), GND pads joined
+    (x 6.425) to C305's existing via and a new one at (5.85, 6.2). Their courtyards clear their
+    neighbours. C303 is now 4.2 mm from pin 48 (was 2.6 mm), through the L5 plane.
+  - Pins 40-44 get one via each, staggered at x 7.9 / 8.3 (0.64 mm apart, like U401's east side),
+    with a 0.6-1.0 mm L1 stub. Pin 39 (CS) is reached on L1 from the north.
+  - ADC_IBUS: its west run moves from L6 y 6.15 to L6 y 5.05, with its L3-to-L6 via moved from
+    (-6.4, 6.15) to (-6.3, 5.05) (0.255 mm from the VBUS_FILT L1 pour).
+  - TH_IBUS: the L6 loop and via (3.3, 6.3) removed; R212's end re-joined from the south
+    (10.6 mm, 1 via); C213/R213 still reach U206-4 through the via (2.6, 5.55).
+  - DRV_EN: the M7 detour to R305 removed and re-routed (18.3 mm, 3 vias).
+  - SYNC1 to R406 (which sits over the L6 VBUS_FILT pour, so L1 only): a hand L1 link from a via
+    at (-6.4, 6.3).
+- **Routed** (router order SYNC1, SCK, MOSI, MISO, CS, IRQ, DRV_EN, TH_IBUS):
+
+  | Net | Route | Length | Vias |
+  |---|---|---|---|
+  | ECAT_SYNC1 | U401-18 to R406, to U301-43 | 4.8 + 15.0 mm | 0 + 0 |
+  | ECAT_SCK | U401-19 to U301-40 | 20.0 mm | 1 |
+  | ECAT_MOSI | U401-17 to U301-42 | 22.2 mm | 3 |
+  | ECAT_MISO | U401-13 to U301-41 | 32.9 mm | 3 |
+  | ECAT_CS_N | U401-50 to U301-39 | 10.8 mm | 0 |
+  | ECAT_IRQ | U401-44 to U301-27 (crosses the SWD pair) | 31.4 mm | 5 |
+  | DRV_EN | U301-34 to R305 | 18.3 mm | 3 |
+  | TH_IBUS | R212 to the rest | 10.6 mm | 1 |
+
+  At 42.5 MHz (SPI3) the longest data line, 33 mm, is about 0.2 ns of flight time.
+- **Checks.** Plan applied in one script (178 lines: 2 parts moved, 34 objects deleted, 134
+  tracks, 29 vias, no unknown nets). Full repour: 33 pours, one region each. `check_objects_drc`
+  over the five boxes holding the new copper: no violations. Census (fresh dump
+  `tools/pcb/m8_route/part2b/board_m8d.psv`): open nets 35 -> 34, GND whole, +3V3 main piece plus
+  the known R625/R501 outliers.
+- **Open.**
+  - ECAT_SYNC0 from U401-34 (east escape via (5.3, 10.25)) to the rest (R405 and U301-44 are
+    joined, 1.5 mm): no path in any order once the bus is in; with SYNC0 first it took a 37 mm
+    detour round the MCU that blocked IRQ and TH_IBUS. The corner between U401's south-east
+    corner and the MCU's west pins is stacked on every layer (ADC_IBUS L6, the VDDCR L3 lobe,
+    VDD33BIAS, FB404/C404 on L1). Next step on its own.
+  - Test pads: TP308-TP311 (ECAT bus, D-055) are still at the north-east rim, TP401/TP402/TP403
+    (IRQ, SYNC0, SYNC1) far away; ENC bus (TP304-TP307 at the east rim, U501, pins 12-15).
+  - The C213/C214/R215 courtyard overlaps (DRC sweep above) remain.
+- **Tools.** `tools/pcb/m8_route/part2b/`: `task_d056i.py`, `d056i.plan.txt`, `merge_plan.py`
+  (applies a plan to a dump copy, for plots), `plot_ov.py` (L1/L3/L6 overlay), `freespots5.py`
+  (free-spot search with per-part courtyards).
+
 ### D-057 (M8 part 2b-2): the LAN9252's RST# left on its internal power-on reset (2026-12-11)
 
 - **Why.** ECAT_RST_N could not be routed at either end:
