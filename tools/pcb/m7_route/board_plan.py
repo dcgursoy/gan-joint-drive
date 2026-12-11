@@ -24,6 +24,7 @@ XFMR_CABLE = {"T401": "TXA_", "T402": "RXA_", "T403": "TXB_", "T404": "RXB_"}
 LAY = {"Top Layer": "L1", "Mid Layer 2": "L3", "Mid Layer 4": "L5", "Bottom Layer": "L6"}
 CU = {"L1", "L3", "L5", "L6"}
 L5_OBSTACLE_POURS = {"VBUS", "VBUS_FILT"}      # HV planes on L5 stay whole: no foreign via through them
+L5_OBSTACLE_POURS |= set(filter(None, os.environ.get("L5_FULL", "").split(",")))   # e.g. LAN mini-planes that a via could split
 # extra L5 pours that tracks must not cut (comma list in L5_OBST, e.g. "+3V3"); vias still pass them
 L5_TRACK_ONLY = set(filter(None, os.environ.get("L5_OBST", "").split(",")))
 ZONES, OPEN_VIA, OPEN_L6 = [], [], []

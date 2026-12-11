@@ -3595,6 +3595,35 @@ recommendations:
   (applies a plan to a dump copy, for plots), `plot_ov.py` (L1/L3/L6 overlay), `freespots5.py`
   (free-spot search with per-part courtyards).
 
+### D-059 (M8 part 2c, first batch): short functional nets (2026-12-11)
+
+- **Routed** (whole-board router, test pads skipped): OSC_OE (Y401 to R402, 10.8 mm, 1 via);
+  EE_SDA and EE_SCL between U401 and U402 (5.6 / 3.5 mm, 1 via each); LED_STATUS_N and
+  LED_FAULT_N from the MCU to D301/D302 (19.4 / 19.7 mm); MOT_NTC to J603 (4.6 mm); R501's +3V3
+  through a via beside its pad. 41 tracks, 12 vias.
+- **Caught and undone.** The first LED_PWR_A route (R626 to D602) ran on L5 through the
+  VDD33TXRX2 mini-plane and split it into two pieces on repour: the router model let tracks and
+  vias pass L5 pours other than +3V3 and VBUS. Removed; `board_plan.py` now takes
+  `L5_FULL=VDD33TXRX1,VDD33TXRX2` to make those mini-planes solid. With them solid LED_PWR_A has
+  no path: R626 and D602 must move (re-placement pass).
+- **Checks.** Full repour: 33 pours, one region each (VDD33TXRX2_L5 whole again).
+  `check_objects_drc` over the five boxes holding the new copper: no violations.
+- **Found by the exploratory runs (all functional nets, f1):** the parts that fail sit across the
+  congested bands from their nets, mostly placed by Phase 4's auto-placer far from where their
+  nets ended up:
+  - R404 (IRQ pull-up): a free spot beside IRQ's pocket run exists (15.6, 16.2), but no +3V3 via
+    fits there (RXPA serpentine and LINK1_A on L3, SCK/SWDIO on L6);
+  - R407/R408 (RUNLED), R411/R412 (LINK LED resistors), R413/R414 (EEPROM pull-ups): no path
+    from U401 across the pocket; RUN_K and LINK0_A from R408/R411 to D401/D402 (east rim)
+    route at 41 mm each;
+  - LED_ECAT_ERR_N (to D303), PG3 (R625), PG5 (R622, U602), VBUS_MID (R217/R218, 37 mm apart),
+    +3V3A (R627), R628: no path;
+  - the encoder bus from U501: no path. U501's pads (bottom side, board centre) are boxed by
+    ADC_IBUS L6 (y 5.05, D-056), TH_IBUS's L6 drop (x 2.6-2.9) and the ECAT MOSI/MISO tails on L3
+    (y 2.2-3.4);
+  - test pads: TP401 routes (17.5 mm); TP308/310/311 route at 30-53 mm; TP309, TP403 no path;
+    moving TP308-311 to the west rim made it worse (CS 77 mm).
+
 ### D-058 (M8 part 2b-2): the control loop locks to SYNC1; SYNC0 left open (2026-12-11)
 
 - **Why.** After D-056, ECAT_SYNC0 (U401 pin 34, U401's south-east corner) could not reach its
