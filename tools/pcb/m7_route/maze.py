@@ -2,7 +2,7 @@
 Grid A* on L1/L3/L6 with 8-direction moves and vias. For each net the free space is computed from the
 objects of other nets inflated by (rule gap + half the new copper's width), using stub_plan.gap_needed.
 Inner-layer copper and vias keep 0.15 mm from the cable-side zone keep-outs (L2-L6)."""
-import heapq, math
+import heapq, math, os
 import numpy as np
 import shapely
 from shapely.geometry import Point, LineString, box
@@ -82,6 +82,9 @@ def astar(grid, trk_block, via_block, sources, target_mask, via_cost=2.5, layers
     """sources: list of (layer, i, j). target_mask: dict layer -> bool array. Returns [(layer, i, j), ...]."""
     nl = len(layers)
     INF = 1e18
+    # per-layer step-cost factor, e.g. LAYER_COST="L5:4" keeps plane-layer hops short (default 1 everywhere)
+    _lc = dict((kv.split(":")[0], float(kv.split(":")[1])) for kv in os.environ.get("LAYER_COST", "").split(",") if ":" in kv)
+    lcost = [_lc.get(L, 1.0) for L in layers]
     dist = np.full((nl, grid.nx, grid.ny), INF)
     prev = {}
     h = []
@@ -117,7 +120,7 @@ def astar(grid, trk_block, via_block, sources, target_mask, via_cost=2.5, layers
             ni, nj = i + di, j + dj
             if ni < 0 or nj < 0 or ni >= grid.nx or nj >= grid.ny or trk_block[L][ni, nj]:
                 continue
-            nd = d + c * grid.res + (turn_cost if (pdir >= 0 and pdir != k) else 0.0)
+            nd = d + c * grid.res * lcost[li] + (turn_cost if (pdir >= 0 and pdir != k) else 0.0)
             if nd < dist[li, ni, nj]:
                 dist[li, ni, nj] = nd
                 prev[(li, ni, nj)] = (li, i, j)

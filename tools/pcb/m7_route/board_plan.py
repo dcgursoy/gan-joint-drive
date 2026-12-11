@@ -100,11 +100,14 @@ N_FIXED = len(objs)
 PLAN = []
 
 
-def part(ref, x, y, rot, pads):
+def part(ref, x, y, rot, pads, layer="L1"):
+    """pads in the part's rot-0 frame as seen from the top; a bottom part (layer "L6") is mirrored in x first"""
     for name, net, dx, dy, w, h in pads:
+        if layer == "L6":
+            dx = -dx
         a = math.radians(rot)
         px, py = x + dx * math.cos(a) - dy * math.sin(a), y + dx * math.sin(a) + dy * math.cos(a)
-        objs.append(("pad", {"L1"}, net, ref, pad_shape(px, py, w, h, rot), f"{ref}-{name}*"))
+        objs.append(("pad", {layer}, net, ref, pad_shape(px, py, w, h, rot), f"{ref}-{name}*"))
 
 
 def via(net, x, y, d=0.45, hole=None):

@@ -3390,6 +3390,8 @@ recommendations:
 | Q-028 | **The hardware sync for the control loop (ECAT-7).** SYNC0 could not reach PB7 (D-058). (a) Lock to SYNC1: already routed to PB6 (HRTIM EEV4); the ESI sets SYNC1 to fire with every SYNC0 pulse; SYNC0 to its test pad only; ECAT-7 reworded. (b) Re-place C405/FB404 and the C213/C214/R215 cluster and re-route the bus tails to open a short SYNC0 path (about half a day, not guaranteed). (c) Take the router's 94 mm, 7-via route | **Answered by the user 2026-12-11: (a)**. Done in D-058 (TP402 also dropped, see D-058) |
 | Q-029 | **The 14 unrouted test pads (TST-1).** (a) Replace them with test points on the nets' copper, no parts; (b) keep the routable ones (TP401, TP308, TP310, TP311 at 17-53 mm) and use test points for the rest; (c) keep and route all | **Answered by the user 2026-12-11: (a)**. Done in D-060 (free L1 pads, see there) |
 | Q-030 | **R404, the IRQ pull-up.** (a) Remove it: IRQ push-pull in firmware, MCU pull-up until then (EVB-SPI has none); (b) keep it and run its +3V3 on a long L1 trace | **Answered by the user 2026-12-11: (a)**. Done in D-060 |
+| Q-031 | **The LAN9252's three indicator LEDs and the EEPROM pull-ups** (found in D-061). (a) Remove D401-D403 with R408, R411, R412 and R407 (E2PSIZE = 1 from the internal pull-up); the EEPROM pull-ups take the freed spot; (b) keep the LEDs with about 30 mm of L5 track inside the +3V3 plane and the pull-ups on the bottom in the encoder pocket (LINK0's LED still fails); (c) re-place the Tag-Connect and re-route SWD/DRV_EN to open a channel | **Answered by the user 2026-12-11: (a)**. Done in D-062 |
+| Q-032 | **The encoder SPI bus** (found in D-061). (a) The AS5047U shares the LAN9252's SPI3 bus with its own chip select on PB7 (pin 44); firmware switches SPI mode and clock per transfer; (b) keep SPI1 and try larger rip-ups at the MCU's south-east corner | **Answered by the user 2026-12-11: (a)**. Done in D-063 |
 
 ### D-051 (M7 stage 3): the MCU's south row, the crystal, NRST, SWD and BOOT0 (2026-12-11)
 
@@ -3596,6 +3598,37 @@ recommendations:
 - **Tools.** `tools/pcb/m8_route/part2b/`: `task_d056i.py`, `d056i.plan.txt`, `merge_plan.py`
   (applies a plan to a dump copy, for plots), `plot_ov.py` (L1/L3/L6 overlay), `freespots5.py`
   (free-spot search with per-part courtyards).
+
+### D-061 (M8 part 2d): the MCU crystal Y301 turned 180°; C311/C312 swap places (2026-12-11)
+
+- **Why.** The encoder bus (SPI1, PA4-PA7 = pins 12-15) leaves the MCU at its south-east corner.
+  Trials showed that corner was sealed. OSC_IN (PF0) ran 9.3 mm under the MCU body and out
+  through that corner to Y301-1 (D-051: it could not leave PF0 southward without crossing
+  OSC_OUT). An inner ADC_NTC_BRD run, an ECAT_IRQ loop and the LED_FAULT_N via also crowded it.
+- **Change.** Y301 turns 180° (rot 90 → 270, same centre) and the two 10 pF load caps swap
+  places: C311 (OSC_IN) now sits west, under PF0; C312 (OSC_OUT) sits east. Both caps keep their
+  nets, so the schematic is unchanged. Y301's GND pads swap places too, and both stay on their
+  existing GND vias.
+  - **OSC_IN:** PF0 straight down to C311 (1.75 mm), then to Y301-1 (2.3 mm); 4.05 mm on L1, no
+    vias (was 9.3 mm).
+  - **OSC_OUT:** PF1 east along y 0.4 below the south row, then down the crystal's east side to
+    Y301-3 and C312; 7.3 mm on L1, no vias (was 5.6 mm). Crystal traces in total: 11.4 mm (was
+    about 14.9 mm), still on one layer with no vias (AN2867).
+  - **NRST:** PG10 on L1 along y 0.9 to a via at (16.7, 0.9), then L3 to C310 and the TC2030 (6.1 mm,
+    1 via, plus 3.7 mm); the old via at (14.4, 0.7) sat in OSC_OUT's path.
+  - **LED_FAULT_N:** its via at (16.6, 0.8) moves to (18.25, 0.05); 6.5 mm, 1 via.
+- **Checks.** Repour: 33 pours, one region each. `check_objects_drc` over (10, -4)-(21.5, 6): no
+  violations. Nets unchanged (moves only).
+- **Router changes** (`tools/pcb/m7_route`): a per-layer step cost (`LAYER_COST=L5:4`), bottom-side
+  part moves, and a `delpad` task. New probes in `tools/pcb/m8_route/part2b`: `dbg_flood.py` (the
+  area a net can reach on each layer), `plot_layers.py`, `freespots_bot.py`.
+- **Found by the trials (led to Q-031 and Q-032).**
+  - The LAN9252's LED and EEPROM-pull-up nets cannot leave the pocket east of U401. That pocket
+    has no free 0402 or LED spot; the free area north-east of it is sealed on L1, L3 and L6 by
+    the SWD, DRV_EN, BOOT0, VDD12TX and PHY routes. With short L5 hops allowed (inside the +3V3
+    plane) all but LINK0 routed, using about 30 mm of L5 track.
+  - The encoder bus: even with the corner open and 8 nearby nets ripped up, only one of the
+    four lines routed (22 mm, 2 vias); the second found no corridor.
 
 ### D-060 (M8 part 2c): test points without parts; R404 and the spare test pads removed (2026-12-11)
 

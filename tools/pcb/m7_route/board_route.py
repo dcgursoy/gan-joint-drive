@@ -239,11 +239,12 @@ ns = {}
 exec(open(sys.argv[1], encoding="utf-8").read(), ns)
 for t in ns["TASKS"]:
     if t[0] == "move":
-        _, ref, x, y, rot, pads = t
+        _, ref, x, y, rot, pads = t[:6]
+        side = t[6] if len(t) > 6 else "L1"           # "L6": the part goes to the bottom side
         gone = [k for k, o in enumerate(objs) if o[0] == "pad" and o[3] == ref]
         BASE -= sum(1 for k in gone if k < BASE)       # BASE stays on the first new object
         objs[:] = [o for k, o in enumerate(objs) if k not in gone]
-        part(ref, x, y, rot, pads)
+        part(ref, x, y, rot, pads, side)
         MOVES.append((ref, x, y, rot))
         print("moved", ref)
     elif t[0] == "delete":
@@ -286,6 +287,12 @@ for t in ns["TASKS"]:
         objs.insert(0, ("track", set(lays), "__KEEPOUT__", name, box(*bx), f"{name} keep-out"))
         BASE += 1
         print("keep-out", name)
+    elif t[0] == "delpad":                # ("delpad", net, x, y): a free pad (a test point, no component) leaves the model
+        _, net, x, y = t
+        gone = [k for k, o in enumerate(objs) if o[0] == "pad" and o[2] == net and not o[3] and o[4].centroid.distance(Point(x, y)) < 0.05]
+        BASE -= sum(1 for k in gone if k < BASE)
+        objs[:] = [o for k, o in enumerate(objs) if k not in gone]
+        print("delpad", net, x, y, len(gone))
     elif t[0] == "padnet":                # ("padnet", "U301-30", "PWM_W"): a pin's net changes (schematic swap)
         _, term, newnet = t
         for idx, o in enumerate(objs):
