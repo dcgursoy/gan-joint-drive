@@ -30,9 +30,11 @@ PIN_PLAN = {  # pin name -> net (D-015)
     "PB0": "ADC_NTC_BRD", "PB2": "ADC_NTC_MOT",
     "PA8": "PWM_W", "PA9": "PWM_V", "PA10": "PWM_U", "PA11": "BRAKE_PWM",  # D-049: U and W swapped (lane order)
     "PB10": "FAULT_N", "PA12": "DRV_EN",
-    "PA4": "ECAT_CS_N", "PA5": "ECAT_SCK", "PA6": "ECAT_MISO", "PA7": "ECAT_MOSI",
+    # D-055: the two SPI buses swapped pins. ECAT on SPI3 (AF6) on the west edge, facing the
+    # LAN9252; the encoder on SPI1 (AF5) on the south-east corner.
+    "PA4": "ENC_CS_N", "PA5": "ENC_SCK", "PA6": "ENC_MISO", "PA7": "ENC_MOSI",
     "PB13": "ECAT_IRQ", "PB7": "ECAT_SYNC0", "PB6": "ECAT_SYNC1", "PB14": "ECAT_RST_N",
-    "PB3": "ENC_SCK", "PB4": "ENC_MISO", "PB5": "ENC_MOSI", "PA15": "ENC_CS_N",
+    "PB3": "ECAT_SCK", "PB4": "ECAT_MISO", "PB5": "ECAT_MOSI", "PA15": "ECAT_CS_N",
     "PA13": "SWDIO", "PA14": "SWCLK", "PB9": "UART_TX", "PB11": "UART_RX",
     "PC13": "LED_STATUS_N", "PC14-OSC32_IN": "LED_FAULT_N", "PC15-OSC32_OUT": "LED_ECAT_ERR_N",
     "PB8-BOOT0": "BOOT0", "PA2": "SPARE_PA2", "PB15": "SPARE_PB15",
@@ -85,7 +87,7 @@ def build():
                {"1": "OSC_IN", "3": "OSC_OUT", "2": "GND"}, stub=100))
     s.add(vcap("C311", 2200, 8600, "10pF", "CAP 10pF 50V C0G 0402 (HSE load)", "OSC_IN"))
     s.add(vcap("C312", 3400, 8600, "10pF", "CAP 10pF 50V C0G 0402 (HSE load)", "OSC_OUT"))
-    # SWD (Tag-Connect TC2030-NL, pads only). SWO pad left open: PB3 is the encoder SCK.
+    # SWD (Tag-Connect TC2030-NL, pads only). SWO pad left open: PB3 is the ECAT SCK (D-055).
     s.add(Part("J301", TC2030, 2000, 6800, 0, "TC2030-NL",
                {"Manufacturer": "Tag-Connect", "Manufacturer Part Number": "TC2030-IDC-NL (footprint only)",
                 "Description": "SWD programming pads"},

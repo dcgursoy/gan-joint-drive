@@ -771,10 +771,10 @@ Both thresholds are ratiometric with the INA241 zero (REF1 to VS, REF2 to GND, V
 | ADC_IU / IV / IW | PA0 / PA1 / PB1 | ADC1 / ADC2 / ADC3, all fast channels, sampled at the same instant |
 | ADC_IBUS / VBUS | PB12 / PA3 | ADC4_IN3 / ADC1_IN4, fast channels |
 | ADC_NTC_BRD / MOT | PB0 / PB2 | slow channels are fine for temperature |
-| ECAT SPI1 | PA5 SCK, PA6 MISO, PA7 MOSI, PA4 CS | SPI1 at up to 42.5 MHz (LAN9252 FASTREAD runs to 80 MHz) |
+| ECAT SPI3 (D-055; was SPI1 on PA4–PA7) | PB3 SCK, PB4 MISO, PB5 MOSI, PA15 CS | SPI3 at up to 42.5 MHz (LAN9252 FASTREAD runs to 80 MHz) |
 | ECAT IRQ / SYNC0 / SYNC1 / RST | PB13 / PB7 / PB6 / PB14 | SYNC0 and SYNC1 on HRTIM_EEV3 / EEV4, so the PWM can lock to EtherCAT distributed clocks in hardware |
-| ENC SPI3 | PB3 SCK, PB4 MISO, PB5 MOSI, PA15 CS | SPI3 at 170/32 = 5.3 MHz (AS5047U limit 10 MHz) |
-| SWD | PA13, PA14 | SWO not used: PB3 is the encoder SCK |
+| ENC SPI1 (D-055; was SPI3 on PB3–PB5, PA15) | PA5 SCK, PA6 MISO, PA7 MOSI, PA4 CS | SPI1 at 170/32 = 5.3 MHz (AS5047U limit 10 MHz) |
+| SWD | PA13, PA14 | SWO not used: PB3 is an SPI SCK (the ECAT one since D-055) |
 | UART | PB9 TX, PB11 RX | USART3 |
 | LEDs | PC13, PC14, PC15 | Sink-only pins (≤ 3 mA, DS note 2); LEDs active low at ≈ 1.2 mA |
 | BOOT0 | PB8 | 10 kΩ pull-down, plus a test pad |
@@ -3492,6 +3492,39 @@ recommendations:
   by the SWD diagonals (L3, L6), BOOT0 and the RX pair; the pull-ups, LED resistors and test
   pads they go to sit outside it. The south and west pins (MOSI, SCK, MISO, SYNC1, RST) need
   the same via escape.
+
+### D-055 (M8 part 2b-2): the ECAT and encoder SPI buses swap MCU pins (2026-12-11)
+
+- **Why.** D-015 put the LAN9252 on SPI1 (PA4–PA7, pins 12–15) and the encoder on SPI3
+  (PA15, PB3–PB5, pins 39–42). On the board that is backwards:
+  - U401's SPI pins (MOSI 17, SYNC1 18, SCK 19 on its south edge; MISO 13, RST 11 on its west
+    edge) sit at its south-west corner, about 13 mm from the MCU's west edge (pins 37–48) and
+    25 mm from its south-east corner (pins 12–15);
+  - the ECAT routes to pins 12–15 had to go round the MCU and cross the encoder bus, which ran
+    from U501 (bottom side, under U401's south edge) to pins 39–42.
+- **Decision.** Swap the two pin groups, in the same order (CS, SCK, MISO, MOSI):
+  - ECAT on **SPI3**: PA15 CS (39), PB3 SCK (40), PB4 MISO (41), PB5 MOSI (42), AF6;
+  - encoder on **SPI1**: PA4 CS (12), PA5 SCK (13), PA6 MISO (14), PA7 MOSI (15), AF5.
+- **Checked against the verified pin CSV** (`phase2/STM32G474CET6_LQFP48_pins.csv`, DS12288
+  Rev 6 Table 13): PA15 AF6 SPI3_NSS, PB3 AF6 SPI3_SCK, PB4 AF6 SPI3_MISO, PB5 AF6 SPI3_MOSI;
+  PA4 AF5 SPI1_NSS, PA5 AF5 SPI1_SCK, PA6 AF5 SPI1_MISO, PA7 AF5 SPI1_MOSI.
+- **What changes for firmware.**
+  - SPI3 sits on APB1 and SPI1 on APB2; both run at up to 170 MHz on the G474, so the ECAT bus
+    still gets 170/4 = 42.5 MHz and the encoder 170/32 = 5.3 MHz.
+  - PA15, PB3 and PB4 come out of reset as JTAG (JTDI pull-up, JTDO, JTRST pull-up) and must be
+    remapped before use (DS note 5), as before. The pull-up keeps the LAN9252's CS high until
+    then.
+  - PB4's UCPD dead-battery pull-down (5.1 kΩ, D-015 firmware note) now sits on ECAT MISO, not
+    encoder MISO. MISO is only driven while CS is low, so it is harmless; set UCPD1_DBDIS at boot
+    as before.
+  - The 5 V tolerance note in the encoder report (PA5/PA7 are TT_a) now applies to the encoder
+    again; it runs at 3.3 V (C_mcu_encoder §3).
+- **Done.** `03_Controller.SchDoc`: the 8 net labels on U301's pins swapped; the ports and
+  test-pad labels keep their nets. Board: U301 pads 12–15 and 39–42 renamed; nothing was routed
+  on them. `tools/schgen/sheet_03_controller.py` updated to match. `preview_eco`: no differences.
+  ERC: 0 errors, the same 64 warnings (now naming the swapped pins).
+- **Gotcha.** After a scripted change to net-label text, Altium compiled the old netlist until
+  the sheet was reloaded from disk (`reload_document`).
 
 ### DRC sweep after D-054 (2026-12-11)
 
