@@ -28,7 +28,7 @@ IO["ECAT_RST_N"] = "bidirectional"  # LAN9252 RST# is also an open-drain output 
 PIN_PLAN = {  # pin name -> net (D-015)
     "PA0": "ADC_IU", "PA1": "ADC_IV", "PB1": "ADC_IW", "PB12": "ADC_IBUS", "PA3": "ADC_VBUS",
     "PB0": "ADC_NTC_BRD", "PB2": "ADC_NTC_MOT",
-    "PA8": "PWM_U", "PA9": "PWM_V", "PA10": "PWM_W", "PA11": "BRAKE_PWM",
+    "PA8": "PWM_W", "PA9": "PWM_V", "PA10": "PWM_U", "PA11": "BRAKE_PWM",  # D-049: U and W swapped (lane order)
     "PB10": "FAULT_N", "PA12": "DRV_EN",
     "PA4": "ECAT_CS_N", "PA5": "ECAT_SCK", "PA6": "ECAT_MISO", "PA7": "ECAT_MOSI",
     "PB13": "ECAT_IRQ", "PB7": "ECAT_SYNC0", "PB6": "ECAT_SYNC1", "PB14": "ECAT_RST_N",

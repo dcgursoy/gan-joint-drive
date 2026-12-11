@@ -764,7 +764,7 @@ Both thresholds are ratiometric with the INA241 zero (REF1 to VS, REF2 to GND, V
 
 | Function | Pin(s) | Why there |
 |---|---|---|
-| PWM_U/V/W | PA8, PA9, PA10 | HRTIM CHA1/CHA2/CHB1 *and* TIM1_CH1/2/3: firmware can use either timer |
+| PWM_W/V/U (D-049; was U/V/W) | PA8, PA9, PA10 | HRTIM CHA1/CHA2/CHB1 *and* TIM1_CH1/2/3: firmware can use either timer |
 | BRAKE_PWM | PA11 | HRTIM CHB2 / TIM1_CH4 |
 | FAULT_N in | PB10 | HRTIM_FLT3 and TIM1_BKIN on the same pin |
 | DRV_EN | PA12 | GPIO, through 3.3 kΩ to FAULT_N |
@@ -3271,6 +3271,61 @@ recommendations:
 - **How:** 16 net labels on `02_Current_Sensing.SchDoc` changed in one undo step, the generator
   (`tools/schgen/sheet_02_sensing.py`) updated to match, and the 16 pad nets set on the board.
   ERC: 0 errors (64 warnings, as before). `preview_eco`: no differences.
+
+### D-049 (M7 stage 4): PWM_U and PWM_W swapped at the MCU; PWM, brake and FAULT_N routed (2026-12-11)
+
+- **The swap (schematic change):** PA8 now drives PWM_W and PA10 drives PWM_U; PA9 stays PWM_V.
+  - Why: the PWM lines leave the MCU's north row through vias inside the pin ring, run south
+    under the MCU on L6 and turn east to cross the DC-link band east of the regulator. In pin
+    order (PA8 easternmost) that puts W on the outside, so the lanes do not cross each other.
+  - Firmware: both pins keep the same timer choice. PWM_W is HRTIM CHA1 / TIM1_CH1 and PWM_U is
+    HRTIM CHB1 / TIM1_CH3; only the phase-to-channel map in firmware changes.
+  - How: the two ports at the pins on `03_Controller.SchDoc` renamed in one undo step (sheet 3
+    has ports at the pins, no net labels), `tools/schgen/sheet_03_controller.py` updated, and the
+    pad nets of U301-30 and U301-32 set. `preview_eco` showed exactly those two pin changes
+    before the board edit, and no differences after it.
+- **Pours:** the PH_U and PH_V corners on L1 beside U121's and U141's west pins move down from
+  y -19.2 to -19.45 (x -9.1 to -8.2 and x 7.6 to 9.8). FAULT_N then leaves pin 18 west on L1,
+  0.25 mm (the HV gap) from both the bootstrap pin and the pour.
+- **Two routing rules** (planner fences in `tools/pcb/m7_route/stage4/task_s4f.py`):
+  - No stage-4 track on L3 over the L2 switch-node regions, which sit 0.45 mm below L3.
+  - No stage-4 track on L5 over the L6 phase pours, which sit 0.092 mm below L5.
+- **AMP_W re-routed:** the stage-1 lane ran 5.9 mm on L3 over SW_W. That is about 0.1 pF to a
+  48 V node switching at about 10 V/ns, on the line that feeds the W comparators and the ADC.
+  It now leaves the band strip at y -13.0, runs south 0.3 mm east of SW_W (x 16.3), turns
+  west under U141 (y -18.45, south of SW_W) and drops at x 10.0 to U203: 25 mm, 2 vias, and
+  no overlap. A whole-board check of the new dump finds no other signal track on L3 over an L2
+  switch-node region or on L5 over an L6 phase pour. Only the VBUS brake trunk crosses SW_V, and
+  it carries DC.
+- **Routes** (`stage4/s4f.plan.txt`, applied with `apply_plan.pas`):
+
+| Net | Length | Vias | Path |
+|---|---|---|---|
+| PWM_W | 44 mm | 4 | L6 under the MCU; L3 down the band (x 20.6); L6 to U141 pin 19 |
+| PWM_V | 75 mm | 6 | as W to the band; L6 west; L5 under U121's +5V via; L6 to pin 19 (via in pad) |
+| PWM_U | 59 mm | 5 | L6 under the MCU; L3 west under the comparators (y -1.8); across the band west of the brake trunk; L3 to U101 |
+| BRAKE_PWM | 65 mm | 5 | L6 under the MCU; L3 down the band; L6 south to U604 and R631 |
+| DRV_EN | 11 mm | 0 | L1, U301 pin 34 to R305 |
+| FAULT_N | 90 mm | 6 | U141, TP205, R216 on L1; U101 to U121 on L6; U121 to TP205 on L5 under U121; U121's group north to the comparators on L3, west of the trunk |
+
+  - The brake trunk (VBUS, x -4.925 on L3 and L6) runs under U121, and U121's +5V drop sits on
+    L5 right over it. That leaves two L5 slots under U121's +5V via (y -21.8 and -22.15), now
+    taken by PWM_V and FAULT_N.
+  - In all: 368 mm and 28 vias added, 13 old AMP_W objects removed.
+- **Checks:**
+  - `check_objects_drc` over nine boxes (about 2,070 objects): 0 violations.
+  - All 33 pours repoured as one region each.
+  - ERC: 0 errors, the same 64 warnings.
+  - `preview_eco`: no differences.
+  - C-009 (`vbus_width.py` on the new dump): 7.08 mm at x 9.7, unchanged. Three new vias sit in
+    the via strip (PWM_U twice, FAULT_N once), west of the narrowest section.
+  - Open nets (`board_conn.py`): 81 before, 75 after. The six stage-4 nets are complete.
+- **Noted for later stages:**
+  - VBUS_MID joins R217 (x -14.8) and R218 (x 22.6), two halves of one divider leg, 37 mm apart.
+    One of them moves beside the other in stage 2 rather than routing 37 mm along the band.
+  - Stage 2 plan: move the ADC series resistors R201 to R203 and R220 north, beside their
+    filter caps near the MCU. AMP_U/V/W and VBUS_SNS already reach the comparator corner, so
+    ADC_IU/IV/IW/VBUS then need no band crossing.
 
 ### Found while routing the EtherCAT pairs (2026-12-07)
 

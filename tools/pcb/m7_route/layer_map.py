@@ -9,7 +9,7 @@ Lname, x0, y0, x1, y1, out = sys.argv[1], *map(float, sys.argv[2:6]), sys.argv[6
 import os; SC = float(os.environ.get("SC", "0.42"))
 nets = sys.argv[7].split(",") if len(sys.argv) > 7 else []
 LAY = {"L1": "Top Layer", "L3": "Mid Layer 2", "L5": "Mid Layer 4", "L6": "Bottom Layer"}[Lname]
-rows = [l.rstrip("\n").split("|") for l in open("board_full.psv", encoding="utf-8")][1:]
+rows = [l.rstrip("\n").split("|") for l in open(os.environ.get("DUMP", "board_full.psv"), encoding="utf-8")][1:]
 fig, ax = plt.subplots(figsize=((x1 - x0) * SC + 2, (y1 - y0) * SC + 1))
 for r in rows:
     k, L = r[0], r[1]

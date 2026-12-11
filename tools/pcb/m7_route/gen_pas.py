@@ -1,5 +1,5 @@
 """Turn a planned-copper list (strip_plan.PLAN) into one DelphiScript body for run_altium_script."""
-LAY = {"L1": "eTopLayer", "L3": "eMidLayer2", "L6": "eBottomLayer"}
+LAY = {"L1": "eTopLayer", "L3": "eMidLayer2", "L5": "eMidLayer4", "L6": "eBottomLayer"}
 
 HEAD = r"""var
     Board, It, O, T, V : IDispatch;

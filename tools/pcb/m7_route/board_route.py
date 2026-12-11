@@ -286,6 +286,17 @@ for t in ns["TASKS"]:
         objs.insert(0, ("track", set(lays), "__KEEPOUT__", name, box(*bx), f"{name} keep-out"))
         BASE += 1
         print("keep-out", name)
+    elif t[0] == "padnet":                # ("padnet", "U301-30", "PWM_W"): a pin's net changes (schematic swap)
+        _, term, newnet = t
+        for idx, o in enumerate(objs):
+            if o[0] == "pad" and o[5].rstrip("*") == term:
+                objs[idx] = (o[0], o[1], newnet) + o[3:]
+        print("padnet", term, newnet)
+    elif t[0] == "tkeepout":              # ("tkeepout", name, ["L5"], box): tracks only (vias may pass)
+        _, name, lays, bx = t
+        objs.insert(0, ("pour_t", set(lays), "__KEEPOUT__", name, box(*bx), f"{name} track keep-out"))
+        BASE += 1
+        print("track keep-out", name)
     elif t[0] == "drop_keepout":
         gone = [k for k, o in enumerate(objs) if o[2] == "__KEEPOUT__" and o[3] == t[1]]
         BASE -= sum(1 for k in gone if k < BASE)      # keep BASE on the first new object
