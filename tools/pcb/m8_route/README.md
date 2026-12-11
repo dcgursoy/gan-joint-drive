@@ -8,3 +8,4 @@ Same tools as M7 (`../m7_route`: board_plan.py, board_route.py, maze.py, apply_p
 |---|---|
 | `task_m8e.py`, `m8e.plan.txt` | part 1 (D-052): GND pad vias, the short +3V3/+3V3A joins; applied 2026-12-11 |
 | `board_m8a.psv` | board dump after part 1 (61 nets open) |
+| `task_m8n.py`, `m8n.plan.txt` | part 2a (D-053): U601 GND spine split and its signal pins, LED links, LINK1_A, CHASSIS |

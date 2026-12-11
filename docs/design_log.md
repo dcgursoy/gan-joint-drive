@@ -3430,6 +3430,25 @@ recommendations:
   0 violations. All 33 pours one region (P3V3_L5 checked with `p3split.py` before the apply).
   Open nets: 62 before, 61 after.
 
+### D-053 (M8 part 2a): U601's signal pins; LED links; CHASSIS (2026-12-11)
+
+- **U601's GND spine split** (amends D-042):
+  - The L1 spine at x -25.4 tied U601's GND pins 6, 7 and 10 and four threshold parts to one
+    via. It also walled the west ends of pins 2-5 and 8, so none of OV_SNS, INP_TPS,
+    PWR_FLT_GD, PWR_FLT_N or ISCP could leave.
+  - Now pins 6/7 share a via at (-25.4, 19.05) and pin 10 has one at (-25.4, 17.1).
+  - C602, R604, R606 and R608 have their own GND vias (three in the pad, R604 beside it).
+  - The controller's grounds still meet within 2 mm, on the solid L2 plane, and only U601's
+    own currents use those vias. That keeps the aim of the datasheet's §8.4.1 "tie the grounds,
+    then one point to system ground", with two vias instead of one.
+- **Routed** (order matters here; PWR_FLT_N takes a via at (-25.45, 19.8) first): INP_TPS 8.5 mm,
+  OV_SNS 5.1, EN_UV 9.9, ISCP 2.5, TMR 2.0, PWR_FLT_N 6.1, PWR_FLT_GD 13.8. PWR_FLT_N and
+  PWR_FLT_GD go only to their test pads and pull-ups; the MCU does not read them.
+- **Also routed:** the status-LED resistor links (NetD301_2, NetD302_2, NetD303_2), LINK1_A
+  (12 mm), and the CHASSIS node (R460, C426, C428) on L1, 0.3 mm, inside the cable-side zone.
+- **Checks:** `check_objects_drc` over three boxes (about 1,250 objects): 0 violations. All 33
+  pours one region.
+
 ### Found while routing the EtherCAT pairs (2026-12-07)
 
 - **The 49.9 Ω PHY pull-ups sit far from the pairs** (Phase 4 auto-placement; no spot was free
