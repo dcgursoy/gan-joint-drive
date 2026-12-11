@@ -3386,6 +3386,7 @@ recommendations:
 | ID | Question | Recommendation |
 |---|---|---|
 | Q-026 | **The current-amp test pads (TST-1).** (a) Keep them out. Probe the four current-amp outputs at C205 to C208 (0402 pads, the same filtered nodes the pads were on); TST-1 amended. No board change. (b) Put TP201 to TP204 back on the AMP nets, next to the amplifiers, where the outputs are low-impedance and a short stub is harmless. Only U201's and U203's surroundings have a free 1.45 mm square today, so U202's and U204's pads need parts moved first. Adding parts needs an Import Changes run by hand in Altium (no script can execute an ECO) | **(a)**, applied under the instruction of 2026-12-07. A scope probe with a ground spring still fits an 0402 pad |
+| Q-027 | **The LAN9252 reset line (ECAT_RST_N).** (a) Leave RST# open on the chip's internal POR (datasheet-allowed), remove R403/C423 and the MCU link; reset over SPI. (b) Keep the MCU link: move the ADC_IV via and re-route ADC_IV off pin 28's exit, cross the SWD pair a second time, and move C417's GND via so pin 11 reaches C423 on L1. (c) Keep R403/C423 without the MCU link: still needs (b)'s C423 work and an 18 mm run to R403 | **(a)**, applied under the instruction of 2026-12-07 (D-057). Reversible in Rev B |
 
 ### D-051 (M7 stage 3): the MCU's south row, the crystal, NRST, SWD and BOOT0 (2026-12-11)
 
@@ -3532,6 +3533,31 @@ recommendations:
   SCK/MOSI/MISO/CS. 8 test-pad labels on sheet 3 and the 8 pads on the board; `preview_eco`
   clean; bring-up steps 3.1 and 3.6 updated. TP308–311 (now ECAT) are re-placed with the ECAT
   routing (D-056).
+
+### D-057 (M8 part 2b-2): the LAN9252's RST# left on its internal power-on reset (2026-12-11)
+
+- **Why.** ECAT_RST_N could not be routed at either end:
+  - MCU pin 28 (PB14) is sealed: the ADC_IV via (14.6, 11.55) sits on its outer exit and ADC_IV
+    runs on L3 straight under it, under the MCU body; a route there also had to cross the SWD
+    pair a second time (IRQ already does);
+  - C423 (RST# cap) and R403 (RST# pull-up, 18 mm away in the north-west) sit where pin 11 has
+    no L1 exit (C417's GND via is in the way) and no L3 lane (VDDCR pour, ADC_IBUS).
+  Whole-board router trials (D-056 c-f) found no path to pin 28 in any order.
+- **Datasheet.** RST# (pin 11) "has an internal POR and may be left open"; it also has a ~50 µA
+  internal pull-up and is an open-drain output during POR and EtherCAT reset (DS00001909C
+  Table 3-13 p.27; `phase2/LAN9252_QFN64_pins.csv`, D_ethercat.md). The EVB-SPI's 10 kΩ + 0.1 µF
+  serve its push-button. The 25 ms / clock-stable conditions apply only when RST# is driven.
+- **Decision (Q-027, taken under the 2026-12-07 instruction).** Leave RST# open:
+  - R403 and C423 removed (schematic sheet 4, board), U401 pin 11 open with a No-ERC marker;
+  - the ECAT_RST_N port, sheet entries and top-sheet labels removed; MCU pin 28 (PB14) unused,
+    with a No-ERC marker;
+  - firmware resets the LAN9252 over SPI with its software reset. The register and bit are
+    **UNVERIFIED** (not in my verified notes): look them up in DS §12 before writing the driver.
+- **Cost.** The MCU can no longer hard-reset the LAN9252 if its SPI interface hangs; a power
+  cycle does. Bring-up 3.6 now checks that the chip comes out of its own POR.
+- **Checks.** `preview_eco`: no differences (sheets reloaded first). ERC: 0 errors, the same 64
+  warnings. Generators (`sheet_03/04/00`), `part_params.txt`, `footprint_map.txt` and
+  `placement_top.txt` updated. Parts: 2 fewer (R403, C423). Commit 781b95a.
 
 ### DRC sweep after D-054 (2026-12-11)
 
