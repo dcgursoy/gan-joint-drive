@@ -3386,6 +3386,29 @@ recommendations:
 |---|---|---|
 | Q-026 | **The current-amp test pads (TST-1).** (a) Keep them out. Probe the four current-amp outputs at C205 to C208 (0402 pads, the same filtered nodes the pads were on); TST-1 amended. No board change. (b) Put TP201 to TP204 back on the AMP nets, next to the amplifiers, where the outputs are low-impedance and a short stub is harmless. Only U201's and U203's surroundings have a free 1.45 mm square today, so U202's and U204's pads need parts moved first. Adding parts needs an Import Changes run by hand in Altium (no script can execute an ECO) | **(a)**, applied under the instruction of 2026-12-07. A scope probe with a ground spring still fits an 0402 pad |
 
+### D-051 (M7 stage 3): the MCU's south row, the crystal, NRST, SWD and BOOT0 (2026-12-11)
+
+- **Why:** stage 2 left ADC_VBUS on L1 at y 0.9 and ADC_IV on L1 at y 0.55, both under the MCU's
+  south pins 1-10. That sealed the escapes of OSC_IN (PF0), OSC_OUT (PF1) and NRST.
+- **The two ADC lines move to L3** as two stacked lanes under the south row. ADC_VBUS runs from a
+  via beside R220-2 at y 0.05; ADC_IV jogs up to y 0.8, so it clears that via. Both reach their
+  pins through the vias under the MCU body. L1 below the south row is free again.
+- **Crystal** (ST AN2867 layout advice: short, on one layer, no vias):
+  - OSC_OUT runs from PF1 to Y301-3 (2.9 mm) and on to C312 (2.7 mm), on L1 with no vias.
+  - OSC_IN cannot leave PF0 southward without crossing OSC_OUT: C312, OSC_OUT's cap, sits west
+    of both pins, and Y301-1 sits south-east. So OSC_IN runs 9.3 mm on L1 with no vias, under the
+    MCU body and down its east side, to Y301-1 and C311 (0.75 mm). That adds about 0.5 pF over a
+    direct run, inside the 3 pF stray assumed for the 10 pF load caps (CL1 = CL2 = 2 × (8 pF -
+    Cstray), `tools/schgen/sheet_03_controller.py`).
+- **NRST:** PG10 to C310 on L3 (7.3 mm, 2 vias), then on to the TC2030 (J301-3) on L3/L6
+  (23 mm). **SWDIO/SWCLK** to J301: 17 and 20 mm. **BOOT0** to R301 and TP301: 11 and 17 mm.
+- **Left for M8:** the encoder SPI (ENC_SCK/MISO/MOSI/CS_N; R501, the CS pull-up, sits in the
+  band strip at (-6.4, -11.6), 15 mm from U501) and ECAT_RST_N (to the LAN9252 and R403 in the
+  north-west). The trial routes for these did not all close; they go with the other digital
+  nets.
+- **Checks:** `check_objects_drc` over two boxes (about 860 objects): 0 violations. All 33 pours
+  repoured as one region each, P3V3_L5 included. Open nets: 68 before, 62 after.
+
 ### Found while routing the EtherCAT pairs (2026-12-07)
 
 - **The 49.9 Ω PHY pull-ups sit far from the pairs** (Phase 4 auto-placement; no spot was free
