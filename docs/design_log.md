@@ -3392,6 +3392,7 @@ recommendations:
 | Q-030 | **R404, the IRQ pull-up.** (a) Remove it: IRQ push-pull in firmware, MCU pull-up until then (EVB-SPI has none); (b) keep it and run its +3V3 on a long L1 trace | **Answered by the user 2026-12-11: (a)**. Done in D-060 |
 | Q-031 | **The LAN9252's three indicator LEDs and the EEPROM pull-ups** (found in D-061). (a) Remove D401-D403 with R408, R411, R412 and R407 (E2PSIZE = 1 from the internal pull-up); the EEPROM pull-ups take the freed spot; (b) keep the LEDs with about 30 mm of L5 track inside the +3V3 plane and the pull-ups on the bottom in the encoder pocket (LINK0's LED still fails); (c) re-place the Tag-Connect and re-route SWD/DRV_EN to open a channel | **Answered by the user 2026-12-11: (a)**. Done in D-062 |
 | Q-032 | **The encoder SPI bus** (found in D-061). (a) The AS5047U shares the LAN9252's SPI3 bus with its own chip select on PB7 (pin 44); firmware switches SPI mode and clock per transfer; (b) keep SPI1 and try larger rip-ups at the MCU's south-east corner | **Answered by the user 2026-12-11: (a)**. Done in D-063 |
+| Q-033 | **R501, the encoder CSn pull-up** (found in D-063). (a) Remove it; the firmware drives PB7 high before SPI3 starts, and CSn floats only during MCU reset; (b) keep it with a bottom-side spot inside the encoder pocket (a D-007 exception, routing unproven) | **Answered by the user 2026-12-11: (a)**. Done in D-063 |
 
 ### D-051 (M7 stage 3): the MCU's south row, the crystal, NRST, SWD and BOOT0 (2026-12-11)
 
@@ -3598,6 +3599,48 @@ recommendations:
 - **Tools.** `tools/pcb/m8_route/part2b/`: `task_d056i.py`, `d056i.plan.txt`, `merge_plan.py`
   (applies a plan to a dump copy, for plots), `plot_ov.py` (L1/L3/L6 overlay), `freespots5.py`
   (free-spot search with per-part courtyards).
+
+### D-063 (M8 part 2d): the encoder joins the LAN9252's SPI3 bus; CS on PB7; R501 removed (2026-12-11)
+
+- **Decision (Q-032 (a), answered by the user 2026-12-11).** The AS5047U (U501) shares the
+  LAN9252's SPI3 bus: U501-2 SCK, -3 MISO and -4 MOSI join ECAT_SCK, ECAT_MISO and ECAT_MOSI. Its
+  chip select ENC_CS_N moves from PA4 to **PB7** (pin 44, a GPIO, free since D-058). PA4-PA7 (pins
+  12-15) are left open (No-ERC). D-055's separate SPI1 bus could not be routed (D-061).
+  - **Why it works electrically:** both chips release MISO when deselected (LAN9252 t_dis ≤ 20 ns,
+    DS Table 10-3; AS5047U t_OZ ≤ 10 ns), and the LAN9252's SCS# has an internal pull-up (DS
+    Table 3-8), so it stays deselected while the MCU is in reset.
+  - **Firmware duties:** switch SPI3 mode and clock per transfer (AS5047U: mode 1, ≤ 10 MHz;
+    LAN9252: mode 0/3 by inference from DS §10.2, READ ≤ 30 MHz). Schedule the encoder read
+    (about 4 µs per 16-bit frame) and the EtherCAT transfers in the same loop, the encoder first.
+    Drive PB7 high before SPI3 is enabled.
+- **R501 removed (Q-033 (a), answered by the user 2026-12-11).** The CSn pull-up sat in the south
+  band, where no +3V3 reaches (VBUS planes), and no other spot along the CS route was reachable.
+  The firmware drives PB7 high first thing at boot. CSn floats only during MCU reset, while no SPI
+  clock runs. Caveat: the AS5047U datasheet says floating digital inputs are not allowed. I read
+  that as continuous operation, not the reset interval: **UNVERIFIED**.
+- **Encoder pads** (U501 on the bottom; L1 above them is the 48 V feed pour, so vias fit only just
+  north of the pads, between FAULT_N on L3 at y 3.95 and the y 5.05 runs):
+  - SCK: from its L1 run at y 5.05 through a via at (-1.35, 4.58) to pin 2 (0.95 mm).
+  - MISO and MOSI: from the existing ECAT vias at (-3.2, 3.35) and (-2.55, 3.4), on L6 into two lanes
+    under the encoder body (MISO y 1.85, MOSI y 1.5; MOSI loops west round MISO's via).
+  - CS: via at (-1.95, 4.5), then L1 along y 4.55, a **3.6 mm L5 hop** inside the +3V3 plane
+    (x 2.1-5.45) past the TH_IBUS/TH_OV and FAULT_N lines round U206, and L1 to PB7: 12.2 mm,
+    3 vias. Only DC threshold lines cross the slot on L6; P3V3_L5 stays one region.
+  - AMP_IBUS's L1 run past U501 (y 4.5) is re-routed at y 2.7 (7.4 mm, no vias) to free the band.
+- **Schematic:** sheet 3 loses the ENC_SCK/MOSI/MISO ports and labels (No-ERC on PA4-PA7); its
+  ENC_CS_N label moves to PB7. Sheet 5's ports are renamed ECAT_SCK/MOSI/MISO. On the top sheet the
+  Position_Sensing entries are renamed and the controller's three ENC entries are removed. R501
+  is removed. ERC modelling of the shared MISO: the AS5047U's MISO pin becomes HiZ and the LAN9252's
+  SO/SIO1 becomes IO (it is bidirectional in SQI mode), in the library and on the placed parts. The
+  MISO ports and entries of the EtherCAT and encoder sheets become bidirectional.
+- **Test point:** ENC_CS_N gets a 0.45 mm free pad over its via at (5.45, 4.75), which opens the mask
+  on the via (no 0.5 or 0.6 mm pad fits). The shared SPI lines already have D-060's test points.
+- **Script gotcha:** setting a net on a component pad that had none (`Pad.Net := N`) is lost on save
+  unless the pad is also added to the net (`N.AddPCBObject(Pad)`). Pads moved between nets keep the
+  change.
+- **Checks.** `preview_eco`: no differences. ERC: 2 errors (the waived UART one-pin nets), 57
+  warnings. Repour: 33 pours, one region each. `check_objects_drc` over (-5, -2)-(10, 7): no
+  violations.
 
 ### D-062 (M8 part 2d): the LAN9252 indicator LEDs leave the board; EEPROM pull-ups into the pocket (2026-12-11)
 

@@ -18,9 +18,9 @@ POWER = {"+3V3": "bar", "+3V3A": "bar", "GND": "power_ground"}
 PORTS = ["PWM_U", "PWM_V", "PWM_W", "BRAKE_PWM", "FAULT_N",
          "ADC_IU", "ADC_IV", "ADC_IW", "ADC_IBUS", "ADC_VBUS", "ADC_NTC_BRD", "ADC_NTC_MOT",
          "ECAT_SCK", "ECAT_MOSI", "ECAT_MISO", "ECAT_CS_N", "ECAT_IRQ",
-         "ECAT_SYNC1", "ENC_SCK", "ENC_MOSI", "ENC_MISO", "ENC_CS_N"]
+         "ECAT_SYNC1", "ENC_CS_N"]  # D-063: the encoder shares the ECAT SPI3 bus
 IO = {n: "output" for n in ("PWM_U", "PWM_V", "PWM_W", "BRAKE_PWM", "ECAT_SCK", "ECAT_MOSI",
-                            "ECAT_CS_N", "ENC_SCK", "ENC_MOSI", "ENC_CS_N")}
+                            "ECAT_CS_N", "ENC_CS_N")}
 IO.update({n: "input" for n in PORTS if n not in IO})
 IO["FAULT_N"] = "bidirectional"
 
@@ -31,8 +31,9 @@ PIN_PLAN = {  # pin name -> net (D-015)
     "PB10": "FAULT_N", "PA12": "DRV_EN",
     # D-055: the two SPI buses swapped pins. ECAT on SPI3 (AF6) on the west edge, facing the
     # LAN9252; the encoder on SPI1 (AF5) on the south-east corner.
-    "PA4": "ENC_CS_N", "PA5": "ENC_SCK", "PA6": "ENC_MISO", "PA7": "ENC_MOSI",
-    "PB13": "ECAT_IRQ", "PB7": None,  # D-058: was ECAT_SYNC0 (the loop locks to SYNC1 on PB6)
+    # D-063 (Q-032): the AS5047U shares SPI3 with the LAN9252; its chip select is PB7 (GPIO), PA4-PA7 are spare.
+    "PA4": None, "PA5": None, "PA6": None, "PA7": None,
+    "PB13": "ECAT_IRQ", "PB7": "ENC_CS_N",  # D-058: PB7 was ECAT_SYNC0; D-063: encoder chip select
     "PB6": "ECAT_SYNC1", "PB14": None,  # D-057: was ECAT_RST_N
     "PB3": "ECAT_SCK", "PB4": "ECAT_MISO", "PB5": "ECAT_MOSI", "PA15": "ECAT_CS_N",
     "PA13": "SWDIO", "PA14": "SWCLK", "PB9": "UART_TX", "PB11": "UART_RX",
@@ -107,6 +108,6 @@ def build():
     # (unmasked 0.6 mm vias on the routes, listed in the design log). UART_TX/RX stay as named one-pin nets.
     # signals used more than once on this sheet (MCU pin + test pad or resistor): one port
     # each, wired to a net label, in free space; the MCU pins and test pads carry labels
-    s.port_row(["ECAT_SCK", "ECAT_MOSI", "ECAT_MISO", "ECAT_CS_N", "ENC_SCK", "ENC_MOSI",
-                "ENC_MISO", "ENC_CS_N", "FAULT_N"], 11800, 14000, "R")
+    s.port_row(["ECAT_SCK", "ECAT_MOSI", "ECAT_MISO", "ECAT_CS_N",
+                "ENC_CS_N", "FAULT_N"], 11800, 14000, "R")  # D-063: ENC_SCK/MOSI/MISO ports removed (shared bus)
     return s

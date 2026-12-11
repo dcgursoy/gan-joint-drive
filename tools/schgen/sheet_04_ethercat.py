@@ -17,7 +17,7 @@ PATH = r"C:\Users\Public\Documents\Altium\GaN_Joint_Drive\04_EtherCAT.SchDoc"
 POWER = {"+3V3": "bar", "GND": "power_ground"}
 PORTS = ["ECAT_SCK", "ECAT_MOSI", "ECAT_MISO", "ECAT_CS_N", "ECAT_IRQ",
          "ECAT_SYNC1"]  # D-057: ECAT_RST_N removed; D-058: ECAT_SYNC0 local (U401-34 and TP402 only)
-IO = {"ECAT_SCK": "input", "ECAT_MOSI": "input", "ECAT_MISO": "output", "ECAT_CS_N": "input",
+IO = {"ECAT_SCK": "input", "ECAT_MOSI": "input", "ECAT_MISO": "bidirectional", "ECAT_CS_N": "input",
       "ECAT_IRQ": "output", "ECAT_SYNC1": "output"}
 FB_MPN = {"Manufacturer": "Murata", "Manufacturer Part Number": "BLM18EG221SN1D"}
 

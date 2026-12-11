@@ -74,7 +74,7 @@ your spec (derivation in the design log), **A** = my assumption, waiting for you
 | CTL-1 | Current loop rate | 20 to 50 kHz (every 5 to 2 PWM periods), CPU load ≤ 60 % at 50 kHz | GPIO timing on scope | U |
 | CTL-2 | Current loop bandwidth | ≥ 2 kHz closed loop (−3 dB) at a 20 kHz loop rate; stretch ≥ 4 kHz at 50 kHz. Motor dependent (see Q-002) | Locked-rotor frequency response | A |
 | CTL-3 | Debug | SWD and NRST on a footprint-only connector (TC2030), plus a UART. No SWO: PB3 is the ECAT SCK (D-055; the encoder SCK before), the only SPI3 clock pin on the LQFP48 (D-015; amended at the Phase 2 review, Q-009) | Programming test | U |
-| CTL-4 | Status LEDs | Power, MCU status, fault (red), plus EtherCAT RUN and ERR | Visual | U |
+| CTL-4 | Status LEDs | Power, MCU status, fault (red), plus EtherCAT ERR. The EtherCAT RUN state is shown on the MCU status LED by firmware (amended in D-062, Q-031: the LAN9252 LEDs were removed) | Visual | U |
 | CTL-5 | Clock | External crystal on the MCU | Schematic | U |
 
 ### 2.5 EtherCAT (ECAT)
@@ -95,7 +95,7 @@ your spec (derivation in the design log), **A** = my assumption, waiting for you
 | ID | Requirement | Target | Verification | Src |
 |---|---|---|---|---|
 | ENC-1 | Encoder | On-axis magnetic absolute encoder on SPI at the board centre, on the motor-facing side | Mechanical | U |
-| ENC-2 | Update rate | New angle available every current-loop cycle (up to 50 kHz) | Logic analyzer on SPI | D |
+| ENC-2 | Update rate | New angle available every current-loop cycle (up to 50 kHz), on the SPI3 bus shared with the LAN9252 (amended in D-063, Q-032): the encoder read is scheduled first in each loop | Logic analyzer on SPI | D |
 | ENC-3 | Magnetic immunity to the board's own currents | Angle reading shifts by ≤ 0.1° when 56.6 A DC flows through the phases with the rotor locked | Locked-rotor test | D |
 
 ### 2.7 Supplies (SUP)
@@ -127,7 +127,7 @@ your spec (derivation in the design log), **A** = my assumption, waiting for you
 | MFG-1 | Fab and assembly | Buildable and assemblable at JLCPCB or PCBWay | Quote | U |
 | MFG-2 | Part availability | Every part active and in stock at Digi-Key or Mouser when the BOM is frozen; JLCPCB/LCSC parts preferred | BOM status column | U |
 | MFG-3 | Package limits | No BGA, nothing smaller than 0402, so the board can be reworked by hand | BOM review | A |
-| TST-1 | Test points | Every rail, the three phase voltages, the four current-amp outputs (probed at their filter caps C205-C208; amended in D-050, Q-026), both SPI buses, the EtherCAT SPI/IRQ/SYNC1 signals and the UART (these as free unmasked pads on L1 on the nets' own routes, no parts; amended in D-060, Q-029) and the break input | Layout check | U |
+| TST-1 | Test points | Every rail, the three phase voltages, the four current-amp outputs (probed at their filter caps C205-C208; amended in D-050, Q-026), the SPI3 bus shared by the LAN9252 and the encoder (D-063) with both chip selects, the EtherCAT IRQ/SYNC1 signals and the UART (these as free unmasked pads on L1 on the nets' own routes, no parts; amended in D-060, Q-029) and the break input | Layout check | U |
 | TST-2 | Double-pulse test | One phase can be fired alone, with pads for an external inductor | Bring-up | U |
 
 ## 3. Architecture

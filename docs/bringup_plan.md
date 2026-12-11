@@ -76,7 +76,7 @@ Bridge not driven: the MCU is blank, so every PWM pin floats and the LMG1210s st
 
 | # | Step | Pass | Req |
 |---|---|---|---|
-| 3.1 | Encoder: read the AS5047U over SPI (scope the ENC test points, D-060), with and without a magnet | Correct frame; angle follows a hand-turned magnet; read time fits a 50 kHz loop | ENC-1, ENC-2 |
+| 3.1 | Encoder: read the AS5047U over the shared SPI3 bus (D-063: mode 1, ≤ 10 MHz, chip select PB7 driven high before SPI3 starts; scope the ECAT SCK/MISO/MOSI test points and the ENC_CS_N test via), with and without a magnet. Check that MISO is released (high-Z) when CSn rises, then interleave encoder reads with LAN9252 reads | Correct frame; angle follows a hand-turned magnet; read time fits a 50 kHz loop | ENC-1, ENC-2 |
 | 3.2 | ADC offsets: sample ADC_IU/IV/IW/IBUS (at C205-C208) with zero current, 10 000 samples each | Mid-scale offset recorded; RMS noise ≤ 100 mA equivalent (10 mV/A gain, C-005) | SNS-3 |
 | 3.3 | Bus voltage ADC against a meter at 12, 24, 48, 58 V | Within ±1 % | SNS-6 |
 | 3.4 | Board NTC (RT601) at room temperature against a thermocouple | Within ±3 °C | SNS-8 |

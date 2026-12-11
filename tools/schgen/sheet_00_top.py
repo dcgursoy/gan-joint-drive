@@ -20,7 +20,7 @@ BLOCKS = [
 ]
 # Controller entries face the block they talk to
 CTRL_RIGHT = {"ECAT_SCK", "ECAT_MOSI", "ECAT_MISO", "ECAT_CS_N", "ECAT_IRQ",
-              "ECAT_SYNC1", "ENC_SCK", "ENC_MOSI", "ENC_MISO", "ENC_CS_N"}
+              "ECAT_SYNC1", "ENC_CS_N"}
 
 
 class TopSheet(Sheet):

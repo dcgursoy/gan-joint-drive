@@ -339,7 +339,6 @@
 04_EtherCAT.SchDoc|Y401|Description|Oscillator 25 MHz 3.3 V +/-20 ppm incl. aging, -40..85 C
 05_Position_Sensing.SchDoc|C501|Description|CAP 100nF 16V X7R 0402
 05_Position_Sensing.SchDoc|C502|Description|CAP 1uF 10V X7R 0402 (VDD3V3)
-05_Position_Sensing.SchDoc|R501|Description|RES 10k 1% 0402 (CSn pull-up)
 05_Position_Sensing.SchDoc|U501|Manufacturer|ams OSRAM / Infineon
 05_Position_Sensing.SchDoc|U501|Manufacturer Part Number|AS5047U-HTSM-TSSOP14
 05_Position_Sensing.SchDoc|U501|Description|14-bit magnetic rotary encoder, SPI with CRC, on axis

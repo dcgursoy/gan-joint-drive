@@ -97,7 +97,7 @@ STM32G474 = Symbol("STM32G474CET6", "ST STM32G474CET6 Cortex-M4F 170 MHz, HRTIM,
 AS5047U = ic_symbol(
     "AS5047U_TSSOP14", "AS5047U 14-bit on-axis magnetic encoder, SPI with CRC, TSSOP-14", "U?",
     left=[("11", "VDD", PWR), ("12", "VDD3V3", PWR), None, ("1", "CSn", I), ("2", "CLK", I),
-          ("4", "MOSI", I), ("3", "MISO", O), None, ("5", "TEST", P), ("13", "GND", PWR)],
+          ("4", "MOSI", I), ("3", "MISO", "HiZ"), None, ("5", "TEST", P), ("13", "GND", PWR)],
     right=[None, None, None, ("7", "A", O), ("6", "B", O), ("14", "I/PWM", O), ("10", "U", O),
            ("9", "V", O), ("8", "W/PWM", O)],
     width=1000)
@@ -142,7 +142,7 @@ _lan = (
     [Pin("57", "RBIAS", I, 0, -1400, "L"),
      Pin("1", "OSCI", I, 0, -1600, "L"), Pin("2", "OSCO", O, 0, -1700, "L"),
      Pin("50", "SCS#", I, 0, -1900, "L"), Pin("19", "SCK", I, 0, -2000, "L"),
-     Pin("17", "SI", I, 0, -2100, "L"), Pin("13", "SO", O, 0, -2200, "L"),
+     Pin("17", "SI", I, 0, -2100, "L"), Pin("13", "SO", IO, 0, -2200, "L"),  # D-063: SO/SIO1 is bidirectional (SQI) and tri-states
      Pin("12", "SIO2", IO, 0, -2300, "L"), Pin("35", "SIO3", IO, 0, -2400, "L"),
      Pin("11", "RST#", IO, 0, -2600, "L"), Pin("44", "IRQ", O, 0, -2700, "L"),
      Pin("34", "SYNC0", O, 0, -2800, "L"), Pin("18", "SYNC1", O, 0, -2900, "L"),
