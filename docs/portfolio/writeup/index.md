@@ -206,11 +206,6 @@ availability against distributors, before it went in. Anything I couldn't confir
 UNVERIFIED with the test that will settle it. All 59 requirements map to a test in the bring-up
 plan.
 
-Most of the Altium work was scripted. I used Claude Code, an AI coding agent, with an Altium MCP
-server to drive Altium: generate the schematics from Python, build rules from data, place and
-route, run the checks and keep the log. I set the requirements, made the architecture and part
-decisions at the phase reviews, and answered the design questions raised during layout.
-
 ## What's next
 
 The next step is hardware. The bring-up plan starts with unpowered checks and logic supplies at
