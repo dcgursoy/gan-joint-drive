@@ -3601,6 +3601,37 @@ recommendations:
   (applies a plan to a dump copy, for plots), `plot_ov.py` (L1/L3/L6 overlay), `freespots5.py`
   (free-spot search with per-part courtyards).
 
+### D-070 (M9 part 4): routing-angle check and the M9 waivers (2026-12-11)
+
+- **Angles** (`check_routing`, 1,958 routed segments):
+  - **Acute corners: 5 found, 0 left.** Each was doubled-back or duplicate copper:
+    - a V of two 0.05 mm FAULT_N stubs inside their own via (-26.35, -18.95): deleted;
+    - a 3 µm ISNS_BUS_P jog at R613-3: made straight;
+    - C418-1's diagonal GND link, which duplicated its vertical pad-to-via stub: deleted;
+    - ADC_VBUS's L3 diagonal, which overshot its via by 0.35 mm and doubled back: now ends at
+      (15.5, 2.55) and runs straight into the via;
+    - BRAKE_PWM's L6 hairpin at (18.8, -2.2): now a 45° step down to (18.8, -3.0).
+  - **Right-angle corners, 145: accepted.** Most are the EtherCAT cable-side length-matching
+    meanders (square by design, so the 0.5 mm matching holds) and the L5 +5V trunk.
+    - A 90° corner on a 0.15 mm trace adds a few femtofarads.
+    - That is negligible at these edge rates (100BASE-TX, SPI at 25 MHz or below, GaN gate
+      loops are on pours).
+  - **Off-angle segments, 17: accepted.** They are pad entries where a track meets an off-grid
+    pin or a pad that was nudged (for example TXNA into T401, UART_RX to its test pad). Every
+    one keeps its clearances (batch DRC 0). None is an acid trap: all corners are 90° or more
+    after the fixes above.
+- **M9 waivers:**
+
+  | Item | Status | Why |
+  |---|---|---|
+  | Q-014, LAN9252 corner mask web (0.035 mm) | No violation reported | With the 0.095 mm sliver limit (D-068) the batch DRC flags no web on U401; Microchip's pattern is kept |
+  | Diff-pair maximum uncoupled length (3 mm): ECAT pull-up stubs and pin escapes (8), Kelvin pairs (4, Q-016) | Waived | Altium's batch DRC does not run the differential-pair routing rule. The uncoupled pieces counted in the Phase 5 audit are termination branches and pin escapes (ECAT) and the Q-016 shunt-sense geometry. No pair copper changed in M8-M9 except ISNS_BUS_P's 3 µm jog above. All 12 matched-length rules pass |
+  | Right-angle corners and off-angle segments | Accepted | See above |
+  | 225 hidden designators | Accepted | D-068: no legal 1.0 mm spot; the assembly drawing carries them |
+
+- **Checks:** full batch DRC 0 violations; repour 33/33 single regions; `check_routing` shows
+  no acute corners.
+
 ### D-069 (M9 part 3): GND stitching vias (2026-12-11)
 
 - **Need.** L2 and L4 are both GND planes. They are tied only where GND vias or plated GND holes
