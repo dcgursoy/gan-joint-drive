@@ -6,7 +6,9 @@
 
 Run from the project folder:
   uv run analysis/block_diagram.py
-Writes docs/figures/p1_block_diagram.png and .svg
+Writes docs/figures/p1_block_diagram.png and .svg (the Phase 1 proposal, kept as the record), and
+docs/figures/p6_block_diagram_as_built.png and .svg (Rev A as released: 74 mm board, D-026; SYNC1 only,
+D-058; LAN9252 LEDs removed, D-062; encoder on the LAN9252's SPI bus, D-063).
 """
 
 from pathlib import Path
@@ -53,6 +55,15 @@ BOXES = {
 }
 
 
+# Rev A as built (Phase 6): only the boxes whose text changed after Phase 1
+AS_BUILT_BOXES = {
+    "vin": (1, 50, 10, 8, "ext", "48 V IN", "24 to 58 V\nsurvives 60 V"),
+    "gan": (58, 50, 15, 8, "power", "3x GaN half bridge", "2x EPC2367\n+ LMG1210 each"),
+    "esc": (28, 11, 15, 14, "comms", "LAN9252I/ML", "EtherCAT slave\n2 PHYs, SPI PDI\nEEPROM, 25 MHz\nERR LED from MCU"),
+    "enc": (77, 13, 11, 10, "sense", "AS5047U", "on-axis magnetic\n14-bit SPI on\nthe LAN9252 bus\nmotor side"),
+}
+
+
 def box(ax, key):
     x, y, w, h, dom, title, detail = BOXES[key]
     fill, edge = C[dom]
@@ -86,7 +97,9 @@ def arrow(ax, a, b, label=None, color="#444444", lw=1.2, style="-|>", both=False
         ax.text(mx, my, label, ha="center", va="bottom", fontsize=fs, color=color)
 
 
-def main():
+def main(as_built=False):
+    if as_built:
+        BOXES.update(AS_BUILT_BOXES)
     fig, ax = plt.subplots(figsize=(13.5, 7.6))
     ax.set_xlim(-1, 101)
     ax.set_ylim(2, 63)
@@ -134,23 +147,28 @@ def main():
     cc = "#7a4aa0"
     arrow(ax, anchor("ecat_con", "r"), anchor("mag", "l"), color=cc, both=True)
     arrow(ax, anchor("mag", "r"), anchor("esc", "l"), color=cc, both=True)
-    arrow(ax, anchor("esc", "r"), anchor("mcu", "l"), "SPI + IRQ\nSYNC0/1", color=cc,
+    arrow(ax, anchor("esc", "r"), anchor("mcu", "l"), "SPI + IRQ\nSYNC1" if as_built else "SPI + IRQ\nSYNC0/1", color=cc,
           both=True, loff=(0, 0.5))
-    arrow(ax, anchor("mcu", "r", 0.4), anchor("enc", "l"), None, color="#2f6aa6", both=True)
+    arrow(ax, anchor("mcu", "r", 0.4), anchor("enc", "l"), None,
+          color="#2f6aa6", both=True, loff=(0, 0.5))
     ax.annotate("", xy=anchor("enc", "r"), xytext=anchor("magnet", "l"),
                 arrowprops=dict(arrowstyle="-", ls=(0, (2, 2)), color="#555555"))
     ax.text(89.6, 16.2, "B", ha="center", fontsize=6.3, color="#555555")
 
-    ax.text(0, 3.0, "GaN Joint Drive Rev A: system block diagram (Phase 1)", fontsize=9,
+    ax.text(0, 3.0, "GaN Joint Drive Rev A: system block diagram" + (" (as built)" if as_built else " (Phase 1)"), fontsize=9,
             fontweight="bold", color="#1a1a1a")
-    ax.text(100, 3.0, "round board, 60 to 68 mm (size study), mounted behind the motor", fontsize=7.5,
+    ax.text(100, 3.0, "74 mm round board, 6 layers, mounted behind the motor" if as_built
+            else "round board, 60 to 68 mm (size study), mounted behind the motor", fontsize=7.5,
             ha="right", color="#555555")
 
     OUT.mkdir(parents=True, exist_ok=True)
-    fig.savefig(OUT / "p1_block_diagram.png", dpi=200, bbox_inches="tight")
-    fig.savefig(OUT / "p1_block_diagram.svg", bbox_inches="tight")
-    print("wrote", OUT / "p1_block_diagram.png")
+    name = "p6_block_diagram_as_built" if as_built else "p1_block_diagram"
+    fig.savefig(OUT / f"{name}.png", dpi=200, bbox_inches="tight")
+    fig.savefig(OUT / f"{name}.svg", bbox_inches="tight")
+    plt.close(fig)
+    print("wrote", OUT / f"{name}.png")
 
 
 if __name__ == "__main__":
     main()
+    main(as_built=True)

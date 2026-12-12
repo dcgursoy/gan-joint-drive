@@ -62,10 +62,16 @@ def compose(g: Gerber):
     return result
 
 
+def polygons(shape):
+    """Every Polygon inside a (Multi)Polygon or GeometryCollection; lines and points are dropped."""
+    if isinstance(shape, Polygon):
+        return [shape]
+    return [p for g in getattr(shape, "geoms", []) for p in polygons(g)]
+
+
 def to_path(shape):
-    polys = shape.geoms if isinstance(shape, MultiPolygon) else [shape]
     verts, codes = [], []
-    for poly in polys:
+    for poly in polygons(shape):
         if poly.is_empty:
             continue
         for ring in [poly.exterior, *poly.interiors]:
