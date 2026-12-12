@@ -1,11 +1,13 @@
 # GaN Joint Drive Rev A: bring-up and verification plan
 
-Phase 6 deliverable (draft, 2026-12-07). Every requirement in `docs/requirements.md` points its
+Phase 6 deliverable: drafted 2026-12-07, issued 2026-12-11 with the Rev A outputs (`release/RevA`). Every requirement in `docs/requirements.md` points its
 verification column here. The plan runs in stages. Each stage starts only when the previous one
 has passed, so a fault is found at the lowest energy that can show it.
 
 Companion files: `docs/requirements.md` (targets), `docs/design_log.md` (why each number is what
-it is; risks R-1 to R-20), the schematics and the PCB in this folder.
+it is; risks R-1 to R-20), the schematics and the PCB in this folder, and the release set:
+schematic PDF (GJD-SCH-A), assembly drawing (GJD-ASY-A, every designator), BOM (GJD-BOM-A) and
+fab notes (GJD-FAB-A, `docs/fab_notes.md`).
 
 ## 1. Equipment
 
@@ -46,6 +48,7 @@ it is; risks R-1 to R-20), the schematics and the PCB in this folder.
 | 0.3 | Resistance to GND (TP608/TP609): VBUS (TP601), VIN_RAW (TP602), +5V (TP605), +3V3 (TP606), +3V3A (TP607), each phase pad (J101, J121, J141) | None below 100 Ω; rails read the expected charging curve, not a short |
 | 0.4 | VBUS to each phase pad, both polarities | No short (the GaN body diodes read as diodes one way only) |
 | 0.5 | EtherCAT barrier: resistance from any cable-side net (J401/J402 pins, C426/C428 BS pads) to GND | Open (> 20 MΩ); CHASSIS reads R460's value to GND |
+| 0.6 | Board against the assembly drawing and the full BOM: the 10 DNP parts absent (brake option: C620 C621 D603 J604 J605 Q603 R630 R631 R632 U604); U501, C501, C502 on the bottom, inside the pocket; the globally sourced lines (D-073) carry the BOM's MPN | As drawn |
 
 ## 4. Stage 1: first power, logic supplies (SUP-1 to SUP-4)
 
@@ -86,7 +89,7 @@ Bridge not driven: the MCU is blank, so every PWM pin floats and the LMG1210s st
 | 3.8 | Link: master to IN (J401), then a second board from OUT (J402) | Both links up (read the ESC DL Status register over SPI, address 0x0110 UNVERIFIED for the LAN9252; the link LEDs were removed in D-062), slaves reach OP | ECAT-1, ECAT-2 |
 | 3.9 | Cycle time: 1 kHz, then 4 kHz with distributed clocks | No lost frames over 10 min; jitter recorded | ECAT-6 |
 | 3.10 | SYNC1 (its test point, D-060) of two chained boards on two scope channels, with the ESI setting SYNC1 to fire with every SYNC0 pulse (D-058) | Edges within 1 µs (stretch 100 ns) | ECAT-7 |
-| 3.11 | Impedance: the fab's coupon report for the L3 pairs | 100 Ω ±10 % | ECAT-4 |
+| 3.11 | Impedance: the fab's coupon report for the L3 pairs (ordered with impedance control on JLC061621-3313, fab notes §2) | 100 Ω ±10 % | ECAT-4 |
 | 3.12 | Pair skew: Altium length report (done at layout: worst 0.33 mm) | ≤ 0.5 mm | ECAT-5 |
 
 ## 7. Stage 4: power stage at low voltage
@@ -136,7 +139,7 @@ dead-time and loop tuning use its R, L and pole count.
 | 7.2 | Current-loop frequency response, locked rotor (pending: the motor is not chosen yet, Q-004) | ≥ 2 kHz (−3 dB) at 20 kHz loop rate; stretch ≥ 4 kHz at 50 kHz | CTL-2 |
 | 7.3 | Rotating heat run: 20 A RMS until steady state, housing 60 °C | Steady state reached; hottest junction ≤ 115 °C (NTC model + thermal camera) | PWR-3, THM-2 |
 | 7.4 | Standstill heat run: 28.3 A DC in the worst phase until steady state | Same limits; thermal camera on the DC-link and phase via fields | PWR-4, THM-2 |
-| 7.5 | Overload from steady state: 56.6 A DC for 2 s at standstill, and 40 A RMS rotating | No trip, no damage; temperatures logged | PWR-5 |
+| 7.5 | Overload from steady state: 56.6 A DC for 2 s at standstill, and 40 A RMS rotating. Thermal camera on the bus and phase via fields: at 42 A each via carries 1.1-1.5 A for the 2 s, against C-011's 1.0 A steady-state figure (D-035) | No trip, no damage; temperatures logged; no via field hotter than the copper around it by more than the camera's noise | PWR-5 |
 | 7.6 | Output and efficiency at 48 V, 20 A RMS, full modulation (power analyzer) | ≥ 1.1 kVA; half bridges ≥ 99.0 %, whole board ≥ 98.5 % | PWR-6, PWR-9 |
 | 7.7 | NTC against a thermocouple on the hottest half bridge, 25 to 125 °C | ±3 °C | SNS-8 |
 | 7.8 | Encoder immunity: rotor locked, 56.6 A DC through the phases, angle reading logged | Shift ≤ 0.1° | ENC-3 |
@@ -170,8 +173,8 @@ hipot one board, after every other test has passed, as a characterization, not a
 | MEC-5 | Heights: top ≤ 12 mm, bottom ≤ 1.5 mm, bottom parts only in the centre pocket | Measured |
 | THM-1 | Board on its gap pad against the housing | Even contact (pressure film or witness) |
 | THM-3 | Bottom under the power stage | Flat, masked copper, no parts |
-| MFG-1 | Fab and assembly quote at JLCPCB or PCBWay from the output files | Accepted without DFM errors |
-| MFG-2 | BOM status column at freeze | Every line active and in stock |
+| MFG-1 | Fab and assembly quote at JLCPCB or PCBWay from `release/RevA` (Gerber/drill zip, BOM_JLCPCB, CPL_JLCPCB); check the part rotations in the assembler's placement preview, since the CPL carries Altium's rotations | Accepted without DFM errors |
+| MFG-2 | BOM `Route` column at freeze (D-073): LCSC stock re-checked for every line; the global-sourcing lines bought or consigned | Every line active and available |
 | MFG-3 | BOM review | No BGA, nothing below 0402 |
 | PWR-2 | BOM voltage column | Every bus or phase-node part ≥ 100 V |
 | TST-1 | Test pads and the D-060 test points (design log) | All present and reachable; C205-C208 reachable for the current-amp outputs (D-050) |
@@ -187,6 +190,7 @@ hipot one board, after every other test has passed, as a characterization, not a
 | R-20 | Brake option's VBUS feed corridor (D-041): thermal camera if the brake is fitted |
 | Q-016 | Kelvin sense pairs exceed the 3 mm uncoupled limit: compare the noise of the three phase channels in Stage 3.2 and 4.5 |
 | Q-021 | R630 (brake gate resistor) starts at 0 Ω; fit a few ohms if 4.6 shows overshoot |
+| D-073 | Parts outside LCSC stock (the EPC2367s, the 18 DC-link caps, L601, C606, C607/C608, Y301) arrive by global sourcing or consignment: check each reel's MPN against the BOM before assembly |
 
 ## 14. Records
 

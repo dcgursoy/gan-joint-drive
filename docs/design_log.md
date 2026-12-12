@@ -4374,3 +4374,115 @@ every sheet:
 - **Tool:** `tools/schgen/title_block_fix.pas`.
 - **Left as is:** DESIGN ITEM prints empty, since `=Item` is reserved by the managed project like
   `=ItemRevision`. Nothing refers to it.
+
+### D-073: BOM, LCSC sourcing and the LED choice (2026-12-11)
+
+- **Source of truth:** the board's own pick-and-place (`GaN_Joint_Drive_Assembly.OutJob`, CSV, mm,
+  relative to the board centre). It lists the 277 parts. `part_params.txt` still lists RN401-RN404
+  and TP201-TP204 (removed in D-054 and D-050), so it supplies data only.
+- **Sourcing, checked 2026-12-11 by two research passes** (JLCPCB's parts-search service and LCSC's
+  product-detail service; an LCSC number is recorded only where that service showed the same MPN):
+  - **Passives (55 spec lines):** one LCSC part each, meeting or exceeding value, tolerance,
+    voltage, dielectric (X7R where X7R is asked; X5R Basic parts rejected) and size.
+    - 0.1 % resistors are thin film at ≤ 25 ppm.
+    - The ≥ 100 V 0805 resistors are UNI-ROYAL/Yageo parts listed at 150 V.
+    - The 2 kV Bob-Smith cap is FH 1206B102K202NT (C9196, Basic). It is a standard 3.2 × 1.6 mm
+      1206, so it fits `C1206_2KV_SLOT` (2.0 mm gap plus slot).
+    - Five lines take a higher voltage than asked (10 nF 50 V Basic for 16 V; 10 µF 0805 16 V;
+      1 µF 0603 25 V; 22 µF 1210 25 V; 4.7 µF 0603 16 V). Same or less DC-bias loss, so no
+      calculation changes.
+    - `tools/outputs/sourcing_passives.csv`.
+  - **Parts chosen by MPN (39):** 31 on LCSC with stock, 3 listed with zero stock, 4 not listed,
+    and J301 (a footprint, nothing placed). `tools/outputs/sourcing_mpn.csv`.
+- **Decision: keep every analysed part and source the missing ones globally (JLCPCB's
+  global-sourcing or consigned-parts route) rather than substitute unanalysed parts.** Each was
+  chosen for a computed reason. The fitted parts that LCSC can't supply today:
+
+  | Part | Qty | Why it stays | LCSC | Digi-Key (2026-12-11) |
+  |---|---|---|---|---|
+  | EPC2367 (Q101-Q142) | 6 | The power stage (D-005, C-003) | Not listed | In stock (45,006 at Phase 1) |
+  | Samsung CL32B475KCIZNWE (DC link) | 18 | DC-bias derating in C-002 and D-006 (1.77 µF at 48 V) | C7229285, 0 stock | 44,767 |
+  | Würth 7443330047 (L601) | 1 | Input-filter saturation and loss (C-002) | Not listed | 351 |
+  | Würth 875575957003 (C606) | 1 | Bulk damping (C-002) | Not listed | 91 |
+  | TDK CGA6N3X7R2A225K230AB (C607/C608) | 2 | LM5163 C_IN at 100 V | C6112656, 0 stock | 88,973 |
+  | NDK NX2016SA-24M-EXS00A-CS08664 (Y301) | 1 | HSE load (D-061) | C6622768, 0 stock | 35,342 (as CS08664-24M) |
+
+  - **Low stock, order early:** TDK SPM7054VC-470M-D (L602), 3 at LCSC for 1 needed (Digi-Key
+    19,570).
+  - **Also thin:**
+    - LMG1210RVRR 243 (3 needed);
+    - TPS48000QDGXRQ1 185 (1);
+    - SM02B-GHS-TB 180 (1);
+    - Walsin 8.2 nF 630 V for C605, 415 (1). The alternative found is PSA FM21X822K251ECG, 250 V,
+      100 in stock.
+  - **Listings pinned on purpose:**
+    - SMDJ60CA to the Littelfuse entry C2649874 (other makers use the same string);
+    - 24LC32AT-I/OT to C616245 (C2653493 is marked "no longer manufactured").
+  - **Changed since Phase 1:**
+    - SRF2012A-801Y (C913247) and SiT1602BI-71-33E-25.000000 (C796465) are now on LCSC;
+    - AS5047U is listed as "AS5047U-HTSM" (C2153630), the 7-inch reel code of the same part.
+- **LEDs (the resistors fix the forward voltage):**
+  - **D301, status, from +3V3 through R302 1 kΩ, PC13 sink ≤ 3 mA:**
+    - the design point of ≈ 1.2 mA needs V_F ≈ 2.1 V;
+    - KENTO KT-0603G is a true green (V_F 2.6-3.1 V at 5 mA, about 2.4 V at 1 mA): about 0.9 mA,
+      and about 0.5 mA in a high bin;
+    - **chosen: Everlight 19-217/G7C-AN1P2/6T (C2986030)**, AlGaInP yellow-green, V_F 1.7-2.4 V at
+      20 mA, about 1.8 V at 1-2 mA: ≈ 1.5 mA;
+    - JLCPCB has no Basic green or yellow-green 0603.
+  - **D302/D303, red:** KENTO KT-0603R (C2286, Basic), about 1.86 V at 1 mA: ≈ 1.4 mA.
+  - **D602, power, from +5V through R626 1.1 kΩ:** KT-0603G (C12624) replaces Würth 150060GS75000,
+    which is not on LCSC. At least 1.7 mA (V_F max 3.1 V), about 2.3 mA typical. MPN changed in
+    `sheet_06_power_protection.py`, `part_params.txt` and on the sheet.
+  - **Polarity trap:** both makers number the cathode pin 2, while the footprint (`LED0603_WE`, from
+    Würth) has the cathode on pad 1. The pads match; the assembler must orient by the cathode mark,
+    not the pin number. This is noted in the BOM, on the assembly drawing and in bring-up step 0.1.
+- **Outputs:** `tools/outputs/make_bom.py` writes three files to `Outputs/Assembly`:
+  - `GaN_Joint_Drive_RevA_BOM_JLCPCB.csv`: JLCPCB's Comment / Designator / Footprint / LCSC Part #
+    columns, plus manufacturer, MPN, quantity and route;
+  - `GaN_Joint_Drive_RevA_CPL_JLCPCB.csv`: Designator / Mid X / Mid Y / Layer / Rotation, with
+    Altium's rotations, to be checked in JLCPCB's placement preview;
+  - `GaN_Joint_Drive_RevA_BOM_full.csv`: every designator, with its route.
+  - **Counts:**
+    - 247 placements (244 top, 3 bottom) on 92 BOM lines;
+    - 10 DNP (the brake option, D-004);
+    - 20 pad-only items (test pads, J301, the wire holes);
+    - part types: 19 Basic, 3 Preferred, 67 Extended (each Extended type carries JLCPCB's loading
+      fee) and 3 not on LCSC;
+    - routes: 217 placements from LCSC, 1 low stock, 29 by global sourcing.
+- **On the schematic:** `tools/schgen/apply_part_sourcing.pas` wrote 578 hidden parameters from
+  `part_sourcing.txt`: LCSC on every sourced part, and Manufacturer and MPN on the parts chosen at
+  BOM time (passives and LEDs). `preview_eco`: no differences.
+- **Requirement checks:**
+  - MFG-3: nothing below 0402, no BGA (the 0402 arrays went in D-054);
+  - PWR-2: every resistor with bus voltage across it (R217/R218, R602, R605, R615, R620) is rated
+    150 V; every capacitor on the bus or a phase node is ≥ 100 V (C605 630 V, C426/C428 2 kV);
+  - MFG-2 is open until the BOM is frozen at order: the global-sourcing lines need buying.
+
+### D-074: assembly drawing and the release set (2026-12-11)
+
+- **Assembly drawing GJD-ASY-A** (`tools/outputs/assembly_drawing.py`, A3, vector PDF, 2 sheets).
+  - Drawn from a board dump (`tools/outputs/board_assembly.psv`: components, Mechanical 13 body
+    outlines, overlay pin-1 marks, pads), not printed from Altium. Altium's assembly print could show
+    only the 52 designators on the silkscreen (D-068). The other 225 have no assembly-layer text.
+  - **Sheet 1:** the top side at 3:1. Each designator is placed inside its body outline, sized to
+    fit (0402s about 1.2 mm on paper). The 10 DNP parts are hatched, and the notes list DNP and
+    pad-only items.
+  - **Sheet 2:** the bottom side, seen from below (mirrored), with a 10:1 detail of the encoder
+    pocket: U501, C501 and C502 inside the 11 mm circle.
+  - Preview: `docs/figures/p6_assembly_top.png`.
+- **Release set** `release/RevA/` (tracked; `Project Outputs*` is git-ignored), built by
+  `tools/outputs/package_release.py`:
+  - the Gerber/drill zip with the fab notes inside;
+  - ODB++;
+  - the JLCPCB BOM and CPL, and the full BOM;
+  - the schematic and assembly PDFs;
+  - the bare-board STEP;
+  - a README with the order steps;
+  - `MANIFEST.sha256`.
+  - IPC-2581 (8 MB) is left to the OutJob.
+- **Bring-up plan issued** (`docs/bringup_plan.md`):
+  - 0.6 checks the board against the drawing and the full BOM;
+  - 7.5 adds the thermal camera on the via fields at 42 A (D-035);
+  - 3.11 points at the impedance-controlled order;
+  - MFG-1/MFG-2 point at the release files and the sourcing routes;
+  - a D-073 row covers the globally sourced reels.

@@ -383,8 +383,8 @@
 06_Power_Protection.SchDoc|D601|Manufacturer|Littelfuse
 06_Power_Protection.SchDoc|D601|Manufacturer Part Number|SMDJ60CA
 06_Power_Protection.SchDoc|D601|Description|TVS 3 kW bidirectional, VRWM 60 V, VC 96.8 V @ 31 A (fallback SMCJ60CA)
-06_Power_Protection.SchDoc|D602|Manufacturer|Wurth Elektronik
-06_Power_Protection.SchDoc|D602|Manufacturer Part Number|150060GS75000
+06_Power_Protection.SchDoc|D602|Manufacturer|Hubei KENTO Elec
+06_Power_Protection.SchDoc|D602|Manufacturer Part Number|KT-0603G
 06_Power_Protection.SchDoc|D602|Description|LED green 0603, power
 06_Power_Protection.SchDoc|D603|Manufacturer|Diodes Inc
 06_Power_Protection.SchDoc|D603|Manufacturer Part Number|PDS5100-13

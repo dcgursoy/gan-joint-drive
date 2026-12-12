@@ -265,7 +265,7 @@ def build():
     # power LED from +5V
     vpart(s, res("R626", "1.1k", "RES 1.1k 1% 0402 (power LED)"), 20000, 7600, "+5V", "~LED_PWR_A")
     s.add(Part("D602", LED, 20000, 7000, 270, "Green",
-               {"Manufacturer": "Wurth Elektronik", "Manufacturer Part Number": "150060GS75000",
+               {"Manufacturer": "Hubei KENTO Elec", "Manufacturer Part Number": "KT-0603G",
                 "Description": "LED green 0603, power"}, {"2": "~LED_PWR_A", "1": "GND"}, stub=100))
     s.wire(s.end("R626", "1"), s.end("D602", "2"))
     for i, ref in enumerate(("TP608", "TP609")):

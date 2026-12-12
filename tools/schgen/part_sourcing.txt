@@ -1,0 +1,578 @@
+01_Power_Stage.SchDoc|C101|LCSC|C471404
+01_Power_Stage.SchDoc|C101|Manufacturer|Murata Electronics
+01_Power_Stage.SchDoc|C101|Manufacturer Part Number|GRM155R71C474KE01D
+01_Power_Stage.SchDoc|C102|LCSC|C48543608
+01_Power_Stage.SchDoc|C102|Manufacturer|CCTC
+01_Power_Stage.SchDoc|C102|Manufacturer Part Number|TCC0603X7R475K160CT
+01_Power_Stage.SchDoc|C103|LCSC|C1525
+01_Power_Stage.SchDoc|C103|Manufacturer|Samsung Electro-Mechanics
+01_Power_Stage.SchDoc|C103|Manufacturer Part Number|CL05B104KO5NNNC
+01_Power_Stage.SchDoc|C104|LCSC|C7229285
+01_Power_Stage.SchDoc|C105|LCSC|C7229285
+01_Power_Stage.SchDoc|C106|LCSC|C7229285
+01_Power_Stage.SchDoc|C107|LCSC|C7229285
+01_Power_Stage.SchDoc|C108|LCSC|C7229285
+01_Power_Stage.SchDoc|C109|LCSC|C7229285
+01_Power_Stage.SchDoc|C110|LCSC|C77058
+01_Power_Stage.SchDoc|C111|LCSC|C84709
+01_Power_Stage.SchDoc|C121|LCSC|C471404
+01_Power_Stage.SchDoc|C121|Manufacturer|Murata Electronics
+01_Power_Stage.SchDoc|C121|Manufacturer Part Number|GRM155R71C474KE01D
+01_Power_Stage.SchDoc|C122|LCSC|C48543608
+01_Power_Stage.SchDoc|C122|Manufacturer|CCTC
+01_Power_Stage.SchDoc|C122|Manufacturer Part Number|TCC0603X7R475K160CT
+01_Power_Stage.SchDoc|C123|LCSC|C1525
+01_Power_Stage.SchDoc|C123|Manufacturer|Samsung Electro-Mechanics
+01_Power_Stage.SchDoc|C123|Manufacturer Part Number|CL05B104KO5NNNC
+01_Power_Stage.SchDoc|C124|LCSC|C7229285
+01_Power_Stage.SchDoc|C125|LCSC|C7229285
+01_Power_Stage.SchDoc|C126|LCSC|C7229285
+01_Power_Stage.SchDoc|C127|LCSC|C7229285
+01_Power_Stage.SchDoc|C128|LCSC|C7229285
+01_Power_Stage.SchDoc|C129|LCSC|C7229285
+01_Power_Stage.SchDoc|C130|LCSC|C77058
+01_Power_Stage.SchDoc|C131|LCSC|C84709
+01_Power_Stage.SchDoc|C141|LCSC|C471404
+01_Power_Stage.SchDoc|C141|Manufacturer|Murata Electronics
+01_Power_Stage.SchDoc|C141|Manufacturer Part Number|GRM155R71C474KE01D
+01_Power_Stage.SchDoc|C142|LCSC|C48543608
+01_Power_Stage.SchDoc|C142|Manufacturer|CCTC
+01_Power_Stage.SchDoc|C142|Manufacturer Part Number|TCC0603X7R475K160CT
+01_Power_Stage.SchDoc|C143|LCSC|C1525
+01_Power_Stage.SchDoc|C143|Manufacturer|Samsung Electro-Mechanics
+01_Power_Stage.SchDoc|C143|Manufacturer Part Number|CL05B104KO5NNNC
+01_Power_Stage.SchDoc|C144|LCSC|C7229285
+01_Power_Stage.SchDoc|C145|LCSC|C7229285
+01_Power_Stage.SchDoc|C146|LCSC|C7229285
+01_Power_Stage.SchDoc|C147|LCSC|C7229285
+01_Power_Stage.SchDoc|C148|LCSC|C7229285
+01_Power_Stage.SchDoc|C149|LCSC|C7229285
+01_Power_Stage.SchDoc|C150|LCSC|C77058
+01_Power_Stage.SchDoc|C151|LCSC|C84709
+01_Power_Stage.SchDoc|D101|LCSC|C114696
+01_Power_Stage.SchDoc|D121|LCSC|C114696
+01_Power_Stage.SchDoc|D141|LCSC|C114696
+01_Power_Stage.SchDoc|R101|LCSC|C47493
+01_Power_Stage.SchDoc|R101|Manufacturer|UNI-ROYAL(Uniroyal Elec)
+01_Power_Stage.SchDoc|R101|Manufacturer Part Number|0402WGF3482TCE
+01_Power_Stage.SchDoc|R102|LCSC|C47493
+01_Power_Stage.SchDoc|R102|Manufacturer|UNI-ROYAL(Uniroyal Elec)
+01_Power_Stage.SchDoc|R102|Manufacturer Part Number|0402WGF3482TCE
+01_Power_Stage.SchDoc|R103|LCSC|C17168
+01_Power_Stage.SchDoc|R103|Manufacturer|UNI-ROYAL(Uniroyal Elec)
+01_Power_Stage.SchDoc|R103|Manufacturer Part Number|0402WGF0000TCE
+01_Power_Stage.SchDoc|R104|LCSC|C17168
+01_Power_Stage.SchDoc|R104|Manufacturer|UNI-ROYAL(Uniroyal Elec)
+01_Power_Stage.SchDoc|R104|Manufacturer Part Number|0402WGF0000TCE
+01_Power_Stage.SchDoc|R105|LCSC|C844476
+01_Power_Stage.SchDoc|R121|LCSC|C47493
+01_Power_Stage.SchDoc|R121|Manufacturer|UNI-ROYAL(Uniroyal Elec)
+01_Power_Stage.SchDoc|R121|Manufacturer Part Number|0402WGF3482TCE
+01_Power_Stage.SchDoc|R122|LCSC|C47493
+01_Power_Stage.SchDoc|R122|Manufacturer|UNI-ROYAL(Uniroyal Elec)
+01_Power_Stage.SchDoc|R122|Manufacturer Part Number|0402WGF3482TCE
+01_Power_Stage.SchDoc|R123|LCSC|C17168
+01_Power_Stage.SchDoc|R123|Manufacturer|UNI-ROYAL(Uniroyal Elec)
+01_Power_Stage.SchDoc|R123|Manufacturer Part Number|0402WGF0000TCE
+01_Power_Stage.SchDoc|R124|LCSC|C17168
+01_Power_Stage.SchDoc|R124|Manufacturer|UNI-ROYAL(Uniroyal Elec)
+01_Power_Stage.SchDoc|R124|Manufacturer Part Number|0402WGF0000TCE
+01_Power_Stage.SchDoc|R125|LCSC|C844476
+01_Power_Stage.SchDoc|R141|LCSC|C47493
+01_Power_Stage.SchDoc|R141|Manufacturer|UNI-ROYAL(Uniroyal Elec)
+01_Power_Stage.SchDoc|R141|Manufacturer Part Number|0402WGF3482TCE
+01_Power_Stage.SchDoc|R142|LCSC|C47493
+01_Power_Stage.SchDoc|R142|Manufacturer|UNI-ROYAL(Uniroyal Elec)
+01_Power_Stage.SchDoc|R142|Manufacturer Part Number|0402WGF3482TCE
+01_Power_Stage.SchDoc|R143|LCSC|C17168
+01_Power_Stage.SchDoc|R143|Manufacturer|UNI-ROYAL(Uniroyal Elec)
+01_Power_Stage.SchDoc|R143|Manufacturer Part Number|0402WGF0000TCE
+01_Power_Stage.SchDoc|R144|LCSC|C17168
+01_Power_Stage.SchDoc|R144|Manufacturer|UNI-ROYAL(Uniroyal Elec)
+01_Power_Stage.SchDoc|R144|Manufacturer Part Number|0402WGF0000TCE
+01_Power_Stage.SchDoc|R145|LCSC|C844476
+01_Power_Stage.SchDoc|U101|LCSC|C2677136
+01_Power_Stage.SchDoc|U121|LCSC|C2677136
+01_Power_Stage.SchDoc|U141|LCSC|C2677136
+02_Current_Sensing.SchDoc|C201|LCSC|C1525
+02_Current_Sensing.SchDoc|C201|Manufacturer|Samsung Electro-Mechanics
+02_Current_Sensing.SchDoc|C201|Manufacturer Part Number|CL05B104KO5NNNC
+02_Current_Sensing.SchDoc|C202|LCSC|C1525
+02_Current_Sensing.SchDoc|C202|Manufacturer|Samsung Electro-Mechanics
+02_Current_Sensing.SchDoc|C202|Manufacturer Part Number|CL05B104KO5NNNC
+02_Current_Sensing.SchDoc|C203|LCSC|C1525
+02_Current_Sensing.SchDoc|C203|Manufacturer|Samsung Electro-Mechanics
+02_Current_Sensing.SchDoc|C203|Manufacturer Part Number|CL05B104KO5NNNC
+02_Current_Sensing.SchDoc|C204|LCSC|C1525
+02_Current_Sensing.SchDoc|C204|Manufacturer|Samsung Electro-Mechanics
+02_Current_Sensing.SchDoc|C204|Manufacturer Part Number|CL05B104KO5NNNC
+02_Current_Sensing.SchDoc|C205|LCSC|C2987940
+02_Current_Sensing.SchDoc|C205|Manufacturer|Murata Electronics
+02_Current_Sensing.SchDoc|C205|Manufacturer Part Number|GRM1555C1H222GA01D
+02_Current_Sensing.SchDoc|C206|LCSC|C2987940
+02_Current_Sensing.SchDoc|C206|Manufacturer|Murata Electronics
+02_Current_Sensing.SchDoc|C206|Manufacturer Part Number|GRM1555C1H222GA01D
+02_Current_Sensing.SchDoc|C207|LCSC|C2987940
+02_Current_Sensing.SchDoc|C207|Manufacturer|Murata Electronics
+02_Current_Sensing.SchDoc|C207|Manufacturer Part Number|GRM1555C1H222GA01D
+02_Current_Sensing.SchDoc|C208|LCSC|C2987940
+02_Current_Sensing.SchDoc|C208|Manufacturer|Murata Electronics
+02_Current_Sensing.SchDoc|C208|Manufacturer Part Number|GRM1555C1H222GA01D
+02_Current_Sensing.SchDoc|C209|LCSC|C1525
+02_Current_Sensing.SchDoc|C209|Manufacturer|Samsung Electro-Mechanics
+02_Current_Sensing.SchDoc|C209|Manufacturer Part Number|CL05B104KO5NNNC
+02_Current_Sensing.SchDoc|C210|LCSC|C1525
+02_Current_Sensing.SchDoc|C210|Manufacturer|Samsung Electro-Mechanics
+02_Current_Sensing.SchDoc|C210|Manufacturer Part Number|CL05B104KO5NNNC
+02_Current_Sensing.SchDoc|C211|LCSC|C1525
+02_Current_Sensing.SchDoc|C211|Manufacturer|Samsung Electro-Mechanics
+02_Current_Sensing.SchDoc|C211|Manufacturer Part Number|CL05B104KO5NNNC
+02_Current_Sensing.SchDoc|C212|LCSC|C1525
+02_Current_Sensing.SchDoc|C212|Manufacturer|Samsung Electro-Mechanics
+02_Current_Sensing.SchDoc|C212|Manufacturer Part Number|CL05B104KO5NNNC
+02_Current_Sensing.SchDoc|C213|LCSC|C1525
+02_Current_Sensing.SchDoc|C213|Manufacturer|Samsung Electro-Mechanics
+02_Current_Sensing.SchDoc|C213|Manufacturer Part Number|CL05B104KO5NNNC
+02_Current_Sensing.SchDoc|C214|LCSC|C1525
+02_Current_Sensing.SchDoc|C214|Manufacturer|Samsung Electro-Mechanics
+02_Current_Sensing.SchDoc|C214|Manufacturer Part Number|CL05B104KO5NNNC
+02_Current_Sensing.SchDoc|C215|LCSC|C307441
+02_Current_Sensing.SchDoc|C215|Manufacturer|Samsung Electro-Mechanics
+02_Current_Sensing.SchDoc|C215|Manufacturer Part Number|CL05C102JB5NNNC
+02_Current_Sensing.SchDoc|R201|LCSC|C25082
+02_Current_Sensing.SchDoc|R201|Manufacturer|UNI-ROYAL(Uniroyal Elec)
+02_Current_Sensing.SchDoc|R201|Manufacturer Part Number|0402WGF1500TCE
+02_Current_Sensing.SchDoc|R202|LCSC|C25082
+02_Current_Sensing.SchDoc|R202|Manufacturer|UNI-ROYAL(Uniroyal Elec)
+02_Current_Sensing.SchDoc|R202|Manufacturer Part Number|0402WGF1500TCE
+02_Current_Sensing.SchDoc|R203|LCSC|C25082
+02_Current_Sensing.SchDoc|R203|Manufacturer|UNI-ROYAL(Uniroyal Elec)
+02_Current_Sensing.SchDoc|R203|Manufacturer Part Number|0402WGF1500TCE
+02_Current_Sensing.SchDoc|R204|LCSC|C25082
+02_Current_Sensing.SchDoc|R204|Manufacturer|UNI-ROYAL(Uniroyal Elec)
+02_Current_Sensing.SchDoc|R204|Manufacturer Part Number|0402WGF1500TCE
+02_Current_Sensing.SchDoc|R209|LCSC|C2984427
+02_Current_Sensing.SchDoc|R209|Manufacturer|Viking Tech
+02_Current_Sensing.SchDoc|R209|Manufacturer Part Number|ARG02BTC7501
+02_Current_Sensing.SchDoc|R210|LCSC|C190095
+02_Current_Sensing.SchDoc|R210|Manufacturer|YAGEO
+02_Current_Sensing.SchDoc|R210|Manufacturer Part Number|RT0402BRD0710KL
+02_Current_Sensing.SchDoc|R211|LCSC|C2984427
+02_Current_Sensing.SchDoc|R211|Manufacturer|Viking Tech
+02_Current_Sensing.SchDoc|R211|Manufacturer Part Number|ARG02BTC7501
+02_Current_Sensing.SchDoc|R212|LCSC|C190095
+02_Current_Sensing.SchDoc|R212|Manufacturer|YAGEO
+02_Current_Sensing.SchDoc|R212|Manufacturer Part Number|RT0402BRD0710KL
+02_Current_Sensing.SchDoc|R213|LCSC|C705630
+02_Current_Sensing.SchDoc|R213|Manufacturer|YAGEO
+02_Current_Sensing.SchDoc|R213|Manufacturer Part Number|RT0402BRD0720KL
+02_Current_Sensing.SchDoc|R214|LCSC|C852693
+02_Current_Sensing.SchDoc|R214|Manufacturer|YAGEO
+02_Current_Sensing.SchDoc|R214|Manufacturer Part Number|RT0402BRD072K05L
+02_Current_Sensing.SchDoc|R215|LCSC|C2984427
+02_Current_Sensing.SchDoc|R215|Manufacturer|Viking Tech
+02_Current_Sensing.SchDoc|R215|Manufacturer Part Number|ARG02BTC7501
+02_Current_Sensing.SchDoc|R216|LCSC|C25900
+02_Current_Sensing.SchDoc|R216|Manufacturer|UNI-ROYAL(Uniroyal Elec)
+02_Current_Sensing.SchDoc|R216|Manufacturer Part Number|0402WGF4701TCE
+02_Current_Sensing.SchDoc|R217|LCSC|C469661
+02_Current_Sensing.SchDoc|R217|Manufacturer|YAGEO
+02_Current_Sensing.SchDoc|R217|Manufacturer Part Number|RT0805BRD0749K9L
+02_Current_Sensing.SchDoc|R218|LCSC|C469661
+02_Current_Sensing.SchDoc|R218|Manufacturer|YAGEO
+02_Current_Sensing.SchDoc|R218|Manufacturer Part Number|RT0805BRD0749K9L
+02_Current_Sensing.SchDoc|R219|LCSC|C2692956
+02_Current_Sensing.SchDoc|R219|Manufacturer|RESI
+02_Current_Sensing.SchDoc|R219|Manufacturer Part Number|PTFR0402B4K53N9
+02_Current_Sensing.SchDoc|R220|LCSC|C17168
+02_Current_Sensing.SchDoc|R220|Manufacturer|UNI-ROYAL(Uniroyal Elec)
+02_Current_Sensing.SchDoc|R220|Manufacturer Part Number|0402WGF0000TCE
+02_Current_Sensing.SchDoc|U201|LCSC|C19712054
+02_Current_Sensing.SchDoc|U202|LCSC|C19712054
+02_Current_Sensing.SchDoc|U203|LCSC|C19712054
+02_Current_Sensing.SchDoc|U204|LCSC|C19712054
+02_Current_Sensing.SchDoc|U205|LCSC|C3658714
+02_Current_Sensing.SchDoc|U206|LCSC|C3658714
+03_Controller.SchDoc|C301|LCSC|C1525
+03_Controller.SchDoc|C301|Manufacturer|Samsung Electro-Mechanics
+03_Controller.SchDoc|C301|Manufacturer Part Number|CL05B104KO5NNNC
+03_Controller.SchDoc|C302|LCSC|C1525
+03_Controller.SchDoc|C302|Manufacturer|Samsung Electro-Mechanics
+03_Controller.SchDoc|C302|Manufacturer Part Number|CL05B104KO5NNNC
+03_Controller.SchDoc|C303|LCSC|C1525
+03_Controller.SchDoc|C303|Manufacturer|Samsung Electro-Mechanics
+03_Controller.SchDoc|C303|Manufacturer Part Number|CL05B104KO5NNNC
+03_Controller.SchDoc|C304|LCSC|C48543608
+03_Controller.SchDoc|C304|Manufacturer|CCTC
+03_Controller.SchDoc|C304|Manufacturer Part Number|TCC0603X7R475K160CT
+03_Controller.SchDoc|C305|LCSC|C1525
+03_Controller.SchDoc|C305|Manufacturer|Samsung Electro-Mechanics
+03_Controller.SchDoc|C305|Manufacturer Part Number|CL05B104KO5NNNC
+03_Controller.SchDoc|C306|LCSC|C7500381
+03_Controller.SchDoc|C306|Manufacturer|YAGEO
+03_Controller.SchDoc|C306|Manufacturer Part Number|CC0402KRX7R6BB105
+03_Controller.SchDoc|C307|LCSC|C1525
+03_Controller.SchDoc|C307|Manufacturer|Samsung Electro-Mechanics
+03_Controller.SchDoc|C307|Manufacturer Part Number|CL05B104KO5NNNC
+03_Controller.SchDoc|C308|LCSC|C7500381
+03_Controller.SchDoc|C308|Manufacturer|YAGEO
+03_Controller.SchDoc|C308|Manufacturer Part Number|CC0402KRX7R6BB105
+03_Controller.SchDoc|C309|LCSC|C1525
+03_Controller.SchDoc|C309|Manufacturer|Samsung Electro-Mechanics
+03_Controller.SchDoc|C309|Manufacturer Part Number|CL05B104KO5NNNC
+03_Controller.SchDoc|C310|LCSC|C1525
+03_Controller.SchDoc|C310|Manufacturer|Samsung Electro-Mechanics
+03_Controller.SchDoc|C310|Manufacturer Part Number|CL05B104KO5NNNC
+03_Controller.SchDoc|C311|LCSC|C32949
+03_Controller.SchDoc|C311|Manufacturer|Samsung Electro-Mechanics
+03_Controller.SchDoc|C311|Manufacturer Part Number|CL05C100JB5NNNC
+03_Controller.SchDoc|C312|LCSC|C32949
+03_Controller.SchDoc|C312|Manufacturer|Samsung Electro-Mechanics
+03_Controller.SchDoc|C312|Manufacturer Part Number|CL05C100JB5NNNC
+03_Controller.SchDoc|D301|LCSC|C2986030
+03_Controller.SchDoc|D301|Manufacturer|Everlight Elec
+03_Controller.SchDoc|D301|Manufacturer Part Number|19-217/G7C-AN1P2/6T
+03_Controller.SchDoc|D302|LCSC|C2286
+03_Controller.SchDoc|D302|Manufacturer|Hubei KENTO Elec
+03_Controller.SchDoc|D302|Manufacturer Part Number|KT-0603R
+03_Controller.SchDoc|D303|LCSC|C2286
+03_Controller.SchDoc|D303|Manufacturer|Hubei KENTO Elec
+03_Controller.SchDoc|D303|Manufacturer Part Number|KT-0603R
+03_Controller.SchDoc|R301|LCSC|C25744
+03_Controller.SchDoc|R301|Manufacturer|UNI-ROYAL(Uniroyal Elec)
+03_Controller.SchDoc|R301|Manufacturer Part Number|0402WGF1002TCE
+03_Controller.SchDoc|R302|LCSC|C11702
+03_Controller.SchDoc|R302|Manufacturer|UNI-ROYAL(Uniroyal Elec)
+03_Controller.SchDoc|R302|Manufacturer Part Number|0402WGF1001TCE
+03_Controller.SchDoc|R303|LCSC|C11702
+03_Controller.SchDoc|R303|Manufacturer|UNI-ROYAL(Uniroyal Elec)
+03_Controller.SchDoc|R303|Manufacturer Part Number|0402WGF1001TCE
+03_Controller.SchDoc|R304|LCSC|C11702
+03_Controller.SchDoc|R304|Manufacturer|UNI-ROYAL(Uniroyal Elec)
+03_Controller.SchDoc|R304|Manufacturer Part Number|0402WGF1001TCE
+03_Controller.SchDoc|R305|LCSC|C25890
+03_Controller.SchDoc|R305|Manufacturer|UNI-ROYAL(Uniroyal Elec)
+03_Controller.SchDoc|R305|Manufacturer Part Number|0402WGF3301TCE
+03_Controller.SchDoc|R306|LCSC|C25741
+03_Controller.SchDoc|R306|Manufacturer|UNI-ROYAL(Uniroyal Elec)
+03_Controller.SchDoc|R306|Manufacturer Part Number|0402WGF1003TCE
+03_Controller.SchDoc|U301|LCSC|C730125
+03_Controller.SchDoc|Y301|LCSC|C6622768
+04_EtherCAT.SchDoc|C401|LCSC|C326595
+04_EtherCAT.SchDoc|C401|Manufacturer|YAGEO
+04_EtherCAT.SchDoc|C401|Manufacturer Part Number|CC0805KKX7R7BB106
+04_EtherCAT.SchDoc|C402|LCSC|C7500381
+04_EtherCAT.SchDoc|C402|Manufacturer|YAGEO
+04_EtherCAT.SchDoc|C402|Manufacturer Part Number|CC0402KRX7R6BB105
+04_EtherCAT.SchDoc|C403|LCSC|C7500381
+04_EtherCAT.SchDoc|C403|Manufacturer|YAGEO
+04_EtherCAT.SchDoc|C403|Manufacturer Part Number|CC0402KRX7R6BB105
+04_EtherCAT.SchDoc|C404|LCSC|C7500381
+04_EtherCAT.SchDoc|C404|Manufacturer|YAGEO
+04_EtherCAT.SchDoc|C404|Manufacturer Part Number|CC0402KRX7R6BB105
+04_EtherCAT.SchDoc|C405|LCSC|C7500381
+04_EtherCAT.SchDoc|C405|Manufacturer|YAGEO
+04_EtherCAT.SchDoc|C405|Manufacturer Part Number|CC0402KRX7R6BB105
+04_EtherCAT.SchDoc|C406|LCSC|C29936
+04_EtherCAT.SchDoc|C406|Manufacturer|Samsung Electro-Mechanics
+04_EtherCAT.SchDoc|C406|Manufacturer Part Number|CL10B105KA8NNNC
+04_EtherCAT.SchDoc|C407|LCSC|C106259
+04_EtherCAT.SchDoc|C407|Manufacturer|YAGEO
+04_EtherCAT.SchDoc|C407|Manufacturer Part Number|CC0402JRNPO9BN471
+04_EtherCAT.SchDoc|C408|LCSC|C15195
+04_EtherCAT.SchDoc|C408|Manufacturer|Samsung Electro-Mechanics
+04_EtherCAT.SchDoc|C408|Manufacturer Part Number|CL05B103KB5NNNC
+04_EtherCAT.SchDoc|C409|LCSC|C15195
+04_EtherCAT.SchDoc|C409|Manufacturer|Samsung Electro-Mechanics
+04_EtherCAT.SchDoc|C409|Manufacturer Part Number|CL05B103KB5NNNC
+04_EtherCAT.SchDoc|C410|LCSC|C15195
+04_EtherCAT.SchDoc|C410|Manufacturer|Samsung Electro-Mechanics
+04_EtherCAT.SchDoc|C410|Manufacturer Part Number|CL05B103KB5NNNC
+04_EtherCAT.SchDoc|C411|LCSC|C15195
+04_EtherCAT.SchDoc|C411|Manufacturer|Samsung Electro-Mechanics
+04_EtherCAT.SchDoc|C411|Manufacturer Part Number|CL05B103KB5NNNC
+04_EtherCAT.SchDoc|C412|LCSC|C15195
+04_EtherCAT.SchDoc|C412|Manufacturer|Samsung Electro-Mechanics
+04_EtherCAT.SchDoc|C412|Manufacturer Part Number|CL05B103KB5NNNC
+04_EtherCAT.SchDoc|C413|LCSC|C15195
+04_EtherCAT.SchDoc|C413|Manufacturer|Samsung Electro-Mechanics
+04_EtherCAT.SchDoc|C413|Manufacturer Part Number|CL05B103KB5NNNC
+04_EtherCAT.SchDoc|C414|LCSC|C15195
+04_EtherCAT.SchDoc|C414|Manufacturer|Samsung Electro-Mechanics
+04_EtherCAT.SchDoc|C414|Manufacturer Part Number|CL05B103KB5NNNC
+04_EtherCAT.SchDoc|C415|LCSC|C15195
+04_EtherCAT.SchDoc|C415|Manufacturer|Samsung Electro-Mechanics
+04_EtherCAT.SchDoc|C415|Manufacturer Part Number|CL05B103KB5NNNC
+04_EtherCAT.SchDoc|C416|LCSC|C15195
+04_EtherCAT.SchDoc|C416|Manufacturer|Samsung Electro-Mechanics
+04_EtherCAT.SchDoc|C416|Manufacturer Part Number|CL05B103KB5NNNC
+04_EtherCAT.SchDoc|C417|LCSC|C15195
+04_EtherCAT.SchDoc|C417|Manufacturer|Samsung Electro-Mechanics
+04_EtherCAT.SchDoc|C417|Manufacturer Part Number|CL05B103KB5NNNC
+04_EtherCAT.SchDoc|C418|LCSC|C15195
+04_EtherCAT.SchDoc|C418|Manufacturer|Samsung Electro-Mechanics
+04_EtherCAT.SchDoc|C418|Manufacturer Part Number|CL05B103KB5NNNC
+04_EtherCAT.SchDoc|C419|LCSC|C15195
+04_EtherCAT.SchDoc|C419|Manufacturer|Samsung Electro-Mechanics
+04_EtherCAT.SchDoc|C419|Manufacturer Part Number|CL05B103KB5NNNC
+04_EtherCAT.SchDoc|C420|LCSC|C15195
+04_EtherCAT.SchDoc|C420|Manufacturer|Samsung Electro-Mechanics
+04_EtherCAT.SchDoc|C420|Manufacturer Part Number|CL05B103KB5NNNC
+04_EtherCAT.SchDoc|C421|LCSC|C15195
+04_EtherCAT.SchDoc|C421|Manufacturer|Samsung Electro-Mechanics
+04_EtherCAT.SchDoc|C421|Manufacturer Part Number|CL05B103KB5NNNC
+04_EtherCAT.SchDoc|C422|LCSC|C1525
+04_EtherCAT.SchDoc|C422|Manufacturer|Samsung Electro-Mechanics
+04_EtherCAT.SchDoc|C422|Manufacturer Part Number|CL05B104KO5NNNC
+04_EtherCAT.SchDoc|C424|LCSC|C1525
+04_EtherCAT.SchDoc|C424|Manufacturer|Samsung Electro-Mechanics
+04_EtherCAT.SchDoc|C424|Manufacturer Part Number|CL05B104KO5NNNC
+04_EtherCAT.SchDoc|C425|LCSC|C1532
+04_EtherCAT.SchDoc|C425|Manufacturer|FH (Guangdong Fenghua Advanced Tech)
+04_EtherCAT.SchDoc|C425|Manufacturer Part Number|0402B223K500NT
+04_EtherCAT.SchDoc|C426|LCSC|C9196
+04_EtherCAT.SchDoc|C426|Manufacturer|FH (Guangdong Fenghua Advanced Tech)
+04_EtherCAT.SchDoc|C426|Manufacturer Part Number|1206B102K202NT
+04_EtherCAT.SchDoc|C427|LCSC|C1532
+04_EtherCAT.SchDoc|C427|Manufacturer|FH (Guangdong Fenghua Advanced Tech)
+04_EtherCAT.SchDoc|C427|Manufacturer Part Number|0402B223K500NT
+04_EtherCAT.SchDoc|C428|LCSC|C9196
+04_EtherCAT.SchDoc|C428|Manufacturer|FH (Guangdong Fenghua Advanced Tech)
+04_EtherCAT.SchDoc|C428|Manufacturer Part Number|1206B102K202NT
+04_EtherCAT.SchDoc|FB401|LCSC|C85827
+04_EtherCAT.SchDoc|FB402|LCSC|C85827
+04_EtherCAT.SchDoc|FB403|LCSC|C85827
+04_EtherCAT.SchDoc|FB404|LCSC|C85827
+04_EtherCAT.SchDoc|J401|LCSC|C189895
+04_EtherCAT.SchDoc|J402|LCSC|C189895
+04_EtherCAT.SchDoc|L401|LCSC|C913247
+04_EtherCAT.SchDoc|L402|LCSC|C913247
+04_EtherCAT.SchDoc|L403|LCSC|C913247
+04_EtherCAT.SchDoc|L404|LCSC|C913247
+04_EtherCAT.SchDoc|R401|LCSC|C25852
+04_EtherCAT.SchDoc|R401|Manufacturer|UNI-ROYAL(Uniroyal Elec)
+04_EtherCAT.SchDoc|R401|Manufacturer Part Number|0402WGF1212TCE
+04_EtherCAT.SchDoc|R402|LCSC|C25744
+04_EtherCAT.SchDoc|R402|Manufacturer|UNI-ROYAL(Uniroyal Elec)
+04_EtherCAT.SchDoc|R402|Manufacturer Part Number|0402WGF1002TCE
+04_EtherCAT.SchDoc|R406|LCSC|C25744
+04_EtherCAT.SchDoc|R406|Manufacturer|UNI-ROYAL(Uniroyal Elec)
+04_EtherCAT.SchDoc|R406|Manufacturer Part Number|0402WGF1002TCE
+04_EtherCAT.SchDoc|R409|LCSC|C25744
+04_EtherCAT.SchDoc|R409|Manufacturer|UNI-ROYAL(Uniroyal Elec)
+04_EtherCAT.SchDoc|R409|Manufacturer Part Number|0402WGF1002TCE
+04_EtherCAT.SchDoc|R410|LCSC|C25744
+04_EtherCAT.SchDoc|R410|Manufacturer|UNI-ROYAL(Uniroyal Elec)
+04_EtherCAT.SchDoc|R410|Manufacturer Part Number|0402WGF1002TCE
+04_EtherCAT.SchDoc|R413|LCSC|C25900
+04_EtherCAT.SchDoc|R413|Manufacturer|UNI-ROYAL(Uniroyal Elec)
+04_EtherCAT.SchDoc|R413|Manufacturer Part Number|0402WGF4701TCE
+04_EtherCAT.SchDoc|R414|LCSC|C25900
+04_EtherCAT.SchDoc|R414|Manufacturer|UNI-ROYAL(Uniroyal Elec)
+04_EtherCAT.SchDoc|R414|Manufacturer Part Number|0402WGF4701TCE
+04_EtherCAT.SchDoc|R420|LCSC|C25120
+04_EtherCAT.SchDoc|R420|Manufacturer|UNI-ROYAL(Uniroyal Elec)
+04_EtherCAT.SchDoc|R420|Manufacturer Part Number|0402WGF499JTCE
+04_EtherCAT.SchDoc|R421|LCSC|C25120
+04_EtherCAT.SchDoc|R421|Manufacturer|UNI-ROYAL(Uniroyal Elec)
+04_EtherCAT.SchDoc|R421|Manufacturer Part Number|0402WGF499JTCE
+04_EtherCAT.SchDoc|R422|LCSC|C25120
+04_EtherCAT.SchDoc|R422|Manufacturer|UNI-ROYAL(Uniroyal Elec)
+04_EtherCAT.SchDoc|R422|Manufacturer Part Number|0402WGF499JTCE
+04_EtherCAT.SchDoc|R423|LCSC|C25120
+04_EtherCAT.SchDoc|R423|Manufacturer|UNI-ROYAL(Uniroyal Elec)
+04_EtherCAT.SchDoc|R423|Manufacturer Part Number|0402WGF499JTCE
+04_EtherCAT.SchDoc|R424|LCSC|C4275
+04_EtherCAT.SchDoc|R424|Manufacturer|UNI-ROYAL(Uniroyal Elec)
+04_EtherCAT.SchDoc|R424|Manufacturer Part Number|0603WAF750JT5E
+04_EtherCAT.SchDoc|R425|LCSC|C4275
+04_EtherCAT.SchDoc|R425|Manufacturer|UNI-ROYAL(Uniroyal Elec)
+04_EtherCAT.SchDoc|R425|Manufacturer Part Number|0603WAF750JT5E
+04_EtherCAT.SchDoc|R440|LCSC|C25120
+04_EtherCAT.SchDoc|R440|Manufacturer|UNI-ROYAL(Uniroyal Elec)
+04_EtherCAT.SchDoc|R440|Manufacturer Part Number|0402WGF499JTCE
+04_EtherCAT.SchDoc|R441|LCSC|C25120
+04_EtherCAT.SchDoc|R441|Manufacturer|UNI-ROYAL(Uniroyal Elec)
+04_EtherCAT.SchDoc|R441|Manufacturer Part Number|0402WGF499JTCE
+04_EtherCAT.SchDoc|R442|LCSC|C25120
+04_EtherCAT.SchDoc|R442|Manufacturer|UNI-ROYAL(Uniroyal Elec)
+04_EtherCAT.SchDoc|R442|Manufacturer Part Number|0402WGF499JTCE
+04_EtherCAT.SchDoc|R443|LCSC|C25120
+04_EtherCAT.SchDoc|R443|Manufacturer|UNI-ROYAL(Uniroyal Elec)
+04_EtherCAT.SchDoc|R443|Manufacturer Part Number|0402WGF499JTCE
+04_EtherCAT.SchDoc|R444|LCSC|C4275
+04_EtherCAT.SchDoc|R444|Manufacturer|UNI-ROYAL(Uniroyal Elec)
+04_EtherCAT.SchDoc|R444|Manufacturer Part Number|0603WAF750JT5E
+04_EtherCAT.SchDoc|R445|LCSC|C4275
+04_EtherCAT.SchDoc|R445|Manufacturer|UNI-ROYAL(Uniroyal Elec)
+04_EtherCAT.SchDoc|R445|Manufacturer Part Number|0603WAF750JT5E
+04_EtherCAT.SchDoc|R460|LCSC|C270882
+04_EtherCAT.SchDoc|R460|Manufacturer|UNI-ROYAL(Uniroyal Elec)
+04_EtherCAT.SchDoc|R460|Manufacturer Part Number|1210W2F0000T5E
+04_EtherCAT.SchDoc|T401|LCSC|C913239
+04_EtherCAT.SchDoc|T402|LCSC|C913239
+04_EtherCAT.SchDoc|T403|LCSC|C913239
+04_EtherCAT.SchDoc|T404|LCSC|C913239
+04_EtherCAT.SchDoc|U401|LCSC|C2758355
+04_EtherCAT.SchDoc|U402|LCSC|C616245
+04_EtherCAT.SchDoc|Y401|LCSC|C796465
+05_Position_Sensing.SchDoc|C501|LCSC|C1525
+05_Position_Sensing.SchDoc|C501|Manufacturer|Samsung Electro-Mechanics
+05_Position_Sensing.SchDoc|C501|Manufacturer Part Number|CL05B104KO5NNNC
+05_Position_Sensing.SchDoc|C502|LCSC|C7500381
+05_Position_Sensing.SchDoc|C502|Manufacturer|YAGEO
+05_Position_Sensing.SchDoc|C502|Manufacturer Part Number|CC0402KRX7R6BB105
+05_Position_Sensing.SchDoc|U501|LCSC|C2153630
+06_Power_Protection.SchDoc|C601|LCSC|C28233
+06_Power_Protection.SchDoc|C601|Manufacturer|Samsung Electro-Mechanics
+06_Power_Protection.SchDoc|C601|Manufacturer Part Number|CL21B104KCFNNNE
+06_Power_Protection.SchDoc|C602|LCSC|C3883536
+06_Power_Protection.SchDoc|C602|Manufacturer|Murata Electronics
+06_Power_Protection.SchDoc|C602|Manufacturer Part Number|GRM1555C1H392GE01D
+06_Power_Protection.SchDoc|C603|LCSC|C282682
+06_Power_Protection.SchDoc|C603|Manufacturer|CCTC
+06_Power_Protection.SchDoc|C603|Manufacturer Part Number|TCC0603X7R334K500CT
+06_Power_Protection.SchDoc|C604|LCSC|C313105
+06_Power_Protection.SchDoc|C604|Manufacturer|YAGEO
+06_Power_Protection.SchDoc|C604|Manufacturer Part Number|CC0603KRX7R0BB223
+06_Power_Protection.SchDoc|C605|LCSC|C458929
+06_Power_Protection.SchDoc|C605|Manufacturer|Walsin Tech Corp
+06_Power_Protection.SchDoc|C605|Manufacturer Part Number|0805B822K631CT
+06_Power_Protection.SchDoc|C607|LCSC|C6112656
+06_Power_Protection.SchDoc|C608|LCSC|C6112656
+06_Power_Protection.SchDoc|C609|LCSC|C106861
+06_Power_Protection.SchDoc|C609|Manufacturer|YAGEO
+06_Power_Protection.SchDoc|C609|Manufacturer Part Number|CC0402KRX7R9BB222
+06_Power_Protection.SchDoc|C610|LCSC|C309062
+06_Power_Protection.SchDoc|C610|Manufacturer|Samsung Electro-Mechanics
+06_Power_Protection.SchDoc|C610|Manufacturer Part Number|CL32B226KAJNNNE
+06_Power_Protection.SchDoc|C611|LCSC|C1523
+06_Power_Protection.SchDoc|C611|Manufacturer|FH (Guangdong Fenghua Advanced Tech)
+06_Power_Protection.SchDoc|C611|Manufacturer Part Number|0402B102K500NT
+06_Power_Protection.SchDoc|C612|LCSC|C237435
+06_Power_Protection.SchDoc|C613|LCSC|C237435
+06_Power_Protection.SchDoc|C614|LCSC|C237435
+06_Power_Protection.SchDoc|C615|LCSC|C85974
+06_Power_Protection.SchDoc|C616|LCSC|C48543608
+06_Power_Protection.SchDoc|C616|Manufacturer|CCTC
+06_Power_Protection.SchDoc|C616|Manufacturer Part Number|TCC0603X7R475K160CT
+06_Power_Protection.SchDoc|C617|LCSC|C1525
+06_Power_Protection.SchDoc|C617|Manufacturer|Samsung Electro-Mechanics
+06_Power_Protection.SchDoc|C617|Manufacturer Part Number|CL05B104KO5NNNC
+06_Power_Protection.SchDoc|C618|LCSC|C1525
+06_Power_Protection.SchDoc|C618|Manufacturer|Samsung Electro-Mechanics
+06_Power_Protection.SchDoc|C618|Manufacturer Part Number|CL05B104KO5NNNC
+06_Power_Protection.SchDoc|C619|LCSC|C1525
+06_Power_Protection.SchDoc|C619|Manufacturer|Samsung Electro-Mechanics
+06_Power_Protection.SchDoc|C619|Manufacturer Part Number|CL05B104KO5NNNC
+06_Power_Protection.SchDoc|C620|LCSC|C1525
+06_Power_Protection.SchDoc|C620|Manufacturer|Samsung Electro-Mechanics
+06_Power_Protection.SchDoc|C620|Manufacturer Part Number|CL05B104KO5NNNC
+06_Power_Protection.SchDoc|C621|LCSC|C48543608
+06_Power_Protection.SchDoc|C621|Manufacturer|CCTC
+06_Power_Protection.SchDoc|C621|Manufacturer Part Number|TCC0603X7R475K160CT
+06_Power_Protection.SchDoc|C622|LCSC|C107007
+06_Power_Protection.SchDoc|C622|Manufacturer|YAGEO
+06_Power_Protection.SchDoc|C622|Manufacturer Part Number|CC0402JRNPO9BN560
+06_Power_Protection.SchDoc|D601|LCSC|C2649874
+06_Power_Protection.SchDoc|D602|LCSC|C12624
+06_Power_Protection.SchDoc|D603|LCSC|C124201
+06_Power_Protection.SchDoc|FB601|LCSC|C85833
+06_Power_Protection.SchDoc|J603|LCSC|C189893
+06_Power_Protection.SchDoc|L602|LCSC|C6495594
+06_Power_Protection.SchDoc|L603|LCSC|C269773
+06_Power_Protection.SchDoc|Q601|LCSC|C6061656
+06_Power_Protection.SchDoc|Q602|LCSC|C6061656
+06_Power_Protection.SchDoc|R601|LCSC|C22775
+06_Power_Protection.SchDoc|R601|Manufacturer|UNI-ROYAL(Uniroyal Elec)
+06_Power_Protection.SchDoc|R601|Manufacturer Part Number|0603WAF1000T5E
+06_Power_Protection.SchDoc|R602|LCSC|C17711
+06_Power_Protection.SchDoc|R602|Manufacturer|UNI-ROYAL(Uniroyal Elec)
+06_Power_Protection.SchDoc|R602|Manufacturer Part Number|0805W8F4753T5E
+06_Power_Protection.SchDoc|R603|LCSC|C25897
+06_Power_Protection.SchDoc|R603|Manufacturer|UNI-ROYAL(Uniroyal Elec)
+06_Power_Protection.SchDoc|R603|Manufacturer Part Number|0402WGF4992TCE
+06_Power_Protection.SchDoc|R604|LCSC|C295883
+06_Power_Protection.SchDoc|R604|Manufacturer|YAGEO
+06_Power_Protection.SchDoc|R604|Manufacturer Part Number|RC0402FR-079K53L
+06_Power_Protection.SchDoc|R605|LCSC|C17616
+06_Power_Protection.SchDoc|R605|Manufacturer|UNI-ROYAL(Uniroyal Elec)
+06_Power_Protection.SchDoc|R605|Manufacturer Part Number|0805W8F3003T5E
+06_Power_Protection.SchDoc|R606|LCSC|C25741
+06_Power_Protection.SchDoc|R606|Manufacturer|UNI-ROYAL(Uniroyal Elec)
+06_Power_Protection.SchDoc|R606|Manufacturer Part Number|0402WGF1003TCE
+06_Power_Protection.SchDoc|R607|LCSC|C25744
+06_Power_Protection.SchDoc|R607|Manufacturer|UNI-ROYAL(Uniroyal Elec)
+06_Power_Protection.SchDoc|R607|Manufacturer Part Number|0402WGF1002TCE
+06_Power_Protection.SchDoc|R608|LCSC|C270645
+06_Power_Protection.SchDoc|R608|Manufacturer|UNI-ROYAL(Uniroyal Elec)
+06_Power_Protection.SchDoc|R608|Manufacturer Part Number|0402WGF1403TCE
+06_Power_Protection.SchDoc|R609|LCSC|C25741
+06_Power_Protection.SchDoc|R609|Manufacturer|UNI-ROYAL(Uniroyal Elec)
+06_Power_Protection.SchDoc|R609|Manufacturer Part Number|0402WGF1003TCE
+06_Power_Protection.SchDoc|R610|LCSC|C25077
+06_Power_Protection.SchDoc|R610|Manufacturer|UNI-ROYAL(Uniroyal Elec)
+06_Power_Protection.SchDoc|R610|Manufacturer Part Number|0402WGF100JTCE
+06_Power_Protection.SchDoc|R611|LCSC|C17168
+06_Power_Protection.SchDoc|R611|Manufacturer|UNI-ROYAL(Uniroyal Elec)
+06_Power_Protection.SchDoc|R611|Manufacturer Part Number|0402WGF0000TCE
+06_Power_Protection.SchDoc|R612|LCSC|C17168
+06_Power_Protection.SchDoc|R612|Manufacturer|UNI-ROYAL(Uniroyal Elec)
+06_Power_Protection.SchDoc|R612|Manufacturer Part Number|0402WGF0000TCE
+06_Power_Protection.SchDoc|R613|LCSC|C844476
+06_Power_Protection.SchDoc|R614|LCSC|C25744
+06_Power_Protection.SchDoc|R614|Manufacturer|UNI-ROYAL(Uniroyal Elec)
+06_Power_Protection.SchDoc|R614|Manufacturer Part Number|0402WGF1002TCE
+06_Power_Protection.SchDoc|R615|LCSC|C17514
+06_Power_Protection.SchDoc|R615|Manufacturer|UNI-ROYAL(Uniroyal Elec)
+06_Power_Protection.SchDoc|R615|Manufacturer Part Number|0805W8F1004T5E
+06_Power_Protection.SchDoc|R616|LCSC|C38706
+06_Power_Protection.SchDoc|R616|Manufacturer|UNI-ROYAL(Uniroyal Elec)
+06_Power_Protection.SchDoc|R616|Manufacturer Part Number|0402WGF1653TCE
+06_Power_Protection.SchDoc|R617|LCSC|C25874
+06_Power_Protection.SchDoc|R617|Manufacturer|UNI-ROYAL(Uniroyal Elec)
+06_Power_Protection.SchDoc|R617|Manufacturer Part Number|0402WGF2492TCE
+06_Power_Protection.SchDoc|R618|LCSC|C27009
+06_Power_Protection.SchDoc|R618|Manufacturer|UNI-ROYAL(Uniroyal Elec)
+06_Power_Protection.SchDoc|R618|Manufacturer Part Number|0402WGF4533TCE
+06_Power_Protection.SchDoc|R619|LCSC|C82292
+06_Power_Protection.SchDoc|R619|Manufacturer|UNI-ROYAL(Uniroyal Elec)
+06_Power_Protection.SchDoc|R619|Manufacturer Part Number|0402WGF1433TCE
+06_Power_Protection.SchDoc|R620|LCSC|C17652
+06_Power_Protection.SchDoc|R620|Manufacturer|UNI-ROYAL(Uniroyal Elec)
+06_Power_Protection.SchDoc|R620|Manufacturer Part Number|0805W8F3833T5E
+06_Power_Protection.SchDoc|R622|LCSC|C25741
+06_Power_Protection.SchDoc|R622|Manufacturer|UNI-ROYAL(Uniroyal Elec)
+06_Power_Protection.SchDoc|R622|Manufacturer Part Number|0402WGF1003TCE
+06_Power_Protection.SchDoc|R623|LCSC|C27009
+06_Power_Protection.SchDoc|R623|Manufacturer|UNI-ROYAL(Uniroyal Elec)
+06_Power_Protection.SchDoc|R623|Manufacturer Part Number|0402WGF4533TCE
+06_Power_Protection.SchDoc|R624|LCSC|C25741
+06_Power_Protection.SchDoc|R624|Manufacturer|UNI-ROYAL(Uniroyal Elec)
+06_Power_Protection.SchDoc|R624|Manufacturer Part Number|0402WGF1003TCE
+06_Power_Protection.SchDoc|R626|LCSC|C25860
+06_Power_Protection.SchDoc|R626|Manufacturer|UNI-ROYAL(Uniroyal Elec)
+06_Power_Protection.SchDoc|R626|Manufacturer Part Number|0402WGF1101TCE
+06_Power_Protection.SchDoc|R627|LCSC|C281778
+06_Power_Protection.SchDoc|R627|Manufacturer|YAGEO
+06_Power_Protection.SchDoc|R627|Manufacturer Part Number|RT0402BRD074K7L
+06_Power_Protection.SchDoc|R628|LCSC|C281778
+06_Power_Protection.SchDoc|R628|Manufacturer|YAGEO
+06_Power_Protection.SchDoc|R628|Manufacturer Part Number|RT0402BRD074K7L
+06_Power_Protection.SchDoc|R629|LCSC|C11702
+06_Power_Protection.SchDoc|R629|Manufacturer|UNI-ROYAL(Uniroyal Elec)
+06_Power_Protection.SchDoc|R629|Manufacturer Part Number|0402WGF1001TCE
+06_Power_Protection.SchDoc|R630|LCSC|C17168
+06_Power_Protection.SchDoc|R630|Manufacturer|UNI-ROYAL(Uniroyal Elec)
+06_Power_Protection.SchDoc|R630|Manufacturer Part Number|0402WGF0000TCE
+06_Power_Protection.SchDoc|R631|LCSC|C25744
+06_Power_Protection.SchDoc|R631|Manufacturer|UNI-ROYAL(Uniroyal Elec)
+06_Power_Protection.SchDoc|R631|Manufacturer Part Number|0402WGF1002TCE
+06_Power_Protection.SchDoc|R632|LCSC|C25744
+06_Power_Protection.SchDoc|R632|Manufacturer|UNI-ROYAL(Uniroyal Elec)
+06_Power_Protection.SchDoc|R632|Manufacturer Part Number|0402WGF1002TCE
+06_Power_Protection.SchDoc|RT601|LCSC|C237326
+06_Power_Protection.SchDoc|U601|LCSC|C43131315
+06_Power_Protection.SchDoc|U602|LCSC|C2873264
+06_Power_Protection.SchDoc|U603|LCSC|C469860
+06_Power_Protection.SchDoc|U604|LCSC|C2653784
