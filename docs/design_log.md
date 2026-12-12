@@ -3607,8 +3607,9 @@ recommendations:
   - 277 parts (274 top, 3 bottom) and 163 nets on six layers;
   - **3.03 m** of routed track: L1 1.09 m, L3 1.00 m, L6 0.67 m, L5 0.27 m (hops in the
     +3V3 plane);
-  - **897 vias**: 394 at 0.6/0.3 mm (bus and phase current, C-011), 314 at 0.45/0.2 mm, 73 at
-    0.55/0.3 mm and 70 at 0.5/0.25 mm. All are filled and capped (POFV) and tented
+  - **897 vias**: 394 at 0.6/0.3 mm (bus and phase current, C-011), 314 at 0.45/0.2 mm, 119 at
+    0.55/0.3 mm (46 of them GND stitching, D-069) and 70 at 0.5/0.25 mm. (Corrected in Phase 6:
+    this line first said 73 at 0.55/0.3 mm, the count before D-069.) All are filled and capped (POFV) and tented
     (`GJD_Mask_ViaTent`).
   - Planes: GND on L2 and L4 (46 stitching vias, D-069); +3V3, VBUS, VBUS_FILT and the LAN
     supply mini-planes on L5; VDDCR on L3. 33 pours, one region each.
@@ -4297,3 +4298,79 @@ A batch DRC (Altium stops at 500) and an offline courtyard check over every part
 | Q-018 | Parts (1) and (2) now. L602 is not moved: R-18 stays open for Rev B | D-036 |
 | Q-019 | You left it to me. My choice is (a): route as placed for Rev A. There is no free area for L602, and (b) would reshuffle the whole right side after Phase 4's approval. New risk **R-19**: the LM5163's RA sits 10 mm from its SW pin and CA 19 mm from RA. SW5 to RA and the RA node to CA run on L3 between the L2/L4 GND planes, at least 0.5 mm from other L3 copper. Bring-up: 5 V ripple and FB ripple on a scope, the switching frequency's jitter, and the ADC noise floor with the buck loaded. Rev B: re-place the cluster together with R-18 | M5 (U602) |
 | Q-020 | (a): route the brake as placed, rated for a brake resistor of at least 20 Ω (2.8 A, about 157 W peak at 56 V). Capacity by IPC-2221 at a 20 °C rise (D-020 stackup): a 0.5 mm track carries about 1.0 A on L3 (1 oz) and about 3.2 A on L6 (2 oz), so about 4 A with both through the corridor. **PRT-3 amended:** the brake holds ≤ 56 V for regen up to about 150 W; when the brake is the only sink, the firmware regen limit caps regen at that. Rev B: move the brake beside the DC link (with R-18 and R-19) | D-041 |
+
+## Phase 6: outputs, BOM and bring-up (started 2026-12-11)
+
+### D-071: fabrication outputs (Gerber, drill, ODB++, IPC-2581) and their check (2026-12-11)
+
+- **OutJob `GaN_Joint_Drive_Fab.OutJob`**, made from Altium's stock `Fabrication.OutJob` template
+  and edited with `edit_outjob` (added to the project). Outputs go to
+  `Project Outputs for GaN_Joint_Drive/Outputs/Fab` (git-ignored; the release copies are in
+  `release/RevA`).
+  - **Gerber:** RS-274X, inch 2:5. Plotted: both legends, pastes and masks, the six copper layers
+    (Top, Mid 1-4, Bottom: every layer here is a signal layer carrying the plane pours), and
+    Mechanical 1.
+  - **Not plotted:** Keep-Out (its mounting-hole rings would read as cut-outs; some fabs take
+    `GKO` as the outline), Mechanical 13/15 (assembly outlines, courtyards) and the pad masters.
+  - **NC drill:** plated and non-plated in separate files; the two creepage slots come out as
+    routed slots.
+  - **ODB++** (copied from Altium's Bluetooth Sentinel example and set to this board's layers) and
+    **IPC-2581** rev B.
+  - Removed from the template: the ASCII PcbDoc export, the footprint-comparison report and the
+    PCB print.
+- **Board outline added on Mechanical 1:** one 0.1 mm arc, r = 37 mm about the origin (the board
+  shape is a plain circle, two 180° segments). The fab needs the outline as a layer; Mechanical 1
+  was empty. Nothing else on the board changed.
+- **Check, `tools/outputs/check_gerbers.py`** (a small RS-274X / Excellon reader; the pad list comes
+  from a board dump, `tools/outputs/board_pads.psv`):
+  - drill: 897 vias (314 × 0.20, 70 × 0.25, 513 × 0.30 mm), 7 wire holes 2.3 mm, 3 × 0.991 mm
+    Tag-Connect holes and 3 × 2.7 mm mounting holes (non-plated), 2 slots 1.0 × 2.2 mm
+    (non-plated): 912 in all;
+  - outline: one circle of r 37.000 mm in `GM1`;
+  - **mask (the D-068 check carried here):** no opening centred on a via without a pad, on either
+    side; every opening belongs to a pad (859 flashes and 35 regions on top for 899 pads, 5 pads
+    sharing an opening; 33 on the bottom); no pad without an opening; 273 vias inside pad openings
+    (via-in-pad, filled and capped);
+  - every copper, mask, paste and legend feature within r 36.49 mm.
+  - First run: 89 "via openings" on top. They were 0402 pad openings with the via at the pad centre,
+    so the check now asks whether a pad sits at the same spot.
+- **Via census** (board, by script): 394 × 0.6/0.3, 119 × 0.55/0.3, 314 × 0.45/0.2, 70 × 0.5/0.25,
+  all through. The Phase 5 summary's "73 at 0.55/0.3" predates D-069's 46 stitching vias;
+  corrected there.
+- **Fab notes:** `docs/fab_notes.md` (GJD-FAB-A): stackup and layer files, impedance control on L3,
+  the drill table, POFV and tenting, questionnaire notes, and the check above.
+  - **Tg 155** is recommended if JLCPCB offers it on JLC061621-3313; F1 records only that both
+    grades exist. The outer copper carries the 40 A overload.
+
+### D-072: schematic print clean-up (2026-12-11)
+
+The first schematic PDF (`GaN_Joint_Drive_Assembly.OutJob`, Documentation container) showed, on
+every sheet:
+
+- **Port cross-references** (`GaN_Joint_Drive[7F], 03_Controller[6G]`) running off the left border
+  and over parts (Q101's and Q121's labels, U202-U204's inputs, C422/R402, C606).
+  - They come from the project option `AutoCrossReferences=1`. Set to 0 in the PrjPcb.
+  - The 14 `CrossRef` parameters that Altium held in memory (sheet 02) were removed by script.
+  - The sheet-level port names and the top sheet still show the connectivity.
+- **Title block:**
+  - the Altium logo over the project name;
+  - a text frame saying the document is "the property of Altium Limited";
+  - `=VersionControl_ProjFolderRevNumber` / `=VersionControl_RevNumber`, which print 40-character
+    hashes over each other;
+  - REV printing empty (`=ItemRevision`).
+  - The logo and frame are removed; the three revision fields now read `=Revision` (A).
+- **Sheet 02's title** ran past the title block: now "Current sensing and comparators" (also in
+  `title_blocks.pas`).
+- **Sheet 1's notes** were stale: "68 mm round board" → 74 mm (MEC-1, D-026); "(60 V max)" →
+  "(24-58 V, survives 60 V)" (PWR-1).
+- **A trap, for the record:** after the project file changed on disk, the next print left every
+  parameter-based field empty except the title. Compiling the project (and reloading sheet 02)
+  brought them back. Print only after a compile.
+- **Checks:**
+  - PDF text: 0 cross-references, 0 "Altium", no hash, and every page has the project, approvals,
+    drawing numbers, sheet number and revision;
+  - `preview_eco`: no differences (the netlist is unchanged);
+  - ERC: the same 2 waived one-pin UART nets (D-060) and the Phase 2 warning classes.
+- **Tool:** `tools/schgen/title_block_fix.pas`.
+- **Left as is:** DESIGN ITEM prints empty, since `=Item` is reserved by the managed project like
+  `=ItemRevision`. Nothing refers to it.

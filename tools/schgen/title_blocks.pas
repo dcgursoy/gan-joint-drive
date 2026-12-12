@@ -43,7 +43,7 @@ Base := 'C:\Users\Public\Documents\Altium\GaN_Joint_Drive\';
 Sheets := TStringList.Create; Titles := TStringList.Create; Vals := TStringList.Create;
 Sheets.Add('GaN_Joint_Drive.SchDoc');     Titles.Add('GaN Joint Drive - top level');
 Sheets.Add('01_Power_Stage.SchDoc');      Titles.Add('Power stage');
-Sheets.Add('02_Current_Sensing.SchDoc');  Titles.Add('Current sensing and protection comparators');
+Sheets.Add('02_Current_Sensing.SchDoc');  Titles.Add('Current sensing and comparators');
 Sheets.Add('03_Controller.SchDoc');       Titles.Add('Controller (STM32G474)');
 Sheets.Add('04_EtherCAT.SchDoc');         Titles.Add('EtherCAT slave (LAN9252)');
 Sheets.Add('05_Position_Sensing.SchDoc'); Titles.Add('Position sensing (AS5047U)');
