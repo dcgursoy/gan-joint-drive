@@ -1,7 +1,8 @@
 # Portfolio material: GaN Joint Drive Rev A
 
 Figures and talking points collected at each design-review checkpoint, ready to drop into a
-portfolio page. Every figure is produced by a script under `analysis/`. To regenerate one, run
+portfolio page. **The finished write-up is `writeup/index.md`** (with `writeup/index.html`, built by
+`writeup/build.py`, and its images in `writeup/images/`). Every figure is produced by a script under `analysis/`. To regenerate one, run
 `uv run analysis/<script>.py` from the project folder; the script named below is the source.
 
 ## Phase 1: requirements and architecture (2026-12-06)

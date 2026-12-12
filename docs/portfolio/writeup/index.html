@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GaN joint drive</title>
+<meta name="claude:search" content="A portfolio write-up of a 48 V, 1 kW three-phase GaN motor drive for a robot joint, designed in Altium on a 74 mm round six-layer board. It reads like an engineering case study with board renders, schematics, layout figures and the reasoning behind each design decision. Also a project page, case study or hardware design portfolio entry.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1611);--ink:light-dark(#14201a,#e6eee8);--muted:light-dark(#4a5a50,#a7b7ad);--rule:light-dark(#dde5df,#23342a);--mask:#163b26;--gold:#d6b04c;--link:light-dark(#1d6b40,#e2c46a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.band>*{max-width:1000px;margin-inline:auto}
+.band>figure,.band>.scroll{max-width:1240px}
+header{background:var(--mask);color:#eef5ef}
+header h1{font-size:clamp(32px,5vw,52px);line-height:1.05;margin:0 0 18px;font-weight:700;max-width:22ch}
+header p{max-width:68ch;color:#d3e2d8;margin:0 0 28px}
+header figure{margin:0}
+header img{width:100%;height:auto;display:block;border-radius:6px}
+header figcaption{color:#b9cdbf}
+nav{display:flex;gap:6px 18px;overflow-x:auto;padding:12px max(5vw,16px);border-bottom:1px solid var(--rule);font-size:15px;white-space:nowrap}
+nav a{flex:none;color:var(--link);text-decoration:none;padding:10px 0}
+nav a:hover,nav a:focus-visible{text-decoration:underline}
+h2{font-size:clamp(26px,3.2vw,34px);line-height:1.1;margin:0 0 16px;font-weight:700}
+section+section{border-top:1px solid var(--rule)}
+p,li{max-width:70ch}
+strong{font-weight:600}
+a{color:var(--link)}
+figure{margin:28px auto}
+figure img{display:block;max-width:100%;height:auto;margin:0 auto;background:#fff;border-radius:6px;padding:8px;border:1px solid var(--rule)}
+figcaption{font-size:14.5px;color:var(--muted);margin-top:10px;max-width:90ch}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15.5px}
+td{padding:10px 12px;border-bottom:1px solid var(--rule);vertical-align:top}
+td:first-child{font-weight:600;white-space:nowrap;color:var(--gold);width:13em}
+:root[data-theme=light] td:first-child{color:#8a6a12}
+@media (prefers-color-scheme:light){:root:not([data-theme=dark]) td:first-child{color:#8a6a12}}
+hr{border:0;border-top:1px solid var(--rule);margin:32px auto}
+code{font-size:.9em;overflow-wrap:anywhere}
+@media(max-width:600px){table{font-size:14px}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{border:0;padding:2px 0;white-space:normal}}
+</style>
+</head>
+<body>
+<header class="band">
+<h1>GaN Joint Drive: a 1 kW GaN motor drive for a robot joint</h1>
+<p>A three-phase motor drive built to sit on the back of a robot-joint motor. It runs from a 48 V bus, delivers 20 A RMS continuously and 40 A RMS for two seconds, and talks EtherCAT, all on a 74 mm round, six-layer board. I took it from a requirements list to a release package that a fab and an assembler can build from: Gerbers, a sourced BOM, a placement file, schematics and an assembly drawing. The boards are not ordered yet; the bring-up plan is written and waiting.</p>
+<figure><img alt="Both faces of the board, rendered from the released Gerber files" src="images/01_board_render.png"><figcaption>Both faces, rendered straight from the released Gerber and drill files. Left: the component side. Right: the motor side, a flat masked copper face that presses against a thermal gap pad, with only the encoder and its two capacitors in the centre pocket. The mask colour is illustrative.</figcaption></figure>
+</header>
+<nav aria-label="Sections"><a href="#at-a-glance">At a glance</a><a href="#the-problem">The problem</a><a href="#choosing-the-power-stage">Choosing the power stage</a><a href="#the-dc-link-where-the-ripple-actually-goes">The DC link: where the ripple actually goes</a><a href="#schematics">Schematics</a><a href="#stackup-and-layout">Stackup and layout</a><a href="#ethercat-isolation-is-three-dimensional">EtherCAT isolation is three-dimensional</a><a href="#routing-and-verification">Routing and verification</a><a href="#release">Release</a><a href="#how-i-worked">How I worked</a><a href="#what-s-next">What&#x27;s next</a></nav>
+<section class="band" id="at-a-glance"><h2>At a glance</h2>
+<div class="scroll"><table class="stack">
+
+<tbody>
+<tr>
+<td>Bus</td>
+<td>48 V nominal, 24 to 58 V operating, survives 60 V. Every part on the bus is rated for at least 100 V</td>
+</tr>
+<tr>
+<td>Current</td>
+<td>20 A RMS continuous; 40 A RMS for 2 s, including at standstill (56.6 A DC through one phase)</td>
+</tr>
+<tr>
+<td>Power stage</td>
+<td>Six EPC2367 100 V eGaN FETs and three LMG1210 half-bridge drivers, 100 kHz centre-aligned PWM</td>
+</tr>
+<tr>
+<td>Calculated performance</td>
+<td>99.6 % half-bridge efficiency at 1 kW. Hottest junction 73 °C at continuous standstill and 102 °C at the 2 s overload, with the housing at 60 °C</td>
+</tr>
+<tr>
+<td>Current sensing</td>
+<td>1 mΩ four-terminal shunts with INA241 amplifiers (10 mV/A) on each phase and on the bus</td>
+</tr>
+<tr>
+<td>Protection</td>
+<td>Hardware overcurrent (about 66 A) and overvoltage (60 V) trips that turn every gate off with no firmware involved; reverse-polarity, inrush and short-circuit protection at the input</td>
+</tr>
+<tr>
+<td>Control</td>
+<td>STM32G474 (170 MHz Cortex-M4F with a high-resolution timer), AS5047U 14-bit on-axis magnetic encoder</td>
+</tr>
+<tr>
+<td>Network</td>
+<td>EtherCAT through a LAN9252, two isolated ports, 100 Ω pairs on an inner layer</td>
+</tr>
+<tr>
+<td>Board</td>
+<td>Ø 74 mm, 6 layers, 1.6 mm, 2 oz outer copper; 277 parts, 897 vias, 3.0 m of track</td>
+</tr>
+</tbody>
+</table></div>
+</section><section class="band" id="the-problem"><h2>The problem</h2>
+<p>A robot joint puts the drive in an awkward place. The board mounts directly behind the motor,
+on its axis, inside a round housing. Its heat has to leave through the board itself, across a
+gap pad into the aluminium housing, so the motor-facing side has to stay flat. The only parts
+allowed there are the encoder, which reads a magnet on the end of the shaft, and its two
+capacitors, all inside a pocket in the middle.</p>
+<p>The other constraint changed the whole power-stage decision. <strong>A robot joint spends much of its
+life holding torque at zero speed.</strong> When the rotor stops, the current vector stops too, and one
+phase carries the full current amplitude as DC: 28.3 A continuously for a 20 A RMS rating, and
+56.6 A for the two-second overload. That doubles the conduction loss in one half bridge compared
+with a spinning motor, so this drive had to be sized for standstill.</p>
+<figure><img alt="System block diagram" src="images/02_block_diagram.png" loading="lazy"><figcaption>The architecture as built. The red path is the hardware overcurrent trip: comparators pull a
+shared fault line that disables the gate drivers and the MCU's PWM at the same time, with no
+firmware in the loop.</figcaption></figure>
+</section><section class="band" id="choosing-the-power-stage"><h2>Choosing the power stage</h2>
+<p>I started with TI's LMG2100, an integrated GaN half bridge that would have saved board area. A
+loss and thermal model (conduction, switching and dead-time loss, iterated with junction
+temperature, through the board's thermal path) ruled it out. Cooled through the board, all of its
+heat crosses a single 6.2 K/W path. It reached 152 °C at continuous standstill before any
+overload, its switch pins are rated 93 V continuous against my 100 V rule, and its current rating
+covers neither the 56.6 A overload nor two seconds of it.</p>
+<p>Two discrete EPC2367 FETs per phase (1.2 mΩ typical, 100 V, rated 101 A) split the heat into two
+sources with their own thermal paths. The same model gives 73 °C at standstill and 102 °C through
+the overload. A sensitivity run with worse via and gap-pad resistance still stays under 130 °C.</p>
+<figure><img alt="Loss and junction temperature for three power-stage options" src="images/03_power_stage_losses.png" loading="lazy"><figcaption>Loss per half bridge (left) and hottest junction (right) for the integrated part and two
+discrete options, at rotation and at standstill. The standstill overload case decides it.</figcaption></figure>
+</section><section class="band" id="the-dc-link-where-the-ripple-actually-goes"><h2>The DC link: where the ripple actually goes</h2>
+<p>The DC-link capacitors carry the inverter's switching ripple, 13 A RMS at full load (0.65 × the
+phase current at the worst modulation index). I checked my simulation against Kolar's closed-form
+result before trusting it. Splitting that ripple between the capacitors showed two surprises.</p>
+<p>First, 100 V ceramic capacitors lose about 62 % of their capacitance at 48 V. With the bulk
+capacitor sitting next to them, the bulk capacitor took 5.5 A of ripple against its 1.5 A rating.
+Second, moving it upstream made things worse (6.8 A): the extra trace inductance put its series
+resonance near 215 kHz, right on the second harmonic of the 100 kHz switching frequency.</p>
+<p>The fix was a 0.47 µH inductor between the bulk capacitor and the ceramic bank. The ceramics then
+carry the switching ripple (0.78 A each, rated 2.26 A) and the bulk capacitor sees 0.58 A. The
+inductor doubles as the input EMI filter. I checked the filter against the inverter's negative
+input resistance (Middlebrook's criterion) and found about 5× margin.</p>
+<figure><img alt="Ripple current split between the ceramic and bulk capacitors" src="images/04_dclink_ripple.png" loading="lazy"><figcaption>Ripple current in the bulk capacitor and in each ceramic, for three placements of the bulk
+capacitor. Only the inductor-isolated arrangement keeps both inside their ratings.</figcaption></figure>
+</section><section class="band" id="schematics"><h2>Schematics</h2>
+<p>Each of the seven sheets is generated from a Python description and drawn in Altium through
+scripts. After every change I compare Altium's compiled netlist with the intended one, pin by
+pin. That comparison caught a hierarchy that only looked connected: the sheet symbols had no
+entries, so the compiler had silently fallen back to joining ports by name.</p>
+<figure><img alt="One GaN half bridge: driver, FETs, DC link and shunt" src="images/05_schematic_half_bridge.png" loading="lazy"><figcaption>Phase U. The LMG1210 runs in PWM mode, so dead time is set in hardware (34.8 kΩ for 15 ns) and
+the driver's enable sits on the shared fault line. The gate resistors are 0 Ω on purpose: with
+the EPC2367's Miller ratio, even 2.2 Ω would let a fast switching edge pull the off-state gate
+past its threshold.</figcaption></figure>
+<p><strong>Protection without firmware.</strong> Each phase current feeds a window comparator with symmetric trip
+points. The open-drain outputs are wired together onto one fault line that drives the three gate
+drivers' enable pins and the MCU's timer break input, two independent ways of shutting off all six
+switches. A separate comparator trips at 60.0 V on the bus (59.2 to 60.9 V across tolerances),
+below the input protection's own 65.6 V cutoff.</p>
+<figure><img alt="48 V input protection" src="images/06_schematic_input_protection.png" loading="lazy"><figcaption>The input: a TVS, then two back-to-back FETs driven by a TPS48000. Together they block reverse
+polarity, limit inrush and detect short circuits from the FET's own voltage drop, and when on they
+still pass regenerated current back into the battery. Then the bus shunt, the bulk capacitor and
+the 0.47 µH filter inductor.</figcaption></figure>
+</section><section class="band" id="stackup-and-layout"><h2>Stackup and layout</h2>
+<p>I picked a standard JLCPCB six-layer build so the stackup is a known quantity rather than a custom
+order. Its 0.092 mm first prepreg puts the GaN power loop's return path directly under the FETs on
+layer 2, the layout EPC recommends for low loop inductance. Layer 3 sits between two ground
+planes, which makes it a stripline for the 100 Ω EtherCAT pairs. The fab's impedance solver gave
+0.145 mm traces at 0.203 mm spacing, and my closed-form check landed at 105.9 Ω, inside the ±10 %
+tolerance.</p>
+<figure><img alt="Six-layer stackup with each layer's job" src="images/07_stackup.png" /></p>
+<p>The board started at 68 mm, from an area study I did in the first phase. When the real footprints
+went in, their courtyards alone filled 80 % of a 68 mm disc before any routing space, so it grew
+to 74 mm. All 45 footprints were built from the manufacturers' own land patterns, each traced to
+a document, revision and figure.</p>
+<p><img alt="Placement, coloured by schematic sheet" src="images/08_floorplan.png" loading="lazy"><figcaption>Placement by function: the three half bridges across the lower half, the input chain on the left,
+EtherCAT behind its isolation zones at the top, the MCU and supplies on the right. The encoder is
+alone on the motor side.</figcaption></figure>
+<figure><img alt="One half bridge laid out on the top layer" src="images/09_power_stage_layout.png" loading="lazy"><figcaption>A half bridge on the top layer, in EPC's arrangement: bus capacitors over the high-side FET,
+high side over low side, the loop closing on layer 2 underneath, and the gate driver beside the
+FETs so the gate loop crosses the power loop at right angles.</figcaption></figure>
+</section><section class="band" id="ethercat-isolation-is-three-dimensional"><h2>EtherCAT isolation is three-dimensional</h2>
+<p>The EtherCAT magnetics are rated for 1500 VAC, but a board can easily throw that barrier away.
+Altium's clearance rules measure within a layer, so a ground plane 0.092 mm <em>under</em> a cable-side
+trace passes every check while breaking the isolation. I voided every inner layer under the
+cable-side zones and kept those nets on the outer layers. The Bob-Smith termination capacitors
+are 2 kV parts that straddle the zone edge with a routed slot under each one for creepage.</p>
+<figure><img alt="EtherCAT cable side: transformer, choke and connector pairs" src="images/10_ethercat_isolation.png" loading="lazy"><figcaption>Both EtherCAT ports. The termination network crosses on the bottom layer through narrow openings
+in the keep-out zones.</figcaption></figure>
+</section><section class="band" id="routing-and-verification"><h2>Routing and verification</h2>
+<p>Six layers, 163 nets, 3.0 m of track and 897 vias, with phase and bus current running in parallel
+copper on three layers and vias sized for the current. The full Altium design-rule check finishes
+with zero violations on every rule. I routed the dense digital nets around the EtherCAT chip and
+the MCU with a maze router written in Python, which plans against a model of the whole board
+offline and applies its routes to Altium as scripts.</p>
+<p>Three findings from the checks:</p>
+<ul>
+<li><strong>A real open circuit that only one check could see.</strong> A ground via, placed in a narrow strip of
+  the LAN9252's 1.2 V core-supply pour, cut one of its supply pins and a decoupling capacitor off
+  from the rest of the pour. My own connectivity
+  script treated pour outlines as solid copper and passed it. Altium's check, which uses the
+  actual poured shapes, flagged it.</li>
+<li><strong>Every via was untented</strong>, against the decision to fill and cap them. A mask rule now tents
+  all of them, and I confirmed it in the Gerbers.</li>
+<li><strong>My courtyard checker was 0.025 mm optimistic.</strong> It measured line centres instead of their
+  outer edges, so parts I had nudged apart still overlapped.</li>
+</ul>
+<figure><img alt="The six copper layers, rendered from the released Gerbers" src="images/11_copper_layers.png" loading="lazy"><figcaption>The copper as the fab will receive it, read from the Gerbers with every drill hit. Ground planes
+on layers 2 and 4 (voided under the EtherCAT cable side), signals on layer 3, the bus and supply
+planes on layer 5.</figcaption></figure>
+</section><section class="band" id="release"><h2>Release</h2>
+<p>The release folder holds Gerbers and drill files, ODB++, the BOM and placement file in JLCPCB's
+format, the schematic PDF, an assembly drawing and a STEP model of the bare board, with a SHA-256
+manifest. Before calling it done I checked the released files themselves:</p>
+<ul>
+<li><strong>Gerbers.</strong> I wrote a small Gerber and Excellon reader. It confirms 897 vias in the drill file,
+  no solder-mask opening on any via, every pad opened, and nothing beyond the board edge. Its first
+  run reported 89 "via openings"; they were vias placed in the middle of 0402 pads, so the check
+  now asks whether a pad sits at the same spot.</li>
+<li><strong>Sourcing.</strong> Each passive got a specific LCSC part that meets its value, voltage and dielectric.
+  The six GaN FETs and the 18 DC-link capacitors can't be had from the assembler's distributor. I
+  kept them, because the thermal and ripple numbers above depend on those exact parts, and marked
+  them for global sourcing rather than substituting parts nobody had analysed.</li>
+<li><strong>LEDs.</strong> The obvious "green" 0603 in the assembler's catalogue is an InGaN part with a 2.6 to 3.1 V forward
+  voltage. On the MCU's 3.3 V supply through 1 kΩ it would run at about 0.9 mA instead of the
+  design's 1.2 mA, and near 0.5 mA in a high-voltage bin. The status LED is now a yellow-green
+  AlGaInP part, chosen from its datasheet curve. The footprint and the new LEDs also
+  number the cathode differently (pad 1 versus pin 2), which is now flagged for the assembler.</li>
+<li><strong>Drawings.</strong> Only 52 of the 277 designators fit on the silkscreen at the fab's minimum text
+  size, so I generated the assembly drawing from the board data with every designator placed
+  inside its part.</li>
+</ul>
+<figure><img alt="Assembly drawing, top side" src="images/12_assembly_drawing.png" loading="lazy"><figcaption>The assembly drawing: every part outlined and labelled, the not-fitted brake option hatched.</figcaption></figure>
+</section><section class="band" id="how-i-worked"><h2>How I worked</h2>
+<p>I ran the project as six phases (requirements, schematics, stackup and rules, footprints and
+placement, routing, outputs), each closed with a written summary and open questions. Every
+decision, calculation and assumption is in a design log: 74 decisions, 11 calculations and 34
+review questions, each tied to a source. Every part was checked against its datasheet, and its
+availability against distributors, before it went in. Anything I couldn't confirm is marked
+UNVERIFIED with the test that will settle it. All 59 requirements map to a test in the bring-up
+plan.</p>
+<p>Most of the Altium work was scripted. I used Claude Code, an AI coding agent, with an Altium MCP
+server to drive Altium: generate the schematics from Python, build rules from data, place and
+route, run the checks and keep the log. I set the requirements, made the architecture and part
+decisions at the phase reviews, and answered the design questions raised during layout.</p>
+</section><section class="band" id="what-s-next"><h2>What's next</h2>
+<p>The next step is hardware. The bring-up plan starts with unpowered checks and logic supplies at
+12 V. It proves the gate drive and dead time at low voltage, then runs a double-pulse test up to
+48 V before any motor is connected. After that come the protection trips, current-sense
+calibration, heat runs on a locked-rotor fixture, and a hipot characterization of the EtherCAT
+isolation. The motor itself is not chosen yet, which affects only the firmware tuning.</p>
+<p>I already have a short list for Rev B. The 5 V converter's inductor sits closer to the MCU's
+analog supply than I'd like, so the bring-up measures the ADC noise floor with the converter
+loaded. The optional brake chopper should move next to the DC link.</p>
+<hr />
+<p><em>Files: schematics, layout, design log, bring-up plan and release package are in the project
+repository (<code>docs/design_log.md</code>, <code>docs/bringup_plan.md</code>, <code>release/RevA/</code>).</em></p></section>
+</body>
+</html>
