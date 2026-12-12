@@ -146,7 +146,7 @@ dead-time and loop tuning use its R, L and pole count.
 | 7.9 | Regen into the supply with the firmware limit at 58.3 V (and the brake at 58.6 V if fitted) | Bus never above 59 V with the brake; never above 61 V | PRT-3 |
 | 7.10 | Idle input power: EtherCAT in OP, bridge disabled, 48 V | ≤ 3 W | SUP-4 |
 
-## 11. Stage 8: EtherCAT isolation (Q-012)
+## 11. Stage 8: EtherCAT isolation (Q-012, ECAT-3)
 
 Q-012 was closed as "build the barrier as designed, decide the hipot here". **Decision for Rev A
 (mine, made under the reviewer's instruction of 2026-12-07 to proceed on my recommendations):
@@ -166,6 +166,7 @@ hipot one board, after every other test has passed, as a characterization, not a
 
 | Req | Check | Pass |
 |---|---|---|
+| ECAT-3 | Magnetics on both ports: SM453229 transformers rated 1500 VAC for 60 s (datasheet, part verification D); the board-level check is Stage 8 | As the datasheet; Stage 8 passes |
 | MEC-1 | Board outline | 74 mm round |
 | MEC-2 | Fab order and stack-up report | 6 layers, 1.6 mm, 2 oz outer |
 | MEC-3 | Encoder centred on the axis (layout measurement; then on the fixture) | Within the AS5047U magnet displacement tolerance |

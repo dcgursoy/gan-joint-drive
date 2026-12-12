@@ -4486,3 +4486,57 @@ every sheet:
   - 3.11 points at the impedance-controlled order;
   - MFG-1/MFG-2 point at the release files and the sourcing routes;
   - a D-073 row covers the globally sourced reels.
+
+### Phase 6 summary (2026-12-11)
+
+- **Release set `release/RevA/`, ready to order** (D-071 to D-074):
+
+  | Drawing | File(s) | Made by |
+  |---|---|---|
+  | GJD-FAB-A | Gerber/drill zip (13 Gerbers, 3 drill files, report, fab notes); ODB++; `docs/fab_notes.md` | `GaN_Joint_Drive_Fab.OutJob` |
+  | GJD-BOM-A | JLCPCB BOM, full BOM; JLCPCB CPL | `tools/outputs/make_bom.py` from the board's pick-and-place |
+  | GJD-SCH-A | Schematic PDF, 7 sheets | `GaN_Joint_Drive_Assembly.OutJob` (Documentation) |
+  | GJD-ASY-A | Assembly drawing, 2 A3 sheets, all 277 designators | `tools/outputs/assembly_drawing.py` |
+  | | Bare-board STEP; README with the order steps; `MANIFEST.sha256` | OutJob; `package_release.py` |
+
+- **Checks on the release:**
+  - Gerbers and drill files: 897 vias, 912 holes; no via openings in either mask; every opening on
+    a pad and every pad opened; all features inside the 74 mm edge (`check_gerbers.py`, PASS);
+  - the copper layers rendered from the Gerbers (`p6_gerber_copper.png`) match the board;
+  - `preview_eco`: no differences after every schematic edit; ERC unchanged (2 waived);
+  - every one of the 59 requirements maps to a bring-up step (script check);
+  - `sha256sum -c MANIFEST.sha256`: 11 of 11 OK, with git told to store the folder byte for byte.
+- **Found and fixed in Phase 6:**
+  - **No outline layer for the fab:** Mechanical 1 was empty. Added a 0.1 mm circle. The Keep-Out
+    layer is kept out of the Gerbers, because a fab could read its mounting-hole rings as
+    cut-outs (D-071).
+  - **Schematic print:** port cross-references over parts and off the sheet; an Altium logo and an
+    "Altium property" notice in every title block; revision hashes printed over each other; REV
+    empty; sheet 1 still said 68 mm (D-072).
+  - **A print after a project-file change came out with every title-block field empty.**
+    Compiling first fixes it (D-072).
+  - **The Phase 5 summary's via count** missed D-069's 46 stitching vias. Corrected (D-071).
+  - **LED forward voltage:** a green LED picked by colour would run D301 at 0.5-0.9 mA instead of
+    1.2 mA; D301 is now an AlGaInP yellow-green part. The Würth power LED is not on LCSC; replaced
+    (D-073).
+  - **LED pin numbering:** the chosen LEDs call their cathode pin 2, while the footprint's cathode
+    is pad 1. Flagged for the assembler (D-073).
+  - **29 placements cannot come from LCSC**, the six GaN FETs and the 18 DC-link caps among them.
+    Kept, and sourced globally (D-073).
+  - **ECAT-3 had no named bring-up step;** now Stage 8 and §12.
+- **Figures:**
+  - `docs/figures/p6_gerber_copper.png` (the six copper layers from the released Gerbers);
+  - `p6_assembly_top.png` (assembly drawing, top).
+- **Left open at the end of the design phases:**
+  - **Q-004** (motor parameters): firmware only; bring-up Stage 7 waits for the motor.
+  - **MFG-2:** re-check stock and buy the global-sourcing lines at order time.
+  - **Settled only on hardware** (each has a bring-up step):
+    - GaN dv/dt immunity and dead time (4.1-4.4);
+    - the via fields' overload temperature (7.4, 7.5);
+    - the LAN9252 register addresses and GPIO configuration (3.6-3.8, D-054, D-057);
+    - the IEEE 802.3 hipot levels (Stage 8, UNVERIFIED until read in the standard).
+  - **Rev B list:**
+    - R-18 and R-19: re-place L602 and the LM5163 cluster away from the MCU's analog pins;
+    - R-20 and D-041: move the brake beside the DC link;
+    - whether ETG.1300 needs the RUN and link indicators that D-062 removed (UNVERIFIED);
+    - Q-016: Kelvin pairs, if Stage 3.2/4.5 shows phase-to-phase noise differences.

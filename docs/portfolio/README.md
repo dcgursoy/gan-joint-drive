@@ -115,3 +115,51 @@ Evidence: `../design_log.md` D-024 to D-029, the placement checks table, and the
 open questions; land patterns in `../part_verification/phase4/`; tools in
 `../../tools/pcb/` (`footprints.py`, `placement.py`, `check_decoupling.py`,
 `board_features.pas`).
+
+## Phase 5: routing (2026-12-07 to 2026-12-11)
+
+Six layers, 163 nets, 3.03 m of track and 897 vias. The full Altium DRC finished with **0
+violations on every rule**, and there are no unrouted connections.
+
+| Figure | What it shows | Talking point |
+|---|---|---|
+| `../figures/p5_routed_layers.png` | L1, L3, L5, L6 coloured by net type | The phase and bus current runs in parallel copper on L1, L5 and L6, stitched by 394 vias sized for current (C-011) |
+| `../figures/p5_m2_power_stage_L1.png` | One half bridge on L1 | EPC's layout: the power loop closes through L2, 0.092 mm below, under the FETs |
+| `../figures/p5_m3_gate_drive_and_sense.png` | Gate loops and shunt Kelvin pairs | Gate loops cross the power loop at right angles; Kelvin pairs run from the shunt pads to the INA241s |
+| `../figures/p5_m6_cable_side.png` | EtherCAT cable side | Bob-Smith links on L6 through keep-out openings, inside 1500 V isolation zones |
+| `../figures/p5_m9_gnd_stitching.png` | Distance to the nearest GND tie | 46 stitching vias brought the 95th percentile from 6.3 to 4.1 mm |
+
+What Phase 5 found (`../design_log.md`, D-066 to D-070):
+- A real open on VDDCR: a GND via filled the 0.7 mm tab that joined two pins, and only Altium's
+  own unrouted check (which uses the real poured copper) saw it.
+- Every via was untented, against the decision to fill and cap them.
+- My courtyard check was 0.025 mm optimistic, because it measured line centres, not outer edges.
+
+## Phase 6: outputs and release (2026-12-11)
+
+`../../release/RevA/` holds everything a fab and an assembler need, with a SHA-256 manifest:
+Gerbers and drill files, ODB++, the BOM and placement file in JLCPCB's format, the schematic PDF
+and an assembly drawing.
+
+| Figure | What it shows | Talking point |
+|---|---|---|
+| `../figures/p6_gerber_copper.png` | The six copper layers rendered from the released Gerbers, with every drill hit | The check reads what the fab receives, not Altium's view: no mask opening on any via, every pad opened, 897 vias counted in the drill file |
+| `../figures/p6_assembly_top.png` | Assembly drawing, top side | All 277 designators, each fitted inside its part's body; only 52 fit on the silkscreen |
+
+What Phase 6 found (`../design_log.md`, D-071 to D-074):
+- **Picking an LED by colour would have been wrong.** A "green" from the assembler's catalogue is
+  a 3 V InGaN part, and the status LED's 3.3 V / 1 kΩ drive would run it at half the design
+  current. The fix was an AlGaInP yellow-green part, with its V_F read off the datasheet curve.
+- **Pin numbers lie across vendors.** The footprint (from Würth) has the LED cathode on pad 1;
+  the cheaper LEDs number their cathode pin 2. The pads match, so it is flagged for orientation.
+- **Not everything is on LCSC.** The six GaN FETs and the 18 DC-link capacitors, which were chosen
+  for their DC-bias curves, are kept and sourced globally rather than swapped for parts nobody
+  analysed.
+- **The default schematic print was not fit to hand out:** an "Altium Limited property" notice in
+  every title block, revision hashes printed on top of each other, and cross-references over the
+  parts.
+- **Fab check, first run:** 89 apparent via openings in the solder mask. They were in-pad vias
+  under 0402 pads, so the check now asks whether a pad sits at the same spot.
+
+Evidence: `../design_log.md` D-071 to D-074 and the Phase 6 summary; `../fab_notes.md`;
+`../bringup_plan.md`; tools in `../../tools/outputs/`.

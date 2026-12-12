@@ -40,6 +40,8 @@ class Gerber:
         self.flashes: list[tuple[float, float, str, Polygon]] = []
         self.draws: list[tuple[float, float, float, float, float]] = []
         self.regions: list[Polygon] = []
+        # every feature in file order with its polarity ("D" dark, "C" clear), for rendering
+        self.items: list[tuple[str, object]] = []
         self.parse(path.read_text())
 
     def parse(self, text: str):
@@ -50,6 +52,7 @@ class Gerber:
         cur = None
         x = y = 0.0
         in_region = False
+        pol = "D"
         ring: list[tuple[float, float]] = []
         # split into extended (%...%) blocks and ordinary words
         tokens = re.findall(r"%[^%]*%|[^%*]+\*", text, re.S)
@@ -64,6 +67,10 @@ class Gerber:
                     unit = IN
                 elif body.startswith("MOMM"):
                     unit = 1.0
+                elif body.startswith("LPC"):
+                    pol = "C"
+                elif body.startswith("LPD"):
+                    pol = "D"
                 elif body.startswith("AM"):
                     name, *prims = body[2:].split("*")
                     macros[name] = [p.strip() for p in prims if p.strip()]
@@ -82,6 +89,7 @@ class Gerber:
             if word == "G37":
                 if len(ring) >= 3:
                     self.regions.append(Polygon(ring).buffer(0))
+                    self.items.append((pol, self.regions[-1]))
                 in_region, ring = False, []
                 continue
             m = re.fullmatch(r"(?:G54)?D(\d+)", word)
@@ -96,6 +104,7 @@ class Gerber:
             d = m.group(3)
             if d in ("D03", "D3"):
                 self.flashes.append((nx, ny, cur, self.shape(aps[cur], macros, unit, nx, ny)))
+                self.items.append((pol, self.flashes[-1][3]))
             elif d in ("D01", "D1"):
                 if in_region:
                     if not ring:
@@ -104,9 +113,11 @@ class Gerber:
                 else:
                     w = aps[cur][1][0] * unit if aps.get(cur) and aps[cur][1] else 0.0
                     self.draws.append((x, y, nx, ny, w))
+                    self.items.append((pol, (x, y, nx, ny, w)))
             elif d in ("D02", "D2"):
                 if in_region and len(ring) >= 3:
                     self.regions.append(Polygon(ring).buffer(0))
+                    self.items.append((pol, self.regions[-1]))
                     ring = []
             x, y = nx, ny
 
