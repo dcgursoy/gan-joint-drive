@@ -3600,6 +3600,20 @@ recommendations:
   (applies a plan to a dump copy, for plots), `plot_ov.py` (L1/L3/L6 overlay), `freespots5.py`
   (free-spot search with per-part courtyards).
 
+### D-065 (M8 part 2e): MOT_NTC and the board-NTC pull-up's +3V3A (2026-12-11)
+
+- **MOT_NTC:** R628-1 to J603-1, 3.6 mm straight up on L1. The +3V3 L1 loop between them
+  (feeding D301-D303 and the pull-ups from the south) was ripped. It is re-joined through the +3V3
+  plane: 7.8 mm, 1 via, part of it as an L5 track inside P3V3_L5. The router saw R628-1 as boxed
+  because the pad sits on the GND_CAPS pour outline; the real pour clears around it.
+- **+3V3A to R627** (board-NTC pull-up): its +3V3A pad was wrapped on two sides by a +3V3 L1 run
+  (0.17 mm) and on the third by ADC_NTC_BRD. A via in the pad would sit within 0.25 mm of the VBUS
+  L6 feed (0.5 mm wide, x 30.545), so R627 turns 180° (r270) in place. Its +3V3A pad now faces
+  south: 6.8 mm at 0.3 mm (SUPPLY class) with one 0.55 mm via, on L6 to the +3V3A copper at
+  (27.9, -3.35). ADC_NTC_BRD re-links to the top pad (0.25 mm).
+- **Checks.** Repour: 33 pours, one region each. `check_objects_drc` over (25, -11)-(35, 5): no
+  violations. Census: 1 net open (PG5, next).
+
 ### D-064 (M8 part 2e): the small nets, first batch; R625 removed (2026-12-11)
 
 - **J301-1 (TC2030 VTref, +3V3) reconnected.** D-062 removed the L1 stubs that joined R407 to R413.
