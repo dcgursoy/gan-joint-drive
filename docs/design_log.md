@@ -3601,6 +3601,31 @@ recommendations:
   (applies a plan to a dump copy, for plots), `plot_ov.py` (L1/L3/L6 overlay), `freespots5.py`
   (free-spot search with per-part courtyards).
 
+### D-069 (M9 part 3): GND stitching vias (2026-12-11)
+
+- **Need.** L2 and L4 are both GND planes. They are tied only where GND vias or plated GND holes
+  happen to be: 277 of them, bunched under the power stage and the LAN9252.
+  - Measured over the planes (0.5 mm grid, voids excluded): the 95th-percentile distance to the
+    nearest tie was 6.3 mm; 22 % of the plane was over 4 mm and 6 % over 6 mm from a tie.
+  - Signal vias (373, plane nets excluded): median 2.3 mm to the nearest GND tie; 108 over
+    3 mm.
+- **Method** (`tools/pcb/m9/stitch_place.py`). Greedy 0.55/0.3 mm GND vias:
+  - candidate cells come from the router's via mask on L1/L3/L5/L6 with every clearance rule
+    (HV, ECAT isolation, the EtherCAT zones);
+  - every courtyard is excluded (+0.1 mm), as are the L2 voids (+0.4 mm) and r > 35.5 mm;
+  - each step adds the cell that brings the most plane area within 4 mm of a tie; new vias are
+    at least 2.5 mm apart.
+  - 51 were placed. Five were removed after the batch DRC: they sat in the mounting holes' and
+    the top hole's keep-out rings, where L2/L4 are voided, so they also floated. **46 added.**
+- **Result** (`docs/figures/p5_m9_gnd_stitching.png`):
+  - 323 ties; 95th percentile 4.1 mm; 5.6 % of the plane over 4 mm and 0.6 % over 6 mm;
+  - signal vias median 1.9 mm to a tie; 62 over 3 mm.
+  - The worst remaining spots have no legal cell: the band under L601's body and the VBUS feed
+    pour (x -12 to -2, y 0), and the corners next to the EtherCAT isolation voids (max 9.1 mm).
+  - For scale: λ/20 at 350 MHz (about 1 ns GaN edges) in FR-4 is about 21 mm, so these spacings
+    are well inside that.
+- **Checks:** full batch DRC 0 violations; repour 33/33 single regions.
+
 ### D-068 (M9 part 2): silkscreen, via tenting and a complete DRC: 0 violations (2026-12-11)
 
 - **Silkscreen limits (JLCPCB capabilities page, "Legend"):**
