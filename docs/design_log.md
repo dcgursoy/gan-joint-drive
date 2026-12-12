@@ -3393,6 +3393,7 @@ recommendations:
 | Q-031 | **The LAN9252's three indicator LEDs and the EEPROM pull-ups** (found in D-061). (a) Remove D401-D403 with R408, R411, R412 and R407 (E2PSIZE = 1 from the internal pull-up); the EEPROM pull-ups take the freed spot; (b) keep the LEDs with about 30 mm of L5 track inside the +3V3 plane and the pull-ups on the bottom in the encoder pocket (LINK0's LED still fails); (c) re-place the Tag-Connect and re-route SWD/DRV_EN to open a channel | **Answered by the user 2026-12-11: (a)**. Done in D-062 |
 | Q-032 | **The encoder SPI bus** (found in D-061). (a) The AS5047U shares the LAN9252's SPI3 bus with its own chip select on PB7 (pin 44); firmware switches SPI mode and clock per transfer; (b) keep SPI1 and try larger rip-ups at the MCU's south-east corner | **Answered by the user 2026-12-11: (a)**. Done in D-063 |
 | Q-033 | **R501, the encoder CSn pull-up** (found in D-063). (a) Remove it; the firmware drives PB7 high before SPI3 starts, and CSn floats only during MCU reset; (b) keep it with a bottom-side spot inside the encoder pocket (a D-007 exception, routing unproven) | **Answered by the user 2026-12-11: (a)**. Done in D-063 |
+| Q-034 | **PG5 (LM5163 PGOOD to TPS62821 EN), the last net** (found in D-066). (a) Local rework south of the MCU to open a plane-free path, keeping the sequencing; (b) accept a 10 mm L5 run that splits the +3V3 plane, with PWM_U/V/W and five more L6 nets over the slot | **Answered by the user 2026-12-11: (a)**. Done in D-066 |
 
 ### D-051 (M7 stage 3): the MCU's south row, the crystal, NRST, SWD and BOOT0 (2026-12-11)
 
@@ -3599,6 +3600,35 @@ recommendations:
 - **Tools.** `tools/pcb/m8_route/part2b/`: `task_d056i.py`, `d056i.plan.txt`, `merge_plan.py`
   (applies a plan to a dump copy, for plots), `plot_ov.py` (L1/L3/L6 overlay), `freespots5.py`
   (free-spot search with per-part courtyards).
+
+### D-066 (M8 part 2e): PG5, the last net, by a local rework; routing complete (2026-12-11)
+
+- **The problem.** PG5 is the LM5163 PGOOD (U602-6) driving the TPS62821 EN (U603-1), with pull-up
+  R622 to +5V (the Phase 2 rail sequencing). U603-1 was sealed in on every routing layer:
+  - L1: C311's GND stub between U603's pad columns, plus R220 and ADC_VBUS's via;
+  - L3: TH_OV and AMP_W;
+  - L6: PWM_U.
+  Its only exit was a narrow L1 corridor north (x 11.2-11.33). Beyond the MCU's south side, PWM_W's
+  L6 run at x 15.85 and ADC_IV's L3 run at x 14.65 walled off the way to U602. The first route found
+  used about 10 mm of L5 inside the +3V3 plane and split P3V3_L5 into two pieces (392 + 125 mm²),
+  with 8 L6 signals over the slot (PWM_U/V/W among them).
+- **Decision (Q-034, answered by the user 2026-12-11: local rework first).** Keep the sequencing and
+  an unbroken plane:
+  - ADC_IV's L3 run past U603 moves from y 0.8 to y 1.2 (still 0.15 mm, same layer);
+  - ADC_IU's L5 run moves from y 0.9 to y 1.0;
+  - PWM_W's L6 segments between the MCU and its gate driver are re-routed west of the old line
+    (12.0 mm, no vias).
+  - Together these open a via at (11.26, 0.5) at the top of EN's corridor and a gap past the MCU.
+- **PG5:** EN up the corridor to that via, on L6 and then under the MCU body on L1, then on L6 to
+  U602-6 (17.5 mm, 3 vias). R622 moves from the south band to (26.9, 18.3) r90 in the free
+  north-east area: PG5 9.0 mm with 1 via, +5V from the L3 +5V run with 1 via (0.3 mm, 0.55 mm via).
+  R622's old +5V branch in the band was removed. No PG5 copper on L5.
+- **Method.** `tools/pcb/m8_route/part2b/plane_split.py` models P3V3_L5 offline (outline minus
+  other-net L5 copper, antipads and zone voids). It reproduced Altium's split (125 vs 140 mm²) and
+  was used to screen trials before repouring.
+- **Checks.** Repour: 33 pours, one region each (P3V3_L5 one piece). `check_objects_drc` over
+  (8, -3)-(21, 9), (20, 8)-(28.5, 20) and (20.5, -15)-(25, -12.5): no violations. Census: 0 nets
+  open. `get_unrouted_connections`: 0. **M8 (routing) is complete.**
 
 ### D-065 (M8 part 2e): MOT_NTC and the board-NTC pull-up's +3V3A (2026-12-11)
 
