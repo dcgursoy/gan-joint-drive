@@ -3601,6 +3601,63 @@ recommendations:
   (applies a plan to a dump copy, for plots), `plot_ov.py` (L1/L3/L6 overlay), `freespots5.py`
   (free-spot search with per-part courtyards).
 
+### D-067 (M9 part 1): full DRC; courtyard overlaps cleared (2026-12-11)
+
+- **Full batch DRC** (`run_drc`, all rules). Every electrical rule reports 0: clearance (all 58
+  clearance rules), short-circuit, un-routed net, modified polygon, width (all 7), annular ring,
+  hole size, hole-to-hole, solder-mask sliver, net antennae, matched lengths (all 12 pairs) and
+  heights. The check stops at Altium's 500-violation limit:
+  - Silk To Solder Mask: 481 (designators over pads);
+  - Board Outline Clearance: 19 (designators past the board edge).
+  Both are silkscreen and go with the silkscreen pass (Phase 6). Turning the silk rule off by
+  script did not reach the batch DRC (it kept checking it), so the rule was put back as it was.
+- **Component clearance.** Altium checks it last, after the 500-violation stop, so it was run by
+  script: `Rule.ActualCheck` on every same-side pair within 1 mm (as in D-028). It found 13:
+  - **6 real courtyard overlaps.**
+    - Y301 / U301: Y301 had run 0.25 mm into U301's courtyard since the crystal turn (D-061).
+      The overlap is in the strip U301's courtyard gains to hold its pin-1 dot. The pads are
+      1.05 mm apart and the bodies 2.35 mm.
+    - The threshold cluster west of the MCU (open since the Phase 5 sweep):
+      - C214 / R215: bodies 0.225 mm apart;
+      - C214 / C405: bodies 0.15 mm apart;
+      - C213 / L601, C213 / R213 and C213 / R215.
+  - **7 pairs whose courtyards touched within a line width:** U206 / C210, R626 / D602,
+    R623 / C209, R624 / C209, R401 / C416, C415 / C413 and C305 / C303.
+  - **Measurement note.** The courtyard is the outer edge of its 0.05 mm Mechanical 15 line
+    (D-028), and Altium's component box is that edge. Checks on the line centres under-count
+    each gap by 0.05 mm. Altium accepts courtyards that touch and flags any overlap. The offline
+    check now grows the outlines by the half line width (`court_check4.py`).
+- **Threshold cluster** (`task_d067d.py`, router, 0 violations). No copper-legal re-packing of
+  all four parts (C213, C214, R213, R215) exists in place; the search tried every spot, so one
+  part had to leave. No 0402 spot on L1 within 18 mm of the MCU is clear of other nets'
+  copper, so room was made:
+  - **C214** (TH_OV filter cap) to (6.75, 4.25), between U206 and C305. It has in-pad vias at
+    both ends; TH_OV reaches it on L3 from the via at (5.0, 5.25), 2.4 mm.
+  - **C213** to (1.25, 7.7) r180 and **R213** to (1.90, 6.55) r0. TH_IBUS is re-laid on L1
+    (0.75 + 1.8 mm). C213's GND pad joins C411's GND via (2.625, 7.7); R213's GND gets a via
+    beside the pad. R215 stays where it is.
+  - **ENC_CS_N**'s L1 dog-leg to U301-44 now runs between C214 and C305 (y 4.9).
+  - **C305's own GND via (6.2, 4.85) is removed.** C305-1 keeps GND through its existing L1
+    strap to C303-1 and C303's via at (5.85, 6.2): about 1 mm more return path for one 100 nF
+    cap.
+  - **UART_TX test pad** moved from (7.6, 4.25) to (7.95, 3.85), same pad. UART_TX is a
+    one-pin net, so the pad can sit anywhere on its track.
+- **Y301** 0.27 mm south to (15.95, -1.27), into the 0.45 mm free above C613. Track changes:
+  - OSC_IN gets a 0.4 mm stub down to pad 1;
+  - OSC_OUT's stub is re-laid as an L (y -1.6, then x 17.1) clear of the lowered GND pad 4;
+  - pad 2's GND via is now in its pad.
+- **Nudges** (each checked: courtyards at least 0.02 mm apart, moved pads 0.15 mm from other
+  nets, every track end still inside its pad):
+  - C210 0.07 mm north; C209 0.07 mm west; D602 0.07 mm east; C416 0.08 mm west;
+    C413 0.05 mm east (now touching);
+  - C305 0.05 mm south. C303 is boxed in by C305 and C404, with 0.025 mm of slack in that
+    whole column, so C303 stays and C305 moves.
+- **Checks:**
+  - component clearance (`Rule.ActualCheck`): 646 close pairs, 0 violations;
+  - repour: 33 pours, one region each;
+  - `check_objects_drc` in all six changed areas: no violations;
+  - `get_unrouted_connections`: 0.
+
 ### D-066 (M8 part 2e): PG5, the last net, by a local rework; routing complete (2026-12-11)
 
 - **The problem.** PG5 is the LM5163 PGOOD (U602-6) driving the TPS62821 EN (U603-1), with pull-up
