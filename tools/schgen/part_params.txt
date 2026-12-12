@@ -446,7 +446,6 @@
 06_Power_Protection.SchDoc|R622|Description|RES 100k 1% 0402 (PGOOD pull-up)
 06_Power_Protection.SchDoc|R623|Description|RES 453k 1% 0402 (FB top)
 06_Power_Protection.SchDoc|R624|Description|RES 100k 1% 0402 (FB bottom: 3.318 V)
-06_Power_Protection.SchDoc|R625|Description|RES 100k 1% 0402 (PG pull-up)
 06_Power_Protection.SchDoc|R626|Description|RES 1.1k 1% 0402 (power LED)
 06_Power_Protection.SchDoc|R627|Description|RES 4.7k 0.1% 0402 (board NTC pull-up)
 06_Power_Protection.SchDoc|R628|Description|RES 4.7k 0.1% 0402 (motor NTC pull-up)

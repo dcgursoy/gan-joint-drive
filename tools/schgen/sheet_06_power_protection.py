@@ -215,7 +215,7 @@ def build():
                {"Manufacturer": "Texas Instruments", "Manufacturer Part Number": "TPS62821DLCR",
                 "Description": "5.5 V 1 A buck, 3.3 V out, enabled by LM5163 PGOOD"},
                {"7": "~+5V", "1": "PG5", "3": "GND", "5": "GND", "4": "GND",
-                "6": "~SW3", "2": "FB3", "8": "PG3"}))
+                "6": "~SW3", "2": "FB3", "8": None}))  # D-064: PG unused, left open (SLVSDV6 p.3, §8.3.3)
     mur10 = {"Manufacturer": "Murata", "Manufacturer Part Number": "GRM188Z71A106MA73D"}
     vpart(s, cap("C612", "10uF", "CAP 10uF 10V X7R 0603 (CIN)", mur10), 10400, 8100, "~+5V", "GND")
     s.wire(s.end("U603", "7"), (10900, 8100), (10900, 8500), (10900, 8800))
@@ -233,13 +233,13 @@ def build():
     vpart(s, cap("C615", "120pF", "CAP 120pF 50V C0G 0603 (feed-forward)",
                  {"Manufacturer": "Murata", "Manufacturer Part Number": "GRM1885C1H121JA01D"}),
           15000, 7700, "~+3V3", "~FB3")
-    vpart(s, res("R625", "100k", "RES 100k 1% 0402 (PG pull-up)"), 15600, 7700, "~+3V3", "PG3")
-    xs = [13600, 14000, 14600, 15000, 15600, 16000, 16300]
+    # D-064: R625 (PG pull-up) removed: PG3 had no consumer; the datasheet allows PG floating when unused
+    xs = [13600, 14000, 14600, 15000, 16000, 16300]
     s.wire(s.end("L603", "2"), *[(x, 8100) for x in xs], (16800, 8100))
     for x in xs:
         if x != 16000:  # tp_on places that one
             s.junction(x, 8100)
-    for ref in ("C613", "C614", "R623", "C615", "R625"):
+    for ref in ("C613", "C614", "R623", "C615"):
         s.wire(s.end(ref, "2"), (s.end(ref, "2")[0], 8100))
     s.tp_on("TP606", 16000, 8100, "+3V3", "Test pad 1.0 mm, +3V3")
     s.wire((16300, 8100), (16300, 8300))

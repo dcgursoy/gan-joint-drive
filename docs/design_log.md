@@ -3600,6 +3600,30 @@ recommendations:
   (applies a plan to a dump copy, for plots), `plot_ov.py` (L1/L3/L6 overlay), `freespots5.py`
   (free-spot search with per-part courtyards).
 
+### D-064 (M8 part 2e): the small nets, first batch; R625 removed (2026-12-11)
+
+- **J301-1 (TC2030 VTref, +3V3) reconnected.** D-062 removed the L1 stubs that joined R407 to R413.
+  They were also J301-1's only +3V3 feed (via (21.1, 15.55) → R407-2 → via (24.9, 16.25) → L3 →
+  via (24.9, 18.3) → J301-1). Those vias do not land on the +3V3 plane there. A 0.3 mm L1 link now
+  runs straight from via (21.1, 15.55) to via (24.9, 16.25). Lesson: check the census after removing
+  pass-through copper.
+- **LED_ECAT_ERR_N** (PC15, pin 4) to D303: 19.3 mm, 3 vias. It runs under the MCU body along the
+  lane OSC_IN used before D-061, out through the south-east corner, then L3/L6 east to D303.
+- **Power LED:** R626 and D602 move from the north-west (where +5V could not reach) to (31.2, -12.0)
+  r90 and (32.4, -12.2) r90, beside TP605's +5V. LED_PWR_A is 1.3 mm. +5V runs on L3 from TP605's
+  via (3 mm, 1 via); D602-1 has a GND via in the pad.
+- **VBUS_MID:** R217 (VBUS divider top, 0805) moves beside R218 (it sat 37 mm away), to (26.4,
+  -12.1) r0. VBUS_MID is a straight 0.3 mm L1 run (2.35 mm). R217's VBUS pad takes a 0.55 mm via in
+  the pad to the VBUS planes, inside the DC-link band's south strip where such vias are allowed (M7).
+  The spot keeps 0.25 mm (HV rule) from the +3V3 L1 run.
+- **R625 removed; PG3 left open.** PG3 (TPS62821 PG) had no consumer, only the pull-up, and R625 sat
+  in the band strip where +3V3 cannot reach. The datasheet allows it: "If unused, leave floating or
+  connect to GND" (SLVSDV6, pin table p.3; §8.3.3 p.8). No-ERC on U603 pin 8. The same datasheet
+  says EN "Do not leave floating" (p.3, p.8), so PG5 (EN, from the LM5163 PGOOD) and its pull-up
+  R622 stay and are routed next.
+- **Checks.** `preview_eco`: no differences. Repour: 33 pours, one region each. `check_objects_drc`
+  over (11, -14)-(34, 4), (20.5, 14.5)-(25.5, 17) and (20, -15)-(30, -9): no violations.
+
 ### D-063 (M8 part 2d): the encoder joins the LAN9252's SPI3 bus; CS on PB7; R501 removed (2026-12-11)
 
 - **Decision (Q-032 (a), answered by the user 2026-12-11).** The AS5047U (U501) shares the
