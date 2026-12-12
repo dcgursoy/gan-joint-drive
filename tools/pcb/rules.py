@@ -78,7 +78,9 @@ DEFAULT_EDITS = [
     ("RoutingVias", "via", {"hole": (0.20, 0.25, 0.40), "dia": (0.45, 0.50, 0.80)}),
     ("HoleSize", "hole", {"min": 0.15, "max": 6.30}),
     ("SolderMaskExpansion", "mask", {"expansion": 0.05}),
-    ("MinimumSolderMaskSliver", "sliver", {"gap": 0.10}),
+    # 0.10 mm nominal (1:1 LDI mask); Altium measured the 0.10 mm webs between same-row pads as 0.09998 mm and
+    # flagged them, so the limit sits 5 um below nominal, as for the annular ring (M9 DRC, D-068)
+    ("MinimumSolderMaskSliver", "sliver", {"gap": 0.095}),
     ("SilkToSolderMaskClearance", "silkmask", {"gap": 0.15}),
     ("PolygonConnect", "polyconnect", {"style": "relief", "conductor": 0.25, "gap": 0.25, "entries": 4}),
     ("DiffPairsRouting", "diffpair", {"layers": {l: (0.15, 0.20, 0.30, 0.15, 0.20, 0.40) for l in LAYERS},
@@ -311,6 +313,9 @@ RULES = [
     # HoleSize > 0 keeps SMD pads out (checked on test pads, 2026-12-06)
     ("GJD_AnnularRing_PTH", "annular", "IsPad And (HoleSize > 0)", "", {"min": 0.254},
      "PTH pads, 2 oz outer: 0.254 mm min (JLCPCB)"),
+    # vias are filled and capped (POFV, D-032) and tented (D-055); -0.508 mm closes the opening of any via up to
+    # 1.0 mm. Test points are free pads with their own openings (D-060). Added in M9 (D-068)
+    ("GJD_Mask_ViaTent", "mask", "IsVia", "", {"expansion": -0.508}, "Tent every via (POFV, D-032/D-055)"),
     # polygon connect
     ("GJD_Poly_Power", "polyconnect", "InNetClass('POWER_HC')", "All", {"style": "direct"},
      "Direct connect on the current paths"),
@@ -327,8 +332,10 @@ RULES = [
     # the LAN9252 PHY supply mini-planes on L5 (M6 7/n, D-043) take their vias solidly: the
     # plane's narrow sections (the bridge north of FB401's +3V3 via) carry vias, and four
     # 0.25 mm relief gaps round each one cut the copper into pieces joined only by spokes
-    ("GJD_Poly_LANPlanes", "polyconnect", "IsVia And (InNet('VDD33TXRX1') Or InNet('VDD33TXRX2'))", "All",
-     {"style": "direct"}, "LAN PHY supply mini-plane vias: direct connect"),
+    # VDDCR added in M9 (D-068): the via at (6.475, 13.45) sits in a 0.7 mm tab of VDDCR_L3, too narrow for a
+    # relief ring, so it (and U401's VDDCR pin behind it) stayed off the pour
+    ("GJD_Poly_LANPlanes", "polyconnect", "IsVia And (InNet('VDD33TXRX1') Or InNet('VDD33TXRX2') Or InNet('VDDCR'))", "All",
+     {"style": "direct"}, "LAN supply plane vias (VDD33TXRX1/2, VDDCR): direct connect"),
     # differential pairs
     ("GJD_DP_Kelvin", "diffpair", "InDifferentialPairClass('KELVIN')", "",
      {"layers": {l: (0.15, 0.20, 0.30, 0.15, 0.20, 0.30) for l in LAYERS}, "uncoupled": 15.0},

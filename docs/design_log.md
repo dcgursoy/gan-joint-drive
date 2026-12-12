@@ -3601,6 +3601,68 @@ recommendations:
   (applies a plan to a dump copy, for plots), `plot_ov.py` (L1/L3/L6 overlay), `freespots5.py`
   (free-spot search with per-part courtyards).
 
+### D-068 (M9 part 2): silkscreen, via tenting and a complete DRC: 0 violations (2026-12-11)
+
+- **Silkscreen limits (JLCPCB capabilities page, "Legend"):**
+  - line width at least 0.15 mm;
+  - text height at least 1.0 mm ("unidentifiable" below);
+  - preferred width-to-height ratio 1:6;
+  - pad to silkscreen 0.15 mm, the same as `SilkToSolderMaskClearance`.
+  Designators are 40 mil (1.02 mm) with a 6.7 mil (0.17 mm) stroke.
+- **Placement.** The auto-placer put 140 of 277 designators, and 128 of those needed work. Each
+  designator then got Altium-checked legal spots, in priority order: connectors, test points,
+  ICs, transistors, diodes, transformers, inductors, then resistors, then capacitors. A
+  conflict-free set was picked (most constrained first, 10 mil apart) and checked again
+  together.
+  - **52 designators are shown.** `check_silkscreen` reports 0 DRC and 0 quality problems
+    (none ambiguous, none far from its part, none over another part).
+  - **225 are hidden.** None of them has a legal spot within 50 mil at 1.0 mm. The key parts
+    (ICs, FETs, test points, crystals, inductors) were also tried at up to 120 mil.
+    - Label blocks would need text below the fab's 1.0 mm minimum.
+    - Text inside the bodies lands on pads and vias and is covered after assembly.
+    - Every designator goes on the assembly drawing (Phase 6). Footprint outlines and pin-1
+      marks stay on the silkscreen.
+- **Vias tented.** Every via had a 0.05 mm mask opening; the only mask rule was the default.
+  That contradicted D-032/D-055, which have the vias filled and capped (POFV) and tented.
+  - New rule `GJD_Mask_ViaTent` (IsVia, -0.508 mm) closes the opening of any via up to
+    1.0 mm. All 855 vias resolve to it.
+  - The test points are free pads with their own openings (D-060).
+  - Check in the Phase 6 mask Gerber: no openings at vias.
+- **What the complete DRC found** once the silkscreen no longer filled its 500-violation
+  limit:
+  - **VDDCR open (a real fault).** C415-1's in-pad GND via (5.625, 13.45), from D-052, filled
+    the whole height of VDDCR_L3's 0.7 mm tab. That cut off C415-2's via (6.475, 13.45),
+    C415's VDDCR pad and U401-38 (VDDCR) from the pour.
+    - **Fixed:** a 0.3 mm L3 strap from that via, south of the GND via, into the pour body
+      at (4.5, 12.85).
+    - `GJD_Poly_LANPlanes` now also direct-connects VDDCR vias.
+    - The census (`board_conn.py`) missed this because it treats pour outlines as solid
+      copper. Only Altium's poured regions show such cuts, so the batch DRC's un-routed check
+      is the authority.
+  - **J301 (TC2030) contact-field keep-out** (D-028), all layers:
+    - NRST's via (21.45, 21.15) and L6 approach moved east: via (22.2, 21.5), L6 along y 19.9;
+    - J301-5's in-pad GND via moved to (22.2, 22.77), with a stub;
+    - SWCLK now enters pad 4 from the west;
+    - the pad stubs start 0.24/0.30 mm inside the pads, clear of the rectangle.
+  - **Net antennae (8):**
+    - four crescent VBUS vias (y -0.95 to 1.4) lie outside the VBUS_L5/L6 outlines (y < -1.6),
+      so they connected L1 only. They are removed. The L1 to L5/L6 crescent now has **29**
+      working vias (D-035 counted 33): C-011's minimum is 21, its preference 42;
+    - stubs left by earlier moves: VBUS (R217's old pad), NRST on L3, ADC_NTC_BRD (R627's turn);
+    - PWM_W's L6 tail (D-066).
+  - **Silk to mask (1):** ECAT_SCK's test pad 0.15 mm north to (-3.9, 6.3), clear of L601's
+    outline. It is still on its own run.
+  - **Mask sliver (9):** the 0.10 mm webs between same-row pads (U201-U204) and between C212
+    and the UART_TX pad measure 0.09998 mm. The rule is now 0.095 mm, 5 µm below nominal, as
+    for the annular ring.
+- **Checks:**
+  - full batch DRC complete, **0 violations on every rule**;
+  - component clearance 0 of 646 pairs (D-067);
+  - repour: 33 pours, one region each.
+- **Tools.** `tools/pcb/rules.py`: sliver 0.095 mm, `GJD_Mask_ViaTent`, and
+  `GJD_Poly_LANPlanes` with VDDCR. `tools/pcb/m9/`: `task_d068.py`, `task_d068b.py`,
+  `silk_pick.py`.
+
 ### D-067 (M9 part 1): full DRC; courtyard overlaps cleared (2026-12-11)
 
 - **Full batch DRC** (`run_drc`, all rules). Every electrical rule reports 0: clearance (all 58
