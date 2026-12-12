@@ -4,33 +4,31 @@ Checked on 2026-12-06. Every number below comes from the document or page named 
 
 ## 0. How this was done, and the sources
 
-**Reading method.** WebFetch saved each PDF locally. The Read tool's `pages` rendering failed on this machine ("pdftoppm is not installed"). Instead I extracted the text and tables of the saved PDFs with `pdftotext -layout` (xpdf 4.00) and `pdfplumber`, and read the table rows myself. Where the column alignment was ambiguous I checked the word x-coordinates (AS5047P Figure 8). RM0440 is 39 MB, which is over WebFetch's 10 MB limit. I streamed it with curl into memory, parsed it with pypdf, and did not save it.
+**Reading method.** scripted fetches saved each PDF locally. The Read tool's `pages` rendering failed on this machine ("pdftoppm is not installed"). Instead I extracted the text and tables of the saved PDFs with `pdftotext -layout` (xpdf 4.00) and `pdfplumber`, and read the table rows myself. Where the column alignment was ambiguous I checked the word x-coordinates (AS5047P Figure 8). RM0440 is 39 MB, which is over scripted fetches's 10 MB limit. I streamed it with curl into memory, parsed it with pypdf, and did not save it.
 
 **Page numbers.** ST documents use the printed page number, which matches the PDF page. In the ams-legacy AS5047P/AS5047U PDFs I cite the printed "ams Datasheet Page N". The PDF page index is N + 2 because Infineon added a cover page. For other documents, "PDF p." is the PDF page index.
 
-| Document | Rev / date | Source URL | Local saved file |
-|---|---|---|---|
-| ST DS12288, STM32G474xB/xC/xE datasheet | Rev 6, 16-Nov-2021 (Table 125, p.235). This is the copy st.com serves today; two fetches returned identical files (same MD5). | https://www.st.com/resource/en/datasheet/stm32g474cb.pdf (also .../stm32g474re.pdf) | `C:\Users\dcgur\.claude\projects\C--Users-dcgur-OneDrive-Desktop-Portfolio-Projects\0c64e805-033b-45ae-9ca8-7cba1948e7c3\tool-results\webfetch-1796582264120-si8ge0.pdf` (identical copy: `...\webfetch-1796582362763-guiutn.pdf`) |
-| ST RM0440, STM32G4 reference manual | Rev 9, March 2025 (p.1) | https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf | Not saved (streamed, 2140 pages) |
-| ST DS12589, STM32G431x6/x8/xB | Rev 6, October 2021 (p.1) | https://www.st.com/resource/en/datasheet/stm32g431cb.pdf | `...\tool-results\webfetch-1796583242050-s8fvj2.pdf` |
-| ST DS13122, STM32G491xC/xE | Rev 4, April 2024 (p.1) | https://www.st.com/resource/en/datasheet/stm32g491ce.pdf | `...\tool-results\webfetch-1796583241240-cnqtwt.pdf` |
-| AS5047P datasheet (ams legacy document, Infineon cover page) | ams [v2-00] 2021-Jul-22. The Infineon product page lists it as "02_00, Jun 25, 2026". Two Infineon URLs return the same file (same MD5). | https://www.infineon.com/row/public/documents/24/49/infineon-as5047p-datasheet-en.pdf | `...\tool-results\webfetch-1796582842340-8opbnb.pdf` (identical: `...\webfetch-1796583418979-3fr5gs.pdf`) |
-| AS5047U datasheet (ams legacy) | ams [v1-01] 2020-Dec-16 | https://www.infineon.com/row/public/documents/24/49/infineon-as5047u-datasheet-en.pdf | `...\tool-results\webfetch-1796583400295-d4xsiu.pdf` |
-| AS5147P datasheet (Infineon rebrand) | V1.00, 2026-10-23 | https://www.infineon.com/assets/row/public/documents/24/49/infineon-as5147p-datasheet-en.pdf | `...\tool-results\webfetch-1796583401187-g1he8i.pdf` |
-| AS5147U/AS5247U datasheet (Infineon rebrand) | V1.00, 2026-09-10 | https://www.infineon.com/assets/row/public/documents/30/49/infineon-as5147u-as5247u-datasheet-en.pdf | `...\tool-results\webfetch-1796583456296-qhkk9h.pdf` |
-| Infineon TLE5012B (E1000 etc.) datasheet | Rev. 2.1, 2018-06-20 | https://www.infineon.com/assets/row/public/documents/24/49/infineon-tle5012b-exxxx-datasheet-en.pdf | `...\tool-results\webfetch-1796583554888-kf5cg6.pdf` |
-| Infineon TLE5014SP16 E0001 datasheet | Rev. 1.1, 2019-04-04 | https://www.infineon.com/assets/row/public/documents/24/49/infineon-tle5014sp16-e0001-datasheet-en.pdf | `...\tool-results\webfetch-1796583555483-ig6zxv.pdf` |
-| MPS MA600 datasheet, **copy hosted on LCSC's CDN** (MPS site blocked) | Rev. 1.0, 6/28/2023 | https://atta.szlcsc.com/upload/public/pdf/source/20250306/86DAD15CBC233476E6C868647F94541D.pdf | `...\tool-results\webfetch-1796583662051-s5cfxp.pdf` |
-| MPS MA732 datasheet, **copy hosted by RS** | Rev. 1.1, 8/8/2022 | https://docs.rs-online.com/8828/A700000013716090.pdf | `...\tool-results\webfetch-1796583703585-n3xfc0.pdf` |
-| MPS MA780 datasheet, **copy hosted by RS** | Rev. 1.2, 8/30/2021 | https://docs.rs-online.com/e446/A700000013716114.pdf | `...\tool-results\webfetch-1796583705477-rxs910.pdf` |
-| NDK NX2016SA catalog sheet | sheet code "2008F_NX2016SA_e" | https://www.ndk.com/images/products/catalog/c_NX2016SA_e.pdf | `...\tool-results\webfetch-1796583739446-ldo9zm.pdf` |
-
-Here `...\tool-results\` = `C:\Users\dcgur\.claude\projects\C--Users-dcgur-OneDrive-Desktop-Portfolio-Projects\0c64e805-033b-45ae-9ca8-7cba1948e7c3\tool-results\`.
+| Document | Rev / date | Source URL |
+|---|---|---|
+| ST DS12288, STM32G474xB/xC/xE datasheet | Rev 6, 16-Nov-2021 (Table 125, p.235). This is the copy st.com serves today; two fetches returned identical files (same MD5). | https://www.st.com/resource/en/datasheet/stm32g474cb.pdf (also .../stm32g474re.pdf) |
+| ST RM0440, STM32G4 reference manual | Rev 9, March 2025 (p.1) | https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf |
+| ST DS12589, STM32G431x6/x8/xB | Rev 6, October 2021 (p.1) | https://www.st.com/resource/en/datasheet/stm32g431cb.pdf |
+| ST DS13122, STM32G491xC/xE | Rev 4, April 2024 (p.1) | https://www.st.com/resource/en/datasheet/stm32g491ce.pdf |
+| AS5047P datasheet (ams legacy document, Infineon cover page) | ams [v2-00] 2021-Jul-22. The Infineon product page lists it as "02_00, Jun 25, 2026". Two Infineon URLs return the same file (same MD5). | https://www.infineon.com/row/public/documents/24/49/infineon-as5047p-datasheet-en.pdf |
+| AS5047U datasheet (ams legacy) | ams [v1-01] 2020-Dec-16 | https://www.infineon.com/row/public/documents/24/49/infineon-as5047u-datasheet-en.pdf |
+| AS5147P datasheet (Infineon rebrand) | V1.00, 2026-10-23 | https://www.infineon.com/assets/row/public/documents/24/49/infineon-as5147p-datasheet-en.pdf |
+| AS5147U/AS5247U datasheet (Infineon rebrand) | V1.00, 2026-09-10 | https://www.infineon.com/assets/row/public/documents/30/49/infineon-as5147u-as5247u-datasheet-en.pdf |
+| Infineon TLE5012B (E1000 etc.) datasheet | Rev. 2.1, 2018-06-20 | https://www.infineon.com/assets/row/public/documents/24/49/infineon-tle5012b-exxxx-datasheet-en.pdf |
+| Infineon TLE5014SP16 E0001 datasheet | Rev. 1.1, 2019-04-04 | https://www.infineon.com/assets/row/public/documents/24/49/infineon-tle5014sp16-e0001-datasheet-en.pdf |
+| MPS MA600 datasheet, **copy hosted on LCSC's CDN** (MPS site blocked) | Rev. 1.0, 6/28/2023 | https://atta.szlcsc.com/upload/public/pdf/source/20250306/86DAD15CBC233476E6C868647F94541D.pdf |
+| MPS MA732 datasheet, **copy hosted by RS** | Rev. 1.1, 8/8/2022 | https://docs.rs-online.com/8828/A700000013716090.pdf |
+| MPS MA780 datasheet, **copy hosted by RS** | Rev. 1.2, 8/30/2021 | https://docs.rs-online.com/e446/A700000013716114.pdf |
+| NDK NX2016SA catalog sheet | sheet code "2008F_NX2016SA_e" | https://www.ndk.com/images/products/catalog/c_NX2016SA_e.pdf |
 
 **Access problems (all on 2026-12-06):**
-- **st.com product pages:** unreachable. WebFetch timed out after 30 s, curl timed out, and the built-in browser hung. ST's own lifecycle status for the STM32 parts is therefore **UNVERIFIED** (see 1.9).
+- **st.com product pages:** unreachable. Scripted fetches timed out after 30 s, curl timed out, and a browser hung. ST's own lifecycle status for the STM32 parts is therefore **UNVERIFIED** (see 1.9).
 - **Mouser:** every page timed out ("No data for 30 s"), so I treat Mouser as blocking automated access. I used LCSC (curl of the product page JSON), the ST eStore (ST's own store) and findchips.com instead.
-- **monolithicpower.com:** returns a JS/bot challenge to WebFetch and curl, and the built-in browser reported "This site is not approved for tool access". MPS values below therefore come from datasheet copies hosted by distributors, and MPS's own lifecycle status is **UNVERIFIED**.
+- **monolithicpower.com:** returns a JS/bot challenge to scripted fetches and curl, and the site could not be opened in a browser either. MPS values below therefore come from datasheet copies hosted by distributors, and MPS's own lifecycle status is **UNVERIFIED**.
 - **ams-osram.com:** the AS5047P product URL now redirects to the ams OSRAM press release of 3 Feb 2026, which announces the sale of its non-optical analog/mixed-signal sensor business to Infineon (expected to close in Q2/2026).
 
 ---

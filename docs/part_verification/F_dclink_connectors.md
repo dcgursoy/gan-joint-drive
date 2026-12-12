@@ -5,7 +5,7 @@
   - 48 V nominal bus, 60 V absolute maximum. Every bus part must be rated ≥100 V.
   - Three LMG2100R044 half-bridges switching at 100 kHz.
   - Phase current 20 A RMS, with 40 A for 2 s.
-  - DC-link ripple of about 13 A RMS, mostly at 100 kHz. This is the user's estimate and has not been verified.
+  - DC-link ripple of about 13 A RMS, mostly at 100 kHz. This is my own estimate and has not been verified.
 
 **Rules followed:**
 - Every number comes from a manufacturer document, product page or simulation tool, and is cited.
@@ -16,10 +16,10 @@
 - The Read tool's `pages` option fails on this machine (`pdftoppm` is not installed). Saved PDFs were therefore read in two ways:
   - text layer via `pdftotext -layout`;
   - page images rendered with Python `pypdfium2` and then viewed.
-- Pages that need JavaScript were read in the desktop app's built-in browser: Murata PIM, TDK Product Center, Samsung Component Center, KEMET/YAGEO Y-SIM, LCSC and Mouser.
+- Pages that need JavaScript were read in a browser: Murata PIM, TDK Product Center, Samsung Component Center, KEMET/YAGEO Y-SIM, LCSC and Mouser.
 - TDK's own PDFs returned HTTP 403 to scripted download, so the TDK numbers come from the TDK Product Center pages.
 
-Sections 2 and 3 were researched by two parallel sub-agents under the same rules, and I spot-checked them:
+Sections 2 and 3 were researched in two separate passes under the same rules, and I spot-checked them:
 - Würth 875575961005: 33 µF / 100 V / 1600 mA at 100 kHz and 105 °C / 40 mΩ / 10 × 12.4 mm / 10,000 h. Re-read in its datasheet PDF.
 - Amass XT60PW-M: 35 A (ΔT ≤ 85 K), 80 V DC, ≤1.2 mΩ. Re-read in its "Product Specification 2025V0" page image.
 
@@ -104,9 +104,9 @@ The manufacturer's status comes from:
 - YAGEO/KEMET part page, which shows **no lifecycle field**, so KEMET status is UNVERIFIED.
 
 **Sources and access:**
-- Digi-Key was read with WebFetch.
-- Mouser blocked WebFetch ("No data for 30s") but worked in the built-in browser.
-- LCSC was read in the built-in browser. "SMT Extended" is LCSC's tag for a JLCPCB extended part.
+- Digi-Key was read with scripted fetches.
+- Mouser blocked scripted requests ("No data for 30s") but worked in a browser.
+- LCSC was read in a browser. "SMT Extended" is LCSC's tag for a JLCPCB extended part.
 
 | Part | Mfr status | Digi-Key: stock (status) | Mouser: stock | LCSC (# / stock) |
 |---|---|---|---|---|
@@ -132,17 +132,17 @@ The manufacturer's status comes from:
 
 | Ref | Document / tool | Revision / date | Page and figure | URL / local file |
 |---|---|---|---|---|
-| M-EC | Murata "Chip Multilayer Ceramic Capacitor – Electrical Characteristics Data", one file per part | "as of Dec. 2026" (footer), retrieved 2026-12-06 | p.1: fig. 4 "Capacitance-DC Bias Characteristics", fig. 7 "Temperature Rise-Ripple Current", header table (size, TC, C, V) | `https://pimapi.murata.com/public/api/pim/v1/characteristics/search/technical?partNum=<PN>%23&productCategoryId=ceramicCapacitorSMD&displayLanguage=en&languageRegion=en-us`. Saved as `C:\Users\dcgur\AppData\Local\Temp\claude\s\368678173119\scratchpad\f1_dl\murata\<PN>_EC-data.pdf` for GRM31CC72A475KE11, GRM31CZ72A475KE11, GCM32DC72A475KE02, GCM31CC72A225KE02, GRM21BC72A105KE01 and GRM188R72A104KA35 |
+| M-EC | Murata "Chip Multilayer Ceramic Capacitor – Electrical Characteristics Data", one file per part | "as of Dec. 2026" (footer), retrieved 2026-12-06 | p.1: fig. 4 "Capacitance-DC Bias Characteristics", fig. 7 "Temperature Rise-Ripple Current", header table (size, TC, C, V) | `https://pimapi.murata.com/public/api/pim/v1/characteristics/search/technical?partNum=<PN>%23&productCategoryId=ceramicCapacitorSMD&displayLanguage=en&languageRegion=en-us`, one file for each of GRM31CC72A475KE11, GRM31CZ72A475KE11, GCM32DC72A475KE02, GCM31CC72A225KE02, GRM21BC72A105KE01 and GRM188R72A104KA35 |
 | M-SIM | Murata PIM "Characteristic Data (Simsurfing)": C-DC bias dataset for GRM31CC72A475KE11#, "capchange, 25.0degC, AC1Vrms" (used only to validate the digitizer) | retrieved 2026-12-06 | 0 V: 4.827564 µF; 10 V: −14.58 %; 20 V: −36.89 %; 22 V: −40.88 % | Murata PIM characteristics service, the same backend as https://pim.murata.com/en-us/pim/details/?partNum=GRM31CC72A475KE11%23 |
 | M-PIM | Murata PIM product search and detail pages (status, dimensions, TC standard) | checked 2026-12-06 | search results "72A475", "72A225", "72A105", "72A104", "72A224"; detail pages GRM32DC72A475KE01# (NRND, alternative GRM31CC72A475KE11#) and GCM32DC72A475KE02# (In Production) | https://pim.murata.com/en-us/pim/search/?productCategoryId=ceramicCapacitorSMD&partNum=72A475&pageSize=100 |
 | T-PC | TDK Product Center detailed-information pages: Product Status, Size, Electrical Characteristics, "Characteristic Graph" (DC Bias Characteristic, Ripple Temperature Rising, ESR) | checked 2026-12-06 | web page | https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C3225X7S2A475K200AB (and the same URL with C3216X7S2A225K160AB, C2012X7S2A105K125AB, C1608X7S2A104K080AB). The series catalog `mlcc_commercial_midvoltage_en.pdf` returned **HTTP 403** to download, so it was not read |
 | S-PC | Samsung Electro-Mechanics Component Center part pages: Status, Size table, Graph "DC Bias Characteristics (LCR meter, 1kHz, 1Vrms)", "Temperature Rise by Ripple Current", \|Z\|/ESR | page stamp "Created: 2026/12/07 04:16–04:18 KST" (= 2026-12-06 UTC) | web page | https://product.samsungsem.com/mlcc/CL32B475KCIZNW.do (and CL31B225KCHSNN.do, CL21B105KCYVPN.do, CL21B105KCYZ4N.do, CL10B104KC8NNN.do) |
 | K-SIM | YAGEO/KEMET Y-SIM (K-SIM3) Capacitor Simulation: "Capacitance vs. Vbias (DC)", "Temp. Rise vs. Ripple Current", "Impedance & ESR" | retrieved 2026-12-06 | tool | https://ksim3.kemet.com/capacitor-simulation |
-| K-SS | KEMET specsheet C1210C225K1RACTU | "Generated 12/06/2026" | p.1 dimensions and specifications. p.2 "Capacitance Change vs. DC Voltage Bias" (consistent with Y-SIM: about −55 % at 50 V). p.4 simulation notes | `C:\Users\dcgur\AppData\Local\Temp\claude\s\368678173119\scratchpad\f1_dl\kemet\C1210C225K1RACTU_specsheet.pdf` |
-| K-DS | KEMET datasheet "SMD MLCC, X7R Dielectric, 6.3–250 VDC (Commercial Grade)" | **C1002_X7R (2026-09-01)**, 22 pages | p.1 overview (series range) | `C:\Users\dcgur\AppData\Local\Temp\claude\s\368678173119\scratchpad\f1_dl\kemet\C1210C225K1RACTU_datasheet.pdf` |
+| K-SS | KEMET specsheet C1210C225K1RACTU | "Generated 12/06/2026" | p.1 dimensions and specifications. p.2 "Capacitance Change vs. DC Voltage Bias" (consistent with Y-SIM: about −55 % at 50 V). p.4 simulation notes | <https://yageogroup.com/component-documentation/download/specsheet/C1210C225K1RACTU?lang=en> |
+| K-DS | KEMET datasheet "SMD MLCC, X7R Dielectric, 6.3–250 VDC (Commercial Grade)" | **C1002_X7R (2026-09-01)**, 22 pages | p.1 overview (series range) | <https://yageogroup.com/component-documentation/download/datasheet/C1210C225K1RACTU?lang=en> |
 | K-PP | YAGEO part page for C1210C225K1RACTU (alias C1210C225K1RAC7800): specs, "0 IN STOCK", no lifecycle field | checked 2026-12-06 | web page | https://yageogroup.com/products/Capacitors/part/C1210C225K1RACTU |
 
-**Scripts and images.** The scripts I wrote to render and digitize the charts are in `C:\Users\dcgur\AppData\Local\Temp\claude\s\368678173119\scratchpad\f1scripts\` (`render.py`, `digitize.py`, `montage.py`). The rendered chart images are in `...\scratchpad\f1_img\`.
+**Scripts and images.** The scripts I wrote to render and digitize the charts (`render.py`, `digitize.py`, `montage.py`) and the rendered chart images were working files and are not kept in the repo.
 
 ### 1.6 MLCC: UNVERIFIED items and red flags
 
@@ -177,7 +177,7 @@ The manufacturer's status comes from:
 
 ## 2. Bulk capacitors (100 V)
 
-Researched by a sub-agent under the same rules. Its figures, citations and local paths are reproduced below. I re-read the Würth 875575961005 datasheet myself and it matches.
+Researched in a separate pass under the same rules. Its figures and citations are reproduced below. I re-read the Würth 875575961005 datasheet myself and it matches.
 
 ### 2.1 Which families reach 100 V
 
@@ -234,19 +234,19 @@ Researched by a sub-agent under the same rules. Its figures, citations and local
 | [RUB] | https://www.rubycon.co.jp/en/products/hybrid/ | checked 2026-12-06 | – | Series table |
 | [TDK] | tdk-electronics.tdk.com product-catalog page for hybrid polymer capacitors | checked 2026-12-06 | – | Series table |
 
-**Saved PDFs.** All are in `C:\Users\dcgur\.claude\projects\C--Users-dcgur-OneDrive-Desktop-Portfolio-Projects\0c64e805-033b-45ae-9ca8-7cba1948e7c3\tool-results\`:
+**Datasheets.**
 
-| File | Document |
+| Source | Document |
 |---|---|
-| `webfetch-1796582478458-v6erz6.pdf` | OS-CON catalog |
-| `webfetch-1796582991998-o9ge2r.pdf` | Panasonic SMD aluminum catalog |
-| `webfetch-1796582651119-vwz6l5.pdf` | Chemi-Con E1001A |
-| `webfetch-1796582572472-0e9fch.pdf` | Nichicon hybrid |
-| `webfetch-1796583159093-dluy6z.pdf` | Nichicon PCV |
-| `webfetch-1796582846369-mdy6hv.pdf` | Würth 875585961005 |
-| `webfetch-1796582864631-iv30mn.pdf` | Würth 875585957003 |
-| `webfetch-1796582892541-cr2yu5.pdf` | Würth 875575961005 |
-| `webfetch-1796582892368-idef54.pdf` | Würth 875575957003 |
+| <https://industrial.panasonic.com/cdbs/www-data/pdf/AAB8000/AAB8000COL87.pdf> | OS-CON catalog |
+| <https://industrial.panasonic.com/cdbs/www-data/pdf/RDE0000/RDE0000COL99.pdf> | Panasonic SMD aluminum catalog |
+| <https://www.chemi-con.co.jp/products/relatedfiles/capacitor/catalog/al-all-e.pdf> | Chemi-Con E1001A |
+| <https://www.nichicon.com/getmedia/bf6a4a11-1a12-49ef-a02a-dfd185bc6e42/e-hybrid_aluminum.pdf> | Nichicon hybrid |
+| <https://www.nichicon.co.jp/english/series_items/catalog_pdf/e-pcv.pdf> | Nichicon PCV |
+| <https://www.we-online.com/components/products/datasheet/875585961005.pdf> | Würth 875585961005 |
+| <https://www.we-online.com/components/products/datasheet/875585957003.pdf> | Würth 875585957003 |
+| <https://www.we-online.com/components/products/datasheet/875575961005.pdf> | Würth 875575961005 |
+| <https://www.we-online.com/components/products/datasheet/875575957003.pdf> | Würth 875575957003 |
 
 ### 2.4 Lifecycle and stock (bulk, checked 2026-12-06)
 
@@ -260,12 +260,12 @@ Researched by a sub-agent under the same rules. Its figures, citations and local
 | EEE-FK2A330P | No label (Panasonic page) | about 25,792 (the page also showed 26,792); 37 wk | **Listed, C178571** (stock not shown on the product page) |
 
 Notes:
-- Mouser did not respond to the sub-agent's WebFetch, so Mouser stock for the bulk parts is UNVERIFIED. It was not retried in the browser.
-- The sub-agent could not reach LCSC's search (JavaScript only, API 403). It found LCSC listings through web search, so "not found" means unconfirmed.
+- Mouser did not respond to scripted requests, so Mouser stock for the bulk parts is UNVERIFIED. It was not retried in a browser.
+- LCSC's search could not be reached by script (JavaScript only, API 403). LCSC listings were found through web search, so "not found" means unconfirmed.
 
 ### 2.5 How many parts 13 A needs (derived; ripple rating only)
 
-N = ceil(13 A ÷ rated ripple per part). This assumes the bulk capacitors carry the whole 13 A, shared equally. The 13 A is the user's own unverified estimate. Section 1.6, red flag 7, explains why the bulk capacitors carry most of the 100 kHz ripple.
+N = ceil(13 A ÷ rated ripple per part). This assumes the bulk capacitors carry the whole 13 A, shared equally. The 13 A is my own unverified estimate. Section 1.6, red flag 7, explains why the bulk capacitors carry most of the 100 kHz ripple.
 
 | Part | Ripple used | N (total C) |
 |---|---|---|
@@ -299,13 +299,13 @@ Area check (derived): nine 10 mm cans need about 9 × 10.3² ≈ 950 mm². That 
 5. **The Würth ripple ratings are at different temperatures** (HSG5 at 105 °C, HSAH at 125 °C), so they cannot be compared directly. The surge rating is 125 V for 1,000 cycles of 30 s on, 330 s off.
 6. **The FK impedance figures disagree.** The catalog gives 0.70, with the unit lost in text extraction but consistent with Ω. The Panasonic part page says "70.00 mΩ". Check this visually before relying on either.
 7. **LCSC's parametric data for EEEFK2A330P is wrong on life.** LCSC says "5000hrs@105℃"; the catalog gives 2,000 h for Φ10 × 10.2 parts without the "G" suffix.
-8. **80 V parts break the ≥100 V rule.** Examples: Würth HSAH 875586161006 (68 µF, 10 × 12.4 mm, 1.54 A) and Panasonic ZA/ZC/ZS. A 60 V absolute maximum is 75 % of an 80 V rating. Using any of them needs an explicit written waiver from the user, so none is recommended.
+8. **80 V parts break the ≥100 V rule.** Examples: Würth HSAH 875586161006 (68 µF, 10 × 12.4 mm, 1.54 A) and Panasonic ZA/ZC/ZS. A 60 V absolute maximum is 75 % of an 80 V rating. Using any of them needs an explicit written waiver of the rule, so none is recommended.
 
 ---
 
 ## 3. Power and phase connections
 
-Researched by a sub-agent under the same rules. I re-checked the XT60PW-M specification page image myself (Amass "Product Specification XT60PW-M30.G.Y.T, Version 2025V0", p.2 §3 table). It confirms 35 A (ΔT ≤ 85 K), 80 V DC, ≤1.2 mΩ, operating range −20 to 120 °C, and **durability 100 cycles**. The sub-agent did not report the durability figure.
+Researched in a separate pass under the same rules. I re-checked the XT60PW-M specification page image myself (Amass "Product Specification XT60PW-M30.G.Y.T, Version 2025V0", p.2 §3 table). It confirms 35 A (ΔT ≤ 85 K), 80 V DC, ≤1.2 mΩ, operating range −20 to 120 °C, and **durability 100 cycles**. The first pass did not report the durability figure.
 
 ### 3.1 Ratings, with their stated conditions
 
@@ -365,7 +365,7 @@ Würth REDCUBE has **no M2 or M2.5** part. The smallest internal thread in the S
 
 | Part | Manufacturer status | Digi-Key | Mouser | LCSC (JLCPCB proxy) |
 |---|---|---|---|---|
-| XT60PW-M | No status shown on the Amass page | Not carried | Timed out (WebFetch) | C98732, 88,798, lifecycle "normal" |
+| XT60PW-M | No status shown on the Amass page | Not carried | Timed out (scripted fetches) | C98732, 88,798, lifecycle "normal" |
 | XT60PW-F | – | – | – | C428722, 84,577 |
 | XT30PW-M30.G.Y | – | – | – | C431092, 99,394 |
 | XT30U-M / XT30UPB-M | – | – | – | C99101, 83,840 / C428721, 91,285 |
@@ -374,20 +374,18 @@ Würth REDCUBE has **no M2 or M2.5** part. The smallest internal thread in the S
 
 ### 3.5 Citations and local files (connectors)
 
-All files are under `C:\Users\dcgur\.claude\projects\C--Users-dcgur-OneDrive-Desktop-Portfolio-Projects\0c64e805-033b-45ae-9ca8-7cba1948e7c3\tool-results\` unless a different path is given.
-
-| Ref | Document | Rev / date | Local file |
+| Ref | Document | Rev / date | Source |
 |---|---|---|---|
-| A1 | Amass XT系列产品样册 (XT series catalog), china-amass.com `/public/upload/20260207/7fa24f5a…pdf`, pp. 9, 10, 17 spec tables | No revision printed. PDF dated 2026-02-07 | `webfetch-1796582453680-rx4qko.pdf` |
+| A1 | Amass XT系列产品样册 (XT series catalog), china-amass.com `/public/upload/20260207/7fa24f5a…pdf`, pp. 9, 10, 17 spec tables | No revision printed. PDF dated 2026-02-07 | <https://www.china-amass.com/public/upload/20260207/7fa24f5a6f35ec66c7a115c07a34ab06.pdf> |
 | A2a/b/c | Amass product pages `/biao/273.html` (XT30PW), `/biao/289.html` (XT60PW), `/biao/268.html` (XT30U): "产品参数" (product parameters) sections and drawings | Drawings uploaded 2024-11-12 / 2024-11-14 | Drawing PNGs in the same folder (`…-lhy2ut`, `…-cn7ig7`, `…-cwwp44`, `…-75fbza`, `…-pxoawo`, `…-rx1oe2`, `…-kniq16`, `…-j9dj2c`) |
-| A3 | Amass Product Specification XT60PW-M30.G.Y.T (LCSC-hosted), p.2 | **Version 2025V0** | `webfetch-1796582680293-ssykwo.pdf`. Rendered page: `C:\Users\dcgur\AppData\Local\Temp\claude\s\368678173119\scratchpad\f3_xt60pwm_lcsc\page02.png` |
-| A4 | Amass Product Specification XT30PW20/30-M (LCSC-hosted), pp. 2–3 | No version printed | `webfetch-1796582711098-dd3htj.pdf` |
-| W1 | Würth 746600330R datasheet, p.1 | 001.004, 2022-02-09 | `webfetch-1796582808178-2ncimv.pdf` |
-| W2 | Würth 7466003R datasheet, p.1 | 001.004, 2023-07-03 | `webfetch-1796582809071-43kio7.pdf` |
-| W3 | Würth 74650073R datasheet, p.1 | 002.002, 2022-08-01 | `webfetch-1796582886346-bvzkj6.pdf` |
-| W4 | Würth 7461057 datasheet, p.1 | 001.003, 2025-09-16 | `webfetch-1796582922820-g5ha85.pdf` |
-| K1 | Keystone catalog p.74 "PC Screw Terminals" (keyelco.com/userAssets/file/K75p74.pdf) | No revision printed | `webfetch-1796583036201-i7ri0x.pdf` |
-| AW1–5 | Alpha Wire Customer Specifications 3079, 461419, 541401, 3077, 3057/1: p.2 Construction, p.5 Properties | Generated 2026-12-06, no revision | 3079: `webfetch-1796583168880-xc3c9b.pdf`. 3077: `webfetch-1796583169690-yycv5r.pdf`. 461419, 541401 and 3057/1: `C:\Users\dcgur\AppData\Local\Temp\claude\s\368678173119\scratchpad\f3_alphawire_dl\` |
+| A3 | Amass Product Specification XT60PW-M30.G.Y.T (LCSC-hosted), p.2 | **Version 2025V0** | <https://datasheet.lcsc.com/datasheet/pdf/e258adf1ce44622bb05a5787d35fc0fa.pdf?productCode=C98732> |
+| A4 | Amass Product Specification XT30PW20/30-M (LCSC-hosted), pp. 2–3 | No version printed | <https://datasheet.lcsc.com/datasheet/pdf/f40c503d729038bd14858056d73ccb74.pdf?productCode=C431092> |
+| W1 | Würth 746600330R datasheet, p.1 | 001.004, 2022-02-09 | <https://www.we-online.com/components/products/datasheet/746600330R.pdf> |
+| W2 | Würth 7466003R datasheet, p.1 | 001.004, 2023-07-03 | <https://www.we-online.com/components/products/datasheet/7466003R.pdf> |
+| W3 | Würth 74650073R datasheet, p.1 | 002.002, 2022-08-01 | <https://www.we-online.com/components/products/datasheet/74650073R.pdf> |
+| W4 | Würth 7461057 datasheet, p.1 | 001.003, 2025-09-16 | <https://www.we-online.com/components/products/datasheet/7461057.pdf> |
+| K1 | Keystone catalog p.74 "PC Screw Terminals" (keyelco.com/userAssets/file/K75p74.pdf) | No revision printed | <https://www.keyelco.com/userAssets/file/K75p74.pdf> |
+| AW1–5 | Alpha Wire Customer Specifications 3079, 461419, 541401, 3077, 3057/1: p.2 Construction, p.5 Properties | Generated 2026-12-06, no revision | 3079: <https://www.alphawire.com/disteAPI/SpecPDF/DownloadProductSpecPdf?productPartNumber=3079>. 3077: <https://www.alphawire.com/disteAPI/SpecPDF/DownloadProductSpecPdf?productPartNumber=3077>. 461419, 541401 and 3057/1: the same URL with productPartNumber=461419, 541401 or 3057/1 |
 
 ### 3.6 Connectors: red flags and UNVERIFIED items
 

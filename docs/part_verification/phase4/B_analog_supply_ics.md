@@ -4,7 +4,7 @@ All six parts are Texas Instruments. Every land pattern comes from the TI packag
 
 Conventions: mm, top view, origin at the body centre, +x right, +y up, TI's drawing orientation kept (pin 1 top-left in every case). Dimensions in parentheses on TI's land-pattern pages are reference values and are used as given. Corner radius: TI gives R0.05 on the pad corners. `corner_pct` is the Altium value, 0.05 / (short side / 2).
 
-Rendered drawing pages: `C:\Users\dcgur\AppData\Local\Temp\claude\s\368678173119\scratchpad\p4\B_analog_supply_ics\img\` (`<part>_p<page>.png`). The pad tables and gaps were computed by `...\p4\B_analog_supply_ics\scripts\gen.py`.
+The rendered drawing pages and the script that computed the pad tables and gaps (`gen.py`) were working files and are not kept in the repo.
 
 Fab-rule check (2 oz outer copper): gaps < 0.15 mm fail; gaps < 0.20 mm cannot hold a mask bridge. These parts have no plated holes. The HV notes refer to D-021 / Q-011 in `docs/design_log.md`:
 - GJD_Clr_HV: 0.25 mm.

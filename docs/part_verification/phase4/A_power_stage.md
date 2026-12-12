@@ -4,7 +4,7 @@ Prepared 2026-12-06. The data is in `A_power_stage.json`, in the same folder.
 
 Conventions: mm, top view, origin at the package-body centre, +x right, +y up. Each footprint keeps the manufacturer land-pattern drawing's orientation. Pad names are the symbol pin designators.
 
-Rendered drawing pages (scale 3) and zoomed crops are in the session scratchpad: `C:\Users\dcgur\AppData\Local\Temp\claude\s\368678173119\scratchpad\p4\A_power_stage\img\`. That folder also has `check_footprints.png`, a plot of the generated pads, paste and mask, for comparison against the drawings. Where a drawing is vector art (EPC, Vishay, Nexperia), I also measured it from the PDF path geometry to cross-check the printed dimensions.
+I rendered the drawing pages (scale 3) with zoomed crops, and plotted the generated pads, paste and mask (`check_footprints.png`) for comparison against the drawings. These working files are not kept in the repo. Where a drawing is vector art (EPC, Vishay, Nexperia), I also measured it from the PDF path geometry to cross-check the printed dimensions.
 
 | Footprint | Parts / refs | Status | Min pad gap |
 |---|---|---|---|

@@ -41,6 +41,7 @@ motor's parameters), affects firmware only.
 | `docs/bringup_plan.md` | Staged power-up and the test for every requirement |
 | `docs/fab_notes.md` | Fabrication notes (stackup, impedance, drilling, via fill) |
 | `docs/part_verification/` | Datasheet and stock evidence for every part and land pattern |
+| `docs/portfolio/writeup/index.md` | The project write-up, with pictures |
 | `docs/portfolio/README.md` | Figures and talking points per phase |
 | `analysis/` | Calculation scripts behind the C- entries |
 | `tools/` | Generators and checks: schematic builder, rules, placement, routing, outputs |

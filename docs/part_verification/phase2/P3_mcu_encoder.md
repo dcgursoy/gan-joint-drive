@@ -1,7 +1,6 @@
 # P3: MCU and encoder reference data (Phase 2, compiled 2026-12-06)
 
-The verification agent could not save this report itself, so its text was archived here by
-the main session. The full pin data is in `STM32G474CET6_LQFP48_pins.csv`,
+The full pin data is in `STM32G474CET6_LQFP48_pins.csv`,
 `P3_STM32G474_LQFP48_pin_table.md`, `P3_STM32G474_LQFP48_function_index.md` and
 `AS5047U_pins.csv`.
 

@@ -4,10 +4,7 @@ All documents were downloaded on 2026-12-06 from the manufacturers' own sites, e
 
 **Conventions:** mm, top view, origin at the body centre, +x right, +y up, each drawing kept in its own orientation.
 
-**Files**
-- Pad tables and gap checks: `C:\Users\dcgur\AppData\Local\Temp\claude\s\368678173119\scratchpad\p4\D_magnetics_connectors\scripts\gen.py` (output in `...\gen_report.txt`).
-- Rendered pages: `...\p4\D_magnetics_connectors\img\`.
-- PDFs: `...\p4\D_magnetics_connectors\dl\<part>\`.
+**Files.** The pad tables and gap checks (`gen.py`, `gen_report.txt`), the rendered pages and the downloaded PDFs were working files and are not kept in the repo.
 
 **Fab-rule check (2 oz outer copper):**
 - Copper gap: < 0.15 mm fails; < 0.20 mm leaves no room for a mask bridge.

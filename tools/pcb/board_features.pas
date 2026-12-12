@@ -1,5 +1,5 @@
 // Board-level features of GaN_Joint_Drive.PcbDoc that are not components (Phase 4, D-027).
-// Script body for the Altium MCP run_altium_script sandbox; safe to run again: each part
+// Script body for the run_altium_script sandbox; safe to run again: each part
 // first removes what it made before.
 //   1. Differential pairs (names = the members of the ECAT_100R and KELVIN diff-pair classes
 //      in tools/pcb/rules.py), so the 100 ohm and Kelvin pair rules have objects to act on.

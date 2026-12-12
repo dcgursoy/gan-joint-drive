@@ -1,4 +1,4 @@
-// Board shape for GaN_Joint_Drive.PcbDoc. Script body for the Altium MCP run_altium_script
+// Board shape for GaN_Joint_Drive.PcbDoc. Script body for the run_altium_script
 // sandbox. The board is a circle centred on the board origin, radius RADIUS_MM below:
 //   2026-12-06 Phase 3: 34 mm (68 mm board, D-007);
 //   2026-12-06 Phase 4: 37 mm (74 mm board, D-026: the real courtyards filled 80 % of 68 mm).

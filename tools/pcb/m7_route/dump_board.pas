@@ -69,5 +69,5 @@ begin
     Obj := It.NextPCBObject;
 end;
 Board.BoardIterator_Destroy(It);
-List1.SaveToFile('C:\Users\dcgur\AppData\Local\Temp\claude\s\368678173119\scratchpad\board_full.psv');
+List1.SaveToFile('WORKDIR\board_full.psv');  // WORKDIR: the m7_route working folder
 ResultText := 'rows ' + IntToStr(List1.Count);

@@ -1,5 +1,5 @@
 """Power-stage copper (Phase 5, M2) as data: L1 pour outlines and via lists, in mils from the
-board origin, for the Altium MCP tools (place_polygon_pour, place_vias).
+board origin, for the Altium placement tools (place_polygon_pour, place_vias).
 
 Per phase (X = -18, 0, 18; EPC2367 Fig. 13 "inner vertical" layout, design log D-030/D-032):
   * VBUS_L1  one pour: a band over the 18 bus caps' VBUS pads, with a tongue per phase down to

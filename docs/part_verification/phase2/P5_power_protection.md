@@ -10,23 +10,23 @@ Pin tables are in `LM5163_pins.csv`, `TPS62821_pins.csv`, `TPS48000_pins.csv` an
 
 ## 0. Documents used (latest revision on 2026-12-06)
 
-TI symlink URLs serve TI's current revision, so the TI files below are the latest. PDFs fetched with WebFetch are in `C:\Users\dcgur\.claude\projects\C--Users-dcgur-OneDrive-Desktop-Portfolio-Projects\0c64e805-033b-45ae-9ca8-7cba1948e7c3\tool-results\`. Sub-agent PDFs are under `p5pp\agentL\pdf\` and `p5pp\agentD\ds\` in this folder.
+TI symlink URLs serve TI's current revision, so the TI files below are the latest.
 
-| Key | Document | Local file |
+| Key | Document | Local copy (not in the repo) |
 |---|---|---|
-| [5163] | TI LM5163, **SNVSBB3A**, Oct 2019, rev. Apr 2024 | `webfetch-1796596022289-9aj0xy.pdf` |
-| [5164] | TI LM5164, **SNVSAU4D**, Sep 2018, rev. Feb 2026 | `webfetch-1796596022635-dzgpae.pdf` |
-| [6282] | TI TPS62821/2/3, **SLVSDV6C**, Nov 2017, rev. Nov 2019 | `webfetch-1796596023507-64wpyx.pdf` |
-| [4800] | TI TPS4800-Q1 (TPS48000-Q1), **SLUSEZ1B**, Dec 2023, rev. Mar 2026 | `webfetch-1796596024125-7aw21k.pdf` |
-| [ISC] | Infineon ISC022N10NM6 Final Data Sheet **Rev. 2.1, 2023-02-14** (same file from infineon.com today) | `webfetch-1796597966832-mgjr1v.pdf` |
-| [SMDJ] | Littelfuse SMDJ series datasheet, **"Revised: JC.10/29/20"**. littelfuse.com returned HTTP 403 to WebFetch, so this is the copy LCSC serves for C2649874. Cross-checked against Littelfuse's own SMDJ60CA product page (read in the browser, status **Active**) | `webfetch-1796598257022-4odxe6.pdf` |
-| [WE-HCC] | Würth 7443330047 (WE-HCC 1090), rev 006.001, 2025-10-05 | `p5pp\agentL\pdf\we_7443330047.pdf` |
-| [XAL1060] | Coilcraft XAL1060, Doc 812-1/-2/-3, revised 02/25/26 | `p5pp\agentL\pdf\xal1060.pdf` |
-| [DFE] | Murata DFE201610E reference spec, J(E)TE243A-0001E-01 | `p5pp\agentL\pdf\murata_dfe201610e.pdf` |
-| [TDK-SPM] | TDK Product Center pages for SPM7054VC-470M-D and SPM6545VC-470M-D, read 2026-12-06. **The TDK catalog PDF returned 403, so the PDF revision is UNVERIFIED** | `p5pp\agentL\txt\tdk_spm_productpages_2026-12-06.txt` |
-| [PDS] | Diodes Inc PDS5100, DS30483 Rev. 13-2, Oct 2015 (the file diodes.com serves today) | `p5pp\agentD\ds\PDS5100.pdf` |
-| [WL] | Würth WL-SMCW 0603 150060xS75000, rev 002.009, 2019-02-26 | `p5pp\agentD\ds\1500600*.pdf` |
-| [BLM] | Murata BLM18 reference spec JENF243A_0003AN-01 (file dated 2025-07-07) | `p5pp\agentD\ds\ENFA0003.pdf` |
+| [5163] | TI LM5163, **SNVSBB3A**, Oct 2019, rev. Apr 2024 | <https://www.ti.com/lit/ds/symlink/lm5163.pdf> |
+| [5164] | TI LM5164, **SNVSAU4D**, Sep 2018, rev. Feb 2026 | <https://www.ti.com/lit/ds/symlink/lm5164.pdf> |
+| [6282] | TI TPS62821/2/3, **SLVSDV6C**, Nov 2017, rev. Nov 2019 | <https://www.ti.com/lit/ds/symlink/tps62821.pdf> |
+| [4800] | TI TPS4800-Q1 (TPS48000-Q1), **SLUSEZ1B**, Dec 2023, rev. Mar 2026 | <https://www.ti.com/lit/ds/symlink/tps4800-q1.pdf> |
+| [ISC] | Infineon ISC022N10NM6 Final Data Sheet **Rev. 2.1, 2023-02-14** (same file from infineon.com today) | <https://www.infineon.com/assets/row/public/documents/24/49/infineon-isc022n10nm6-datasheet-en.pdf> |
+| [SMDJ] | Littelfuse SMDJ series datasheet, **"Revised: JC.10/29/20"**. littelfuse.com returned HTTP 403 to scripted fetches, so this is the copy LCSC serves for C2649874. Cross-checked against Littelfuse's own SMDJ60CA product page (read in the browser, status **Active**) | <https://datasheet.lcsc.com/datasheet/pdf/cf41f2d4916f80c50c8fda3429d1e00b.pdf?productCode=C2649874> |
+| [WE-HCC] | Würth 7443330047 (WE-HCC 1090), rev 006.001, 2025-10-05 | `we_7443330047.pdf` |
+| [XAL1060] | Coilcraft XAL1060, Doc 812-1/-2/-3, revised 02/25/26 | `xal1060.pdf` |
+| [DFE] | Murata DFE201610E reference spec, J(E)TE243A-0001E-01 | `murata_dfe201610e.pdf` |
+| [TDK-SPM] | TDK Product Center pages for SPM7054VC-470M-D and SPM6545VC-470M-D, read 2026-12-06. **The TDK catalog PDF returned 403, so the PDF revision is UNVERIFIED** | `tdk_spm_productpages_2026-12-06.txt` |
+| [PDS] | Diodes Inc PDS5100, DS30483 Rev. 13-2, Oct 2015 (the file diodes.com serves today) | `PDS5100.pdf` |
+| [WL] | Würth WL-SMCW 0603 150060xS75000, rev 002.009, 2019-02-26 | `1500600*.pdf` |
+| [BLM] | Murata BLM18 reference spec JENF243A_0003AN-01 (file dated 2025-07-07) | `ENFA0003.pdf` |
 
 ---
 
@@ -374,7 +374,7 @@ These are in `ISC022N10NM6_pins.csv`:
 - AEC-Q101
 - **Pins:** the two side leads are the **anode** (tie them together); the bottom heat-sink tab is the **cathode**. Marking "S5100".
 - **Connection:** cathode to +BUS, anode to the brake-FET drain / resistor low side (across the external resistor). DNP with the chopper.
-- Derating from Fig. 6 (agent plot reading): about 2.7 A on FR-4 with minimum pad, so give it a large cathode pad.
+- Derating from Fig. 6 (plot reading): about 2.7 A on FR-4 with minimum pad, so give it a large cathode pad.
 - Hot leakage at 60 V is in the mA range [p2]; check the thermals.
 - **Stock: Digi-Key 42,320.**
 - Alternative: ST STPS3H100U (SMB, 3 A, 100 V) [ST DS6597 Rev 3, p2], Digi-Key 58,129.

@@ -1,5 +1,5 @@
 // Redraws schematic sheets from records files written by ops_to_lines.py.
-// Body for the Altium MCP run_altium_script sandbox. Reads
+// Body for the run_altium_script sandbox. Reads
 // C:\Users\Public\altium_mcp\jobs.txt: one 'sheet_path|records_path' per line.
 // Each sheet: clear components/wires/labels/ports/power ports/junctions/no-ERC
 // and our own notes (the title block stays), apply the records, save. One undo group per sheet.

@@ -1,5 +1,5 @@
 // Phase 6: fill the schematic title blocks. Sets (or adds) the hidden document parameters that the sheets'
-// title-block special strings read, on all seven sheets. Script body for the Altium MCP run_altium_script sandbox.
+// title-block special strings read, on all seven sheets. Script body for the run_altium_script sandbox.
 var
     Doc, It, O, P : IDispatch;
     Sheets, Titles, Vals : TStringList;

@@ -49,7 +49,7 @@ F1 = 100.0  # Hz, electrical fundamental. FSW / F1 must be an integer so the
 #              simulated window is exactly periodic for the FFT. The ripple
 #              RMS does not depend on F1 as long as FSW >> F1.
 I_RMS_CONT = 20.0  # A RMS, continuous phase current
-I_RMS_PEAK = 40.0  # A RMS for 2 s (user confirmed RMS on 2026-12-06)
+I_RMS_PEAK = 40.0  # A RMS for 2 s (confirmed as RMS on 2026-12-06)
 M_MAX = 2 / np.sqrt(3)  # SVPWM linear-range limit for M = V_phase_peak / (VDC/2)
 
 # ----------------------------------------------------------------------------
@@ -218,7 +218,7 @@ def sweep():
 # ----------------------------------------------------------------------------
 # C-002: split between ceramics and bulk, for candidate configurations
 # ----------------------------------------------------------------------------
-# Verified part data (scratchpad report F, 2026-12-06):
+# Verified part data (docs/part_verification/F_dclink_connectors.md, 2026-12-06):
 #  Samsung CL32B475KCIZNWE, 1210 4.7 uF 100 V X7R: 1.77 uF left at 48 V (Samsung
 #    DC-bias data), ESR 9.9 mOhm at 100 kHz, 3.13 A at 100 kHz for a 20 C rise,
 #    2.26 A for 10 C (Samsung Component Center).

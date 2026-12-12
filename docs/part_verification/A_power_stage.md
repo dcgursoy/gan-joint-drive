@@ -10,25 +10,23 @@ Scope: TI LMG2100R044 in detail, plus the LMG2100R026, LMG3100, EPC ePower stage
 - **Citation format:** document number, revision, date, PDF page, table or figure. EPC and uPI datasheets have no document number, so they are cited by their "Revised" date or file code.
 - "Derived" means my own arithmetic from cited values, not a datasheet value. "UNVERIFIED" means I could not confirm the value from a manufacturer source; the reason is given each time.
 
-### Saved datasheet files (local copies of the fetched PDFs)
+### Datasheet sources
 
-Folder: `C:\Users\dcgur\.claude\projects\C--Users-dcgur-OneDrive-Desktop-Portfolio-Projects\0c64e805-033b-45ae-9ca8-7cba1948e7c3\tool-results\`
-
-| Part | Document | File in that folder |
+| Part | Document | Source |
 |---|---|---|
-| LMG2100R044 | TI SNOSDF9B, July 2023, revised March 2024 (29 PDF pages) | `webfetch-1796582238309-tbr073.pdf` |
-| LMG2100R026 | TI SNOSDJ1A, July 2024, revised October 2024 | `webfetch-1796582383215-9aan9w.pdf` |
-| LMG3100R017 / LMG3100R044 | TI SLUSF82C, January 2024, revised March 2025 | `webfetch-1796582411627-w4xemf.pdf` |
-| EPC23102 | EPC datasheet, revised February 11, 2026 | `webfetch-1796582446555-ft5fno.pdf` |
-| EPC23104 | EPC datasheet, February 11, 2026 | `webfetch-1796582446845-ei66co.pdf` |
-| EPC23108 | EPC datasheet, June 29, 2026 | `webfetch-1796582447632-ilbcqx.pdf` |
-| EPC2302 | EPC datasheet, revised April 29, 2026 | `webfetch-1796582448081-qnnjol.pdf` |
-| EPC2306 | EPC datasheet, revised April 29, 2026 | `webfetch-1796582515503-hfmzna.pdf` |
-| EPC2367 | EPC datasheet, revised June 12, 2026 | `webfetch-1796583075318-5yrqa1.pdf` |
-| LMG1210 | TI SNOSD12D, November 2018, revised January 2019 | `webfetch-1796582515603-wv7w01.pdf` |
-| uP1966E | uPI, file code uP1966E_EPC-DS-F0000, Aug. 2021 | `webfetch-1796582575658-a3elb0.pdf` |
+| LMG2100R044 | TI SNOSDF9B, July 2023, revised March 2024 (29 PDF pages) | <https://www.ti.com/lit/ds/symlink/lmg2100r044.pdf> |
+| LMG2100R026 | TI SNOSDJ1A, July 2024, revised October 2024 | <https://www.ti.com/lit/ds/symlink/lmg2100r026.pdf> |
+| LMG3100R017 / LMG3100R044 | TI SLUSF82C, January 2024, revised March 2025 | <https://www.ti.com/lit/ds/symlink/lmg3100r017.pdf> |
+| EPC23102 | EPC datasheet, revised February 11, 2026 | <https://epc-co.com/epc/documents/datasheets/EPC23102_datasheet.pdf> |
+| EPC23104 | EPC datasheet, February 11, 2026 | <https://epc-co.com/epc/documents/datasheets/EPC23104_datasheet.pdf> |
+| EPC23108 | EPC datasheet, June 29, 2026 | <https://epc-co.com/epc/documents/datasheets/EPC23108_datasheet.pdf> |
+| EPC2302 | EPC datasheet, revised April 29, 2026 | <https://epc-co.com/epc/documents/datasheets/EPC2302_datasheet.pdf> |
+| EPC2306 | EPC datasheet, revised April 29, 2026 | <https://epc-co.com/epc/documents/datasheets/EPC2306_datasheet.pdf> |
+| EPC2367 | EPC datasheet, revised June 12, 2026 | <https://epc-co.com/epc/documents/datasheets/EPC2367_datasheet.pdf> |
+| LMG1210 | TI SNOSD12D, November 2018, revised January 2019 | <https://www.ti.com/lit/ds/symlink/lmg1210.pdf> |
+| uP1966E | uPI, file code uP1966E_EPC-DS-F0000, Aug. 2021 | <https://epc-co.com/epc/Portals/0/epc/documents/datasheets/uP1966E_datasheet.pdf> |
 
-The page renders I worked from are in `C:\Users\dcgur\AppData\Local\Temp\claude\s\368678173119\scratchpad\work\img\`.
+The page renders I worked from were working files and are not kept in the repo.
 
 ### Revision currency
 
@@ -391,7 +389,7 @@ Rule applied: a 2 s event is far beyond every pulsed rating (all are 10 µs to 3
 
 ## 4. Lifecycle and stock (checked 2026-12-06)
 
-**Mouser:** blocked automated access for every part. WebFetch timed out twice ("No data for 30s"), and a direct request returned an "Access Denied" bot-check/CAPTCHA page, so I stopped. There is no Mouser data below.
+**Mouser:** blocked automated access for every part. Scripted fetches timed out twice ("No data for 30s"), and a direct request returned an "Access Denied" bot-check/CAPTCHA page, so I stopped. There is no Mouser data below.
 
 **Digi-Key** product pages returned data. **LCSC** data came from LCSC's public product-detail JSON (`wmsc.lcsc.com/ftps/wm/product/detail?productCode=…`). That is what the lcsc.com product page renders, and I verified the raw JSON with curl. I list LCSC as the proxy for JLCPCB assembly.
 

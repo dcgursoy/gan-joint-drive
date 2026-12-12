@@ -1441,7 +1441,7 @@
   "source": {
    "doc": "Microchip DS20001713P '24AA32A/24LC32A 32K I2C Serial EEPROM', packaging section (Microchip drawings C04-091-OT Rev H and C04-2091-OT Rev H)",
    "rev": "DS20001713P, (c) 2002-2023",
-   "url": "UNVERIFIED: Microchip URL not re-fetched (ww1.microchip.com file handler returned HTTP 403 today); copy downloaded by the Phase 2 agent from Microchip, MD5 20ffe720c39ec1172ce1c2140c883b94",
+   "url": "UNVERIFIED: Microchip URL not re-fetched (ww1.microchip.com file handler returned HTTP 403 today); copy downloaded in Phase 2 from Microchip, MD5 20ffe720c39ec1172ce1c2140c883b94",
    "land_pattern_page": "p.31 '5-Lead Plastic Small Outline Transistor (OT) [SOT-23]' Recommended Land Pattern, C04-2091-OT Rev H",
    "outline_page": "p.29-30 C04-091-OT Rev H sheets 1-2; p.1 'Package Types' SOT-23 pinout; p.13 marking"
   },

@@ -458,7 +458,7 @@ are dropped too.
 **Alternate: STM32G431CBU6** (UFQFPN48, LCSC 6,000). It has no HRTIM, only 2 ADCs (two phases
 sampled at once, the third rebuilt from i_a + i_b + i_c = 0), and 32 KB SRAM.
 
-**Agent-found gotchas for Phase 2:**
+**Gotchas found during verification, for Phase 2:**
 - PC13 to PC15 can only sink 3 mA.
 - A high level on PA9/PA10 turns on 5.1 kΩ pull-downs on PB4/PB6 until UCPD1_DBDIS is set.
 - PA11 is the only BKIN2 pin in 48-pin packages.
@@ -626,7 +626,7 @@ Still open: Q-004 (motor parameters) and Q-007 (where commits are pushed).
   `sheet_00_top.py`).
   - `build_symbols.py` writes the library symbols.
   - `regen.py` stages a sheet.
-  - `apply_jobs.pas` (run inside Altium through the MCP) clears the sheet's drawing and redraws
+  - `apply_jobs.pas` (run inside Altium by the script runner) clears the sheet's drawing and redraws
     it as one undo step.
   - The Altium files remain the deliverable; the generator makes them reproducible and
     reviewable as a diff.
@@ -1851,7 +1851,7 @@ Still open:
   - The plain digital nets go to Altium's autorouter (Situs), run by the reviewer on a
     `DIGITAL` net class, with every critical route locked first.
   - I then clean up and run the full DRC.
-- **Why not the MCP's maze router:**
+- **Why not the `route_connections` maze router:**
   - In this Altium version, `IPCB_Board.AnalyzeNet` deletes a net's connection lines
     instead of rebuilding them. On +3V3, 60 lines became 0; a full `PCB:UpdateConnectivity`
     brings all 733 back.
@@ -3387,13 +3387,13 @@ recommendations:
 |---|---|---|
 | Q-026 | **The current-amp test pads (TST-1).** (a) Keep them out. Probe the four current-amp outputs at C205 to C208 (0402 pads, the same filtered nodes the pads were on); TST-1 amended. No board change. (b) Put TP201 to TP204 back on the AMP nets, next to the amplifiers, where the outputs are low-impedance and a short stub is harmless. Only U201's and U203's surroundings have a free 1.45 mm square today, so U202's and U204's pads need parts moved first. Adding parts needs an Import Changes run by hand in Altium (no script can execute an ECO) | **(a)**, applied under the instruction of 2026-12-07. A scope probe with a ground spring still fits an 0402 pad |
 | Q-027 | **The LAN9252 reset line (ECAT_RST_N).** (a) Leave RST# open on the chip's internal POR (datasheet-allowed), remove R403/C423 and the MCU link; reset over SPI. (b) Keep the MCU link: move the ADC_IV via and re-route ADC_IV off pin 28's exit, cross the SWD pair a second time, and move C417's GND via so pin 11 reaches C423 on L1. (c) Keep R403/C423 without the MCU link: still needs (b)'s C423 work and an 18 mm run to R403 | **(a)**, applied under the instruction of 2026-12-07 (D-057). Reversible in Rev B |
-| Q-028 | **The hardware sync for the control loop (ECAT-7).** SYNC0 could not reach PB7 (D-058). (a) Lock to SYNC1: already routed to PB6 (HRTIM EEV4); the ESI sets SYNC1 to fire with every SYNC0 pulse; SYNC0 to its test pad only; ECAT-7 reworded. (b) Re-place C405/FB404 and the C213/C214/R215 cluster and re-route the bus tails to open a short SYNC0 path (about half a day, not guaranteed). (c) Take the router's 94 mm, 7-via route | **Answered by the user 2026-12-11: (a)**. Done in D-058 (TP402 also dropped, see D-058) |
-| Q-029 | **The 14 unrouted test pads (TST-1).** (a) Replace them with test points on the nets' copper, no parts; (b) keep the routable ones (TP401, TP308, TP310, TP311 at 17-53 mm) and use test points for the rest; (c) keep and route all | **Answered by the user 2026-12-11: (a)**. Done in D-060 (free L1 pads, see there) |
-| Q-030 | **R404, the IRQ pull-up.** (a) Remove it: IRQ push-pull in firmware, MCU pull-up until then (EVB-SPI has none); (b) keep it and run its +3V3 on a long L1 trace | **Answered by the user 2026-12-11: (a)**. Done in D-060 |
-| Q-031 | **The LAN9252's three indicator LEDs and the EEPROM pull-ups** (found in D-061). (a) Remove D401-D403 with R408, R411, R412 and R407 (E2PSIZE = 1 from the internal pull-up); the EEPROM pull-ups take the freed spot; (b) keep the LEDs with about 30 mm of L5 track inside the +3V3 plane and the pull-ups on the bottom in the encoder pocket (LINK0's LED still fails); (c) re-place the Tag-Connect and re-route SWD/DRV_EN to open a channel | **Answered by the user 2026-12-11: (a)**. Done in D-062 |
-| Q-032 | **The encoder SPI bus** (found in D-061). (a) The AS5047U shares the LAN9252's SPI3 bus with its own chip select on PB7 (pin 44); firmware switches SPI mode and clock per transfer; (b) keep SPI1 and try larger rip-ups at the MCU's south-east corner | **Answered by the user 2026-12-11: (a)**. Done in D-063 |
-| Q-033 | **R501, the encoder CSn pull-up** (found in D-063). (a) Remove it; the firmware drives PB7 high before SPI3 starts, and CSn floats only during MCU reset; (b) keep it with a bottom-side spot inside the encoder pocket (a D-007 exception, routing unproven) | **Answered by the user 2026-12-11: (a)**. Done in D-063 |
-| Q-034 | **PG5 (LM5163 PGOOD to TPS62821 EN), the last net** (found in D-066). (a) Local rework south of the MCU to open a plane-free path, keeping the sequencing; (b) accept a 10 mm L5 run that splits the +3V3 plane, with PWM_U/V/W and five more L6 nets over the slot | **Answered by the user 2026-12-11: (a)**. Done in D-066 |
+| Q-028 | **The hardware sync for the control loop (ECAT-7).** SYNC0 could not reach PB7 (D-058). (a) Lock to SYNC1: already routed to PB6 (HRTIM EEV4); the ESI sets SYNC1 to fire with every SYNC0 pulse; SYNC0 to its test pad only; ECAT-7 reworded. (b) Re-place C405/FB404 and the C213/C214/R215 cluster and re-route the bus tails to open a short SYNC0 path (about half a day, not guaranteed). (c) Take the router's 94 mm, 7-via route | **Decided 2026-12-11: (a)**. Done in D-058 (TP402 also dropped, see D-058) |
+| Q-029 | **The 14 unrouted test pads (TST-1).** (a) Replace them with test points on the nets' copper, no parts; (b) keep the routable ones (TP401, TP308, TP310, TP311 at 17-53 mm) and use test points for the rest; (c) keep and route all | **Decided 2026-12-11: (a)**. Done in D-060 (free L1 pads, see there) |
+| Q-030 | **R404, the IRQ pull-up.** (a) Remove it: IRQ push-pull in firmware, MCU pull-up until then (EVB-SPI has none); (b) keep it and run its +3V3 on a long L1 trace | **Decided 2026-12-11: (a)**. Done in D-060 |
+| Q-031 | **The LAN9252's three indicator LEDs and the EEPROM pull-ups** (found in D-061). (a) Remove D401-D403 with R408, R411, R412 and R407 (E2PSIZE = 1 from the internal pull-up); the EEPROM pull-ups take the freed spot; (b) keep the LEDs with about 30 mm of L5 track inside the +3V3 plane and the pull-ups on the bottom in the encoder pocket (LINK0's LED still fails); (c) re-place the Tag-Connect and re-route SWD/DRV_EN to open a channel | **Decided 2026-12-11: (a)**. Done in D-062 |
+| Q-032 | **The encoder SPI bus** (found in D-061). (a) The AS5047U shares the LAN9252's SPI3 bus with its own chip select on PB7 (pin 44); firmware switches SPI mode and clock per transfer; (b) keep SPI1 and try larger rip-ups at the MCU's south-east corner | **Decided 2026-12-11: (a)**. Done in D-063 |
+| Q-033 | **R501, the encoder CSn pull-up** (found in D-063). (a) Remove it; the firmware drives PB7 high before SPI3 starts, and CSn floats only during MCU reset; (b) keep it with a bottom-side spot inside the encoder pocket (a D-007 exception, routing unproven) | **Decided 2026-12-11: (a)**. Done in D-063 |
+| Q-034 | **PG5 (LM5163 PGOOD to TPS62821 EN), the last net** (found in D-066). (a) Local rework south of the MCU to open a plane-free path, keeping the sequencing; (b) accept a 10 mm L5 run that splits the +3V3 plane, with PWM_U/V/W and five more L6 nets over the slot | **Decided 2026-12-11: (a)**. Done in D-066 |
 
 ### D-051 (M7 stage 3): the MCU's south row, the crystal, NRST, SWD and BOOT0 (2026-12-11)
 
@@ -3850,7 +3850,7 @@ recommendations:
   L6 run at x 15.85 and ADC_IV's L3 run at x 14.65 walled off the way to U602. The first route found
   used about 10 mm of L5 inside the +3V3 plane and split P3V3_L5 into two pieces (392 + 125 mm²),
   with 8 L6 signals over the slot (PWM_U/V/W among them).
-- **Decision (Q-034, answered by the user 2026-12-11: local rework first).** Keep the sequencing and
+- **Decision (Q-034, decided 2026-12-11: local rework first).** Keep the sequencing and
   an unbroken plane:
   - ADC_IV's L3 run past U603 moves from y 0.8 to y 1.2 (still 0.15 mm, same layer);
   - ADC_IU's L5 run moves from y 0.9 to y 1.0;
@@ -3908,7 +3908,7 @@ recommendations:
 
 ### D-063 (M8 part 2d): the encoder joins the LAN9252's SPI3 bus; CS on PB7; R501 removed (2026-12-11)
 
-- **Decision (Q-032 (a), answered by the user 2026-12-11).** The AS5047U (U501) shares the
+- **Decision (Q-032 (a), decided 2026-12-11).** The AS5047U (U501) shares the
   LAN9252's SPI3 bus: U501-2 SCK, -3 MISO and -4 MOSI join ECAT_SCK, ECAT_MISO and ECAT_MOSI. Its
   chip select ENC_CS_N moves from PA4 to **PB7** (pin 44, a GPIO, free since D-058). PA4-PA7 (pins
   12-15) are left open (No-ERC). D-055's separate SPI1 bus could not be routed (D-061).
@@ -3919,7 +3919,7 @@ recommendations:
     LAN9252: mode 0/3 by inference from DS §10.2, READ ≤ 30 MHz). Schedule the encoder read
     (about 4 µs per 16-bit frame) and the EtherCAT transfers in the same loop, the encoder first.
     Drive PB7 high before SPI3 is enabled.
-- **R501 removed (Q-033 (a), answered by the user 2026-12-11).** The CSn pull-up sat in the south
+- **R501 removed (Q-033 (a), decided 2026-12-11).** The CSn pull-up sat in the south
   band, where no +3V3 reaches (VBUS planes), and no other spot along the CS route was reachable.
   The firmware drives PB7 high first thing at boot. CSn floats only during MCU reset, while no SPI
   clock runs. Caveat: the AS5047U datasheet says floating digital inputs are not allowed. I read
@@ -3950,7 +3950,7 @@ recommendations:
 
 ### D-062 (M8 part 2d): the LAN9252 indicator LEDs leave the board; EEPROM pull-ups into the pocket (2026-12-11)
 
-- **Decision (Q-031 (a), answered by the user 2026-12-11).** D401 (RUN), D402 and D403 (port A/B
+- **Decision (Q-031 (a), decided 2026-12-11).** D401 (RUN), D402 and D403 (port A/B
   link/activity), their resistors R408, R411, R412, and the E2PSIZE pull-up R407 are removed (7
   parts). U401 pin 45 (RUNLED/E2PSIZE) is left open: its internal pull-up reads E2PSIZE = 1, which
   the 24LC32A needs (DS Table 3-12, Table 7-1; `docs/part_verification/D_ethercat.md`). The LINK
@@ -4010,7 +4010,7 @@ recommendations:
   (ECAT SPI), TP312/313 (spares), TP401 (IRQ), TP403 (SYNC1). Free top-side space exists only at
   the rim; their stubs were 30-77 mm through the congested centre or found no path, and they took
   the channels the remaining functional nets need (D-059).
-- **Decisions (answered by the user 2026-12-11).**
+- **Decisions (2026-12-11).**
   - **Q-029 (a):** the 14 test pads become test points with no parts, on the nets' own copper.
     A through test via (0.6 mm) needs about 0.9 mm clear on every layer and fitted almost nowhere,
     so each test point is a **free 0.6 mm round pad on L1** (mask open), centred on an L1 track of
@@ -4094,7 +4094,7 @@ recommendations:
   round the MCU that blocks IRQ and TH_IBUS when SYNC0 goes first; 94 mm with 7 vias after the
   dead stubs were cleared. The HRTIM external-event inputs on this package are PB3-PB9 only
   (pin CSV), all on the west edge, so SYNC0 cannot move to a north-edge pin.
-- **Decision (Q-028, answered by the user 2026-12-11: lock to SYNC1).**
+- **Decision (Q-028, decided 2026-12-11: lock to SYNC1).**
   - The PWM locks to **SYNC1**, already routed from U401 pin 18 to PB6 (HRTIM EEV4) with its
     10 kΩ pull-down R406. The ESI file / master sets the DC unit so that SYNC1 fires with every
     SYNC0 pulse: per Beckhoff's ESC register description, SYNC1 Cycle Time (0x09A4) smaller than

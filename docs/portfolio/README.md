@@ -24,7 +24,7 @@ calculations C-001 to C-005), and the part verification reports in `../part_veri
 ## Phase 2: schematics (2026-12-06)
 
 Rendered from the saved Altium sheets (`render_sheet`). The sheets themselves are generated
-from `tools/schgen/` (one Python file per sheet) and drawn in Altium through the MCP.
+from `tools/schgen/` (one Python file per sheet) and drawn in Altium by script.
 
 | Figure | What it shows | Talking point |
 |---|---|---|

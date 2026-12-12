@@ -3,7 +3,7 @@ design rules for GaN_Joint_Drive.PcbDoc. Values and reasons: design log D-020
 to D-023, C-009 to C-011; fab limits: docs/part_verification/phase3/F1_jlcpcb_fab.md.
 
 Run from tools/pcb:  python rules.py
-It writes apply_rules.pas, a script body for the Altium MCP run_altium_script
+It writes apply_rules.pas, a script body for the run_altium_script
 sandbox. The script is idempotent:
   * net classes and differential-pair classes named here are removed and
     re-created, with members added by name. Nets arrive with the Phase 4 netlist

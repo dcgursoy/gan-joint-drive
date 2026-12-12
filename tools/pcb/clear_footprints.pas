@@ -2,7 +2,7 @@
 // re-applied (create_footprints_batch). The library is generated in full from
 // tools/pcb/footprints.py, so nothing hand-made is lost. A library must keep at
 // least one component, so an empty placeholder named _EMPTY stays in it.
-// Script body for the Altium MCP run_altium_script sandbox.
+// Script body for the run_altium_script sandbox.
 
 var
     Lib, It, C, Keep : IDispatch;

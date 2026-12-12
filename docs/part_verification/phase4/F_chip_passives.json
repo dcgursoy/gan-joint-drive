@@ -939,7 +939,7 @@
   "flags": [],
   "unverified": [
    "D301/D302/D303 (red), D401 (green), D402/D403 (yellow) have no MPN: same footprint assumed per the brief; their land pattern and cathode marking must be re-checked when chosen (other WL-SMCW colours share the 150060xS75000 package drawing per WE's STEP file name, not confirmed)",
-   "Datasheet obtained through the WebFetch tool (direct curl from we-online.com returned 403)"
+   "Datasheet obtained by scripted fetch (direct curl from we-online.com returned 403)"
   ]
  },
  {

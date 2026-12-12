@@ -1,5 +1,5 @@
 // DRC test coupon for the Phase 3 rules (2026-12-06).
-// Script body for the Altium MCP run_altium_script sandbox. It places throwaway
+// Script body for the run_altium_script sandbox. It places throwaway
 // tracks on five nets so the DRC can be shown to catch what the rules are for
 // and to pass what they must allow. Keep the run's snapshot id and roll the
 // board back afterwards (rollback_altium_script): the coupon must never stay on

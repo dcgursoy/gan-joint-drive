@@ -1,7 +1,7 @@
 // Phase 6 (D-073): write each part's sourcing onto the schematic: the LCSC number, and for the parts chosen at BOM
 // time (the passives and LEDs) their manufacturer and MPN. Reads tools/schgen/part_sourcing.txt
 // (sheet|designator|name|value), written by tools/outputs/make_bom.py. Same mechanism as apply_part_params.pas:
-// hidden parameters, updated in place when they exist. Script body for the Altium MCP run_altium_script sandbox.
+// hidden parameters, updated in place when they exist. Script body for the run_altium_script sandbox.
 var
     Doc, It, O, PIt, P, NP : IDispatch;
     Lines, F : TStringList;

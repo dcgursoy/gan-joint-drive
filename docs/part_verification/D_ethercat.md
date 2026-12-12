@@ -4,11 +4,11 @@ Board: Rev A GaN joint drive, round, about 60 mm diameter. Host MCU is an STM32G
 Research date: **2026-12-06**. All lifecycle and stock figures were checked on that date.
 
 **Method and limits**
-- **Reading PDFs.** Every PDF was fetched with WebFetch, and the raw file was saved locally (paths in §7). The Read tool's PDF page mode failed on this machine (`pdftoppm is not installed`). Tables were therefore read with `pdftotext -layout` and `pdfplumber`, page by page, from the saved files.
+- **Reading PDFs.** Every PDF was fetched by script, and the raw file was saved locally (paths in §7). The Read tool's PDF page mode failed on this machine (`pdftoppm is not installed`). Tables were therefore read with `pdftotext -layout` and `pdfplumber`, page by page, from the saved files.
 - **Symbol fonts.** Some Microchip PDFs draw Ω, µ, ≤ and p with a Symbol font, and these glyphs drop out of plain text extraction. Where that mattered, I checked the raw glyph code (for example `\uf0a3` is "≤", `\uf057` is "Ω", `\uf06d` is "µ", and `\uf072` is a ρ glyph used for "p").
-- **Microchip pages.** microchip.com product and app-note pages return HTTP 403 to WebFetch. I read them in the built-in browser. The ww1.microchip.com PDF downloads fetch normally.
+- **Microchip pages.** microchip.com product and app-note pages return HTTP 403 to scripted fetches. I read them in a browser. The ww1.microchip.com PDF downloads fetch normally.
 - **Digi-Key and Mouser.** Both block automated access (Cloudflare or bot challenge, and Digi-Key search returned only category navigation). Stock therefore comes from **findchips.com**, which reproduces the Mouser, Newark, Verical, Arrow and microchipDIRECT rows, and from **LCSC/JLCPCB** listing pages.
-- **LCSC.** The LCSC site is not approved for the built-in browser. LCSC and JLCPCB pages fetched with WebFetch show the listing (C-number, package, Basic/Extended) but **not live stock**. Wherever an LCSC stock number appears, its source is named.
+- **LCSC.** The LCSC site could not be opened in a browser. LCSC and JLCPCB pages fetched by script show the listing (C-number, package, Basic/Extended) but **not live stock**. Wherever an LCSC stock number appears, its source is named.
 - **Sections 2 and 3.** Magnetics (§2) and connector (§3) research ran as parallel forks under the same rules. I spot-checked their key numbers against the saved datasheets: Bourns SM453229 (350 µH @ 8 mA, 1500 VAC/60 s, 4.70 × 3.30 mm) and JST GH (1.0 A, 50 V, −40…+105 °C). Both matched.
 
 ---
@@ -57,8 +57,8 @@ Research date: **2026-12-06**. All lifecycle and stock figures were checked on t
     - VDDCR bulk capacitor: the datasheet says "1.0 µF 0.1 Ω ESR" (§4.1.1, p.31), while the checklist says "≥1.0 µF, ESR ≤ 2.0 Ω" (p.13). **Follow the datasheet.**
     - EEPROM pull-ups: the checklist gives 10 kΩ (p.23), Beckhoff recommends 4.7 kΩ (ESC Section I, p.I-97), and the Microchip EVB fits 2 kΩ.
 11. **Stock of industrial (−40…+85 °C) QFN parts is thin.** microchipDIRECT shows 0 for LAN9252I/ML, with 80 pcs expected 5/9/2027. Mouser had 216 (via findchips). LCSC lists the part (C2758355, JLCPCB "Extended"). Microchip shows a projected EOL of 2041-04-10.
-12. **Possible clone on LCSC.** LCSC's "ALT4532M-201-T001" (C2845101) appears on findchips as a Shenzhen CND-TEK item, not TDK (magnetics fork, §2).
-13. **Save-file dialogs may be open on your screen.** Two PDF links opened a save-file dialog in the built-in browser instead of displaying: a TDK catalog PDF (magnetics fork) and `bourns.com/docs/product-datasheets/sm453229-381n7y.pdf` (me). Neither was retried, and nothing was saved through them. Cancel them if they are still open.
+12. **Possible clone on LCSC.** LCSC's "ALT4532M-201-T001" (C2845101) appears on findchips as a Shenzhen CND-TEK item, not TDK (magnetics research, §2).
+13. **Two PDF links did not open.** They offered a file download instead of displaying: a TDK catalog PDF and `bourns.com/docs/product-datasheets/sm453229-381n7y.pdf`. Neither was retried, and nothing was saved through them.
 
 ---
 
@@ -251,7 +251,7 @@ Ordering code per DS p.330: `LAN9252[T][temp]/[pkg]`. T = tape and reel; tempera
 
 ## 2. Magnetics (smallest real 10/100BASE-TX options for 2 ports)
 
-This section comes from the magnetics fork. I spot-checked the Bourns SM453229 values against its PDF. Digi-Key and Mouser blocked access, and TDK, Coilcraft and Abracon PDFs could not be fetched, so those values come from the manufacturers' official product pages read in the browser.
+This section comes from a separate research pass on the magnetics. I spot-checked the Bourns SM453229 values against its PDF. Digi-Key and Mouser blocked access, and TDK, Coilcraft and Abracon PDFs could not be fetched, so those values come from the manufacturers' official product pages read in the browser.
 
 ### 2.1 Comparison
 | Part | L × W × H (mm) | Channels per part | Turns | OCL min (conditions) | Isolation | CMC inside | Temp (°C) | Source |
@@ -291,7 +291,7 @@ Notes on suitability:
 1. **Bourns SM453229-381N7Y × 4** (TX + RX per port), plus 4 common-mode chokes (Bourns names SRF2012A-801Y; its specs were not checked here).
    - It is the smallest part with a fully documented datasheet: 350 µH @ 8 mA, 1500 VAC / 60 s, 2400 V impulse.
    - It is 4.7 × 3.3 × 2.9 mm, Newark has 31k, and LCSC lists it.
-   - The transformer bodies total about 62 mm², against roughly 220–240 mm² for two 16-pin modules (fork estimate).
+   - The transformer bodies total about 62 mm², against roughly 220–240 mm² for two 16-pin modules (research estimate).
 2. **TDK ALT3232M-151-T001 × 4.** It is the smallest real part (3.2 × 3.2 × 2.9 mm), in Production, with a JLCPCB listing.
    - **Caveats:** OCL is only 150 µH (against the 350 µH of every module), and TDK's page gives no Vrms hipot figure.
    - Whether the LAN9252's baseline-wander correction tolerates 150 µH is **UNVERIFIED**. Bench-test it, or ask Microchip.
@@ -301,7 +301,7 @@ Notes on suitability:
 
 ## 3. Joint-to-joint link: connectors and capacitor coupling
 
-### 3.1 Locking wire-to-board connectors (connector fork; JST GH values verified against the PDF)
+### 3.1 Locking wire-to-board connectors (separate research pass; JST GH values verified against the PDF)
 | Series / part | Pitch | Locking | Current / voltage | Wire | Temp | Mating cycles | Source |
 |---|---|---|---|---|---|---|---|
 | **JST GH**: SM04B-GHS-TB (side entry), BM04B-GHS-TBT (top entry) | 1.25 mm | "Secure lock mechanism… Large outer latch for positive lock" | **1.0 A AC/DC (AWG 26); 50 V AC/DC**; withstanding 500 V AC for 1 min | AWG 30–26; insulation OD 0.76–1.0 mm | −40…+105 °C | UNVERIFIED | JST eGH.pdf, p.1 "Specifications" (no doc number, revision or date printed) |
@@ -438,7 +438,7 @@ The LAN9252 constraints are in §1.6. Microchip's own EVB fits a 24FC04 (≤16 K
 - Magnetics OCL minimum: not in the LAN9252 datasheet or AN 8.13. IEEE 802.3 was not accessed.
 - IEC 61000-4-2 / TVS guidance: none in the Microchip documents read. The Beckhoff PHY selection guide v3.1 URL returned 404.
 - Digi-Key stock: Cloudflare-blocked, and Digi-Key is not on findchips.
-- LCSC live stock for LAN9252, the EEPROMs and the magnetics: LCSC pages render stock with JavaScript, and the browser is not approved for LCSC.
+- LCSC live stock for LAN9252, the EEPROMs and the magnetics: LCSC pages render stock with JavaScript, and LCSC could not be opened in the browser.
 - LED polarity mapping for RUNLED and LINKACTLED0/1: taken from the EVB schematic table, not stated in the datasheet text.
 
 **Magnetics**
@@ -463,47 +463,46 @@ The LAN9252 constraints are in §1.6. Microchip's own EVB fits a 24FC04 (≤16 K
 
 ---
 
-## 7. Source files (saved locally by WebFetch; untrusted downloads, not in any project folder)
-All files are in `C:\Users\dcgur\.claude\projects\C--Users-dcgur-OneDrive-Desktop-Portfolio-Projects\0c64e805-033b-45ae-9ca8-7cba1948e7c3\tool-results\`:
+## 7. Source files
 
 **Microchip and Beckhoff**
-| Document | File |
+| Document | Source |
 |---|---|
-| LAN9252 datasheet DS00001909C | `webfetch-1796582286386-mweey9.pdf` |
-| AN2189 DS00002189A | `webfetch-1796582519554-zqw0lc.pdf` (fetched from ww1.microchip.com/downloads/en/AppNotes/00002189A.pdf; the product page links …/aemDocuments/…/00002189A.pdf) |
-| Beckhoff ESC Datasheet Section I v2.5 | `webfetch-1796582548633-sbx4mc.pdf` |
-| LAN9252 Schematic Checklist SC471248 Rev B | `webfetch-1796582656844-7stlye.pdf` |
-| AN1920 DS00001920B | `webfetch-1796582657587-9pwzxw.pdf` |
-| LAN9252 Routing Checklist RC614955 Rev A | `webfetch-1796582689844-6bdh34.pdf` |
-| EVB-LAN9252-DIGIO schematic Rev B | `webfetch-1796582712967-hpjcwo.pdf` |
-| AN 8.13 Suggested Magnetics DS00003016A | `webfetch-1796584154835-dk0ft6.pdf` |
+| LAN9252 datasheet DS00001909C | <https://ww1.microchip.com/downloads/aemDocuments/documents/UNG/ProductDocuments/DataSheets/LAN9252-Data-Sheet-DS00001909.pdf> |
+| AN2189 DS00002189A | <https://ww1.microchip.com/downloads/en/AppNotes/00002189A.pdf> (fetched from ww1.microchip.com/downloads/en/AppNotes/00002189A.pdf; the product page links …/aemDocuments/…/00002189A.pdf) |
+| Beckhoff ESC Datasheet Section I v2.5 | <https://download.beckhoff.com/download/document/io/ethercat-development-products/ethercat_esc_datasheet_sec1_technology_v2.5.pdf> |
+| LAN9252 Schematic Checklist SC471248 Rev B | <https://ww1.microchip.com/downloads/aemDocuments/documents/OTH/ProductDocuments/SupportingCollateral/SchematicChecklistLAN9252SQFNRevB.pdf> |
+| AN1920 DS00001920B | <https://ww1.microchip.com/downloads/aemDocuments/documents/OTH/ApplicationNotes/ApplicationNotes/AN1910-Application-Note-DS00001920B.pdf> |
+| LAN9252 Routing Checklist RC614955 Rev A | <https://ww1.microchip.com/downloads/aemDocuments/documents/OTH/ProductDocuments/SupportingCollateral/RoutingChecklistforLAN9252SQFN.pdf> |
+| EVB-LAN9252-DIGIO schematic Rev B | <https://ww1.microchip.com/downloads/aemDocuments/documents/OTH/ProductDocuments/BoardDesignFiles/LAN9252-DIG-IO-EVB-REV-B.pdf> |
+| AN 8.13 Suggested Magnetics DS00003016A | <https://ww1.microchip.com/downloads/aemDocuments/documents/OTH/ApplicationNotes/ApplicationNotes/AN8.13-Application-Note-DS00003016A.pdf> |
 
 **EEPROM and crystal**
-| Document | File |
+| Document | Source |
 |---|---|
-| 24AA32A/24LC32A DS20001713P | `webfetch-1796582768616-hifpf6.pdf` |
-| 24AA16/24LC16B/24FC16 DS20001703R | `webfetch-1796582818651-q2mhjs.pdf` |
-| Abracon ABM8G (08.13.15) | `webfetch-1796583805089-bdqobk.pdf` |
-| ECS-33B (Rev.2023) | `webfetch-1796583861055-651tun.pdf` |
-| ECS-33B2 (Rev.2024) | `webfetch-1796584012946-3nxpwe.pdf` |
+| 24AA32A/24LC32A DS20001713P | <https://ww1.microchip.com/downloads/aemDocuments/documents/MPD/ProductDocuments/DataSheets/24AA32A-24LC32A-32-Kbit-I2C-Serial-EEPROM-DS20001713.pdf> |
+| 24AA16/24LC16B/24FC16 DS20001703R | <https://ww1.microchip.com/downloads/aemDocuments/documents/MPD/ProductDocuments/DataSheets/24AA16-24LC16B-24FC16-16Kbit-I2C-Serial-EEPROM-DS20001703.pdf> |
+| Abracon ABM8G (08.13.15) | <https://abracon.com/Resonators/ABM8G.pdf> |
+| ECS-33B (Rev.2023) | <https://ecsxtal.com/store/pdf/ECS-33B.pdf> |
+| ECS-33B2 (Rev.2024) | <https://ecsxtal.com/store/pdf/ECS-33B2.pdf> |
 
-**Magnetics (fork)**
-| Document | File |
+**Magnetics**
+| Document | Source |
 |---|---|
-| Würth 749013011A | `webfetch-1796583379729-3ec1zd.pdf` |
-| Würth 7490100111A | `webfetch-1796583397574-jug1qi.pdf` |
-| Bourns SM41126EL | `webfetch-1796583438727-w2a3w3.pdf` |
-| Bourns SM453229-381N7Y | `webfetch-1796583457025-ng5gjw.pdf` |
-| Abracon ALANL100X1 | `webfetch-1796583569248-x7yj7r.pdf` |
-| Halo low-profile | `webfetch-1796583633779-mp7udo.pdf` |
-| Halo Ultra | `webfetch-1796583634248-g9j6zt.pdf` |
-| Bel S558-5999-T7-F drawing (image only) | `webfetch-1796583662270-pkxn9f.pdf` |
+| Würth 749013011A | <https://www.we-online.com/components/products/datasheet/749013011A.pdf> |
+| Würth 7490100111A | <https://www.we-online.com/components/products/datasheet/7490100111A.pdf> |
+| Bourns SM41126EL | <https://www.bourns.com/docs/product-datasheets/sm41126el.pdf> |
+| Bourns SM453229-381N7Y | <https://www.bourns.com/docs/product-datasheets/sm453229-381n7y.pdf> |
+| Abracon ALANL100X1 | <https://abracon.com/datasheets/ALANL100X1.pdf> |
+| Halo low-profile | <https://www.haloelectronics.com/pdf/discrete-lowprofile-100baset.pdf> |
+| Halo Ultra | <https://www.haloelectronics.com/pdf/discrete-ultra-100baset.pdf> |
+| Bel S558-5999-T7-F drawing (image only) | <https://www.belfuse.com/media/drawings/products/discrete-magnetics/dr-mag-s558-5999-t7-f.pdf> |
 
-**Connectors (fork)**
-| Document | File |
+**Connectors**
+| Document | Source |
 |---|---|
-| JST GH (eGH.pdf) | `webfetch-1796582907144-gnh6r9.pdf` |
-| Harwin C125XX Issue 15 | `webfetch-1796583464551-t57gia.pdf` |
+| JST GH (eGH.pdf) | <https://www.jst-mfg.com/product/pdf/eng/eGH.pdf> |
+| Harwin C125XX Issue 15 | <https://content.harwin.com/asset/f495c3c3-37f8-41f7-a210-c64d261a5876/C125-C125XX-Component-Specification-Gecko-G125-Series-1-25mm-pitch-High-Reliability.pdf> |
 
 **No local copy:**
 - The Hirose DF13, DF19 and DF52 catalogs were streamed from hirose.com without being saved.
@@ -512,4 +511,4 @@ All files are in `C:\Users\dcgur\.claude\projects\C--Users-dcgur-OneDrive-Deskto
 **Web pages consulted (2026-12-06):**
 - microchip.com/en-us/product/lan9252, /24LC32A, /24LC16B and /application-notes/an813-1 (browser).
 - findchips.com searches: LAN9252, 24LC32AT-I/OT, 24LC16BT-I/OT, ECS-250-12-33B (browser).
-- lcsc.com/product-detail/C2758355, C633499, C1521569, and jlcpcb.com/partdetail C2758355, C1521569 (WebFetch).
+- lcsc.com/product-detail/C2758355, C633499, C1521569, and jlcpcb.com/partdetail C2758355, C1521569 (scripted fetches).

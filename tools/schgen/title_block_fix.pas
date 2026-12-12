@@ -1,5 +1,5 @@
 // Phase 6 (D-072): schematic print clean-up, run after title_blocks.pas.
-// Script body for the Altium MCP run_altium_script sandbox (helpers OpenSchDoc, SaveDoc, SandboxLog, List1).
+// Script body for the run_altium_script sandbox (helpers OpenSchDoc, SaveDoc, SandboxLog, List1).
 //  - removes the read-only CrossRef parameters that Altium's automatic port cross-references hang on
 //    ports (the project option AutoCrossReferences is set to 0 in GaN_Joint_Drive.PrjPcb, so they
 //    are not regenerated; they ran off the sheet edge and over parts in the PDF);

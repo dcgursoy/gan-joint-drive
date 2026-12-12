@@ -28,20 +28,20 @@ Every CSV has the columns `pin,name,type,active_low,strap,description,source`. T
 
 | Short name | Document | Revision / date | Where it came from |
 |---|---|---|---|
-| **DS** | Microchip *LAN9252 2/3-Port EtherCAT SubDevice Controller with Integrated Ethernet PHYs*, **DS00001909C** | Rev C (revision table "04-09-24"), © 2024 | ww1.microchip.com URL linked from the LAN9252 product page (fetched by the previous agent today) |
+| **DS** | Microchip *LAN9252 2/3-Port EtherCAT SubDevice Controller with Integrated Ethernet PHYs*, **DS00001909C** | Rev C (revision table "04-09-24"), © 2024 | ww1.microchip.com URL linked from the LAN9252 product page (fetched in the earlier pass the same day) |
 | **SC** | *Schematic Checklist for the LAN9252, 64-pin SQFN*, **SC471248** | **Rev B**, 10-15-15 | linked from the LAN9252 product page |
 | **EVB-SPI** | **EVB-LAN9252-SPI** schematic (Altium, 4 sheets; project "JUTLAND", PN UNG_8088) | **Rev A0**; revision table 2016/11/08 "Pre-release"; sheet dates 08-12-2016 / 06-12-2016 | `ww1.microchip.com/.../BoardDesignFiles/EVB-LAN9252-SPI.PDF`, linked from microchip.com/en-us/development-tool/EVB-LAN9252-SPI (read in the browser today). **This is the Microchip board closest to this design (2-port, SPI, ≥32 Kbit EEPROM).** |
-| **EVB-DIGIO** | EVB-LAN9252-DIGIO schematic (9 sheets) | Rev B, sheets dated 2014-10-21 to 2015-02-24 | previous agent's download |
-| AN1920 | *LAN9252 EEPROM Configuration and Programming*, DS00001920B | 03-26-19 | previous agent's download |
-| SM453229 | Bourns *SM453229-381N7Y 10/100/1000 Base-T Chip LAN Transformer* | **REV. 02/22** (p.3) | previous agent's download from bourns.com |
+| **EVB-DIGIO** | EVB-LAN9252-DIGIO schematic (9 sheets) | Rev B, sheets dated 2014-10-21 to 2015-02-24 | earlier download |
+| AN1920 | *LAN9252 EEPROM Configuration and Programming*, DS00001920B | 03-26-19 | earlier download |
+| SM453229 | Bourns *SM453229-381N7Y 10/100/1000 Base-T Chip LAN Transformer* | **REV. 02/22** (p.3) | earlier download from bourns.com |
 | SRF2012A | Bourns *SRF2012A Series – Common Mode Chip Inductors* (SRF2012A-801Y sheet) | **REV. 06/24** (p.2); PDF modified 2026-05-16 | `bourns.com/docs/product-datasheets/srf2012a-801y.pdf` |
-| JST GH | JST catalog *GH Connector* (eGH.pdf) | no document number, revision or date printed | previous agent's download |
-| 24LC32A | Microchip *24AA32A/24LC32A*, **DS20001713P** | Rev P, © 2002–2023 | previous agent's download |
+| JST GH | JST catalog *GH Connector* (eGH.pdf) | no document number, revision or date printed | earlier download |
+| 24LC32A | Microchip *24AA32A/24LC32A*, **DS20001713P** | Rev P, © 2002–2023 | earlier download |
 | SiT1602 | SiTime *SiT1602B Low Power, Standard Frequency Oscillator* | **Rev 1.08, 1 Jan 2023** | sitime.com/datasheet/SiT1602 |
 | BLM18EG221SN1D | Murata product page | read 2026-12-06 | pim.murata.com (browser) |
 
 **Access limits**
-- **Digi-Key:** both WebFetch and the built-in browser stop at a Cloudflare "Just a moment…" challenge page (HTTP 403). I did not try to get past it. **Every Digi-Key stock figure is UNVERIFIED.**
+- **Digi-Key:** both scripted fetches and a browser stop at a Cloudflare "Just a moment…" challenge page (HTTP 403). I did not try to get past it. **Every Digi-Key stock figure is UNVERIFIED.**
 - **LCSC:** the web pages render stock with JavaScript, but LCSC's own product-detail JSON endpoint (`wmsc.lcsc.com/ftps/wm/product/detail?productCode=Cxxxx`) returns live stock. **LCSC figures below are live values from that endpoint.** LCSC search is blocked (403), so a part with no known C-number could not be looked up.
 - Other stock figures come from findchips.com (Newark, Avnet, TME, SiTime, Unikey and others).
 
@@ -84,7 +84,7 @@ Full table: **`LAN9252_QFN64_pins.csv`** (65 rows). The names and pin numbers co
 | **SYNC1/LATCH1** | **18** | same | configurable | same | same |
 | **RST#** | **11** | VIS/VOD8 (PU) | **Yes** | Optional (internal POR). It is also an open-drain **output** during POR and EtherCAT reset, so drive it from an MCU **open-drain** pin. If driven: low ≥ **200 µs**; release ≥ **25 ms** after the supplies are valid; strap setup ≥ 200 ns / hold ≥ 10 ns; the clock must be stable before release | DS Table 3-13 p.27; §6.2.1.2 p.39–40; Table 18-10 p.317 |
 
-**SPI timing** (previous agent's reading, DS Table 10-3 p.119): t_high/t_low ≥ 5.5 ns; t_su ≥ 3 ns; t_hd ≥ 4 ns; SCS# inactive ≥ 50 ns; **t_v ≤ 11.0 ns at 30 pF**. Note 5 says the host may need to delay sampling at the top clock rates.
+**SPI timing** (earlier reading, DS Table 10-3 p.119): t_high/t_low ≥ 5.5 ns; t_su ≥ 3 ns; t_hd ≥ 4 ns; SCS# inactive ≥ 50 ns; **t_v ≤ 11.0 ns at 30 pF**. Note 5 says the host may need to delay sampling at the top clock rates.
 
 **Reference circuit** (EVB-SPI sheet 2): RST# has a 10 kΩ 1% pull-up to 3V3, a 0.1 µF capacitor to GND and a push-button. IRQ goes to TP4 (DNP). SYNC0/SYNC1 go to TP6/TP5 (DNP) and the host connector, with no pull resistors.
 
@@ -211,7 +211,7 @@ Source: Bourns datasheet **REV. 02/22**, p.1. The electrical schematic and the t
   - insertion loss −1.5 dB max (1–100 MHz); −40…+85 °C; 2000 per reel;
   - body 4.70 × 3.30 × 2.90 mm max.
 - **Package layout (top view):** pads 4, 3, 2, 1 run top to bottom on the left edge; pads 7, 6, 5 run top to bottom on the right edge, and pad 5 is the large pad.
-- **Verdict on the previous agent's decoding:** "Windings 1–5 (CT)–2 and 6–4 / 3–7; joining pins 3 and 4 forms the second centre tap" is **confirmed**.
+- **Verdict on the earlier decoding:** "Windings 1–5 (CT)–2 and 6–4 / 3–7; joining pins 3 and 4 forms the second centre tap" is **confirmed**.
 
 **Chip side and cable side.** The datasheet does **not** say which winding faces the PHY. The part is a symmetric 1:1 transformer with a centre tap on both sides, so either orientation is electrically valid (this side is **UNVERIFIED**; Bourns gives no application circuit).
 *(My suggestion)*
@@ -257,7 +257,7 @@ Source: JST GH catalog (eGH.pdf), pp.1–3 (rendered).
   - **2 reinforcement pads, 1.0 ±0.1 × 2.7 ±0.1 mm**, at 1.35 ±0.1 from the outer contact;
   - pattern depth 5.4 ±0.1 mm.
   - **"No. 1 circuit" is the left-most contact** in both the front-view and land-pattern drawings.
-- **Electrical:** 1.0 A AC/DC (AWG 26), 50 V AC/DC, −40…+105 °C (p.1, previous agent). Mating housing **GHR-04V-S**; contact SSHL-002T-P0.2, AWG 30–26 (pp.2–3).
+- **Electrical:** 1.0 A AC/DC (AWG 26), 50 V AC/DC, −40…+105 °C (p.1, earlier notes). Mating housing **GHR-04V-S**; contact SSHL-002T-P0.2, AWG 30–26 (pp.2–3).
 - **Mounting tabs.**
   - The header table lists "Reinforcement: Copper alloy, tin-plated" as a separate part from the "Base contact" (p.3), and the land pattern includes pads for them.
   - **The catalog does not give the tabs any electrical function and does not say to connect them to any net.**
@@ -336,7 +336,7 @@ From DS §18.7 and Table 18-12 (p.320–321):
 |---|---|---|---|
 | **SiTime SiT1602BI-71-33E-25.000000** (2.0 × 1.6 mm) or **SiT1602BI-21-33E-25.000000** (3.2 × 2.5 mm) | **±20 ppm "inclusive of initial tolerance at 25 °C, 1st year aging at 25 °C, and variations over operating temperature, rated power supply voltage and load"** (SiT1602 Rev 1.08 p.1). Ordering code: "I" = −40…85 °C; package "7" = 2016, "2" = 3225; stability "1" = ±20 ppm; "33" = 3.3 V ±10 %; "E" = output enable (p.13). 25 MHz is in the standard list (Table 13). LVCMOS; V_OL ≤ 10 % Vdd at 4 mA; V_OH ≥ 90 % Vdd; tr/tf ≤ 2 ns; start-up ≤ 5 ms (p.2). Pins: 1 OE, 2 GND, 3 OUT, 4 VDD; **0.1 µF required**; **pull-up ≤ 10 kΩ on OE** if not driven (p.2 notes) | -71-: **SiTime 141,151**, Unikey 15,000. -21-: **SiTime 8,817**, Unikey 15,000 (findchips). Avnet 0. **Digi-Key UNVERIFIED** (challenge page). **LCSC: no ±20 ppm industrial 25 MHz SiT1602 found.** LCSC has ±25 ppm variants, e.g. C347825 SiT1602BI-12-33E-25.000000 (2520): stock **0 (pre-sale)** live | **Recommended** |
 | Microchip DSC60xx MEMS | Family stability options seen: ±25 / ±50 ppm only, with aging specified separately (search snippets; datasheet not opened) | not checked | Rejected: cannot reach ≤ ±20 ppm total. **UNVERIFIED** |
-| 3225 crystal, ≥ 300 µW rated | No in-stock part verified. The previous agent found most 3225 parts rated 100–200 µW (ECS-33B/33B2, Abracon ABM8G). ECS-250-12-33B-CKN-TR fits the Note 32 path (±10/±10 ppm, CL 12 pF, C0 3 pF, ESR 40 Ω, 200 µW), with ±21 ppm worst case | Not stocked per findchips (D_ethercat.md §5). Digi-Key/LCSC: **UNVERIFIED** (blocked) | Fallback only |
+| 3225 crystal, ≥ 300 µW rated | No in-stock part verified. The earlier search found most 3225 parts rated 100–200 µW (ECS-33B/33B2, Abracon ABM8G). ECS-250-12-33B-CKN-TR fits the Note 32 path (±10/±10 ppm, CL 12 pF, C0 3 pF, ESR 40 Ω, 200 µW), with ±21 ppm worst case | Not stocked per findchips (D_ethercat.md §5). Digi-Key/LCSC: **UNVERIFIED** (blocked) | Fallback only |
 
 ### 5.4 Recommendation: oscillator, SiT1602BI-71-33E-25.000000
 *(SiT1602BI-21-33E-25.000000 if you prefer the 3.2 × 2.5 mm body.)*
@@ -426,7 +426,7 @@ From DS §18.7 and Table 18-12 (p.320–321):
 ---
 
 ## 8. UNVERIFIED items (with reasons)
-1. **Digi-Key stock for every part:** Cloudflare challenge page in both WebFetch and the browser.
+1. **Digi-Key stock for every part:** Cloudflare challenge page in both scripted fetches and the browser.
 2. **SRF2012A-801Y:** lifecycle status (no status field reachable) and LCSC listing (LCSC search API 403; none found by web search).
 3. **SM453229-381N7Y:** which winding Bourns intends on the PHY side (no application circuit published). Lifecycle status (no field).
 4. **LAN9252 SPI-with-GPIO mode:**
@@ -443,7 +443,7 @@ From DS §18.7 and Table 18-12 (p.320–321):
 ---
 
 ## 9. Local copies of sources
-Working folder: `C:\Users\dcgur\AppData\Local\Temp\claude\s\368678173119\scratchpad\p2\eth\`
+The working copies below are not kept in the repo.
 
 | File | Contents |
 |---|---|
@@ -461,4 +461,4 @@ Working folder: `C:\Users\dcgur\AppData\Local\Temp\claude\s\368678173119\scratch
 | `dl\ds009.pdf`, `dl\ds010.pdf`, `dl\ds012.pdf` | Pixhawk standards |
 
 - Rendered pages are in `png\`; extraction and CSV scripts are in `scripts\`.
-- The PDFs are untrusted downloads saved by WebFetch, copied from the session `tool-results` folder.
+- The PDFs are untrusted downloads from the manufacturers' sites.

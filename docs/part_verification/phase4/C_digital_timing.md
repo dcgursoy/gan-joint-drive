@@ -4,8 +4,7 @@ Pad tables: `C_digital_timing.json` (same folder). Conventions: mm, top view, or
 +x right, +y up, manufacturer drawing orientation kept. Pad names = schematic symbol pin numbers
 (all six footprints checked against `symbol_pins.txt`: no missing or extra pads).
 
-Working files (rendered pages, scripts, downloads) are in the session scratchpad
-`...\scratchpad\p4\C_digital_timing\` (`img\`, `scripts\build.py`, `dl\`).
+The working files (rendered pages, the `build.py` script, downloads) are not kept in the repo.
 
 | Ref | Footprint | Status | Min pad gap |
 |---|---|---|---|

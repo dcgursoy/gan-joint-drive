@@ -8,45 +8,45 @@ Citation format: `[doc no. rev, date, page, table/section]`. "p" means the PDF p
 
 ## 0. Method, access problems and source files
 
-**How the tables were read.** Each PDF was fetched with WebFetch, which saved the raw file locally. The Read tool's PDF page renderer failed on every file (`pdftoppm is not installed`). I therefore read the tables straight from the saved PDFs with `pdftotext -raw/-layout/-table`, piped to stdout with nothing written to disk. That is the PDF's own text, not a fetched summary. Every number below comes from that text, from an official product page, or from a distributor page as stated.
+**How the tables were read.** Each PDF was fetched by script, which saved the raw file locally. The Read tool's PDF page renderer failed on every file (`pdftoppm is not installed`). I therefore read the tables straight from the saved PDFs with `pdftotext -raw/-layout/-table`, piped to stdout with nothing written to disk. That is the PDF's own text, not a fetched summary. Every number below comes from that text, from an official product page, or from a distributor page as stated.
 
 **Access problems (2026-12-06):**
-- **analog.com (ADI, LTC, Maxim): blocked.** WebFetch and curl timed out. The in-app browser got Akamai "Access Denied" (HTTP 403). The ADI mirror hosts (`wcm-cce`/`www-cce.cldnet.analog.com`) refused the connection, and the old Maxim datasheet URL redirects to analog.com. So **I could not read any ADI datasheet or product page**. ADI rows below show Digi-Key parametric data for orientation only, and every such number is **UNVERIFIED** (distributor data, not the manufacturer's datasheet).
+- **analog.com (ADI, LTC, Maxim): blocked.** scripted fetches and curl timed out. The in-app browser got Akamai "Access Denied" (HTTP 403). The ADI mirror hosts (`wcm-cce`/`www-cce.cldnet.analog.com`) refused the connection, and the old Maxim datasheet URL redirects to analog.com. So **I could not read any ADI datasheet or product page**. ADI rows below show Digi-Key parametric data for orientation only, and every such number is **UNVERIFIED** (distributor data, not the manufacturer's datasheet).
 - **MPS:** the MP9487 product page loaded in the browser. The datasheet link redirected to a site search or a "Client Challenge", so the MP9487 datasheet values are **UNVERIFIED**.
 - **Littelfuse:** the datasheet PDFs returned HTTP 403. I used Littelfuse's official per-part product pages, which carry the electrical spec table, in the browser.
-- **Mouser:** timed out on every attempt (product and search pages). Stock comes from **Digi-Key** (WebFetch worked) and **LCSC** (read in the browser). One MOSFET figure also comes from the Infineon store.
+- **Mouser:** timed out on every attempt (product and search pages). Stock comes from **Digi-Key** (scripted fetches worked) and **LCSC** (read in the browser). One MOSFET figure also comes from the Infineon store.
 - **NXP KTY84 product page:** 404, so the lifecycle is **UNVERIFIED**.
 
-**Datasheets read (local paths).** Folder: `C:\Users\dcgur\.claude\projects\C--Users-dcgur-OneDrive-Desktop-Portfolio-Projects\0c64e805-033b-45ae-9ca8-7cba1948e7c3\tool-results\`
+**Datasheets read.**
 
-| Part | Doc / revision / date | File in that folder |
+| Part | Doc / revision / date | Source |
 |---|---|---|
-| TI LM5164 | SNVSAU4D, Sep 2018, rev. Feb 2026 | `webfetch-1796582287636-i3iree.pdf` |
-| TI LM5163 | SNVSBB3A, Oct 2019, rev. Apr 2024 | `webfetch-1796582289338-vrnl2h.pdf` |
-| TI LM5168/LM5169 | SNVSBS7B, Dec 2021, rev. Dec 2024 | `webfetch-1796582289788-g3zndo.pdf` (duplicate `webfetch-1796582333586-c30ubu.pdf`) |
-| TI LMR38010 | SNVSC73B, Jan 2022, rev. Sep 2023 | `webfetch-1796582332219-9bnlad.pdf` |
-| TI LM5013 | SNVSCB3 (original), Oct 2022 | `webfetch-1796582332921-vnplal.pdf` |
-| TI TPS62821/2/3 | SLVSDV6C, Nov 2017, rev. Nov 2019 | `webfetch-1796582455089-7wlrrb.pdf` |
-| TI TLV62569 | SLVSDG1C, Dec 2016, rev. Oct 2017 | `webfetch-1796582455668-lg4gz6.pdf` |
-| TI TPS62A0x | SLUSEG9E, Dec 2021, rev. Jun 2024 | `webfetch-1796582456227-nh4mog.pdf` |
-| TI LM74700-Q1 | SNOSD17G, Oct 2017, rev. Dec 2020 | `webfetch-1796582800518-6a120a.pdf` |
-| TI LM7480-Q1 (LM74800/LM74801) | SNOSD95C, Apr 2020, rev. Dec 2020 | `webfetch-1796582810081-x6hneh.pdf` |
-| TI LM7481-Q1 (LM74810-Q1) | SNOSD98A, May 2020, rev. Dec 2020 | `webfetch-1796582892185-qrdbkm.pdf` |
-| TI LM5050-1 | SNVS629F, May 2011, rev. Dec 2019 | `webfetch-1796582801809-dys1qg.pdf` |
-| TI LM74930-Q1 | SNOSDF6 (original), Oct 2023 | `webfetch-1796582802552-67ug2n.pdf` |
-| TI LM5069 | SNVS452G, Sep 2006, rev. Jan 2020 | `webfetch-1796582803106-j2gq5o.pdf` |
-| TI LM5066I | SNVS950C, Apr 2014, rev. Jul 2016 | `webfetch-1796582803783-ysj24c.pdf` |
-| TI LM74502/LM74502H | SNOSDE5A, Dec 2021, rev. May 2022 | `webfetch-1796582810990-d1c6n1.pdf` |
-| TI TPS4800-Q1 (TPS48000-Q1) | SLUSEZ1B, Dec 2023, rev. Mar 2026 | `webfetch-1796582893045-ix2odv.pdf` |
-| TI TPS4811-Q1 | SLUSEE5E, Jan 2022, rev. Apr 2026 | `webfetch-1796582892802-eo14p8.pdf` |
-| Bourns SMBJ | "REV. 09/20" (p5 footer) | `webfetch-1796583455255-cmkate.pdf` |
-| Bourns SMCJ | "REV. 09/20" (p5 footer); PDF metadata modified 2022-06-17 | `webfetch-1796583481449-23xxh4.pdf` |
-| Bourns SMLJ (3 kW) | "REV. 02/21" (p5 footer) | `webfetch-1796583678188-fvr71i.pdf` |
-| Vishay SMBJ5.0A–SMBJ188A | Doc 88392, rev. 09-Jan-2024 | `webfetch-1796583646817-k0p15q.pdf` |
-| Vishay SMCJ5.0A–SMCJ188CA | Doc 88394, rev. 09-Jan-2024 | `webfetch-1796583647216-wuw8jk.pdf` |
-| Infineon ISC022N10NM6 | Final Data Sheet Rev. 2.1, 2023-02-14 | `webfetch-1796583722194-tyq7sw.pdf` |
-| NXP KTY84 series | Rev. 06, 8 May 2008 | `webfetch-1796583815543-8b0m5d.pdf` |
-| Vishay PTS (Pt sensors) | Doc 28762, rev. 25-Feb-2025 | `webfetch-1796583839569-174qwz.pdf` |
+| TI LM5164 | SNVSAU4D, Sep 2018, rev. Feb 2026 | <https://www.ti.com/lit/ds/symlink/lm5164.pdf> |
+| TI LM5163 | SNVSBB3A, Oct 2019, rev. Apr 2024 | <https://www.ti.com/lit/ds/symlink/lm5163.pdf> |
+| TI LM5168/LM5169 | SNVSBS7B, Dec 2021, rev. Dec 2024 | <https://www.ti.com/lit/ds/symlink/lm5168.pdf> (duplicate <https://www.ti.com/lit/ds/symlink/lm5169.pdf>) |
+| TI LMR38010 | SNVSC73B, Jan 2022, rev. Sep 2023 | <https://www.ti.com/lit/ds/symlink/lmr38010.pdf> |
+| TI LM5013 | SNVSCB3 (original), Oct 2022 | <https://www.ti.com/lit/ds/symlink/lm5013.pdf> |
+| TI TPS62821/2/3 | SLVSDV6C, Nov 2017, rev. Nov 2019 | <https://www.ti.com/lit/ds/symlink/tps62821.pdf> |
+| TI TLV62569 | SLVSDG1C, Dec 2016, rev. Oct 2017 | <https://www.ti.com/lit/ds/symlink/tlv62569.pdf> |
+| TI TPS62A0x | SLUSEG9E, Dec 2021, rev. Jun 2024 | <https://www.ti.com/lit/ds/symlink/tps62a01.pdf> |
+| TI LM74700-Q1 | SNOSD17G, Oct 2017, rev. Dec 2020 | <https://www.ti.com/lit/ds/symlink/lm74700-q1.pdf> |
+| TI LM7480-Q1 (LM74800/LM74801) | SNOSD95C, Apr 2020, rev. Dec 2020 | <https://www.ti.com/lit/ds/symlink/lm7480-q1.pdf> |
+| TI LM7481-Q1 (LM74810-Q1) | SNOSD98A, May 2020, rev. Dec 2020 | <https://www.ti.com/lit/ds/symlink/lm7481-q1.pdf> |
+| TI LM5050-1 | SNVS629F, May 2011, rev. Dec 2019 | <https://www.ti.com/lit/ds/symlink/lm5050-1.pdf> |
+| TI LM74930-Q1 | SNOSDF6 (original), Oct 2023 | <https://www.ti.com/lit/ds/symlink/lm74930-q1.pdf> |
+| TI LM5069 | SNVS452G, Sep 2006, rev. Jan 2020 | <https://www.ti.com/lit/ds/symlink/lm5069.pdf> |
+| TI LM5066I | SNVS950C, Apr 2014, rev. Jul 2016 | <https://www.ti.com/lit/ds/symlink/lm5066i.pdf> |
+| TI LM74502/LM74502H | SNOSDE5A, Dec 2021, rev. May 2022 | <https://www.ti.com/lit/ds/symlink/lm74502.pdf> |
+| TI TPS4800-Q1 (TPS48000-Q1) | SLUSEZ1B, Dec 2023, rev. Mar 2026 | <https://www.ti.com/lit/ds/symlink/tps4800-q1.pdf> |
+| TI TPS4811-Q1 | SLUSEE5E, Jan 2022, rev. Apr 2026 | <https://www.ti.com/lit/ds/symlink/tps4811-q1.pdf> |
+| Bourns SMBJ | "REV. 09/20" (p5 footer) | <https://www.bourns.com/docs/Product-Datasheets/SMBJ.pdf> |
+| Bourns SMCJ | "REV. 09/20" (p5 footer); PDF metadata modified 2022-06-17 | <https://www.bourns.com/docs/Product-Datasheets/SMCJ.pdf> |
+| Bourns SMLJ (3 kW) | "REV. 02/21" (p5 footer) | <https://www.bourns.com/docs/Product-Datasheets/SMLJ.pdf> |
+| Vishay SMBJ5.0A–SMBJ188A | Doc 88392, rev. 09-Jan-2024 | <https://www.vishay.com/docs/88392/smbj.pdf> |
+| Vishay SMCJ5.0A–SMCJ188CA | Doc 88394, rev. 09-Jan-2024 | <https://www.vishay.com/docs/88394/smcj.pdf> |
+| Infineon ISC022N10NM6 | Final Data Sheet Rev. 2.1, 2023-02-14 | <https://www.infineon.com/assets/row/public/documents/24/49/infineon-isc022n10nm6-datasheet-en.pdf> |
+| NXP KTY84 series | Rev. 06, 8 May 2008 | <https://www.nxp.com/docs/en/data-sheet/KTY84_SER.pdf> |
+| Vishay PTS (Pt sensors) | Doc 28762, rev. 25-Feb-2025 | <https://www.vishay.com/docs/28762/pts.pdf> |
 
 TI symlink URLs always serve TI's latest revision, so the revisions above are the latest as of today. For Bourns and Vishay I used the PDFs linked from the manufacturers' own sites.
 

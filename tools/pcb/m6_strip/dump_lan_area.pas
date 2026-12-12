@@ -1,5 +1,5 @@
 // Dump of the EtherCAT area (x -23..27, y 3..36 mm) for the M6 planner: tracks, vias, pads, parts.
-// Script body for the Altium MCP run_altium_script sandbox (snapshot=[]); writes lan_area.csv.
+// Script body for the run_altium_script sandbox (snapshot=[]); writes lan_area.csv.
 var
     Board, It, Obj : IDispatch;
     X0, Y0, BX1, BY1, BX2, BY2 : Integer;

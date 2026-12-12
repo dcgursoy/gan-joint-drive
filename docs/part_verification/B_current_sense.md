@@ -6,10 +6,10 @@ Research date (all statuses, stock and prices): **2026-12-06**.
 
 ## How the data was read
 
-- Each PDF was fetched from the manufacturer. The Read tool could not render pages because `pdftoppm` is not installed, so I read the tables from the saved PDFs with `pdftotext -layout` (xpdf 4.00) and `pdfplumber`. Where the table columns came out scrambled, I rebuilt the rows from word coordinates. I did not use any WebFetch summary for a number.
+- Each PDF was fetched from the manufacturer. The Read tool could not render pages because `pdftoppm` is not installed, so I read the tables from the saved PDFs with `pdftotext -layout` (xpdf 4.00) and `pdfplumber`. Where the table columns came out scrambled, I rebuilt the rows from word coordinates. I did not use any scripted fetches summary for a number.
 - Some 3.3 V propagation-delay values exist only as curves (TLV902x Fig. 5-19/5-20). I read those from the PDF's vector curve data, mapped onto the axis tick labels. They are marked "read from figure (approx.)".
-- analog.com resets automated connections from this network (WebFetch and curl). I read the ADI product pages and the ADCMP391/392/393 datasheet in the built-in browser instead. The datasheet text came from an in-page fetch of the official ADI PDF, so no local copy was saved. The Bourns CSS2H-2512 datasheet was read the same way, because bourns.com returns 403 to WebFetch.
-- Mouser timed out on every request. Digi-Key worked through WebFetch. LCSC needed the browser because its results are rendered by JavaScript. LCSC numbers below are **LCSC's own stock** ("In Stock"), not its "Other Suppliers" marketplace.
+- analog.com resets automated connections from this network (scripted fetches and curl). I read the ADI product pages and the ADCMP391/392/393 datasheet in a browser instead. The datasheet text came from an in-page fetch of the official ADI PDF, so no local copy was saved. The Bourns CSS2H-2512 datasheet was read the same way, because bourns.com returns 403 to scripted fetches.
+- Mouser timed out on every request. Digi-Key worked through scripted fetches. LCSC needed the browser because its results are rendered by JavaScript. LCSC numbers below are **LCSC's own stock** ("In Stock"), not its "Other Suppliers" marketplace.
 - Unless marked min or max, values are **typical**. Page numbers are the printed datasheet page numbers.
 
 ---
@@ -37,7 +37,7 @@ Research date (all statuses, stock and prices): **2026-12-06**.
 ## 1. Current-sense amplifier
 
 Primary document: **TI SBOSA30D, "INA241x −5V to 110V, Bidirectional, Ultra-Precise Current Sense Amplifier With Enhanced PWM Rejection", Rev. D, March 2022, revised December 2024.** Product folders INA241A and INA241B were both **ACTIVE**, datasheet Rev. D dated Dec 9, 2024 (ti.com/product/INA241A and /INA241B, checked 2026-12-06).
-Local file: `C:\Users\dcgur\.claude\projects\C--Users-dcgur-OneDrive-Desktop-Portfolio-Projects\0c64e805-033b-45ae-9ca8-7cba1948e7c3\tool-results\webfetch-1796582253177-px7wh7.pdf`
+Source: <https://www.ti.com/lit/ds/symlink/ina241a.pdf>
 
 Test conditions for the electrical-characteristics table, unless noted: TA = 25 °C, VS = 5 V, VCM = VIN− = 48 V, VREF1 = VREF2 = VS/2 (p.5, §6.5).
 
@@ -307,38 +307,36 @@ For a 60 V bus:
 
 ---
 
-## 6. Datasheets read (local copies saved by WebFetch)
+## 6. Datasheets read
 
-All files are under `C:\Users\dcgur\.claude\projects\C--Users-dcgur-OneDrive-Desktop-Portfolio-Projects\0c64e805-033b-45ae-9ca8-7cba1948e7c3\tool-results\`:
-
-| Document | Revision / date | File |
+| Document | Revision / date | Source |
 |---|---|---|
-| TI INA241A/B, SBOSA30D | Rev. D, Dec 2024 | webfetch-1796582253177-px7wh7.pdf |
-| TI INA240, SBOS662C | Rev. C, Dec 2021 | webfetch-1796582350332-96wh4f.pdf |
-| TI INA296A/B, SBOSA04D | Rev. D, Dec 2024 | webfetch-1796582351172-thysqi.pdf |
-| TI INA790A/B, SBOSAA6B | Rev. B, Jul 2025 | webfetch-1796582450764-sl3mpi.pdf |
-| TI INA750A/B, SBOSAE5A | Rev. A, Nov 2025 | webfetch-1796582451349-pljuuo.pdf |
-| TI TLV170x, SBOS589D | Rev. D, Jun 2015 | webfetch-1796582655513-elzhw1.pdf |
-| TI TLV320x, SBOS561C | Rev. C, May 2024 | webfetch-1796582656192-gvdtq2.pdf |
-| TI TLV703x/704x, SLVSE13J | Rev. J, Nov 2024 | webfetch-1796582657221-ojixxi.pdf |
-| TI LM393B family, SLCS005AH | Rev. AH, Apr 2025 | webfetch-1796582657648-gbvhin.pdf |
-| TI LMV76x, SNOS998I | Rev. I, Oct 2015 | webfetch-1796582658179-3d2bfl.pdf |
-| TI TLV902x/903x, SNOSDA3H | Rev. H, Nov 2025 | webfetch-1796582734061-kotufu.pdf |
-| TI TLV701x/702x, SLVSDM5F | Rev. F, Mar 2020 | webfetch-1796582734662-6vbjhw.pdf |
-| TI TLV181x/182x, SNOSDC8E | Rev. E, Jul 2025 | webfetch-1796582735210-q9x26f.pdf |
-| TI LM339B family, SLCS006Z | Rev. Z, May 2025 | webfetch-1796582735778-uj55a7.pdf |
-| Vishay WSK2512, doc 30108 | 11-Dec-2023 | webfetch-1796583261221-ytayye.pdf |
-| Vishay WSK1216, doc 30189 | 20-Nov-2026 | webfetch-1796583352254-x157ae.pdf |
-| Vishay D/CRCW e3, doc 20035 | 14-Apr-2026 | webfetch-1796583530385-e6sqno.pdf |
-| Bourns CSS4J-4026 | REV. 01/26 | webfetch-1796583262515-rcbupg.pdf |
-| Isabellenhütte BVS | Issue 24-Jan-2025 | webfetch-1796583263877-4x6wul.pdf |
-| Isabellenhütte VMS | Issue 28-Mar-2024 | webfetch-1796583325542-2xrg1h.pdf |
-| Isabellenhütte BVT | Issue 06-Nov-2025 | webfetch-1796583326353-q1q74e.pdf |
-| Isabellenhütte VMP | Issue 28-Feb-2024 | webfetch-1796583353359-5umwk8.pdf |
-| KOA TLR-3A | 2/08/22 | webfetch-1796583458151-vrf52o.pdf |
-| KOA TLRH | 11/14/25 | webfetch-1796583458843-1o2uom.pdf |
-| KOA TLRZ | 10/31/25 | webfetch-1796583478352-cuwkin.pdf |
-| Yageo RC_L | V.14, Nov 14 2025 | webfetch-1796583559730-gkwzmk.pdf |
+| TI INA241A/B, SBOSA30D | Rev. D, Dec 2024 | <https://www.ti.com/lit/ds/symlink/ina241a.pdf> |
+| TI INA240, SBOS662C | Rev. C, Dec 2021 | <https://www.ti.com/lit/ds/symlink/ina240.pdf> |
+| TI INA296A/B, SBOSA04D | Rev. D, Dec 2024 | <https://www.ti.com/lit/ds/symlink/ina296a.pdf> |
+| TI INA790A/B, SBOSAA6B | Rev. B, Jul 2025 | <https://www.ti.com/lit/ds/symlink/ina790b.pdf> |
+| TI INA750A/B, SBOSAE5A | Rev. A, Nov 2025 | <https://www.ti.com/lit/ds/symlink/ina750b.pdf> |
+| TI TLV170x, SBOS589D | Rev. D, Jun 2015 | <https://www.ti.com/lit/ds/symlink/tlv1702.pdf> |
+| TI TLV320x, SBOS561C | Rev. C, May 2024 | <https://www.ti.com/lit/ds/symlink/tlv3202.pdf> |
+| TI TLV703x/704x, SLVSE13J | Rev. J, Nov 2024 | <https://www.ti.com/lit/ds/symlink/tlv7032.pdf> |
+| TI LM393B family, SLCS005AH | Rev. AH, Apr 2025 | <https://www.ti.com/lit/ds/symlink/lm393b.pdf> |
+| TI LMV76x, SNOS998I | Rev. I, Oct 2015 | <https://www.ti.com/lit/ds/symlink/lmv762.pdf> |
+| TI TLV902x/903x, SNOSDA3H | Rev. H, Nov 2025 | <https://www.ti.com/lit/ds/symlink/tlv9022.pdf> |
+| TI TLV701x/702x, SLVSDM5F | Rev. F, Mar 2020 | <https://www.ti.com/lit/ds/symlink/tlv7022.pdf> |
+| TI TLV181x/182x, SNOSDC8E | Rev. E, Jul 2025 | <https://www.ti.com/lit/ds/symlink/tlv1822.pdf> |
+| TI LM339B family, SLCS006Z | Rev. Z, May 2025 | <https://www.ti.com/lit/ds/symlink/lm339b.pdf> |
+| Vishay WSK2512, doc 30108 | 11-Dec-2023 | <https://www.vishay.com/docs/30108/wsk2512.pdf> |
+| Vishay WSK1216, doc 30189 | 20-Nov-2026 | <https://www.vishay.com/doc?30189> |
+| Vishay D/CRCW e3, doc 20035 | 14-Apr-2026 | <https://www.vishay.com/docs/20035/dcrcwe3.pdf> |
+| Bourns CSS4J-4026 | REV. 01/26 | <https://www.bourns.com/docs/Product-Datasheets/CSS4J-4026.pdf> |
+| Isabellenhütte BVS | Issue 24-Jan-2025 | <https://www.isabellenhuette.com/hubfs/Files/Data-sheets/BVS.pdf> |
+| Isabellenhütte VMS | Issue 28-Mar-2024 | <https://www.isabellenhuette.com/hubfs/Files/Data-sheets/VMS.pdf> |
+| Isabellenhütte BVT | Issue 06-Nov-2025 | <https://www.isabellenhuette.com/hubfs/Files/Data-sheets/BVT.pdf> |
+| Isabellenhütte VMP | Issue 28-Feb-2024 | <https://www.isabellenhuette.com/hubfs/Files/Data-sheets/VMP.pdf> |
+| KOA TLR-3A | 2/08/22 | <https://www.koaspeer.com/pdfs/TLR3A.pdf> |
+| KOA TLRH | 11/14/25 | <https://www.koaspeer.com/pdfs/TLRH.pdf> |
+| KOA TLRZ | 10/31/25 | <https://www.koaspeer.com/pdfs/TLRZ.pdf> |
+| Yageo RC_L | V.14, Nov 14 2025 | <https://www.yageogroup.com/content/datasheet/asset/file/PYU-RC_GROUP_51_ROHS_L> |
 
 Read in the browser only, with no local file:
 - **Bourns CSS2H-2512**, REV. 01/26: bourns.com/docs/product-datasheets/css2h-2512.pdf

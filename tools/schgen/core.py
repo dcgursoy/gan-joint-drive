@@ -3,7 +3,7 @@
 How the pieces fit:
   * A Symbol knows, for each pin, where the pin's electrical end sits relative
     to the symbol origin and which way the pin points (L, R, U, D). Symbols are
-    written to a spec file for the Altium MCP tool create_symbols_batch.
+    written to a spec file for the create_symbols_batch tool.
   * A Part is a placed symbol: designator, position, rotation, value,
     parameters, and the net on each pin.
   * Sheet.ops() turns parts into edit_schematic operations. Every connected

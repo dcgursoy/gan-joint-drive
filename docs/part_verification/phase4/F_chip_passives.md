@@ -2,8 +2,7 @@
 
 Units are mm, in top view, with the origin at the body centre and +x along the part's length. On two-pad parts, pad 1 is at -x.
 Two-pad pad centres are computed as x = +/-(gap/2 + pad length/2).
-The pad data is in `F_chip_passives.json`. Rendered source pages are in the scratchpad folder
-`p4\F_chip_passives\img\`.
+The pad data is in `F_chip_passives.json`. Rendered source pages were working files and are not kept in the repo.
 
 ## Summary
 
@@ -147,7 +146,7 @@ of that size.
 
 **Source:** Wurth Elektronik, "WL-SMCW SMT Mono-color Chip LED Waterclear", revision 002.009, 2019-02-26, p.1.
 URL: https://www.we-online.com/components/products/datasheet/150060GS75000.pdf. Curl got a 403, so I fetched it with
-the WebFetch tool.
+the scripted fetches tool.
 
 | Item | Value |
 |---|---|

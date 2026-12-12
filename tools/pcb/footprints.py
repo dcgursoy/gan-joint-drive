@@ -1,4 +1,4 @@
-"""Footprints as data -> a create_footprints_batch spec for the Altium MCP.
+"""Footprints as data -> a create_footprints_batch spec for Altium.
 
 Inputs:
   docs/part_verification/phase4/*.json  land patterns read from manufacturer documents

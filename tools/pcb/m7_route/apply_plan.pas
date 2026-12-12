@@ -29,7 +29,7 @@ begin
     Result := MM(ParseNum(S));
 end;
 
-PlanFile := 'C:\Users\dcgur\AppData\Local\Temp\claude\s\368678173119\scratchpad\PLANNAME.plan.txt';
+PlanFile := 'WORKDIR\PLANNAME.plan.txt';  // WORKDIR: the folder that holds the plan files
 Board := PCBServer.GetPCBBoardByPath('C:\Users\Public\Documents\Altium\GaN_Joint_Drive\GaN_Joint_Drive.PcbDoc');
 OX := Board.XOrigin; OY := Board.YOrigin; nT := 0; nV := 0; nD := 0; nC := 0; nMiss := 0;
 NetNames := TStringList.Create; NetObjs := TInterfaceList.Create;

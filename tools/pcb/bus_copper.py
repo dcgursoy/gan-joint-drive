@@ -1,5 +1,5 @@
 """Bus copper (Phase 5, M5, D-035) as data: L1/L5/L6 pour outlines and via lists, in mils from
-the board origin, for the Altium MCP tools (place_polygon_pour, place_vias).
+the board origin, for the Altium placement tools (place_polygon_pour, place_vias).
 
 The bus path: J601 -> TVS -> Q601/Q602 -> R613 -> VBUS_FILT (C606, L601 pad 1) -> L601 ->
 VBUS (L601 pad 2) -> DC-link row. The front end (VIN_RAW, SRC_PROT, VBUS_IN) is drawn by hand

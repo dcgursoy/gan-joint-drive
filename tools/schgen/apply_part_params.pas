@@ -2,7 +2,7 @@
 // set_parameter ops for Description, Manufacturer, Manufacturer Part Number and Fitted never reached the sheets in
 // Phase 2 (only Value did). Reads tools/schgen/part_params.txt (sheet|designator|name|value, from build_sheets.py):
 // Description goes to the component's own description (the BOM's Description column), the others become hidden
-// parameters (updated in place when they exist). Script body for the Altium MCP run_altium_script sandbox.
+// parameters (updated in place when they exist). Script body for the run_altium_script sandbox.
 var
     Doc, It, O, PIt, P, NP : IDispatch;
     Lines, F : TStringList;

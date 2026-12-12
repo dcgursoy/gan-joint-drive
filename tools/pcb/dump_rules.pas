@@ -1,5 +1,5 @@
 // Dump every GJD_ rule of GaN_Joint_Drive.PcbDoc for tools/pcb/check_rules.py.
-// Script body for the Altium MCP run_altium_script sandbox (pass snapshot=[]:
+// Script body for the run_altium_script sandbox (pass snapshot=[]:
 // it changes nothing). Writes one line per rule:
 //   name <TAB> priority <TAB> scope 1 <TAB> scope 2 <TAB> enabled (1/0)
 // to the path in OutFile below.
