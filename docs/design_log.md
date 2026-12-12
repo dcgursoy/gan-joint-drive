@@ -3601,6 +3601,67 @@ recommendations:
   (applies a plan to a dump copy, for plots), `plot_ov.py` (L1/L3/L6 overlay), `freespots5.py`
   (free-spot search with per-part courtyards).
 
+### Phase 5 summary (2026-12-11)
+
+- **Routing is complete** (M1-M9, D-030 to D-070):
+  - 277 parts (274 top, 3 bottom) and 163 nets on six layers;
+  - **3.03 m** of routed track: L1 1.09 m, L3 1.00 m, L6 0.67 m, L5 0.27 m (hops in the
+    +3V3 plane);
+  - **897 vias**: 394 at 0.6/0.3 mm (bus and phase current, C-011), 314 at 0.45/0.2 mm, 73 at
+    0.55/0.3 mm and 70 at 0.5/0.25 mm. All are filled and capped (POFV) and tented
+    (`GJD_Mask_ViaTent`).
+  - Planes: GND on L2 and L4 (46 stitching vias, D-069); +3V3, VBUS, VBUS_FILT and the LAN
+    supply mini-planes on L5; VDDCR on L3. 33 pours, one region each.
+- **Milestones:**
+  - M1 planes;
+  - M2 power stage after EPC's Fig. 13;
+  - M3 gate drive and Kelvin sense;
+  - M4 decoupling and fan-out (Q-015);
+  - M5 input chain and both bucks;
+  - M6 EtherCAT: 12 pairs, matched to 0.33 mm worst;
+  - M7 clocks, analog, resets, PWM;
+  - M8 digital nets: the last, PG5, by a local rework (D-066);
+  - M9 DRC, courtyards, silkscreen, stitching, angles (D-067 to D-070).
+- **Checks on the final board:**
+  - Altium batch DRC, complete (not stopped): **0 violations on every rule**;
+  - component clearance (`Rule.ActualCheck`, outer courtyard edges): 0 of 646 close pairs;
+  - `get_unrouted_connections`: 0;
+  - ECO (`preview_eco`): no differences;
+  - ERC: the 2 waived one-pin UART nets (D-060);
+  - `check_silkscreen`: 52 designators, 0 problems;
+  - `check_routing`: no acute corners.
+- **Found and fixed in Phase 5, among others:**
+  - the VDDCR open (C415 and U401-38 cut off by a GND via, D-068);
+  - every via untented, against D-032/D-055 (D-068);
+  - 4 VBUS crescent vias that reached no plane (D-068);
+  - J301's contact-field keep-out breached (D-068);
+  - 6 courtyard overlaps, plus 7 pairs touching within a line width (D-067);
+  - the 0.025 mm courtyard-measurement error in my own checks (D-067).
+- **Tooling lessons, also in the tools' READMEs:**
+  - the offline census treats pour outlines as solid copper, so Altium's un-routed check is the
+    authority;
+  - the batch DRC must finish (not stop at 500) before its counts mean anything;
+  - courtyards are measured on their outer edge.
+- **Figures:**
+  - `docs/figures/p5_routed_layers.png` (L1, L3, L5, L6 by net type);
+  - `p5_m9_gnd_stitching.png` (GND tie coverage);
+  - the M1-M6 figures above (`p5_m1_gnd_plane_L2.png`, `p5_m2_power_stage_L1.png`,
+    `p5_m3_gate_drive_and_sense.png`, `p5_m6_cable_side.png`, `p5_floorplan.png`).
+- **Carried to Phase 6:**
+  - outputs (Gerbers, drill, ODB++, IPC-356 netlist);
+  - BOM with LCSC numbers, pick-and-place;
+  - assembly drawing with all 277 designators (225 are not on the silkscreen);
+  - schematic PDF;
+  - fab notes: 6 layers, 2 oz outer, POFV via-in-pad, tented vias, 1.0 mm legend;
+  - check the mask Gerber for via openings (D-068);
+  - the bring-up plan update.
+
+### Open questions for the Phase 5 review
+
+| ID | Question | Recommendation |
+|---|---|---|
+| Q-004 | (still open) Motor parameters: pole pairs, R, L, Kt, maximum speed | Needed for CTL-2 and dead-time tuning in firmware; no board change |
+
 ### D-070 (M9 part 4): routing-angle check and the M9 waivers (2026-12-11)
 
 - **Angles** (`check_routing`, 1,958 routed segments):
@@ -3625,7 +3686,8 @@ recommendations:
   | Item | Status | Why |
   |---|---|---|
   | Q-014, LAN9252 corner mask web (0.035 mm) | No violation reported | With the 0.095 mm sliver limit (D-068) the batch DRC flags no web on U401; Microchip's pattern is kept |
-  | Diff-pair maximum uncoupled length (3 mm): ECAT pull-up stubs and pin escapes (8), Kelvin pairs (4, Q-016) | Waived | Altium's batch DRC does not run the differential-pair routing rule. The uncoupled pieces counted in the Phase 5 audit are termination branches and pin escapes (ECAT) and the Q-016 shunt-sense geometry. No pair copper changed in M8-M9 except ISNS_BUS_P's 3 µm jog above. All 12 matched-length rules pass |
+  | Diff-pair maximum uncoupled length, ECAT (3 mm): the PHY pull-up stubs and pin escapes (8 in the Phase 5 audit) | Waived | They are termination branches (Q-023 (a)) and pin escapes, not the signal path. Altium's batch DRC does not run the differential-pair routing rule. No ECAT pair copper changed in M8-M9. All 12 matched-length rules pass |
+  | Kelvin pairs | Not a waiver | Q-016 (a) raised `GJD_DP_Kelvin`'s uncoupled limit to 15 mm; ISNS_BUS_P's only change in M9 is the 3 µm jog above |
   | Right-angle corners and off-angle segments | Accepted | See above |
   | 225 hidden designators | Accepted | D-068: no legal 1.0 mm spot; the assembly drawing carries them |
 
