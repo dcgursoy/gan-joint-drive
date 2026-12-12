@@ -62,7 +62,9 @@ def main():
         if f.name == "MANIFEST.sha256":
             continue
         lines.append(f"{hashlib.sha256(f.read_bytes()).hexdigest()}  {f.name}")
-    (REL / "MANIFEST.sha256").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    # LF line ends, so `sha256sum -c MANIFEST.sha256` works on any system (release/RevA/.gitattributes
+    # keeps every file byte for byte in git)
+    (REL / "MANIFEST.sha256").write_bytes(("\n".join(lines) + "\n").encode("utf-8"))
     for l in lines:
         h, n = l.split("  ")
         print(f"{(REL / n).stat().st_size:>10,d}  {n}")

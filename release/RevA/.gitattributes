@@ -1,0 +1,2 @@
+# Release files are stored byte for byte so MANIFEST.sha256 stays valid on any checkout
+* -text
