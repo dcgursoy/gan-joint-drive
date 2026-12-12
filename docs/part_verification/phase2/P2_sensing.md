@@ -87,9 +87,9 @@ Recommended operating conditions (sec 6.3, p.4): VCM -5 V to 110 V (48 V nominal
 - Sec 7.4.3.4 (p.20) covers a resistor-divider reference. If the REF pins are biased from a divider, read the output differentially against the divider voltage, or buffer the divider with an op amp. TI does not recommend using the output single-ended in that configuration. The REF pins are meant to go directly to supply, ground or a low-impedance reference.
 - **DERIVED:** any capacitor at the ADC pin larger than 1 nF needs a series resistor. That resistor is then the RAIN in STM32 Table 67 (see section 5).
 
-### 1.6 Your reference connection (REF1 to VS, REF2 to GND) is the datasheet's mid-supply mode
+### 1.6 The schematic's reference connection (REF1 to VS, REF2 to GND) is the datasheet's mid-supply mode
 - Eq 1 (sec 7.4.1, p.17): VOUT = G·(VIN+ - VIN-) + (VREF1 + VREF2)/2. TI states there is no operational difference between the two REF pins.
-- Sec 7.4.3.2 and Fig 7-6 (p.19): one REF pin to VS and the other to GND sets VOUT = VS/2 at zero input. The offset is ratiometric to the supply. Fig 7-6 and the motor example in sec 8.2.1.2 (p.23) both use REF1 to VS and REF2 to GND, which matches your design. Fig 8-3 (p.25) shows the same strapping in the layout.
+- Sec 7.4.3.2 and Fig 7-6 (p.19): one REF pin to VS and the other to GND sets VOUT = VS/2 at zero input. The offset is ratiometric to the supply. Fig 7-6 and the motor example in sec 8.2.1.2 (p.23) both use REF1 to VS and REF2 to GND, which matches this design. Fig 8-3 (p.25) shows the same strapping in the layout.
 - Reference-divider accuracy for A1 with REF1 = VS and REF2 = GND is ±0.002 % typ, ±0.005 % max (p.6).
 - **DERIVED, for VS = 3.3 V and a 1 mΩ shunt:**
   - Zero-current output is 1.65 V and sensitivity is 10 mV/A.
@@ -172,7 +172,7 @@ Notes on the table:
   - TI recommends a pull-up at least 10 times smaller than the feedback resistor.
   - In Fig 7-3 the feedback resistor is the one labelled R3. That is my reading of the figure.
 - **DESIGN NOTE (my observation, not TI's):**
-  - Your outputs are wire-ORed into the timer break input. If hysteresis feedback comes from the shared wired-OR node, one comparator tripping pulls every other comparator's IN+ network low and shifts their thresholds too.
+  - The comparator outputs are wire-ORed into the timer break input. If hysteresis feedback comes from the shared wired-OR node, one comparator tripping pulls every other comparator's IN+ network low and shifts their thresholds too.
   - TI's equations assume one comparator per output node. The window-comparator example (sec 7.2.1, Fig 7-7, p.27-28) wire-ORs two outputs and uses no hysteresis.
   - Decide this before the schematic is frozen. One option is no hysteresis on channels whose trip is latched downstream. Another is per-channel feedback taken before the OR, which needs isolation parts. This is a design choice; the datasheet does not cover it.
 

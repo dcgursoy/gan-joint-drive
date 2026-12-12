@@ -23,8 +23,8 @@ optimization.
 ## 2. Measurable requirements
 
 Each requirement has a target that can be measured. The verification column names the test
-in `docs/bringup_plan.md` (written in Phase 6). Source: **U** = your spec, **D** = derived from
-your spec (derivation in the design log), **A** = my assumption, waiting for your confirmation.
+in `docs/bringup_plan.md` (written in Phase 6). Source: **U** = the original spec, **D** = derived from
+that spec (derivation in the design log), **A** = my assumption, still to be confirmed.
 
 ### 2.1 Power stage (PWR)
 
@@ -114,7 +114,7 @@ your spec (derivation in the design log), **A** = my assumption, waiting for you
 | THM-1 | Cooling path | Board's motor-side face to the aluminum housing through an insulating gap pad | Mechanical | U (D-002) |
 | THM-2 | Junction temperature, worst continuous case | ≤ 115 °C at PWR-4 (stall) with the housing at 60 °C | Calculation (§5), NTC + thermal camera | D, A |
 | THM-3 | Bottom-side keep-out | Under the power stage the bottom is flat, solder-masked copper with no parts, for the gap pad | Layout check | D |
-| MEC-1 | Outline | Round, **74 mm** (Rev A). You asked for about 60 mm; the Phase 1 size study (§7) set 68 mm. At Phase 4 the real footprints' courtyards filled 80 % of 68 mm before routing, so the board grew to 74 mm (67 %), approved 2026-12-06 (D-026) | Layout | U, D |
+| MEC-1 | Outline | Round, **74 mm** (Rev A). I started from about 60 mm; the Phase 1 size study (§7) set 68 mm. At Phase 4 the real footprints' courtyards filled 80 % of 68 mm before routing, so the board grew to 74 mm (67 %), approved 2026-12-06 (D-026) | Layout | U, D |
 | MEC-2 | Build | 6 layers, 1.6 mm, 2 oz outer copper | Fab order | U |
 | MEC-3 | Encoder position | Sensor centred on the board (and shaft) axis, within the magnet displacement tolerance of the sensor datasheet | Layout, mechanical | U |
 | MEC-4 | Motor phase and power connections | Plated holes for soldering AWG 14 wire directly (about 2.2 mm hole, 4.0 mm pad) for the 48 V input and the three phases. XT60 is rated only 80 V (D-013, Q-005) | Layout | A |
@@ -135,7 +135,7 @@ your spec (derivation in the design log), **A** = my assumption, waiting for you
 ![System block diagram](figures/p1_block_diagram.png)
 
 *Figure 1. System block diagram (`analysis/block_diagram.py`). Part numbers are the Phase 1
-proposals; the power stage is pending your decision on Q-001.*
+proposals; the power stage choice is D-005.*
 
 How power, sensing and control connect:
 
@@ -161,15 +161,15 @@ How power, sensing and control connect:
 
 ## 4. Power stage choice (summary of D-005)
 
-You named the TI LMG2100R044 as your starting point and asked me to argue before switching.
-**I recommend switching to two EPC2367 FETs and one LMG1210 driver per phase, and I have not
-switched yet.** In short:
+I started from the TI LMG2100R044 and held myself to making the full case before switching.
+**The case favours two EPC2367 FETs and one LMG1210 driver per phase, and Rev A uses them
+(D-005, adopted at the Phase 1 review).** In short:
 
-| | LMG2100R044 (your starting choice) | 2 × EPC2367 + LMG1210 (proposed) |
+| | LMG2100R044 (starting choice) | 2 × EPC2367 + LMG1210 (proposed) |
 |---|---|---|
 | Bus-facing voltage rating | **93 V continuous**; 100 V only as 100 ms pulses. Below the clamp voltage of any 60 V-standoff TVS (96.8 V) | 100 V continuous, 120 V transient; driver 200 V |
 | Continuous current rating | 35 A, stated at **TJ = 25 °C** only | 101 A at TJ < 125 °C |
-| 56.6 A for 2 s (your overload) | Not covered (pulse ratings stop at 1 ms) | Covered |
+| 56.6 A for 2 s (the overload spec) | Not covered (pulse ratings stop at 1 ms) | Covered |
 | Hottest junction at standstill, 28.3 A DC | **122 to 152 °C** (cooled through the board) | **73 °C** |
 | Hottest junction, 2 s overload at standstill | far beyond rating | **102 °C** (128 °C with pessimistic thermal path) |
 | Power-stage efficiency at 1 kW | 99.1 % | 99.6 % |

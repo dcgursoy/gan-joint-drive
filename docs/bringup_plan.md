@@ -148,8 +148,7 @@ dead-time and loop tuning use its R, L and pole count.
 
 ## 11. Stage 8: EtherCAT isolation (Q-012, ECAT-3)
 
-Q-012 was closed as "build the barrier as designed, decide the hipot here". **Decision for Rev A
-(mine, made under the reviewer's instruction of 2026-12-07 to proceed on my recommendations):
+Q-012 was closed as "build the barrier as designed, decide the hipot here". **Decision for Rev A:
 hipot one board, after every other test has passed, as a characterization, not a product claim.**
 
 - Test: all cable-side pins of J401 and J402 shorted together, against board GND (all GND

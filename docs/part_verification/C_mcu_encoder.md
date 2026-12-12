@@ -249,7 +249,7 @@ Catches found in the DS12288 Table 12 footnotes (p.72):
 | **Derived** | PWM frame ≈ 4119 × 444 ns ≈ 1.83 ms (about 547 Hz). At 28 000 rpm and 4000 steps, the A/B edge rate is ≈ 1.87 M steps/s | — |
 | Power-on time | tpon ≤ 10 ms | Fig. 9 p.8 |
 | Magnet | Bz **35–70 mT** (orthogonal component at the die surface on a 1.1 mm radius circle). It works below 35 mT with more noise. Reference magnet: N35H, Ø8 mm × 3 mm. The magnet axis must be aligned over the package centre. Hall array radius 1.1 mm, die thickness 203 µm | Fig. 7 p.7; p.8; p.31; Fig. 44 p.34 |
-| Air gap | **UNVERIFIED as a range.** The datasheet specifies field strength, not air gap. The only distance given is the INL test condition (z = 2000 µm with the reference magnet). Choose the air gap from your magnet's Bz-vs-distance curve so that Bz is 35–70 mT. | Fig. 8 p.7 |
+| Air gap | **UNVERIFIED as a range.** The datasheet specifies field strength, not air gap. The only distance given is the INL test condition (z = 2000 µm with the reference magnet). Choose the air gap from the magnet's Bz-vs-distance curve so that Bz is 35–70 mT. | Fig. 8 p.7 |
 | Package | TSSOP-14: D 4.90/5.00/5.10 mm, E 6.40 BSC, E1 4.30/4.40/4.50, A ≤ 1.20, e 0.65 BSC, L 0.45–0.75 | Fig. 40 p.31 |
 | Order codes | AS5047P-ATST (13" reel, 4500 pcs), AS5047P-ATSM (7" reel, 500 pcs). Infineon/Digi-Key code: AS5047P-ATSM-TSSOP14 | Fig. 45 p.35 |
 

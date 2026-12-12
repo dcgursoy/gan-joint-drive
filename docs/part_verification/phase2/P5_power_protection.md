@@ -284,7 +284,7 @@ Eq 12/13 [p24]; TI recommends a string current ≥ 20× the pin leakage [p24]. R
 ### 3.6 Short-circuit protection: VDS sensing on Q1 (recommended)
 **Connections:** CS+ Kelvin to the Q1 drain (input bus), CS− Kelvin to the Q1 source (SRC node). CS_SEL to GND. **No RC filter on CS± with VDS sensing** [p23; p27]. This is the Figure 7-6 connection [p16] applied to Q1.
 
-**Why not the 1 mΩ bus shunt.** Your shunt sits after Q2. The datasheet only shows CS+ at the VS/input potential (Figures 7-5, 7-6) and gives no CS common-mode specification. With the shunt after Q2, both CS pins would sit at about 0 V during power-up into a shorted DC link while VS = 48 V. **That behaviour is UNVERIFIED.** Use the bus shunt for firmware overcurrent (the 50 A / 2 s overload) instead.
+**Why not the 1 mΩ bus shunt.** The bus shunt sits after Q2. The datasheet only shows CS+ at the VS/input potential (Figures 7-5, 7-6) and gives no CS common-mode specification. With the shunt after Q2, both CS pins would sit at about 0 V during power-up into a shorted DC link while VS = 48 V. **That behaviour is UNVERIFIED.** Use the bus shunt for firmware overcurrent (the 50 A / 2 s overload) instead.
 
 **RISCP.** Eq 5 [p17]: RISCP = (ISC·RDS(on) − 19 mV) / 2 µA. Choose **RISCP = 140 kΩ** (1 %) → VSCP = 19 mV + 2 µA × 140 kΩ = 299 mV. The EC row for 140.5 kΩ gives **283 / 300 / 318 mV** [p7].
 - RDS(on): 1.8 mΩ typ / 2.24 mΩ max at 25 °C [ISC p4 Table 4].

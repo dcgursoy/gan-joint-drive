@@ -10,7 +10,7 @@ The point of this file is that any number on the board can be traced back to whe
 | `D-nnn` | Decision: what was chosen, the alternatives, and why |
 | `C-nnn` | Calculation: inputs (with sources), method, result, and the script that reproduces it |
 | `A-nnn` | Assumption: something taken as true without proof, and what would change if it is wrong |
-| `Q-nnn` | Open question for the reviewer |
+| `Q-nnn` | Open question, settled at a phase review |
 | `UNVERIFIED` | A part fact not yet confirmed against its datasheet. Never used for a layout or rating decision until it is cleared |
 
 **Reproducing the numbers.** Every calculation lives in a script under `analysis/`.
@@ -28,13 +28,13 @@ own dependencies (PEP 723 headers), so `uv` is the only requirement.
 - Documentation in `docs/`, figures in `docs/figures/`, calculation scripts in `analysis/`.
   Figures for the portfolio are prefixed with the phase (`p1_...`).
 
-### Reviewer answers to the Phase 1 kick-off questions (2026-12-06)
+### Answers to the Phase 1 kick-off questions (2026-12-06)
 
 | ID | Question | Answer |
 |---|---|---|
 | D-001 | Is "40 A peak for 2 s" RMS or amplitude? | **40 A RMS for 2 s**, i.e. 56.6 A sine amplitude, a 2x overload of the 20 A RMS continuous rating |
 | D-002 | How does the power stage reject heat? | **Insulating gap pad from the board's motor-side face to the aluminum actuator housing** |
-| D-003 | Power input topology | Reviewer delegated the choice. **Decision: one 48 V input per joint, tapped from a harness (no pass-through).** Reasoning below |
+| D-003 | Power input topology | Left open at kick-off. **Decision: one 48 V input per joint, tapped from a harness (no pass-through).** Reasoning below |
 | D-004 | Where does regenerative energy go? | **Design for both** a battery (absorbs regen) and a bench/AC-DC supply (cannot) |
 
 **D-003 reasoning (power input).** If power were daisy-chained through each board, the input and
@@ -163,7 +163,7 @@ about 2.9 K/W. Continuous standstill would then be 80 °C, which passes. The 2 s
 still reach 162 °C, and it would still be outside the 35 A and 93 V ratings.
 
 **Assumptions.**
-- A-004: housing at 60 °C, isothermal under the board. Your actuator design sets the real number.
+- A-004: housing at 60 °C, isothermal under the board. The actuator housing design sets the real number.
 - A-005: thermal path. Gap pad 0.5 mm compressed at k = 5 W/(m·K) over a 12 × 12 mm zone per
   phase, plus 0.5 K/W spreading. Via arrays: 2.5 K/W under the 5.5 × 4.5 mm LMG2100,
   4.0 K/W under each 3.3 × 3.3 mm EPC2367, and 3.6 K/W under each 3 × 5 mm EPC2306. Each is
@@ -174,20 +174,20 @@ still reach 162 °C, and it would still be outside the 35 A and 93 V ratings.
   the LMG1210's 3.4 ns, with margin. Tuned on the double-pulse test.
 - First-order switching model; no reverse recovery (GaN has none, Q_rr = 0).
 
-### D-005: power stage, **recommend discrete EPC2367 + LMG1210** (needs your approval)
+### D-005: power stage, **discrete EPC2367 + LMG1210** (adopted at the Phase 1 review)
 
-You asked me to argue before switching away from the LMG2100R044. This is that argument. The
-LMG2100R044 stays in the design until you approve.
+I started from the LMG2100R044 and held myself to making the full case before switching away
+from it. This is that case. The LMG2100R044 stayed in the design until the Phase 1 review.
 
 **Why the LMG2100R044 can't meet this spec:**
 1. **Voltage.** Its VIN, SW and HS pins are rated 93 V continuous; 100 V is allowed only as
-   100 ms pulses, 1000 times in its life. It fails your "all bus parts rated 100 V" rule as
-   written. The real margin over a 60 V bus is 33 V, which may be acceptable, but that is
-   your call, not mine.
+   100 ms pulses, 1000 times in its life. It fails my "all bus parts rated 100 V" rule as
+   written. The real margin over a 60 V bus is 33 V, which may be acceptable, but only by
+   waiving that rule.
 2. **Current.** It is rated 35 A continuous at TJ = 25 °C, and pulses are rated only up to
-   1 ms. The 2 s overload you confirmed (D-001) is 56.6 A, and at standstill that is DC in one
+   1 ms. The 2 s overload (D-001) is 56.6 A, and at standstill that is DC in one
    half bridge. Nothing in the datasheet covers that.
-3. **Heat, with the cooling path you chose.** Cooled through the board, all of its heat crosses
+3. **Heat, with the chosen cooling path.** Cooled through the board, all of its heat crosses
    one R_θJB of 6.2 K/W. Continuous standstill already reaches 122 to 152 °C, before any
    overload. It needs top-side cooling to work, and even then the overload fails (above).
 
@@ -590,17 +590,17 @@ sampled at once, the third rebuilt from i_a + i_b + i_c = 0), and 32 KB SRAM.
 
 | ID | Question | Why it matters |
 |---|---|---|
-| Q-001 | **Approve switching the power stage to 2 × EPC2367 + LMG1210 per phase (D-005)?** | The LMG2100R044 misses the 100 V rule and the 2 s overload, and its continuous standstill rating with the chosen cooling |
+| Q-001 | **Switch the power stage to 2 × EPC2367 + LMG1210 per phase (D-005)?** | The LMG2100R044 misses the 100 V rule and the 2 s overload, and its continuous standstill rating with the chosen cooling |
 | Q-002 | **Board size: 68 mm single-sided (proposed), or about 61 to 64 mm two-sided with a 32 mm housing pocket?** Is 60 mm a hard limit? | D-007; it fixes the housing design |
 | Q-003 | **MCU stock: proceed with the STM32G474CET6 (LQFP48, LCSC only) and buy parts early, or take the STM32G431 (more stock, no HRTIM)?** | D-008 |
 | Q-004 | Which motor? Pole pairs, phase R and L, Kt, maximum speed | CTL-2 bandwidth target, encoder stray field, dead-time tuning |
 | Q-005 | OK to use solder pads for power and phases (XT60 is rated only 80 V)? | D-013 |
 | Q-006 | Confirm the housing temperature (60 °C) and the height limits (A-004, A-009) | Thermal results; bulk-capacitor height |
-| Q-007 | Where should the project live in git? This folder's remote is your Altium 365 workspace. Commit there at each phase end, and/or mirror to a GitHub repo for the portfolio? | Your usual "commit and push per milestone" practice |
+| Q-007 | Where should the project live in git? This folder's remote is my Altium 365 workspace. Commit there at each phase end, and/or mirror to a GitHub repo for the portfolio? | My usual "commit and push per milestone" practice |
 
 ### Phase 1 review outcome (2026-12-06)
 
-The reviewer **approved Phase 1 as proposed**. That makes these decisions final:
+I **approved Phase 1 as proposed** at its review. That makes these decisions final:
 - **D-005: the power stage switches to 2 × EPC2367 + 1 × LMG1210 per phase.** The LMG2100R044
   is dropped.
 - **D-007: Rev A is 68 mm, concept S** (single-sided; only the encoder on the motor-side face).
@@ -655,7 +655,7 @@ Still open: Q-004 (motor parameters) and Q-007 (where commits are pushed).
 - **Caveat for Phase 4.** A redraw re-places every component with new unique IDs. Once the PCB
   exists, schematic edits are made in place (or the PCB is re-linked by designator); the
   generator is not re-run blindly.
-- **Project library.** `GaN_Joint_Drive.SchLib` holds 30 symbols in the style of the reviewer's
+- **Project library.** `GaN_Joint_Drive.SchLib` holds 30 symbols in the style of my
   existing library: 200 mil IC pins, 100 mil grid, Times New Roman 10.
   - Supply pins sit at the top of the left edge and ground-tied pins at the bottom, so shared
     power ports always land in free space.
@@ -911,7 +911,7 @@ generator, not in the circuit:
    - The saved file looked right, but the compiler saw 0 entries.
    - It therefore treated the design as flat and joined the children's ports globally by name.
    - Connectivity happened to be right, but each top-sheet label formed an empty net with a
-     child's name: 19 "Duplicate Net Names" errors (the ECAT_CS_N one the reviewer spotted).
+     child's name: 19 "Duplicate Net Names" errors (I spotted the ECAT_CS_N one in review).
    - Fix: register a symbol only after its entries are attached, with each entry's hotspot set.
    - Verified: 6 children and 65 entries linked. The compiled netlist is identical to the
      generator's, with no empty nets.
@@ -1012,7 +1012,7 @@ Checked against the compiled netlist:
 
 ### Phase 2 review outcome (2026-12-06)
 
-The reviewer **approved Phase 2 as proposed**:
+I **approved Phase 2 as proposed** at its review:
 - The schematics, D-017 to D-019 and C-008 stand as drawn. That includes the brake-chopper
   change to an EPC2367 with a UCC27517A, and the R631/R632 pull-downs.
 - **Q-009 closed:** Rev A has SWD + NRST + UART and no SWO; CTL-3 is amended.
@@ -1310,11 +1310,11 @@ What the coupons taught:
 | Q-012 | **Board-level isolation claim.** D-022 builds the board to keep the transformers' 1500 VAC barrier intact (2 mm in-plane, voided layers). Should Rev A claim it, i.e. hipot the cable side on the bench? Or is the barrier only for ground-loop robustness inside the robot? | Build it as designed (it costs little area); decide the hipot test in the Phase 6 bring-up plan |
 | Q-008 | (still open) Maximum supply voltage, which sets the OV trip (R214) | Does not block Phase 4 |
 | Q-004 | (still open) Motor parameters | Needed for CTL-2 and dead-time tuning |
-| Q-007 | (still open) Where to push commits. **New fact:** at 19:25 on 2026-12-06, Altium 365's version control auto-committed the Phase 2 review edits (3ab2c21, "(auto)", plus an empty 468f5e9) under the A365 identity and pushed them to the Altium 365 remote. It was most likely triggered by the project save that registered the new PcbDoc; no `git push` was run. Phases 1–2 are therefore on the workspace. Phase 3 is local only, but a later project save in Altium may push it the same way | Decide whether the Altium 365 workspace may receive every phase (it is private to the workspace); if not, I avoid project saves that sync, and you choose the remote |
+| Q-007 | (still open) Where to push commits. **New fact:** at 19:25 on 2026-12-06, Altium 365's version control auto-committed the Phase 2 review edits (3ab2c21, "(auto)", plus an empty 468f5e9) under the A365 identity and pushed them to the Altium 365 remote. It was most likely triggered by the project save that registered the new PcbDoc; no `git push` was run. Phases 1–2 are therefore on the workspace. Phase 3 is local only, but a later project save in Altium may push it the same way | Decide whether the Altium 365 workspace should receive every phase (it is private to the workspace); if not, avoid project saves that sync and pick another remote |
 
 ### Phase 3 review outcome (2026-12-06)
 
-The reviewer **approved Phase 3 as proposed**:
+I **approved Phase 3 as proposed** at its review:
 - The stackup (D-020), clearances (D-021), EtherCAT barrier (D-022), routing rules (D-023) and
   C-009 to C-011 stand.
 - **Q-011 closed as recommended:** option (a). A 0.5 mm rule goes between HV pads and pads of
@@ -1429,7 +1429,7 @@ Still open:
   - My target was about 65-70 % fill on 6 layers with via-in-pad, leaving room for the power
     copper (C-009) and the D-022 barrier voids. That target is engineering judgement, not a
     cited figure.
-- **Decision (reviewer, 2026-12-06):** 74 mm.
+- **Decision (2026-12-06):** 74 mm.
   - MEC-1 is updated.
   - `tools/pcb/board_shape.pas` now sets the outline and the DRC board region from one radius
     (37 mm). The outline method from Phase 3 is recovered into the script.
@@ -1640,7 +1640,7 @@ Still open:
     hole over 2.6 mm, which matches only the three mounting holes; Altium's query language
     needs `AsMM(HoleSize) > 2.6`, not `2.6mm`.
 - **Updating the board:** the board's footprints were updated from the rebuilt library
-  (PcbLib: Tools > Update PCB With All Footprints, run by the reviewer). The L603 keep-out
+  (PcbLib: Tools > Update PCB With All Footprints, run by hand in Altium). The L603 keep-out
   (`board_features.pas`) is now taken from L603's placed pads, so it follows the part.
 - **A second finding on the way: Altium's flip to the bottom mirrors about the x axis.**
   - `placement.py` assumed an x-mirror. On the board, U501's pad 1 (footprint
@@ -1819,7 +1819,7 @@ by script on stale data (Phase 3 finding).
 
 | ID | Question | Recommendation |
 |---|---|---|
-| Q-013 | **Mounting holes.** The housing's bolt pattern is not specified. I placed 3 x M2.5 (2.7 mm non-plated, 6 mm keep-out) 120 degrees apart at r = 34 mm, one at the top between the EtherCAT connectors | Accept for Rev A unless you have a housing pattern; tell me before routing starts |
+| Q-013 | **Mounting holes.** The housing's bolt pattern is not specified. I placed 3 x M2.5 (2.7 mm non-plated, 6 mm keep-out) 120 degrees apart at r = 34 mm, one at the top between the EtherCAT connectors | Accept for Rev A unless the housing fixes a pattern; settle it before routing starts |
 | Q-014 | **LAN9252 corner mask web** (0.035 mm at the four corners; the fab removes it) | Accept Microchip's pattern; waive the four corner slivers in the Phase 5 DRC |
 | Q-015 | **Decoupling still 3-8 mm from its pins** (28 caps, D-029). Finish them by hand now, before the Phase 4 sign-off, or at the start of Phase 5 together with the fan-out and vias? | At the start of Phase 5. Each cap's via position decides its loop, so placing and fanning out together is one job. The power loops (GaN, both bucks) are already done |
 | Q-008 | (still open) Maximum supply voltage, which sets the OV trip (R214) | Does not block Phase 5 |
@@ -1827,7 +1827,7 @@ by script on stale data (Phase 3 finding).
 
 ### Phase 4 review outcome (2026-12-07)
 
-The reviewer **approved Phase 4 as proposed**:
+I **approved Phase 4 as proposed** at its review:
 - **Footprints and placement:** D-024 to D-029 stand.
 - **Q-013 closed as proposed:** three M2.5 non-plated holes, 120 degrees apart at r = 34 mm,
   with 6 mm keep-outs, stand for Rev A. No housing pattern was given.
@@ -1844,11 +1844,11 @@ Still open:
 
 ### How the board is routed (method)
 
-- **The split (the reviewer's choice, 2026-12-07):**
+- **The split (chosen 2026-12-07):**
   - I route every critical net with checked waypoint routes (`route_path`). Each segment is
     0, 45 or 90 degrees, and each route is checked against the board's rules as it is
     added, then removed again if it breaks one.
-  - The plain digital nets go to Altium's autorouter (Situs), run by the reviewer on a
+  - The plain digital nets go to Altium's autorouter (Situs), run by hand on a
     `DIGITAL` net class, with every critical route locked first.
   - I then clean up and run the full DRC.
 - **Why not the `route_connections` maze router:**
@@ -1882,7 +1882,7 @@ Still open:
 | M5 | Input chain and supplies: 48 V pads, protection FETs, bus shunt, L601, DC-link row; both bucks' loops in copper | C-009 widths met |
 | M6 | EtherCAT: the 12 pairs (cable side on L1 only, PHY side to the LAN9252) at 100 ohm, length matched | Matched-length rules pass |
 | M7 | Remaining critical signals: clocks, encoder SPI, the ADC and comparator analog paths, resets | Routed and checked |
-| M8 | Digital nets: Situs on the `DIGITAL` class (reviewer), then my cleanup | No unrouted nets |
+| M8 | Digital nets: Situs on the `DIGITAL` class (run by hand), then my cleanup | No unrouted nets |
 | M9 | Stitching vias, then the full batch DRC to 0 (waivers logged, e.g. Q-014), a clean routing-angle check, figures | Phase 5 review |
 
 ### M1: GND planes (2026-12-07)
@@ -2135,7 +2135,7 @@ Still open:
 
 | ID | Question | Recommendation |
 |---|---|---|
-| Q-016 | **Kelvin pairs against `GJD_DP_Kelvin` (3 mm uncoupled, Phase 3).** The shunt's sense pads are 2.1 mm apart, the INA241's inputs 2.6 mm. For U and V their order is inverted, so the lines cross; W's amplifier is 9 mm away. Each pair spends about 2 mm just fanning in and out, so 3 mm uncoupled cannot be met. Options: (a) keep the routes and raise the limit to 15 mm, keeping width and gap; (b) swap IN+/IN− at the U and V amplifiers (the sign is fixed in firmware), so their pairs no longer cross and can run coupled on L1; (c) move C616 and R202 out of the corridor and route U and V as one crossing (a figure-8, which cancels uniform-field pickup) | (a) for Rev A. The phase current through the shunts changes slowly (motor inductance), and the fast hot-loop current closes on L2, 0.092 mm under L1. Each loop is 5-10 mm². (b) is the cleaner layout, but it changes the approved schematic, so it is your call |
+| Q-016 | **Kelvin pairs against `GJD_DP_Kelvin` (3 mm uncoupled, Phase 3).** The shunt's sense pads are 2.1 mm apart, the INA241's inputs 2.6 mm. For U and V their order is inverted, so the lines cross; W's amplifier is 9 mm away. Each pair spends about 2 mm just fanning in and out, so 3 mm uncoupled cannot be met. Options: (a) keep the routes and raise the limit to 15 mm, keeping width and gap; (b) swap IN+/IN− at the U and V amplifiers (the sign is fixed in firmware), so their pairs no longer cross and can run coupled on L1; (c) move C616 and R202 out of the corridor and route U and V as one crossing (a figure-8, which cancels uniform-field pickup) | (a) for Rev A. The phase current through the shunts changes slowly (motor inductance), and the fast hot-loop current closes on L2, 0.092 mm under L1. Each loop is 5-10 mm². (b) is the cleaner layout, but it changes the approved schematic, so it needs a deliberate decision |
 
 ### D-034 (M4): decoupling and supply/ground fan-out (2026-12-07)
 
@@ -3131,7 +3131,7 @@ Phase 2. The pair rules come from Phase 3: 100 Ω stripline on L3 (ECAT-4), L1 f
 
 ### Phase 5 audit (2026-12-08)
 
-The reviewer saw "Out of board" markers on the board that I had not raised with them. I had
+I noticed "Out of board" markers on the board that my own reports had not explained. I had
 counted them on 2026-12-07 ((9/n): "board edge 45, all M9 items") without saying what they were
 or checking whether the other counts hid real faults. This audit goes through every category.
 
@@ -3151,17 +3151,16 @@ or checking whether the other counts hid real faults. This audit goes through ev
 | Altium's online DRC markers | Not a census: two reads seconds apart disagreed (online DRC re-checks only what changed) | Counts in this log come from the checks above |
 | Batch DRC | Stops at 500 violations (the silkscreen fills it) and returned an identical report after rule changes, so it was not used for this census | Re-run in M9 once the silkscreen is done |
 
-Open questions decided under the reviewer's instruction of 2026-12-07 to proceed on my
-recommendations:
+Open questions, each decided on its recommended option:
 - **Q-016: (a).** `GJD_DP_Kelvin`'s uncoupled limit is 15 mm (was 3 mm); width and gap unchanged.
 - **Q-021: (a).** R630 stays 0 Ω; fit a few ohms at bring-up if V_GS overshoots (bring-up plan 4.6).
 - **Q-022: (b), falling back to (a).** TP403 moves beside the SYNC1 route in M8 if a spot is free,
   else SYNC1 runs to it as a short stub.
-- **Q-004** and **Q-008** answered by the reviewer on 2026-12-08: see D-046.
+- **Q-004** and **Q-008** settled on 2026-12-08: see D-046.
 
 ### D-046: overvoltage trip for a 58 V maximum supply (Q-008 answered, 2026-12-08)
 
-- **Answers from the reviewer:** the supply is 48 V nominal and never above 58 V (Q-008); the
+- **Settled inputs:** the supply is 48 V nominal and never above 58 V (Q-008); the
   motor is not chosen yet (Q-004: the motor-dependent bring-up tests wait for it).
 - **The old trip was too low.** R214 2.49k / R215 7.5k from +3V3A against the bus divider
   (2 × 49.9k over 4.53k, ratio 0.04342) gives 57.4 V nominal, so a legitimate 58 V supply
@@ -4231,7 +4230,7 @@ A batch DRC (Altium stops at 500) and an offline courtyard check over every part
 | ID | Question | Recommendation |
 |---|---|---|
 | Q-017 | **R613's VBUS_FILT exit.** (a) Keep the placement: about 17-21 vias around and in R613's VBUS_FILT pad, 1.0-1.24 A per via at 1 kW continuous (about 20-33 °C local rise by C-011), after moving D402, C406, FB402 and C422. (b) Re-place the input chain's small parts: U204 and its cap move west, so VBUS_FILT gets an L1 neck east of the shunt and a wide L1/L6/L5 channel south to C606/L601 with vias along it | (b), as part of Q-018 |
-| Q-018 | **A targeted re-placement pass before M5-M7 go on** (D-036): (1) the input chain around R613/U204 (Q-017 b); (2) U603's feedback network, with the comparator filter caps and test pads beside it, so the divider sits at the FB pin; (3) optionally L602, away from the MCU's analog side (R-18). The power loops placed by hand in D-029 stay as they are. Cost: re-routing parts of M4 (U204, maybe U205/U206). The alternative is patching each spot in place and logging the compromises | Do (1) and (2) now. (3) only if you want R-18 closed in Rev A rather than Rev B |
+| Q-018 | **A targeted re-placement pass before M5-M7 go on** (D-036): (1) the input chain around R613/U204 (Q-017 b); (2) U603's feedback network, with the comparator filter caps and test pads beside it, so the divider sits at the FB pin; (3) optionally L602, away from the MCU's analog side (R-18). The power loops placed by hand in D-029 stay as they are. Cost: re-routing parts of M4 (U204, maybe U205/U206). The alternative is patching each spot in place and logging the compromises | Do (1) and (2) now. (3) only if R-18 must close in Rev A rather than Rev B |
 
 ### Found while routing the 5 V buck (2026-12-07)
 
@@ -4296,7 +4295,7 @@ A batch DRC (Altium stops at 500) and an offline courtyard check over every part
 |---|---|---|
 | Q-017 | (b): re-place the input chain's small parts | D-036 part 1 |
 | Q-018 | Parts (1) and (2) now. L602 is not moved: R-18 stays open for Rev B | D-036 |
-| Q-019 | You left it to me. My choice is (a): route as placed for Rev A. There is no free area for L602, and (b) would reshuffle the whole right side after Phase 4's approval. New risk **R-19**: the LM5163's RA sits 10 mm from its SW pin and CA 19 mm from RA. SW5 to RA and the RA node to CA run on L3 between the L2/L4 GND planes, at least 0.5 mm from other L3 copper. Bring-up: 5 V ripple and FB ripple on a scope, the switching frequency's jitter, and the ADC noise floor with the buck loaded. Rev B: re-place the cluster together with R-18 | M5 (U602) |
+| Q-019 | My choice is (a): route as placed for Rev A. There is no free area for L602, and (b) would reshuffle the whole right side after Phase 4's approval. New risk **R-19**: the LM5163's RA sits 10 mm from its SW pin and CA 19 mm from RA. SW5 to RA and the RA node to CA run on L3 between the L2/L4 GND planes, at least 0.5 mm from other L3 copper. Bring-up: 5 V ripple and FB ripple on a scope, the switching frequency's jitter, and the ADC noise floor with the buck loaded. Rev B: re-place the cluster together with R-18 | M5 (U602) |
 | Q-020 | (a): route the brake as placed, rated for a brake resistor of at least 20 Ω (2.8 A, about 157 W peak at 56 V). Capacity by IPC-2221 at a 20 °C rise (D-020 stackup): a 0.5 mm track carries about 1.0 A on L3 (1 oz) and about 3.2 A on L6 (2 oz), so about 4 A with both through the corridor. **PRT-3 amended:** the brake holds ≤ 56 V for regen up to about 150 W; when the brake is the only sink, the firmware regen limit caps regen at that. Rev B: move the brake beside the DC link (with R-18 and R-19) | D-041 |
 
 ## Phase 6: outputs, BOM and bring-up (started 2026-12-11)

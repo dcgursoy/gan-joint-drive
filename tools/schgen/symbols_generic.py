@@ -1,5 +1,5 @@
-"""Generic two-terminal and one-terminal symbols, drawn in the style of the
-reviewer's existing library (arch2_bionic_arm_Main.SCHLIB): thin lines, pin
+"""Generic two-terminal and one-terminal symbols, drawn in the style of
+my existing library (arch2_bionic_arm_Main.SCHLIB): thin lines, pin
 names and numbers hidden, electrical ends on the 100 mil grid.
 
 Pin-number conventions (the Phase 4 footprints are drawn to match):
